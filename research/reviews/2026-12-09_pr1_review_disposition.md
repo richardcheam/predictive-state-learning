@@ -69,3 +69,7 @@ The review's own worst-case variance figure was not the error corrected here; th
 
 Remaining pre-implementation blocker for M1: owner authorisation only. M2 entry requirements are unchanged.
 
+## Final preparation (protocol v0.2.1 → v0.2.2)
+
+After review of commit `5fcd868`, the owner asked for the five full-text comparisons, a standalone proposal and verification of two protocol points. Outcomes are recorded in the decision log (round 12) and literature register. Two corrections concern errors in v0.2.1 text: the exact posterior did not check that each configuration's own script produces the observed actions, and the sequential-memory count was presented as an exact minimum although only bounds are justified on a finite support. Both are corrected in protocol v0.2.2. The original review is unchanged.
+

@@ -16,6 +16,7 @@ Reconstructed from preliminary research discussions; not an exhaustive systemati
 | 9 (2026-12-09) | Independent methodology review of PR #1; owner adjudication with ChatGPT accepted the verdict "approve M1 with required revisions" and corrected several recommendations. | E01 protocol v0.2. See dated entry below. |
 | 10 (2026-12-09) | Second adjudication of protocol v0.2: research foundation approved subject to focused technical corrections; Round 6 diagnostic reconstructed by the second reviewer. | E01 protocol v0.2.1 and Round 6 specification. See dated entry below. |
 | 11 (2026-12-09) | Owner sets peer-reviewed publication as an explicit long-term objective and a cumulative trajectory from predictive representation learning to continuous autonomous intelligence. | Publication-readiness gate added to the charter; consolidated proposal created. See dated entry below. |
+| 12 (2026-12-09) | Final preparation of the proposal: full-text comparison of the five mandatory references; final technical verification of the protocol. | Protocol v0.2.2; literature register at full-text level for five entries; proposal expanded into a standalone draft. See dated entry below. |
 
 ## Rejected standalone proposals
 Simple hidden physical property estimation; generic vision–tactile alignment; generic compact/hierarchical JEPA; appearance/dynamics factorisation alone; generic physical-state supervision; generic decision-aware or invariant JEPA; generic information bottleneck; query-frequency reweighting as an invention; recovery-cost memory selection; full streaming assistant or complete world-model reproduction as the main contribution.
@@ -108,3 +109,27 @@ Earlier entries are unchanged.
 
 **Not authorised by this amendment:** implementation, model training, manuscript submission, merging PR #1, or approval of the proposal itself.
 
+## 2026-12-09 — Round 12: full-text prior-art comparison and final technical verification
+
+Earlier entries are unchanged.
+
+**Request (owner, after ChatGPT review of `5fcd868`).** The research foundation is substantively accepted as a draft. Complete the five mandatory full-text comparisons, expand `research/proposal.md` into a standalone proposal, and verify two technical points in the protocol. No implementation.
+
+**Full-text comparisons** (details and check levels in the literature register). All five papers were accessible and read in full (Ni et al.: main paper; appendix proofs not checked). Code was inspected only for Jeen et al. (not run); CALI, CLWM and LATER link no code; Ni et al.'s code was not inspected.
+- Already established and therefore not claimable: predictable distractors displacing control information in compact JEPA latents (CALI); decodable states that misrank candidate plans (CALI); counterfactual collapse under partial observability and outcome-based separability audits (CLWM); matched-history interventions, the retention–readout distinction and memory overwriting (LATER); memory helping reward-free pretraining under partial observability (Jeen et al.); the theory linking observation-, self- and value-predictive history representations (Ni et al.).
+- Not reported by these works: the combination E01 targets (objective-withheld pretraining, delayed evidence, exact oracles, quantized budget, predictability varied independently of quantity). This is not taken as evidence of novelty.
+- Consequences for E01: latent-change inverse dynamics added as H3 control (g); evidence-age attribute added; the forward–backward baseline is noted as producing closed-loop policy values, not values of open-loop candidates (its form is an M2 decision); label-using methods such as CLWM are compared only against baselines given the same labels.
+
+**Technical verification (protocol v0.2.2).**
+- *Exact posterior.* The v0.2.1 rule required that replaying the observed actions in a configuration reproduces the observations. That is insufficient: a configuration whose own script would have acted differently must be excluded. Corrected to require both that the configuration's script produces the observed actions and that it then produces the observed observations; the current-observation posterior is stated directly.
+- *Sequential memory.* The v0.2.1 text (drafted by Claude) called the prefix-class count "the minimum" memory. On a finite support, the agreement relation between prefixes is not transitive, and exact minimisation of incompletely specified state machines is NP-hard in general (Pfleeger 1973, checked via citing works). Replaced by a lower bound (pairwise-incompatible prefixes) and an upper bound (a valid equivalence), exact only when they coincide, and valid only for time-indexed deterministic machines with exact decisions.
+- Terminal decision classes are given with and without the current observation as readout side information, and the relation R_term⁰ ≤ R_pred is stated with its condition (outcomes are functions of future observations).
+- Status line: M1 implementation needs explicit owner authorisation; acceptance as a draft does not give it.
+
+**Proposal.** Expanded to a standalone draft (motivation, examples, related work and positioning, mathematical foundations, hypotheses, E01 design, infrastructure vs. contribution, trajectory, potential contributions, publication strategy, feasibility, risks and rejection criteria, governance, open questions). Publication policies preserved verbatim; no venue, deadline or number of papers selected.
+
+**Unresolved, to be answered by M1:** tractability and informativeness of exact enumeration and the sequential-memory bounds; whether predictability can vary independently of quantity; whether capacity binds; candidate-bank informativeness; whether each outcome feature is a function of future observations; RGB distinguishability.
+
+**Unresolved, for later:** readout design (state only or state plus current observation); form and cost of the forward–backward baseline; thresholds and sample sizes; Ni et al.'s appendix proofs and code audits not done.
+
+**Not authorised by this amendment:** M1 implementation, model training, manuscript submission, merging PR #1, or approval of the proposal.
