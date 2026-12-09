@@ -15,6 +15,7 @@ Reconstructed from preliminary research discussions; not an exhaustive systemati
 | 8 | Select persistent actionable predictive state learning provisionally; choose MiniGrid subject to M1 validation. | E01 approved for environment implementation only; novelty and architecture unresolved. |
 | 9 (2026-12-09) | Independent methodology review of PR #1; owner adjudication with ChatGPT accepted the verdict "approve M1 with required revisions" and corrected several recommendations. | E01 protocol v0.2. See dated entry below. |
 | 10 (2026-12-09) | Second adjudication of protocol v0.2: research foundation approved subject to focused technical corrections; Round 6 diagnostic reconstructed by the second reviewer. | E01 protocol v0.2.1 and Round 6 specification. See dated entry below. |
+| 11 (2026-12-09) | Owner sets peer-reviewed publication as an explicit long-term objective and a cumulative trajectory from predictive representation learning to continuous autonomous intelligence. | Publication-readiness gate added to the charter; consolidated proposal created. See dated entry below. |
 
 ## Rejected standalone proposals
 Simple hidden physical property estimation; generic vision–tactile alignment; generic compact/hierarchical JEPA; appearance/dynamics factorisation alone; generic physical-state supervision; generic decision-aware or invariant JEPA; generic information bottleneck; query-frequency reweighting as an invention; recovery-cost memory selection; full streaming assistant or complete world-model reproduction as the main contribution.
@@ -85,3 +86,25 @@ Round 9 and earlier entries are unchanged.
 **Round 6.** The second reviewer reconstructed and executed the finite-state diagnostic and reported that it reproduced the earlier results exactly. The specification is recorded in `research/experiments/E01/round6_diagnostic_spec.md`; its expected values were independently recomputed with exact rational arithmetic during this amendment. It is a reconstruction, not recovered code; the finding is limited to the constructed problem; uniform weighting is a mandatory baseline, not a contribution. Implementation and regression tests are M1 work. The round 9 open issue about publishing a Round 6 specification is resolved.
 
 **Pre-implementation blockers for M1:** none beyond owner authorisation of implementation. Questions M1 is intended to answer are listed in protocol §2–§5 and §10.
+
+## 2026-12-09 — Round 11: publication objective and consolidated proposal
+
+Earlier entries are unchanged.
+
+**Decision (owner).** Peer-reviewed scientific publication is an explicit long-term objective. The programme should develop as a cumulative trajectory connecting predictive representation learning, persistent predictive states, multimodal learning, latent reasoning and continuous autonomous intelligence. At each substantive scientific milestone, assess whether the findings form an independently publishable contribution.
+
+**Recorded in:**
+- Charter: long-term trajectory, publication section and milestone P (publication-readiness assessment).
+- `research/proposal.md` (new): consolidated Final Research Proposal and Project Plan, drafted from existing records plus the publication strategy. No such document existed in the repository before; it is pending owner approval, and the existing records govern where they differ.
+
+**Constraints.** Publish only substantive, defensible contributions; no publication for engineering milestones alone; no artificial fragmentation; no unsupported novelty claims. Peer-reviewed archival publications are distinguished from preprints, technical reports and non-archival workshop submissions. Venue policies (archival status, preprints, dual submission, AI use) are checked at selection time. Any submission, including preprints and workshops, needs explicit owner approval.
+
+**Follow-up decisions (owner, same day).**
+- Owner approval is required for every public manuscript release: preprints, workshop papers, conference papers and journals.
+- Venue policies and submission requirements are checked when a contribution approaches publication readiness; no venue or deadline is selected now.
+- Incremental scientific writing: publication-quality material (verified references, formulations, hypotheses, methods, versioned results, negative findings) is maintained alongside the research; the complete record is kept separate from concise LaTeX manuscripts, created only when justified; no speculative manuscripts for long-term stages.
+- `research/proposal.md` is the single authoritative draft of the consolidated proposal and project plan, to become standalone over time; ChatGPT will review it independently before the owner sees a final version.
+- The GPU driver detail in the original review stays as part of the historical record (disposition point 5 resolved).
+
+**Not authorised by this amendment:** implementation, model training, manuscript submission, merging PR #1, or approval of the proposal itself.
+

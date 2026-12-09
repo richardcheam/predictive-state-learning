@@ -7,6 +7,7 @@ This is an exploratory research project in predictive representation learning, p
 ## Research record
 
 - [Research charter](research/charter.md): scope, principles and milestones.
+- [Research proposal and project plan](research/proposal.md): consolidated plan, trajectory and publication strategy (draft).
 - [Decision log](research/decision_log.md): cumulative decisions and rejected directions.
 - [Literature register](research/literature_review.md): initial verified references and candidates requiring review.
 - [E01 protocol](research/experiments/E01/protocol.md): experimental design and proposed gates (v0.2.1 draft).
