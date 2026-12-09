@@ -11,5 +11,6 @@ This is an exploratory research project in predictive representation learning, p
 - [Literature register](research/literature_review.md): initial verified references and candidates requiring review.
 - [E01 protocol](research/experiments/E01/protocol.md): experimental design and proposed gates.
 - [E01 results](research/experiments/E01/results.md): evidence record, currently empty.
+- [Review of PR #1, 2026-12-09](research/reviews/2026-12-09_pr1_e01_review.md): independent methodology review; recommendations pending owner decision.
 
 Current milestone: M1, validating an experimental environment. Model training and method development are subsequent gated milestones.
