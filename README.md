@@ -1,7 +1,15 @@
 # Predictive State Learning
 
-Research on learning compact, persistent representations that support future interactions under partial observability and changing objectives.
+How can learned representations preserve information from past experience that is needed for future interactions, even when the eventual objective is not known during representation learning?
 
-**Status:** exploratory research; no new method or novelty claim has been established.
+This is an exploratory research project in predictive representation learning, partial observability and decision-making. No novel architecture or scientific contribution is claimed yet.
 
-The first milestone is to validate a controlled experimental environment before training models. The research record and E01 protocol will define the scientific scope, baselines, and decision gates.
+## Research record
+
+- [Research charter](research/charter.md): scope, principles and milestones.
+- [Decision log](research/decision_log.md): cumulative decisions and rejected directions.
+- [Literature register](research/literature_review.md): initial verified references and candidates requiring review.
+- [E01 protocol](research/experiments/E01/protocol.md): experimental design and proposed gates.
+- [E01 results](research/experiments/E01/results.md): evidence record, currently empty.
+
+Current milestone: M1, validating an experimental environment. Model training and method development are subsequent gated milestones.
