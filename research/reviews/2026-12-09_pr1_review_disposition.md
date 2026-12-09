@@ -50,3 +50,22 @@ Blockers for M2 entry:
 - Full-text comparison with CALI, LATER, CLWM, Jeen et al. 2025 and Ni et al. 2024.
 - Thresholds reviewed against development evidence.
 - Hardware verified.
+
+## Second adjudication (protocol v0.2 → v0.2.1)
+
+The owner reviewed v0.2 and this disposition (commit `47d1592`) with ChatGPT and approved the research foundation subject to focused corrections, implemented in protocol v0.2.1:
+
+| Issue raised | Disposition | Where |
+|---|---|---|
+| Stochastic distractors were inconsistent with deterministic posterior enumeration | Accepted: deterministic sequences by default; stochastic distractors only with exact forward filtering validated against explicit enumeration; assumptions stated | Protocol §2, §3 |
+| Decision-class count and entropy were presented too strongly as memory requirements | Accepted: terminal decision classes (current observation as side information) separated from a sequential-memory count; neither is a general bound on learned recurrent memory | Protocol §4 |
+| n-gram coverage presented as support | Accepted: proxy only; state-conditioned and outcome-transition diagnostics added | Protocol §5 |
+| Worst-case variance 0.25 was wrong for paired differences | Accepted: corrected to 1 (≈2,500 independent instances at Δ_min = 0.05 as an upper planning figure) | Protocol §9, §10 |
+| Candidate bank too rigid | Accepted: development comparison of random and structured goal-independent banks; final bank independent of hidden state and future objective; informativeness reported | Protocol §5 |
+
+Earlier points 1, 2 and 4 in "Points where the implementation goes beyond or differs" were confirmed. Point 3 (Round 6 depends on the owner) is resolved: a specification is now recorded (`research/experiments/E01/round6_diagnostic_spec.md`), with expected values independently recomputed with exact arithmetic. Point 5 (machine details in the original review) remains for the owner.
+
+The review's own worst-case variance figure was not the error corrected here; the 0.25 figure was introduced in protocol v0.2 and is corrected in v0.2.1.
+
+Remaining pre-implementation blocker for M1: owner authorisation only. M2 entry requirements are unchanged.
+

@@ -14,6 +14,7 @@ Reconstructed from preliminary research discussions; not an exhaustive systemati
 | 7 | Recoverability and joint information value are established concepts; reported subset-selection diagnostic suggested a cost-aware heuristic nearly matches restricted oracle on synthetic tasks. | Reject generic cache/retention scoring as flagship; focus on learning representations. Original code/results not in repository; reproduce before citing quantitatively. |
 | 8 | Select persistent actionable predictive state learning provisionally; choose MiniGrid subject to M1 validation. | E01 approved for environment implementation only; novelty and architecture unresolved. |
 | 9 (2026-12-09) | Independent methodology review of PR #1; owner adjudication with ChatGPT accepted the verdict "approve M1 with required revisions" and corrected several recommendations. | E01 protocol v0.2. See dated entry below. |
+| 10 (2026-12-09) | Second adjudication of protocol v0.2: research foundation approved subject to focused technical corrections; Round 6 diagnostic reconstructed by the second reviewer. | E01 protocol v0.2.1 and Round 6 specification. See dated entry below. |
 
 ## Rejected standalone proposals
 Simple hidden physical property estimation; generic vision–tactile alignment; generic compact/hierarchical JEPA; appearance/dynamics factorisation alone; generic physical-state supervision; generic decision-aware or invariant JEPA; generic information bottleneck; query-frequency reweighting as an invention; recovery-cost memory selection; full streaming assistant or complete world-model reproduction as the main contribution.
@@ -65,3 +66,22 @@ Earlier entries above are kept as recorded; this entry amends them, it does not 
 - Compatibility of a memory-augmented forward–backward baseline with E01.
 - Whether 56×56 RGB keeps every hidden attribute distinguishable.
 - Comparison with POPGym, Memory Gym and Memory Maze semantics; the unidentified Thinking Machines reference.
+
+## 2026-12-09 — Round 10: second adjudication and protocol v0.2.1
+
+Round 9 and earlier entries are unchanged.
+
+**Adjudication.** The owner reviewed protocol v0.2 and the review disposition (commit `47d1592`) with ChatGPT. Verdict: approve the research foundation, subject to focused technical corrections. The research direction is not reopened and no further broad literature review is planned.
+
+**Corrections adopted in protocol v0.2.1:**
+- Deterministic distractor sequences by default; stochastic distractors only with an exact, validated inference rule, with prior and inference assumptions stated.
+- Information requirements split into lossless storage, terminal decision classes (with the current observation as side information), sequential memory for a step-by-step update, and predictive classes. None is described as a general exact lower bound on recurrent memory.
+- Action n-gram coverage is a preliminary proxy only; state- or observation-conditioned diagnostics added.
+- The worst-case variance of paired utility differences in [−1, 1] is 1, not 0.25; observed paired variance is used for later power calculations.
+- Development comparisons of random and structured goal-independent candidate banks allowed; the final bank stays independent of hidden state and future objective; informativeness reported.
+
+**Confirmed:** the finite exploration-script library and the exclusion of absolute direction for E01; the distinction between causal effects of manipulated factors and correlational links between fact decodability and regret; the five mandatory full-text comparisons as M2 entry requirements.
+
+**Round 6.** The second reviewer reconstructed and executed the finite-state diagnostic and reported that it reproduced the earlier results exactly. The specification is recorded in `research/experiments/E01/round6_diagnostic_spec.md`; its expected values were independently recomputed with exact rational arithmetic during this amendment. It is a reconstruction, not recovered code; the finding is limited to the constructed problem; uniform weighting is a mandatory baseline, not a contribution. Implementation and regression tests are M1 work. The round 9 open issue about publishing a Round 6 specification is resolved.
+
+**Pre-implementation blockers for M1:** none beyond owner authorisation of implementation. Questions M1 is intended to answer are listed in protocol §2–§5 and §10.
