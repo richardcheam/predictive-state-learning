@@ -2,7 +2,7 @@
 
 **Predictive State Learning for Continuous Intelligence**
 
-Status: **single authoritative draft of the consolidated research proposal and project plan, amended 2026-12-10 after the final pre-approval review; not yet approved.** It consolidates the [charter](charter.md), [decision log](decision_log.md), [literature register](literature_review.md) and [E01 protocol v0.2.3](experiments/E01/protocol.md). The current state and next action are in [NEXT.md](NEXT.md). Detailed experimental specifications stay in the protocol, which governs where the two differ. Approval of this document would not by itself authorise implementation, training, manuscript submission or merging; each needs a separate explicit owner decision (§12).
+Status: **single authoritative draft of the consolidated research proposal and project plan, amended 2026-12-10 after the final pre-approval review; **approved by the owner and merged with PR #1 (foundation commit `72313a6`, merge commit `027b670`), 2026-12-10.** It consolidates the [charter](charter.md), [decision log](decision_log.md), [literature register](literature_review.md) and [E01 protocol v0.2.3](experiments/E01/protocol.md). The current state and next action are in [NEXT.md](NEXT.md). Detailed experimental specifications stay in the protocol, which governs where the two differ. Approval of this document, given on 2026-12-10, together with the owner's explicit authorisation of CPU-only M1 implementation on branch `research/m1-instrument`, does not authorise neural training, M2, new learning mechanisms, paid compute, manuscript submission or merging the M1 pull request; each needs a separate explicit owner decision (§12). Current status: [NEXT.md](NEXT.md).
 
 ## Summary
 

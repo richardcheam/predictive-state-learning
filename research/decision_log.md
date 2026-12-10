@@ -179,3 +179,15 @@ Earlier entries are unchanged.
 **Not authorised by this amendment:** M1 implementation, model training, merging PR #1, or publication or submission. PR #1 stays in draft.
 
 **Next action:** ChatGPT prepares the consolidated research proposal for the owner's personal assessment and explicit approval.
+
+## 2026-12-10 — Round 14: owner approval and start of M1
+
+Earlier entries are unchanged.
+
+**Decision (owner).** The consolidated research proposal and E01 protocol v0.2.3 are approved. PR #1 is merged (approved foundation `72313a664135dc66022551c5bbe8654de1bb8555`, merge commit `027b67058a635edd88f67ef4dbcbb5604aaeaa4e`). CPU-only M1 implementation is authorised on branch `research/m1-instrument`, to proceed autonomously through routine implementation decisions and to stop at the completed M1 gate with evidence for independent review.
+
+**Authorised:** M1 under protocol v0.2.3, including the bounded fallback if information competition cannot be established.
+
+**Not authorised:** neural model training, M2, new learning mechanisms, paid compute, manuscript submission, and merging the M1 pull request.
+
+**Stop conditions:** the fallback fails; the resource budget is exceeded; a substantive scientific scope change becomes necessary.
