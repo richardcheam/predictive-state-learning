@@ -1,0 +1,10 @@
+{
+ "round25": {
+  "cpu_seconds": 339.3,
+  "gpu_seconds": 0.0,
+  "training": 0
+ },
+ "cumulative_cpu_seconds": 2854.2,
+ "cumulative_cpu_hours": 0.7928333333333333,
+ "cumulative_gpu_hours": 0.48638888888888887
+}

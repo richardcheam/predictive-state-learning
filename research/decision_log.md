@@ -346,3 +346,14 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 
 **Not done:** any repair, further training, predictive training, sweep, generator change. Stopped.
 
+## 2026-12-10 — Round 25: scientific reassessment (CPU only)
+
+**Owner decision.** Close the symbolic neural experiment as a failed feasibility attempt, preserve all findings, no further neural repair or training; investigate (exact, tractability first) whether objective-induced information loss can be separated from optimisation failure on the finite-state instrument; review Round 6, arXiv:2611.03414 and 2612.15300, predictive rate-distortion and distractor literature; seek reasons to reject; propose (not run) supervised distillation of the constructive transition as privileged diagnostic; recommend continue, pivot or terminate.
+
+**Computation** (`e01/budget_frontier.py`, 339 s CPU, ledgered). Terminal relaxation on the 880-configuration training population (190 predictive classes). Greedy partitions bracket the frontier with a loose certified loss lower bound. At 2 to 3 bits prediction-greedy codes reduce loss 80% to 92% with zero decision value; decision-greedy codes recover about 91% to 100% of the memory value (0.139) with essentially state-free loss; the two coincide at about 7 bits. Near-optimal prediction samples (36 randomised runs) pin value at the no-memory level for at most 3 bits and spread it by 0.02 to 0.05 at 4 to 6 bits. Six partitions were verified sequentially realisable at exactly k states. Not exact optima; exact solution not attempted.
+
+**Prior art.** Round 6 gives the dissociation and the spread among tied optima exactly on a toy. 2611.03414 gives a decision-witness Fano lower bound under B bits with a tight example and a mixed predictive/regret design; 2612.15300 reports predictable distractors diverting predictive memory (figure unread; no theorem). Several other references were cited from memory; a systematic predictive rate-distortion search was not completed, so openness claims are provisional.
+
+**Assessment and recommendation.** The qualitative result is established; the instrument was built to exhibit it; the remaining question (certified spread, sequential case) is theoretical and low in novelty; the neural failure cause is unresolved and not separable here. Recommend **terminating E01 as a method-development programme**; owner to decide. Privileged distillation of the witness is a labelled proposal only.
+
+**Not done:** neural training or architecture, generator changes, held-out access, paid compute, exact solver. Cumulative about 0.79 host CPU-hours, 0.49 GPU-hours.

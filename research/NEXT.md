@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 24). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 25). Update this file with every amendment.
 
 ## Current state
 
@@ -9,6 +9,15 @@ Updated 2026-12-10 (decision log round 24). Update this file with every amendmen
 - PR #2 and branch `research/m1-instrument` retired (owner approval, checks in round 17).
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
+
+
+## Round 25 (scientific reassessment; CPU only)
+
+- The symbolic neural experiment is closed as a failed feasibility attempt; all Round 19 to 24 findings are preserved. No further neural repair or training is authorised.
+- Assessment: [m2_round25_assessment.md](m2_round25_assessment.md). Terminal budget-frontier computation (`e01/budget_frontier.py`, results under `experiments/E01/m2/budget_frontier/`): at 2 to 3 bits a prediction-greedy code gains no decision value while a decision-greedy code recovers about 91% to 100% of it with no loss reduction; both coincide only at about 7 bits. Heuristic partitions and a loose certified lower bound, not an exact optimum; terminal, with sequential realisability checked on six partitions only.
+- Prior art (arXiv:2611.03414, 2612.15300, Round 6) already establishes the qualitative result; the exact certified spread among prediction-optimal codes is the only residual question, judged low novelty.
+- **Recommendation (owner decides): terminate E01 as a method-development programme**, keep the instrument and negative results as a record. Optional bounded follow-on: a theory note after completing the predictive rate-distortion literature search; privileged-distillation diagnostic is a proposal only, not approved.
+- Cumulative: about 0.79 host CPU-hours, 0.49 GPU-hours, no paid compute; held-out sealed.
 
 ## Round 24 status
 
