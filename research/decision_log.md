@@ -294,3 +294,17 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 
 **Proposed, not authorised:** a single quantiser-free control (float recurrent state, same model, budget, seed, abort rule) to separate quantiser effects from the optimisation setup; or stop the neural line. **Not done:** any further repair, architecture change, sweep, Stage 2, held-out evaluation.
 
+## 2026-12-10 — Round 21: floating-point diagnostic (Stage 1c)
+
+**Owner decision.** Stage 1 and 1b accepted as failed feasibility experiments, no evidence against H1. One bounded floating-point diagnostic authorised: quantiser removed from the Stage 1b update, everything else unchanged, B11 and B10 one seed each, matched checkpoints (0, 50, 200), 3,000-update limit within the remaining budget; no bit-budget description of a float state; continuous-state variation, gradient and saturation diagnostics instead of code collapse; train-fit factor probes and development validation instead of float lookup tables or partitions; B10 controls preserved; initialisation, fan-in, gate saturation and gradients investigated with existing diagnostics; B11's unseen-class problem separated from memory; a failed mandatory preflight criterion not to be overridden.
+
+**What was done.** Protocol and code committed before execution (`61f4a0a`, `e01/stage1_float.py`). All six mandatory preflight criteria passed (including bit-identical initial weights to Stage 1b). A smoke run crashed on a numpy/torch type mismatch after the verification; fixed, rerun; both ledgered and counted. Full run: 3,000 updates each, probes at 0, 50, 200, 1,000, 2,000 and the end.
+
+**Result.** B10: the collapse persists (state spread 0.0, saturation 1.0, gradients exactly 0.0 from update 50 until about 2,000; no gain over the trained constant-state head, mean and shuffled ablations; recovery -0.71). B11: no collapse (loss about 1.8 to 2.3 against chance 3.87; spread about 0.45; gradients non-zero) but za and zb validation probes are at or below the majority baselines, training rows are fitted, validation joint-class accuracy 0.2 equals the seen-class share, recovery -2.43 (head) and -0.82 (class-limited ceiling) against the 0.90 target. Layout is decoded perfectly but probably visible in a single frame (untested).
+
+**Interpretation.** Quantisation is not necessary for B10's failure. For B11 quantisation or its interaction with optimisation is implicated in the Stage 1b collapse, but removing it does not produce generalising remembered-factor information. Observed and not explained: input pre-activation growth (about 2 to 5.5 in 50 updates) with a GRU weight bound set by hidden size and not fan-in 137; why B11 escapes saturation and B10 does not. The neural experimental design should be reconsidered rather than repaired. Not evidence for or against H1.
+
+**Resources, every run counted:** 0.60 host CPU-hours (2,148 s; Stage 1c added 205 s) and about 0.49 local GPU-hours (partly estimated); no paid compute; held-out manifest sealed.
+
+**Not done:** any sweep, architecture or initialisation change, new mechanism, Stage 2, generator change, held-out access. Stopped.
+

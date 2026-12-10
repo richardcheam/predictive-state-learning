@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 20). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 21). Update this file with every amendment.
 
 ## Current state
 
@@ -9,6 +9,11 @@ Updated 2026-12-10 (decision log round 20). Update this file with every amendmen
 - PR #2 and branch `research/m1-instrument` retired (owner approval, checks in round 17).
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
+
+## Round 21 status
+
+- **Floating-point diagnostic done (Stage 1c).** B10 collapses without quantisation (state spread 0.0, zero gradients from update 50, no gain over the trained constant-state head or ablations). B11 does not collapse (loss to about 1.8 to 2.3, state spread about 0.45) but its validation remembered-factor probes are at or below the majority baselines (za, zb) while training rows are fitted; decision recovery -2.43 (target 0.90). Quantisation is not necessary for B10's failure; for B11 it is implicated in the collapse but not the missing generalisation. Mechanism unproven. Neural design should be reconsidered, not repaired again. Cumulative: 0.60 host CPU-hours, about 0.49 GPU-hours (partly estimated), no paid compute.
+- Stopped per the round-21 instruction. Nothing else authorised.
 
 ## Round 20 status
 
@@ -36,7 +41,7 @@ Updated 2026-12-10 (decision log round 20). Update this file with every amendmen
 
 ## Next action
 
-Owner decision: (1) approve or reject one control run with the quantiser removed (float recurrent state, same budget and seed, same abort rule) to separate quantiser effects from the optimisation setup (readiness section 8c), or stop the neural line here; (2) review `m2_readiness.md` and PR #4.
+Owner decision: reconsider the neural experimental design (readiness 8d: e.g. whether the instrument can test generalisation of remembered factors at all, given four distinct key images and an 80% unseen-class share in the joint-class objective), or stop the neural line; review `m2_readiness.md` and PR #4.
 
 ## Open before M2
 
