@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 17, continued). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 18). Update this file with every amendment.
 
 ## Current state
 
@@ -10,11 +10,11 @@ Updated 2026-12-10 (decision log round 17, continued). Update this file with eve
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
 
-## Round 17b status
+## Round 18 status
 
-- M1 hardening done on `research/m1-clean`: code `751711d`, stale-test fix `c56954d`, artifacts `4eeee69` (cold run from clean `751711d`, 1,103 s; tests 55 passed at `c56954d`; scientific values identical to the verified `e5056b2` results). Tag `m1-verified-e5056b2` keeps the previously verified head. Independent verification of the amended head: **verified with minor corrections** (decision log round 17 continued; six residual audit gaps listed, not fixed; production commit `751711d`, tests at `c56954d`).
-- E0 done (development units only): learnable, but off-target invariance missing and cell-swap fails; see `m2_readiness.md` section 8. Held-out manifest sealed at `bf2ce87`. Expenditure 3,874 s wall, 8,345 CPU-seconds (2.32 CPU-hours).
-- `m2_readiness.md` corrected (power MDE 0.33 for 56 units, 0.75 for about 11 held-out units; staged plan).
+- **M1 closed:** PR #3 merged into `main` as `d0577f6` after the round-18 corrections (code and final cold run `f8af68c`, 61 tests passed at the same commit, artifacts `a2b9c28`, report text `4cbf7a9`) and a third independent verification (verified with minor corrections). Previous head: tag `m1-verified-e5056b2`. Gate 7 INCONCLUSIVE and the audit limits (M1 report) stand.
+- **E0 repair done** (readiness section 8): valid-observation interventions pass for floor and distractor targets; the instrument has only four distinct key images (one per colour, identical in training and validation), so S1 is not evaluable and single-cell off-target invariance cannot be tested for keys. **E0 is inconclusive for keys; Stage 1 not started.** Total E0 expenditure: 5,432 s wall, 11,790 CPU-s (3.27 CPU-hours), no paid compute.
+- Readiness document corrected again (statuses, tie-aware invariance, sensitivity restricted to disjoint optimal sets, no causal claim in 5F, log K definition and constant targets, train-support versus validation-only oracle). Stage 1 design declared but not run: `experiments/E01/m2/stage1_protocol_proposal.md`.
 
 ## Authorised
 
@@ -22,11 +22,11 @@ Updated 2026-12-10 (decision log round 17, continued). Update this file with eve
 
 ## Not authorised
 
-- Neural model training, M2, new learning mechanisms, paid compute, manuscript submission or release, and merging the M1 pull request.
+- Stage 1 (unless the owner accepts the E0 result), Stage 2, balanced-weighting experiments, new learning mechanisms, generator expansion, held-out model evaluation, paid compute, manuscript submission or release.
 
 ## Next action
 
-Owner decisions: (1) review the amended-head verification (residual gaps 1 to 5 in the decision log; decide whether to fix them with another cold run before merging PR #3); (2) whether to authorise the E0 repair (off-target and re-render checks, about 35 CPU-minutes) and Stage 1 neural feasibility (cap 3 CPU-hours); (3) review of `m2_readiness.md`.
+Owner decision: (1) accept E0 as sufficient for Stage 1 despite the four-key-image limit (then Stage 1 can run as declared in `stage1_protocol_proposal.md`), or (2) require more varied key frames (a generator change, not proposed) or stop here; (3) review `m2_readiness.md`. PR #4 (readiness and E0) is open against `main`.
 
 ## Open before M2
 
