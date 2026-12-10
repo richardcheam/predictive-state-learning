@@ -2,7 +2,7 @@
 
 Version: **0.2.3 (draft, 2026-12-10)**. Supersedes v0.2.2 (commit `b727a1c`), v0.2.1 (commit `28b2ec0`), v0.2 (commit `47d1592`) and v0.1 (commit `3e0b37d`); see §11 for what changed and why.
 
-Status: **approved by the owner on 2026-12-10 (foundation commit `72313a6`, merged as `027b670`); CPU-only M1 implementation is authorised** on branch `research/m1-instrument`, within this protocol. M2, neural training, new learning mechanisms and paid compute are not authorised. All numerical values marked *provisional* are design defaults, not agreed thresholds; they are revised with recorded reasons after development evidence and locked before any confirmatory data are accessed.
+Status: **approved by the owner on 2026-12-10 (foundation commit `72313a6`, merged as `027b670`); CPU-only M1 implementation is authorised**; M1 was executed on `research/m1-instrument` (superseded) and completed on `research/m1-clean`, within this protocol. M2, neural training, new learning mechanisms and paid compute are not authorised. All numerical values marked *provisional* are design defaults, not agreed thresholds; they are revised with recorded reasons after development evidence and locked before any confirmatory data are accessed.
 
 ## 1. Scope and claim types
 

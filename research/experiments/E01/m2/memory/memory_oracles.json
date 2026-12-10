@@ -1,0 +1,69 @@
+{
+ "protocol": "research/experiments/E01/m2/memory/memory_protocol.md",
+ "smoke": false,
+ "torch": "2.15.0",
+ "device": "cpu",
+ "test_units_enumerated": 0,
+ "budget": {
+  "state_dims": 4,
+  "levels": 4,
+  "bits": 8,
+  "transition_width": 256,
+  "head_width": 128,
+  "steps": 3000,
+  "batch": 32,
+  "cpu_seconds_cap": 1800.0
+ },
+ "configurations": {
+  "train": 880,
+  "val": 160
+ },
+ "oracles_fixed_prior": {
+  "val": {
+   "V_h": {
+    "revealed": 0.5833333333333333,
+    "unrevealed": 0.375,
+    "all": 0.5416666666666666
+   },
+   "V_o": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "V_a": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "V_0": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "EVM_revealed": 0.20833333333333337
+  },
+  "train": {
+   "V_h": {
+    "revealed": 0.5719696969696969,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.5333333333333333
+   },
+   "V_o": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "V_a": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "V_0": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "EVM_revealed": 0.19318181818181807
+  }
+ }
+}

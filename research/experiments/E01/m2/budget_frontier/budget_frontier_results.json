@@ -1,0 +1,698 @@
+{
+ "population": "training support, 880 configurations",
+ "history_groups": 718,
+ "predictive_classes": 190,
+ "tile_colours_determined_by_history": false,
+ "test_units_enumerated": 0,
+ "state_free": {
+  "loss": 0.027714678939842214,
+  "value": 0.4015151515151515
+ },
+ "full_history": {
+  "loss": 0.0011992420727340702,
+  "value": 0.5409090909090909
+ },
+ "factor_subsets": [
+  {
+   "factors": [],
+   "cells": 1,
+   "bits": 0,
+   "loss": 0.027714678939842214,
+   "value": 0.4015151515151515,
+   "valid_history_function": true
+  },
+  {
+   "factors": [
+    "layout"
+   ],
+   "cells": 4,
+   "bits": 2,
+   "loss": 0.025459525009395398,
+   "value": 0.4166666666666667,
+   "valid_history_function": true
+  },
+  {
+   "factors": [
+    "za"
+   ],
+   "cells": 5,
+   "bits": 3,
+   "loss": 0.02736493266444883,
+   "value": 0.5378787878787878,
+   "valid_history_function": true
+  },
+  {
+   "factors": [
+    "zb"
+   ],
+   "cells": 5,
+   "bits": 3,
+   "loss": 0.027383691830180985,
+   "value": 0.5378787878787878,
+   "valid_history_function": true
+  },
+  {
+   "factors": [
+    "zq"
+   ],
+   "cells": 2,
+   "bits": 1,
+   "loss": 0.02503418314568761,
+   "value": 0.4015151515151515,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "zt"
+   ],
+   "cells": 2,
+   "bits": 1,
+   "loss": 0.0060462049913916375,
+   "value": 0.4015151515151515,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "za"
+   ],
+   "cells": 20,
+   "bits": 5,
+   "loss": 0.025137562236192554,
+   "value": 0.5409090909090909,
+   "valid_history_function": true
+  },
+  {
+   "factors": [
+    "layout",
+    "zb"
+   ],
+   "cells": 20,
+   "bits": 5,
+   "loss": 0.025123229489177754,
+   "value": 0.5409090909090909,
+   "valid_history_function": true
+  },
+  {
+   "factors": [
+    "layout",
+    "zq"
+   ],
+   "cells": 8,
+   "bits": 3,
+   "loss": 0.022601528992643945,
+   "value": 0.4166666666666667,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "zt"
+   ],
+   "cells": 8,
+   "bits": 3,
+   "loss": 0.003536163159377958,
+   "value": 0.4166666666666667,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "za",
+    "zb"
+   ],
+   "cells": 17,
+   "bits": 5,
+   "loss": 0.026858070597825197,
+   "value": 0.5378787878787878,
+   "valid_history_function": true
+  },
+  {
+   "factors": [
+    "za",
+    "zq"
+   ],
+   "cells": 10,
+   "bits": 4,
+   "loss": 0.024681273430673303,
+   "value": 0.5378787878787878,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "za",
+    "zt"
+   ],
+   "cells": 10,
+   "bits": 4,
+   "loss": 0.005688772166943995,
+   "value": 0.5378787878787878,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "zb",
+    "zq"
+   ],
+   "cells": 10,
+   "bits": 4,
+   "loss": 0.024701682636883094,
+   "value": 0.5378787878787878,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "zb",
+    "zt"
+   ],
+   "cells": 10,
+   "bits": 4,
+   "loss": 0.005711999601931486,
+   "value": 0.5378787878787878,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "zq",
+    "zt"
+   ],
+   "cells": 4,
+   "bits": 2,
+   "loss": 0.0032855179816578942,
+   "value": 0.4015151515151515,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "za",
+    "zb"
+   ],
+   "cells": 48,
+   "bits": 6,
+   "loss": 0.024916991295294164,
+   "value": 0.5409090909090909,
+   "valid_history_function": true
+  },
+  {
+   "factors": [
+    "layout",
+    "za",
+    "zq"
+   ],
+   "cells": 40,
+   "bits": 6,
+   "loss": 0.022279566219441105,
+   "value": 0.5409090909090909,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "za",
+    "zt"
+   ],
+   "cells": 40,
+   "bits": 6,
+   "loss": 0.0032142003861751157,
+   "value": 0.5409090909090909,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "zb",
+    "zq"
+   ],
+   "cells": 40,
+   "bits": 6,
+   "loss": 0.02226523347242631,
+   "value": 0.5409090909090909,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "zb",
+    "zt"
+   ],
+   "cells": 40,
+   "bits": 6,
+   "loss": 0.003199867639160314,
+   "value": 0.5409090909090909,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "zq",
+    "zt"
+   ],
+   "cells": 16,
+   "bits": 4,
+   "loss": 0.0006781671426265203,
+   "value": 0.4166666666666667,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "za",
+    "zb",
+    "zq"
+   ],
+   "cells": 34,
+   "bits": 6,
+   "loss": 0.02416337048843944,
+   "value": 0.5378787878787878,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "za",
+    "zb",
+    "zt"
+   ],
+   "cells": 34,
+   "bits": 6,
+   "loss": 0.0051457727036977735,
+   "value": 0.5378787878787878,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "za",
+    "zq",
+    "zt"
+   ],
+   "cells": 20,
+   "bits": 5,
+   "loss": 0.002926985275445238,
+   "value": 0.5378787878787878,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "zb",
+    "zq",
+    "zt"
+   ],
+   "cells": 20,
+   "bits": 5,
+   "loss": 0.002950767836531901,
+   "value": 0.5378787878787878,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "za",
+    "zb",
+    "zq"
+   ],
+   "cells": 96,
+   "bits": 7,
+   "loss": 0.022058995278542718,
+   "value": 0.5409090909090909,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "za",
+    "zb",
+    "zt"
+   ],
+   "cells": 96,
+   "bits": 7,
+   "loss": 0.0029936294452767432,
+   "value": 0.5409090909090909,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "za",
+    "zq",
+    "zt"
+   ],
+   "cells": 80,
+   "bits": 7,
+   "loss": 0.0003562043694236794,
+   "value": 0.5409090909090909,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "zb",
+    "zq",
+    "zt"
+   ],
+   "cells": 80,
+   "bits": 7,
+   "loss": 0.00034187162240887584,
+   "value": 0.5409090909090909,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "za",
+    "zb",
+    "zq",
+    "zt"
+   ],
+   "cells": 68,
+   "bits": 7,
+   "loss": 0.002380078656619294,
+   "value": 0.5378787878787878,
+   "valid_history_function": false
+  },
+  {
+   "factors": [
+    "layout",
+    "za",
+    "zb",
+    "zq",
+    "zt"
+   ],
+   "cells": 192,
+   "bits": 8,
+   "loss": 0.00013563342852530408,
+   "value": 0.5409090909090909,
+   "valid_history_function": false
+  }
+ ],
+ "terminal_frontier": {
+  "1": {
+   "bits": 0,
+   "prediction_greedy": {
+    "loss": 0.027714678939842214,
+    "value": 0.4015151515151515
+   },
+   "decision_greedy": {
+    "loss": 0.027714678939842214,
+    "value": 0.4015151515151515
+   },
+   "certified_loss_lower_bound": 0.027714678939842214,
+   "certified_value_upper_bound": 0.5409090909090909
+  },
+  "2": {
+   "bits": 1,
+   "prediction_greedy": {
+    "loss": 0.009115011602268887,
+    "value": 0.4015151515151515
+   },
+   "decision_greedy": {
+    "loss": 0.027649485997753413,
+    "value": 0.5041666666666667
+   },
+   "certified_loss_lower_bound": 0.0026640400290985763,
+   "certified_value_upper_bound": 0.5409090909090909
+  },
+  "4": {
+   "bits": 2,
+   "prediction_greedy": {
+    "loss": 0.005467365419417397,
+    "value": 0.4015151515151515
+   },
+   "decision_greedy": {
+    "loss": 0.027507530033718617,
+    "value": 0.5291666666666667
+   },
+   "certified_loss_lower_bound": 0.0011992420727340765,
+   "certified_value_upper_bound": 0.5409090909090909
+  },
+  "8": {
+   "bits": 3,
+   "prediction_greedy": {
+    "loss": 0.0022358203936228473,
+    "value": 0.4015151515151515
+   },
+   "decision_greedy": {
+    "loss": 0.027082847204192295,
+    "value": 0.540530303030303
+   },
+   "certified_loss_lower_bound": 0.0011992420727340765,
+   "certified_value_upper_bound": 0.5409090909090909
+  },
+  "16": {
+   "bits": 4,
+   "prediction_greedy": {
+    "loss": 0.001780357425647674,
+    "value": 0.4125
+   },
+   "decision_greedy": {
+    "loss": 0.026224593652348513,
+    "value": 0.5409090909090909
+   },
+   "certified_loss_lower_bound": 0.0011992420727340765,
+   "certified_value_upper_bound": 0.5409090909090909
+  },
+  "32": {
+   "bits": 5,
+   "prediction_greedy": {
+    "loss": 0.0015918218314121327,
+    "value": 0.4810606060606061
+   },
+   "decision_greedy": {
+    "loss": 0.02568927927502423,
+    "value": 0.5409090909090909
+   },
+   "certified_loss_lower_bound": 0.0011992420727340765,
+   "certified_value_upper_bound": 0.5409090909090909
+  },
+  "64": {
+   "bits": 6,
+   "prediction_greedy": {
+    "loss": 0.0013969002063093027,
+    "value": 0.5318181818181819
+   },
+   "decision_greedy": {
+    "loss": 0.023373545107755245,
+    "value": 0.5409090909090909
+   },
+   "certified_loss_lower_bound": 0.0011992420727340765,
+   "certified_value_upper_bound": 0.5409090909090909
+  },
+  "128": {
+   "bits": 7,
+   "prediction_greedy": {
+    "loss": 0.0012555954066617507,
+    "value": 0.5409090909090909
+   },
+   "decision_greedy": {
+    "loss": 0.006676001594849688,
+    "value": 0.5409090909090909
+   },
+   "certified_loss_lower_bound": 0.0011992420727340765,
+   "certified_value_upper_bound": 0.5409090909090909
+  }
+ },
+ "near_optimal_prediction_exploration": {
+  "runs_per_setting": 12,
+  "note": "randomised greedy, not exhaustive; samples only",
+  "by_delta": {
+   "0.05": {
+    "1": {
+     "loss_min": 0.027714678939842214,
+     "loss_max": 0.027714678939842214,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "2": {
+     "loss_min": 0.009115011602268887,
+     "loss_max": 0.009115011602268887,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "4": {
+     "loss_min": 0.005467365419417397,
+     "loss_max": 0.005467365419417397,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "8": {
+     "loss_min": 0.0022358203936228473,
+     "loss_max": 0.0022358203936228473,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "16": {
+     "loss_min": 0.001778154642221007,
+     "loss_max": 0.0017830486688588205,
+     "value_min": 0.4109848484848485,
+     "value_max": 0.41231060606060604
+    },
+    "32": {
+     "loss_min": 0.001582206506654604,
+     "loss_max": 0.00158784082052789,
+     "value_min": 0.4621212121212121,
+     "value_max": 0.48087121212121214
+    },
+    "64": {
+     "loss_min": 0.0013951692214750964,
+     "loss_max": 0.001398235069072278,
+     "value_min": 0.5229166666666667,
+     "value_max": 0.5321969696969697
+    },
+    "128": {
+     "loss_min": 0.001255917111346694,
+     "loss_max": 0.0012567376371810258,
+     "value_min": 0.5409090909090909,
+     "value_max": 0.5409090909090909
+    }
+   },
+   "0.25": {
+    "1": {
+     "loss_min": 0.027714678939842214,
+     "loss_max": 0.027714678939842214,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "2": {
+     "loss_min": 0.009115011602268887,
+     "loss_max": 0.009115011602268887,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "4": {
+     "loss_min": 0.005467365419417397,
+     "loss_max": 0.0056290519969042045,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "8": {
+     "loss_min": 0.0022358203936228473,
+     "loss_max": 0.0022358203936228473,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "16": {
+     "loss_min": 0.001778546046487917,
+     "loss_max": 0.0017868039397452567,
+     "value_min": 0.41268939393939397,
+     "value_max": 0.4212121212121212
+    },
+    "32": {
+     "loss_min": 0.001589417574446021,
+     "loss_max": 0.001598009100180911,
+     "value_min": 0.46647727272727274,
+     "value_max": 0.48465909090909093
+    },
+    "64": {
+     "loss_min": 0.001397486742590842,
+     "loss_max": 0.0014020445192477445,
+     "value_min": 0.5240530303030303,
+     "value_max": 0.5295454545454545
+    },
+    "128": {
+     "loss_min": 0.0012560233372642185,
+     "loss_max": 0.0012569765337980881,
+     "value_min": 0.540340909090909,
+     "value_max": 0.5409090909090909
+    }
+   },
+   "1.0": {
+    "1": {
+     "loss_min": 0.027714678939842214,
+     "loss_max": 0.027714678939842214,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "2": {
+     "loss_min": 0.009115011602268887,
+     "loss_max": 0.009115011602268887,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "4": {
+     "loss_min": 0.005467365419417397,
+     "loss_max": 0.00633803196993161,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "8": {
+     "loss_min": 0.0022358203936228473,
+     "loss_max": 0.0023298810220222614,
+     "value_min": 0.4015151515151515,
+     "value_max": 0.4015151515151515
+    },
+    "16": {
+     "loss_min": 0.0017974054061308039,
+     "loss_max": 0.001826862306780468,
+     "value_min": 0.41875,
+     "value_max": 0.43446969696969695
+    },
+    "32": {
+     "loss_min": 0.001610803910239225,
+     "loss_max": 0.0016456375149441422,
+     "value_min": 0.46799242424242427,
+     "value_max": 0.4863636363636364
+    },
+    "64": {
+     "loss_min": 0.0014040618437920391,
+     "loss_max": 0.0014246989162287336,
+     "value_min": 0.5179924242424242,
+     "value_max": 0.53125
+    },
+    "128": {
+     "loss_min": 0.0012644056630432081,
+     "loss_max": 0.0012755378541996355,
+     "value_min": 0.534280303030303,
+     "value_max": 0.5397727272727273
+    }
+   }
+  }
+ },
+ "sequential_realisability_of_terminal_partitions": {
+  "prediction_greedy_k4": {
+   "terminal_cells": 4,
+   "terminal_bits": 2,
+   "machine_max_states": 4,
+   "machine_bits": 2,
+   "lower_bound_states": 4,
+   "exact": true
+  },
+  "decision_greedy_k4": {
+   "terminal_cells": 4,
+   "terminal_bits": 2,
+   "machine_max_states": 4,
+   "machine_bits": 2,
+   "lower_bound_states": 4,
+   "exact": true
+  },
+  "prediction_greedy_k16": {
+   "terminal_cells": 16,
+   "terminal_bits": 4,
+   "machine_max_states": 16,
+   "machine_bits": 4,
+   "lower_bound_states": 16,
+   "exact": true
+  },
+  "decision_greedy_k16": {
+   "terminal_cells": 16,
+   "terminal_bits": 4,
+   "machine_max_states": 16,
+   "machine_bits": 4,
+   "lower_bound_states": 16,
+   "exact": true
+  },
+  "prediction_greedy_k64": {
+   "terminal_cells": 64,
+   "terminal_bits": 6,
+   "machine_max_states": 64,
+   "machine_bits": 6,
+   "lower_bound_states": 64,
+   "exact": true
+  },
+  "decision_greedy_k64": {
+   "terminal_cells": 64,
+   "terminal_bits": 6,
+   "machine_max_states": 64,
+   "machine_bits": 6,
+   "lower_bound_states": 64,
+   "exact": true
+  }
+ },
+ "wall_seconds": 347.8,
+ "factor_subsets_note": "zq/zt (tile colours) are not determined by history in this population (tile_colours_determined_by_history=false), so partitions using them are configuration oracles, not realisable codes; only rows with valid_history_function=true are admissible codes."
+}

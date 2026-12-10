@@ -1,0 +1,592 @@
+{
+ "protocol": "research/experiments/E01/m2/stage1b_protocol.md",
+ "prior_accounting": {
+  "ledger_rows": 6,
+  "reconstructed_rows": 4,
+  "cpu_seconds": 1907.5,
+  "wall_seconds": 2576.4,
+  "gpu_wall_seconds_reconstructed_and_estimated": 1044.2,
+  "cpu_hours": 0.5298611111111111,
+  "gpu_hours": 0.29005555555555557
+ },
+ "torch": "2.15.0",
+ "test_units_enumerated": 0,
+ "panel": {
+  "n": 128,
+  "seed": 77,
+  "distractor_states_cycled": true,
+  "monitored_every_steps": 50,
+  "abort_after_consecutive_steps": 200
+ },
+ "device_consistency": {
+  "max_abs_logit_diff": 8.940696716308594e-08,
+  "code_agreement": 1.0,
+  "passes": true
+ },
+ "device_used": "mps",
+ "preflight": {
+  "criteria": {
+   "grad_norm_min": 1e-06,
+   "frame_sensitivity_mean_abs_dz_min": 0.001,
+   "distinct_panel_codes_at_init_min": 2
+  },
+  "B11": {
+   "grad_norms_one_batch": {
+    "encoder": 8.701574687753151,
+    "layer_norm": 0.09429334109241631,
+    "recurrent_cell": 0.22133870335775682,
+    "head": 0.6066476070624939
+   },
+   "frame_sensitivity_mean_abs_dz": 0.03470131754875183,
+   "final_code_changes_when_frames_replaced": 0.375,
+   "panel_at_init": {
+    "distinct_final": 1,
+    "distinct_all_times": 8,
+    "raw_embedding_abs_mean": 0.006110279820859432,
+    "normalised_embedding_abs_mean": 0.7259297370910645,
+    "saturated_fraction": 0.24105343222618103,
+    "final_z_std_across_rows": 0.0459163635969162
+   },
+   "code_values_used_per_dim_on_batch": [
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   "bin_perturbation_invariant": true,
+   "straight_through_grad_min": 1.0,
+   "init_code_criterion_met": false,
+   "passes": true
+  },
+  "B10": {
+   "grad_norms_one_batch": {
+    "encoder": 0.19120793637235717,
+    "layer_norm": 0.0018183255806449978,
+    "recurrent_cell": 0.005731948333192145,
+    "head": 0.23683480436774546
+   },
+   "frame_sensitivity_mean_abs_dz": 0.007568687200546265,
+   "final_code_changes_when_frames_replaced": 0.25,
+   "panel_at_init": {
+    "distinct_final": 3,
+    "distinct_all_times": 15,
+    "raw_embedding_abs_mean": 0.00808093510568142,
+    "normalised_embedding_abs_mean": 0.7911573648452759,
+    "saturated_fraction": 0.030393145978450775,
+    "final_z_std_across_rows": 0.02387162111699581
+   },
+   "code_values_used_per_dim_on_batch": [
+    [
+     0,
+     1
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bin_perturbation_invariant": true,
+   "straight_through_grad_min": 1.0,
+   "init_code_criterion_met": true,
+   "passes": true
+  },
+  "passes": true
+ },
+ "remaining_budget_at_start": {
+  "cpu_seconds": 8892.5,
+  "gpu_seconds": 2555.8
+ },
+ "B11": {
+  "kind": "B11",
+  "bits": 8,
+  "parameters": 470840,
+  "train": {
+   "wall_seconds": 23.3,
+   "cpu_seconds": 8.4,
+   "steps_done": 201,
+   "aborted": "global code collapse on the fixed panel for 200 consecutive steps (since step 0)"
+  },
+  "curve": [
+   {
+    "step": 0,
+    "loss": 3.85423,
+    "batch_acc": 0.03125
+   },
+   {
+    "step": 100,
+    "loss": 3.92056,
+    "batch_acc": 0.03125
+   },
+   {
+    "step": 200,
+    "loss": 3.83029,
+    "batch_acc": 0.0625
+   }
+  ],
+  "monitor": [
+   {
+    "step": 0,
+    "loss": 3.85423,
+    "grad_norms": {
+     "encoder": 3.04550847222354,
+     "layer_norm": 0.03297607190852384,
+     "recurrent_cell": 0.08608724468521634,
+     "head": 0.7027231511867837
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 2,
+    "raw_embedding_abs_mean": 0.021895475685596466,
+    "normalised_embedding_abs_mean": 0.8510259985923767,
+    "saturated_fraction": 0.2338709682226181,
+    "final_z_std_across_rows": 0.00049883674364537
+   },
+   {
+    "step": 50,
+    "loss": 3.89188,
+    "grad_norms": {
+     "encoder": 0.0005053093348655624,
+     "layer_norm": 0.00019922274293690122,
+     "recurrent_cell": 0.000511739683947139,
+     "head": 0.7299298897255947
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 1,
+    "raw_embedding_abs_mean": 0.4698867201805115,
+    "normalised_embedding_abs_mean": 0.7246745824813843,
+    "saturated_fraction": 0.4838709533214569,
+    "final_z_std_across_rows": 2.90538127956097e-06
+   },
+   {
+    "step": 100,
+    "loss": 3.92056,
+    "grad_norms": {
+     "encoder": 0.0007802517045519901,
+     "layer_norm": 0.0002981878839039219,
+     "recurrent_cell": 0.0007630661443856928,
+     "head": 0.7818027766974079
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 1,
+    "raw_embedding_abs_mean": 0.4359601140022278,
+    "normalised_embedding_abs_mean": 0.7171381115913391,
+    "saturated_fraction": 0.4838709533214569,
+    "final_z_std_across_rows": 2.318380438737222e-06
+   },
+   {
+    "step": 150,
+    "loss": 3.68878,
+    "grad_norms": {
+     "encoder": 4.9206396511525895e-06,
+     "layer_norm": 2.3228094283597263e-06,
+     "recurrent_cell": 5.4530575008786585e-06,
+     "head": 0.6623727392830093
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 1,
+    "raw_embedding_abs_mean": 0.8753811717033386,
+    "normalised_embedding_abs_mean": 0.7080923318862915,
+    "saturated_fraction": 0.4838709533214569,
+    "final_z_std_across_rows": 1.4995295316566626e-07
+   },
+   {
+    "step": 200,
+    "loss": 3.83029,
+    "grad_norms": {
+     "encoder": 4.498400165841776e-06,
+     "layer_norm": 2.287167076301495e-06,
+     "recurrent_cell": 5.567285109211423e-06,
+     "head": 0.7033466815838557
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 1,
+    "raw_embedding_abs_mean": 0.9045795798301697,
+    "normalised_embedding_abs_mean": 0.7053467035293579,
+    "saturated_fraction": 0.4838709533214569,
+    "final_z_std_across_rows": 1.05501968050703e-07
+   }
+  ],
+  "checkpoint": "checkpoints_stage1/B11_stab_s0.pt",
+  "checkpoint_sha256": "a717f699c90dd38153d4201204919ccd71bab5742484ac930ebea5f23db8502b",
+  "device": "mps",
+  "eval": {
+   "oracle_train_support": {
+    "V_s": 0.571969696969697,
+    "V_h": 0.5409090909090909,
+    "V_o": 0.4015151515151515
+   },
+   "oracle_val_support": {
+    "V_s": 0.5833333333333334,
+    "V_h": 0.575,
+    "V_o": 0.4583333333333333
+   },
+   "EVM_val": 0.11666666666666664,
+   "EVM_train": 0.1393939393939394,
+   "readout_value": {
+    "train": 0.4015151515151515,
+    "val": 0.375
+   },
+   "code_partition_value": {
+    "train_support": 0.4015151515151515,
+    "validation_only": 0.4583333333333333
+   },
+   "recovery_train": {
+    "readout": 0.0,
+    "code_partition": 0.0,
+    "regret": 0.1393939393939394,
+    "representation_loss": 0.1393939393939394,
+    "readout_loss": 0.0
+   },
+   "recovery_val": {
+    "readout": -0.7142857142857143,
+    "code_partition": 0.0,
+    "regret": 0.19999999999999996,
+    "representation_loss": 0.11666666666666664,
+    "readout_loss": 0.08333333333333331
+   },
+   "codes": {
+    "distinct_train": 1,
+    "distinct_val": 1,
+    "capacity_2_pow_B": 256,
+    "unseen_code_fraction_val": 0.0,
+    "readout_fallback_fraction_val": 0.0,
+    "readout_fallback_fraction_train": 0.0
+   },
+   "decision_class": {
+    "train_classes": 48,
+    "val_classes": 12,
+    "val_config_coverage_by_train_classes": 0.2,
+    "val_classes_unseen_in_train": [
+     "('A', 'blue', 'yellow')",
+     "('A', 'yellow', 'purple')",
+     "('B', 'blue', 'red')",
+     "('C', 'purple', 'purple')",
+     "('C', 'yellow', 'red')",
+     "('D', 'red', 'purple')",
+     "('D', 'yellow', 'blue')",
+     "('D', 'yellow', 'purple')"
+    ],
+    "accuracy_val": 0.075,
+    "accuracy_val_on_seen_classes": 0.375,
+    "accuracy_train": 0.05454545454545454
+   },
+   "per_unit_val": {
+    "A/blue/yellow": {
+     "readout": 0.16666666666666666,
+     "V_h": 0.6333333333333333,
+     "V_o": 0.5
+    },
+    "A/yellow/purple": {
+     "readout": 0.3333333333333333,
+     "V_h": 0.5,
+     "V_o": 0.5
+    },
+    "B/blue/red": {
+     "readout": 0.5,
+     "V_h": 0.6666666666666666,
+     "V_o": 0.6666666666666666
+    },
+    "C/purple/purple": {
+     "readout": 0.3333333333333333,
+     "V_h": 0.3333333333333333,
+     "V_o": 0.3333333333333333
+    },
+    "C/yellow/red": {
+     "readout": 0.6666666666666666,
+     "V_h": 0.6666666666666666,
+     "V_o": 0.5
+    },
+    "D/red/purple": {
+     "readout": 0.0,
+     "V_h": 0.6666666666666666,
+     "V_o": 0.3333333333333333
+    },
+    "D/yellow/blue": {
+     "readout": 0.6666666666666666,
+     "V_h": 0.6333333333333333,
+     "V_o": 0.3333333333333333
+    },
+    "D/yellow/purple": {
+     "readout": 0.3333333333333333,
+     "V_h": 0.5,
+     "V_o": 0.5
+    }
+   }
+  },
+  "checks": {
+   "distinct_codes_dev_rows": 1,
+   "capacity_2_pow_B": 256,
+   "within_capacity": true,
+   "code_values_on_grid": true,
+   "code_only_replay_mismatches": 0,
+   "code_only_replay_checked": 1920,
+   "bin_perturbation_invariant": true
+  },
+  "supervision_audit": {
+   "train_classes": 48,
+   "val_rows": 800,
+   "val_rows_in_unseen_classes": 0.8,
+   "max_joint_class_accuracy_of_a_head_over_training_classes": 0.19999999999999996,
+   "za": {
+    "val_rows_where_revealed": 640,
+    "train_fit_lookup_accuracy_val": 0.25,
+    "fraction_unseen_code": 0.0,
+    "validation_only_code_purity": 0.5,
+    "majority_chance": 0.5,
+    "mutual_information_bits_val": 0.0,
+    "entropy_bits_val": 1.75
+   },
+   "zb": {
+    "val_rows_where_revealed": 640,
+    "train_fit_lookup_accuracy_val": 0.125,
+    "fraction_unseen_code": 0.0,
+    "validation_only_code_purity": 0.5,
+    "majority_chance": 0.5,
+    "mutual_information_bits_val": 0.0,
+    "entropy_bits_val": 1.75
+   },
+   "interpretation_note": "Joint-class accuracy is capped by the fraction of validation rows whose (layout, za, zb) class occurs in training; factor-level purity and mutual information show whether the remembered factors are in the code regardless of that cap."
+  }
+ },
+ "note": "B10 re-executed alone after a crash in the first invocation (b10_controls missing argument); the other model's record is from the first invocation",
+ "B10": {
+  "kind": "B10",
+  "bits": 10,
+  "parameters": 613969,
+  "train": {
+   "wall_seconds": 24.4,
+   "cpu_seconds": 9.4,
+   "steps_done": 201,
+   "aborted": "global code collapse on the fixed panel for 200 consecutive steps (since step 0)"
+  },
+  "curve": [
+   {
+    "step": 0,
+    "loss": 1.00815,
+    "batch_acc": NaN
+   },
+   {
+    "step": 100,
+    "loss": 0.15517,
+    "batch_acc": NaN
+   },
+   {
+    "step": 200,
+    "loss": 0.14179,
+    "batch_acc": NaN
+   }
+  ],
+  "monitor": [
+   {
+    "step": 0,
+    "loss": 1.00815,
+    "grad_norms": {
+     "encoder": 0.182121893117413,
+     "layer_norm": 0.001734921855157299,
+     "recurrent_cell": 0.005472609394412389,
+     "head": 0.23680025534068788
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 1,
+    "raw_embedding_abs_mean": 0.044342633336782455,
+    "normalised_embedding_abs_mean": 0.9212172627449036,
+    "saturated_fraction": 0.5864415168762207,
+    "final_z_std_across_rows": 0.003694134298712015
+   },
+   {
+    "step": 50,
+    "loss": 0.20128,
+    "grad_norms": {
+     "encoder": 7.208169218547248e-06,
+     "layer_norm": 2.5212085572662014e-06,
+     "recurrent_cell": 6.9425874314578265e-06,
+     "head": 0.08303020787308614
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 2,
+    "raw_embedding_abs_mean": 1.1562782526016235,
+    "normalised_embedding_abs_mean": 0.8304741978645325,
+    "saturated_fraction": 0.9736391305923462,
+    "final_z_std_across_rows": 0.00022416682622861117
+   },
+   {
+    "step": 100,
+    "loss": 0.15517,
+    "grad_norms": {
+     "encoder": 2.603774542619109e-05,
+     "layer_norm": 9.234810750355262e-06,
+     "recurrent_cell": 2.541996182975207e-05,
+     "head": 0.10015601988345052
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 2,
+    "raw_embedding_abs_mean": 1.1912723779678345,
+    "normalised_embedding_abs_mean": 0.8288499116897583,
+    "saturated_fraction": 0.8873991966247559,
+    "final_z_std_across_rows": 0.00044303020695224404
+   },
+   {
+    "step": 150,
+    "loss": 0.15765,
+    "grad_norms": {
+     "encoder": 1.1342482613702415e-07,
+     "layer_norm": 4.440727229909566e-08,
+     "recurrent_cell": 1.1797246933811524e-07,
+     "head": 0.16229660217342642
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 2,
+    "raw_embedding_abs_mean": 1.2328275442123413,
+    "normalised_embedding_abs_mean": 0.8176831603050232,
+    "saturated_fraction": 0.9677419066429138,
+    "final_z_std_across_rows": 5.409294203673198e-07
+   },
+   {
+    "step": 200,
+    "loss": 0.14179,
+    "grad_norms": {
+     "encoder": 1.689954075603612e-08,
+     "layer_norm": 7.2651709694708125e-09,
+     "recurrent_cell": 1.9910749102765053e-08,
+     "head": 0.033727427095144424
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 2,
+    "raw_embedding_abs_mean": 1.232584834098816,
+    "normalised_embedding_abs_mean": 0.8176455497741699,
+    "saturated_fraction": 0.9677419066429138,
+    "final_z_std_across_rows": 5.293400135997217e-07
+   }
+  ],
+  "checkpoint": "checkpoints_stage1/B10_stab_s0.pt",
+  "checkpoint_sha256": "42967590581dcba9eb6a6eaf5ed6753936fb7a0457d66806112536b1a6c60059",
+  "device": "mps",
+  "eval": {
+   "val_cross_entropy_normalised": {
+    "model": 0.14607001223089064,
+    "naive": 0.16214871204646214,
+    "per_target_model": {
+     "carry": 0.0035952679253585655,
+     "front_key": 0.002378911263986314,
+     "front_floor": 0.11186293377589077,
+     "distractor": 0.46644293595832687
+    },
+    "per_target_naive": {
+     "carry": 0.00419254207761254,
+     "front_key": 0.003205982206942493,
+     "front_floor": 0.10647880442850087,
+     "distractor": 0.5347175194727927
+    }
+   },
+   "oracle_val_support": {
+    "V_s": 0.5833333333333334,
+    "V_h": 0.575,
+    "V_o": 0.4583333333333333
+   },
+   "EVM_val": 0.11666666666666664,
+   "downstream_value_val": {
+    "model_readout": 0.375,
+    "naive_state_free": 0.375,
+    "recovery_of_memory_value": -0.7142857142857143,
+    "regret_vs_V_h": 0.19999999999999996
+   },
+   "code_partition_value": {
+    "train_support": 0.4015151515151515,
+    "validation_only": 0.4583333333333333,
+    "recovery_validation_only": 0.0,
+    "recovery_train_support": 0.0
+   },
+   "codes": {
+    "distinct_train": 1,
+    "distinct_val": 1,
+    "capacity_2_pow_B": 1024
+   },
+   "train_cross_entropy_normalised_first3_targets": 0.03965688537101946
+  },
+  "checks": {
+   "distinct_codes_dev_rows": 1,
+   "capacity_2_pow_B": 1024,
+   "within_capacity": true,
+   "code_values_on_grid": true,
+   "code_only_replay_mismatches": 0,
+   "code_only_replay_checked": 1920,
+   "bin_perturbation_invariant": true
+  },
+  "controls": {
+   "true_state": {
+    "overall": 0.14607001223089064,
+    "per_target": {
+     "carry": 0.0035952679253585655,
+     "front_key": 0.002378911263986314,
+     "front_floor": 0.11186293377589077,
+     "distractor": 0.46644293595832687
+    }
+   },
+   "constant_state_head_trained": {
+    "overall": 0.1414788148634048,
+    "per_target": {
+     "carry": 0.0027846256131345546,
+     "front_key": 0.001806768405325253,
+     "front_floor": 0.10564866987732771,
+     "distractor": 0.4556751955578317
+    }
+   },
+   "ablated_training_mean_state": {
+    "overall": 0.14607001223089064,
+    "per_target": {
+     "carry": 0.0035952679253585655,
+     "front_key": 0.002378911263986314,
+     "front_floor": 0.11186293377589077,
+     "distractor": 0.46644293595832687
+    }
+   },
+   "ablated_shuffled_state": {
+    "overall": 0.14607001223089064,
+    "per_target": {
+     "carry": 0.0035952679253585655,
+     "front_key": 0.002378911263986314,
+     "front_floor": 0.11186293377589077,
+     "distractor": 0.46644293595832687
+    }
+   },
+   "relative_improvement_over_constant_state_head": -0.032451483085425586,
+   "relative_improvement_over_mean_ablation": 0.0,
+   "relative_improvement_over_shuffled_ablation": 0.0,
+   "relative_improvement_distractor_over_constant": -0.023630297425589367,
+   "declared_criterion": "overall and distractor-target normalised validation cross-entropy at least 2% lower than the trained constant-state head, the mean-state ablation and the shuffled-state ablation",
+   "distinct_codes_val": 1,
+   "distinct_codes_train": 1,
+   "criterion_met": false
+  }
+ },
+ "resources_this_run": {
+  "wall_seconds": 73.9,
+  "cpu_seconds": 34.0,
+  "gpu_training_wall_seconds": 47.7,
+  "peak_rss_mb": 1068.8
+ }
+}

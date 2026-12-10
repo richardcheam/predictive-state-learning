@@ -1,0 +1,24 @@
+# Stage 1 neural feasibility: declaration (PROPOSED, NOT STARTED, NOT AUTHORISED TO RUN)
+
+Round 18 allowed Stage 1 to begin without further approval only if E0 demonstrated reliable target sensitivity and off-target invariance on valid observations. E0 is inconclusive for the key-colour targets (see `../../../m2_readiness.md` section 8), so nothing below has been run. This file fixes the design so that the owner can approve it, or change it, before any training.
+
+**Scope.** Development units only (44 train, 8 validation; manifest sealed at `bf2ce87`, test SHA-256 `544c45dc...3d4ab1`); hidden family; one-bit-demand distractor library (D_dist = 1 bit), m = 1; one seed per condition; feasibility only. Hard cap: 3 cumulative CPU-hours or 1 local GPU-hour; host CPU time logged separately in the ledger (category `stage1`). MPS only after numerical, quantisation and fallback agreement with CPU is shown on a fixed batch (outputs within 1e-4, identical integer codes except within a declared epsilon of bin boundaries).
+
+**Conditions.**
+- B11: 8 bits (d = 4, L = 4), privileged decision-class supervision (63 classes) on the quantised state.
+- B10: 10 bits (d = 5, L = 4), same encoder and recurrent core, trained with the observation-predictive objective only, no privileged supervision.
+- Quantisation at every recurrent step; the code is the only carrier between steps; state-only readout.
+
+**Inputs and supervision.** Encoder input: 56x56 RGB frames of the exploration script plus the previous action, nothing else. **Encoders are trained jointly from random initialisation in each condition; the E0 encoders and their symbolic-cell labels are not used for initialisation, auxiliary targets or probes**, so E0 supervision cannot enter the objective-free predictive baseline. Supervision sources: B11 uses the exact decision class (privileged, labelled); B10 uses future observations only (no decision class, no (za, zb) labels). The readout has its own supervised fit (below) and does not propagate gradients into the encoder.
+
+**Objective-conditioned decisions without leaking privileged state.** An objective u (one of the M1 utilities) is public input to the readout, not to the state. Readout: for each (code, u) a table maps to the candidate with the highest mean realised utility among **training-unit** configurations whose code equals that code; unseen codes fall back to the candidate maximising the training mean utility for u. The table is fit on training units only and evaluated on validation units; the realised utilities come from simulator rollouts and are used only to fit the table and to score, never as model input.
+
+**B10 prediction targets and naive predictor.** Targets: for each candidate and horizon step, the object type and colour classes of the agent cell and front cell of the future observation (the same symbolic derivation as the E0 labels, applied to the true future frame), plus the distractor symbols; loss normalised per component by ln(K) of a uniform predictor, constant targets handled as in readiness section 3. Naive predictor: the training-set marginal per component conditioned on the horizon step and candidate. B10 must beat it on validation cross-entropy.
+
+**Stopping criteria.** Fixed budget per condition (a declared step count with a cosine learning-rate schedule, learning rate 2e-3, AdamW, batch 32 sequences); early stop on divergence (non-finite loss) or when validation loss has not improved for 20% of the steps; abort if the cumulative cap is reached or the quantiser is bypassed (code count above 2^B, bin-perturbation test failing).
+
+**Metrics (reported separately, validation units, exact matching-distribution oracle values).** B11 feasibility target: the learned readout recovers at least 90% of the available memory value, (V_readout - V(o)) / (V(h) - V(o)), computed on the validation configurations and objectives with the exact M1 oracle values on that same distribution. Also reported: decision-class accuracy, decision regret, representation loss V(h) - V_code and readout loss V_code - V_readout (train-support and validation-only estimates separately), distinct codes used against 2^B, per-unit and leave-one-layout-out values. B10: stable training, improvement over the naive predictor, capacity enforcement checks, and downstream decision performance without requiring zero regret.
+
+**Stop conditions.** E0 inconclusive, any M1 gate failing, resource cap reached, quantisation bypassed, or neural feasibility not established. No Stage 2, no balanced weighting, no held-out evaluation.
+
+**Open design issue the owner should decide.** Key colours occur in only four distinct images (readiness section 8). A Stage 1 model can fit them by memorising those images, so B11 and B10 results on key-dependent objectives test retention over time and capacity, not visual generalisation. The proposal accepts this as a property of the instrument and does not expand the generator.

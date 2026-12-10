@@ -1,0 +1,9 @@
+{
+ "ledger_rows": 10,
+ "reconstructed_rows": 10,
+ "cpu_seconds": 2147.5,
+ "wall_seconds": 3394.5,
+ "gpu_wall_seconds_reconstructed_and_estimated": 1751.0,
+ "cpu_hours": 0.5965277777777778,
+ "gpu_hours": 0.48638888888888887
+}

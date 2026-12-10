@@ -1,0 +1,29 @@
+{
+ "B11": {
+  "embedding_abs_mean": 0.006370128132402897,
+  "embedding_abs_max": 0.04595614969730377,
+  "z_abs_mean": 0.32238537073135376,
+  "z_std_across_rows_final": [
+   0.07962546497583389,
+   0.0008820603834465146,
+   0.020039277151226997,
+   0.04131443426012993
+  ],
+  "distinct_final_codes_at_init": 1,
+  "distinct_codes_over_time_and_rows_at_init": 1
+ },
+ "B10": {
+  "embedding_abs_mean": 0.006370128132402897,
+  "embedding_abs_max": 0.04595614969730377,
+  "z_abs_mean": 0.24738547205924988,
+  "z_std_across_rows_final": [
+   0.050813570618629456,
+   0.04177500680088997,
+   0.21687929332256317,
+   0.03809657320380211,
+   0.14176669716835022
+  ],
+  "distinct_final_codes_at_init": 2,
+  "distinct_codes_over_time_and_rows_at_init": 3
+ }
+}

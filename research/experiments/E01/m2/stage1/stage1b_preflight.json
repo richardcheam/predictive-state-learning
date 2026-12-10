@@ -1,0 +1,93 @@
+{
+ "criteria": {
+  "grad_norm_min": 1e-06,
+  "frame_sensitivity_mean_abs_dz_min": 0.001,
+  "distinct_panel_codes_at_init_min": 2
+ },
+ "B11": {
+  "grad_norms_one_batch": {
+   "encoder": 8.701574687753151,
+   "layer_norm": 0.09429334109241631,
+   "recurrent_cell": 0.22133870335775682,
+   "head": 0.6066476070624939
+  },
+  "frame_sensitivity_mean_abs_dz": 0.03470131754875183,
+  "final_code_changes_when_frames_replaced": 0.375,
+  "panel_at_init": {
+   "distinct_final": 1,
+   "distinct_all_times": 8,
+   "raw_embedding_abs_mean": 0.006110279820859432,
+   "normalised_embedding_abs_mean": 0.7259297370910645,
+   "saturated_fraction": 0.24105343222618103,
+   "final_z_std_across_rows": 0.0459163635969162
+  },
+  "code_values_used_per_dim_on_batch": [
+   [
+    0
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "bin_perturbation_invariant": true,
+  "straight_through_grad_min": 1.0,
+  "init_code_criterion_met": false,
+  "passes": true
+ },
+ "B10": {
+  "grad_norms_one_batch": {
+   "encoder": 0.19120793637235717,
+   "layer_norm": 0.0018183255806449978,
+   "recurrent_cell": 0.005731948333192145,
+   "head": 0.23683480436774546
+  },
+  "frame_sensitivity_mean_abs_dz": 0.007568687200546265,
+  "final_code_changes_when_frames_replaced": 0.25,
+  "panel_at_init": {
+   "distinct_final": 3,
+   "distinct_all_times": 15,
+   "raw_embedding_abs_mean": 0.00808093510568142,
+   "normalised_embedding_abs_mean": 0.7911573648452759,
+   "saturated_fraction": 0.030393145978450775,
+   "final_z_std_across_rows": 0.02387162111699581
+  },
+  "code_values_used_per_dim_on_batch": [
+   [
+    0,
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "bin_perturbation_invariant": true,
+  "straight_through_grad_min": 1.0,
+  "init_code_criterion_met": true,
+  "passes": true
+ },
+ "passes": true
+}

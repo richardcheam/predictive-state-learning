@@ -1,26 +1,18 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 14). Update this file with every amendment.
+Updated 2026-12-10 (decision log Round 27). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
-- The research foundation (PR #1) is **merged** (approved foundation `72313a6`, merge `027b670`). The owner approved the proposal and protocol v0.2.3.
-- **M1 is complete including the completion amendment** (decision log round 16), on branch `research/m1-clean` (draft PR, supersedes PR #2, which tracked `.venv/` files and was left untouched). Gates: 8 PASS, gate 7 INCONCLUSIVE (56 independent units against 619), none FAIL. Report: [m1/report.md](experiments/E01/m1/report.md).
-- Authoritative documents: [proposal](proposal.md) and [E01 protocol v0.2.3](experiments/E01/protocol.md).
-- Code: `e01/`, `tests/`; pinned `requirements.txt`; gate record [`results.md`](experiments/E01/results.md).
-
-## Authorised
-
-- CPU-only M1 implementation and analysis under protocol v0.2.3, including the bounded fallback of protocol §10.
+- **E01 is terminated** as a method-development programme (owner decision, Round 26). Final record: [E01 final report](experiments/E01/final_report.md). H1 (protocol v0.2.3 §7) was **not tested**: neither supported nor rejected. The termination rests on insufficient expected scientific novelty and experimental feasibility, not solely on training failure.
+- **The broader predictive-state-learning programme remains active.** No successor experiment is defined or authorised.
+- Foundation (PR #1) and the M1 instrument (PR #3, merged `d0577f6`) are on `main`. The M2 readiness work, neural feasibility attempts (all failed), design audit, symbolic memory experiment (failed), Round 25 reassessment and the final report are archived in PR #4 ("E01 — Final research report and experimental archive").
+- Authoritative documents: [proposal](proposal.md), [charter](charter.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md), [final report](experiments/E01/final_report.md), [Round 25 assessment](m2_round25_assessment.md).
 
 ## Not authorised
 
-- Neural model training, M2, new learning mechanisms, paid compute, manuscript submission or release, and merging the M1 pull request.
+- Any further E01 experiment, theory-note development, witness distillation, neural training or repair, paid compute, held-out evaluation, generator expansion.
 
-## Next action
+## Next step
 
-Independent verification of the new draft PR. Then owner decisions: (1) close PR #2 and branch `research/m1-instrument` (history contains `.venv/`); (2) gate 7: accept exploratory status for statistical claims or authorise a larger generator (more niches or colours would raise independent units; 619 needs roughly 10x); (3) the recorded design choices (toggle padding, idle-while-carrying). Do not start M2 or merge without owner authorisation.
-
-## Open before M2
-
-The M2 requirements in protocol §8, including full-text review of LRC-JEPA and MEMAUDIT, plus hardware verification (decision log round 9), and an M2 check that a small encoder separates key colours in the agent cell of the 56x56 RGB frames.
+Owner decision on the direction of the broader programme (for example, what a new question would need to establish beyond the E01 record). The E01 record is the input to that decision; nothing is queued.

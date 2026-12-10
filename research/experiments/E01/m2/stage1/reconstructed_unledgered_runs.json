@@ -1,0 +1,75 @@
+{
+ "note": "Stage 1 runs that are not in ledger.jsonl or whose GPU time is not recorded there. Values are taken from each run's own resource record unless marked estimated.",
+ "runs": [
+  {
+   "label": "stage1-smoke-30-steps",
+   "basis": "scratch run before the declaration was final; resources record: wall 700.0, cpu 683.2, gpu training 7.1",
+   "wall_seconds": 700.0,
+   "cpu_seconds": 683.2,
+   "gpu_wall_seconds": 7.1
+  },
+  {
+   "label": "stage1-first-run-b11-gpu-training",
+   "basis": "ledgered (exit 1) for wall and CPU; GPU training wall ESTIMATED from the rerun's B11 training (340.8 s) because the crashed run did not write its record",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 340.8
+  },
+  {
+   "label": "stage1-rerun-gpu-training",
+   "basis": "ledgered for wall and CPU; GPU training wall from stage1_results.json resources (gpu_training_wall_seconds 696.3)",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 696.3
+  },
+  {
+   "label": "stage1-diagnoses",
+   "basis": "ledgered (CPU only, no GPU)",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 0.0
+  },
+  {
+   "label": "stage1b-first-invocation-gpu-training",
+   "basis": "ledgered (exit 1) for wall and CPU; GPU training wall: B11 23.3 s recorded in stage1b_results.json, B10 ESTIMATED 24.4 s (same abort step as the re-execution) because its record was lost in the crash",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 47.7
+  },
+  {
+   "label": "stage1b-b10-only-rerun-gpu-training",
+   "basis": "ledgered for wall and CPU; GPU training wall 24.4 s from stage1b_results.json",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 24.4
+  },
+  {
+   "label": "stage1b-preflight",
+   "basis": "ledgered (exit 2, then rerun inside the full run); GPU time of the forward and backward passes is negligible and was not measured",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 0.0
+  },
+  {
+   "label": "stage1c-smoke-first-attempt",
+   "basis": "ledgered (exit 1: crash before training, after the pre-run verification); GPU time of the verification is negligible and not measured",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 0.0
+  },
+  {
+   "label": "stage1c-smoke-rerun-gpu",
+   "basis": "ledgered for wall and CPU; GPU wall including checkpoint probes: B11 12.5 s plus B10 15.3 s (stage1c_smoke_results.json)",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 27.8
+  },
+  {
+   "label": "stage1c-full-run-gpu",
+   "basis": "ledgered for wall and CPU; GPU wall including checkpoint probes: B11 296.7 s plus B10 310.2 s (stage1c_results.json)",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 606.9
+  }
+ ]
+}

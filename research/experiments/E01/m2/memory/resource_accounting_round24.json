@@ -1,0 +1,20 @@
+{
+ "memory_experiment": {
+  "ledger_rows": 6,
+  "cpu_seconds": 359.20000000000005,
+  "wall_seconds": 361.1,
+  "cap_seconds": 1800,
+  "gpu_seconds": 0.0,
+  "rows": [
+   "round23-prep",
+   "round23-preflight-diagnosis",
+   "round24-prep",
+   "round24-smoke",
+   "round24-run",
+   "round24-diagnosis"
+  ]
+ },
+ "cumulative_cpu_seconds": 2514.8999999999996,
+ "cumulative_cpu_hours": 0.6985833333333332,
+ "cumulative_gpu_hours": 0.48638888888888887
+}
