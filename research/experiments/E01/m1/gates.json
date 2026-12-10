@@ -23,23 +23,23 @@
     "met": true
    },
    {
-    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout A",
+    "criterion": "production outputs (images, features, local keys, outcome-change flags chg) equal independent reset replay in layout A",
     "met": true
    },
    {
-    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout B",
+    "criterion": "production outputs (images, features, local keys, outcome-change flags chg) equal independent reset replay in layout B",
     "met": true
    },
    {
-    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout C",
+    "criterion": "production outputs (images, features, local keys, outcome-change flags chg) equal independent reset replay in layout C",
     "met": true
    },
    {
-    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout D",
+    "criterion": "production outputs (images, features, local keys, outcome-change flags chg) equal independent reset replay in layout D",
     "met": true
    },
    {
-    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout V",
+    "criterion": "production outputs (images, features, local keys, outcome-change flags chg) equal independent reset replay in layout V",
     "met": true
    }
   ]

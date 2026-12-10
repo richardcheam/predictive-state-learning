@@ -187,9 +187,11 @@ Tests: 61 passed in 208.44s (0:03:28). Earlier first-pass timings (223 s, 146 s,
 
 ```
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt   # full pinned freeze
-.venv/bin/python -m pytest -q tests | tee research/experiments/E01/m1/pytest.txt
+.venv/bin/python -m e01.account --ledger research/experiments/E01/m1/ledger.jsonl --label tests --category verification --output research/experiments/E01/m1/pytest.txt -- .venv/bin/python -m pytest -q tests   # records the test process's own exit status (no pipeline)
 PYTHONPATH=. .venv/bin/python -m e01.run_m1
 PYTHONPATH=. .venv/bin/python -m e01.report
 ```
+
+**Known limits of the audits (reported by the independent reviews; none is a demonstrated leak in the production observation, which is `env.image()`).** Gate 4 probes the hidden key colours only at the end of the `none` script and the tile colours only outside floor-tile cells, step-count probes cover shifts up to 17 and never run the candidate phase, so a leak that appears only after a pickup, inside floor-cell colour channels, or after about 48 steps would not be detected. Gate 1's fingerprint holds attribute names, not the values of grid or carried-object attributes, and the reset replay shares `explore`, `step`, `features`, `local_key` and `agent_observation` with production, so a common-mode bug in those would pass; it samples 100 candidates per layout. The ledger is self-attested JSON (hand editing is not detected) and gate 9 does not check that the verification command is the full test suite. The product audits cover three small cases (section 12).
 
 Seeds: random development bank 0, replay sample 0, library search 1, split hash seed string `e01-m1-split-v1`; every other computation is exact and deterministic. Configuration echoed in `results.json`.
