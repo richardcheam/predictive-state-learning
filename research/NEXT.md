@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 25). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 26). Update this file with every amendment.
 
 ## Current state
 
@@ -10,6 +10,14 @@ Updated 2026-12-10 (decision log round 25). Update this file with every amendmen
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
 
+
+
+## Round 26 (E01 closed)
+
+- **E01 is terminated as a method-development programme** (owner decision). The broader predictive-state-learning programme remains active; no successor experiment is defined here.
+- Final record: [experiments/E01/final_report.md](experiments/E01/final_report.md) (established findings, failed feasibility attempts, unresolved questions, lessons, preserved artefacts and limitations). H1 was neither supported nor refuted. Frontiers in Round 25 are heuristic, not exact optima.
+- Termination rests on insufficient expected scientific novelty and experimental feasibility, not solely on training failure.
+- **Not authorised:** any further E01 experiment, theory-note development, witness distillation, paid compute, held-out evaluation. PR #4 is prepared for archival review; not merged and not marked ready (owner action).
 
 ## Round 25 (scientific reassessment; CPU only)
 

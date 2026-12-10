@@ -357,3 +357,11 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Assessment and recommendation.** The qualitative result is established; the instrument was built to exhibit it; the remaining question (certified spread, sequential case) is theoretical and low in novelty; the neural failure cause is unresolved and not separable here. Recommend **terminating E01 as a method-development programme**; owner to decide. Privileged distillation of the witness is a labelled proposal only.
 
 **Not done:** neural training or architecture, generator changes, held-out access, paid compute, exact solver. Cumulative about 0.79 host CPU-hours, 0.49 GPU-hours.
+
+## 2026-12-10 — Round 26: close E01
+
+**Owner decision.** Approve termination of E01 as a method-development programme. Preserve all mathematical results, failed neural experiments, code, provenance and limitations; produce a concise final report; do not claim H1 supported or refuted; do not present heuristic frontiers as exact optima; record that termination rests on insufficient expected scientific novelty and experimental feasibility, not solely on training failure; prepare PR #4 for archival review without temporary artefacts. The broader predictive-state-learning programme remains active.
+
+**Done.** Final report `experiments/E01/final_report.md`. Repository audit: no checkpoints, caches, environments or bytecode are tracked (`.gitignore` excludes them); the large tracked files are result JSONs and figures kept as research evidence. NEXT.md and this log updated; PR #4 body rewritten as an archival summary.
+
+**Not done (by instruction):** any experiment, theory note, witness distillation, paid compute, held-out evaluation, merge or `gh pr ready`.
