@@ -4,7 +4,7 @@ Updated 2026-12-10 (decision log round 13). Update this file with every amendmen
 
 ## Current state
 
-- Branch `research/foundation`; PR #1 open as a **draft**, not merged.
+- Branch `research/foundation`; PR #1 open as a **draft**, not merged. The round 13 amendment applies the final review of commit `b727a1c`.
 - Authoritative documents: [proposal](proposal.md) (draft, not approved) and [E01 protocol v0.2.3](experiments/E01/protocol.md) (draft).
 - Latest review: [final pre-approval review](reviews/2026-12-10_final_preapproval_review.md) and its [disposition](reviews/2026-12-10_final_review_disposition.md): READY WITH MINOR CORRECTIONS, corrections applied.
 - No code, environment, model or result exists. [`results.md`](experiments/E01/results.md) is empty.
