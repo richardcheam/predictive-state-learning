@@ -1,7 +1,21 @@
 # Predictive State Learning
 
-Research on learning compact, persistent representations that support future interactions under partial observability and changing objectives.
+How can learned representations preserve information from past experience that is needed for future interactions, even when the eventual objective is not known during representation learning?
 
-**Status:** exploratory research; no new method or novelty claim has been established.
+This is an exploratory research project in predictive representation learning, partial observability and decision-making. No novel architecture or scientific contribution is claimed yet.
 
-The first milestone is to validate a controlled experimental environment before training models. The research record and E01 protocol will define the scientific scope, baselines, and decision gates.
+## Research record
+
+- [Next action](research/NEXT.md): current state, what is authorised, and the next step. Start here when resuming.
+- [Research charter](research/charter.md): scope, principles and milestones.
+- [Research proposal and project plan](research/proposal.md): standalone draft proposal: motivation, prior art, mathematical foundations, hypotheses, E01 design, trajectory, publication strategy and approval gates (not yet approved).
+- [Decision log](research/decision_log.md): cumulative decisions and rejected directions.
+- [Literature register](research/literature_review.md): initial verified references and candidates requiring review.
+- [E01 protocol](research/experiments/E01/protocol.md): experimental design and proposed gates (v0.2.3 draft).
+- [Round 6 diagnostic specification](research/experiments/E01/round6_diagnostic_spec.md): reconstructed finite-state diagnostic for M1.
+- [E01 results](research/experiments/E01/results.md): evidence record, currently empty.
+- [Review of PR #1, 2026-12-09](research/reviews/2026-12-09_pr1_e01_review.md): independent methodology review, kept unchanged.
+- [Review disposition, 2026-12-09](research/reviews/2026-12-09_pr1_review_disposition.md): accepted findings, modifications and remaining blockers.
+- [Final pre-approval review, 2026-12-10](research/reviews/2026-12-10_final_preapproval_review.md) and its [disposition](research/reviews/2026-12-10_final_review_disposition.md).
+
+Current milestone: M1, validating an experimental environment. Model training and method development are subsequent gated milestones.

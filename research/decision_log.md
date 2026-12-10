@@ -1,0 +1,181 @@
+# Research decision log
+
+Reconstructed from preliminary research discussions; not an exhaustive systematic review or experiment ledger. Dates of individual rounds are not established here.
+
+| Round | Decision / finding | Consequence |
+|---|---|---|
+| 1 | Candidate landscape: predictive abstraction, object permanence, selective memory, causal representations, compositional dynamics, cross-world transfer, latent actions, uncertainty, multisensory learning, planning-aware representations, continual modelling and temporal abstraction. | Shortlist actionability, memory and transfer; no architecture chosen. |
+| 2 | Distinguish predictable, controllable and task-relevant information; distinguish information availability, encoding and downstream usage. | Reject generic action-alignment or appearance invariance as a novelty claim. |
+| 3 | Study persistent states and bounded memory; earlier continuous-intelligence notes inform the long-term vision. | Memory is a serious contender; generic memory-augmented JEPA and action-conditioned retrieval insufficient. |
+| 4 | Distinguish transfer of perception, actions, dynamics, mechanisms and function; latent coordinate ambiguity matters. | Transfer retained as later validation; generic shared latent actions not enough. |
+| 4.5 | Streaming interaction literature (MIRAGE, JoyAI, Thinking Machines, VL-JEPA) connects continuous perception, response timing, memory and selective decoding. | Streaming assistance is a possible application; not a mandate to train a VLM. |
+| 5 | Formulate A: actionability under held-out objectives; B: bounded memory before goals are known; C: selective invariance under changing dynamics. | A/B converge on predictive sufficiency; C deferred. |
+| 6 | Finite information budget and query-frequency mismatch; reported binary enumeration suggested uniform query weighting can solve the toy failure. | Reweighting mandatory baseline; original diagnostic code/results must be independently reconstructed before relying on them. |
+| 7 | Recoverability and joint information value are established concepts; reported subset-selection diagnostic suggested a cost-aware heuristic nearly matches restricted oracle on synthetic tasks. | Reject generic cache/retention scoring as flagship; focus on learning representations. Original code/results not in repository; reproduce before citing quantitatively. |
+| 8 | Select persistent actionable predictive state learning provisionally; choose MiniGrid subject to M1 validation. | E01 approved for environment implementation only; novelty and architecture unresolved. |
+| 9 (2026-12-09) | Independent methodology review of PR #1; owner adjudication with ChatGPT accepted the verdict "approve M1 with required revisions" and corrected several recommendations. | E01 protocol v0.2. See dated entry below. |
+| 10 (2026-12-09) | Second adjudication of protocol v0.2: research foundation approved subject to focused technical corrections; Round 6 diagnostic reconstructed by the second reviewer. | E01 protocol v0.2.1 and Round 6 specification. See dated entry below. |
+| 11 (2026-12-09) | Owner sets peer-reviewed publication as an explicit long-term objective and a cumulative trajectory from predictive representation learning to continuous autonomous intelligence. | Publication-readiness gate added to the charter; consolidated proposal created. See dated entry below. |
+| 12 (2026-12-09) | Final preparation of the proposal: full-text comparison of the five mandatory references; final technical verification of the protocol. | Protocol v0.2.2; literature register at full-text level for five entries; proposal expanded into a standalone draft. See dated entry below. |
+| 13 (2026-12-10) | Final pre-approval review adjudicated: READY WITH MINOR CORRECTIONS. | Protocol v0.2.3; proposal amended; next-action record created. See dated entry below. |
+
+## Rejected standalone proposals
+Simple hidden physical property estimation; generic vision–tactile alignment; generic compact/hierarchical JEPA; appearance/dynamics factorisation alone; generic physical-state supervision; generic decision-aware or invariant JEPA; generic information bottleneck; query-frequency reweighting as an invention; recovery-cost memory selection; full streaming assistant or complete world-model reproduction as the main contribution.
+
+Rejection is of a novelty claim, not of a method as a baseline or useful component.
+
+## Current decision (as of round 8)
+Persistent predictive states under partial observability and changing objectives are the research focus. Actionability is the main evaluation outcome. Multimodality, recoverability, temporal abstraction and transfer remain potential extensions. No specific new method is approved.
+
+## Open issues (as of round 8)
+Validate memory-dependence, observability and intervention coverage. Specify objective-family split, metric, oracle definition, architecture parity, compute measurement and confirmatory thresholds. Recheck closest recent literature and recreate earlier toy diagnostics if used. No results of E01 exist yet.
+
+## 2026-12-09 — Round 9: independent review and protocol v0.2
+
+Earlier entries above are kept as recorded; this entry amends them, it does not replace them.
+
+**Review.** Independent methodology review of PR #1 at commit `3e0b37d`, recorded unchanged in `research/reviews/2026-12-09_pr1_e01_review.md` (commit `ba759c8`). Verdict: approve M1 with required revisions.
+
+**Adjudication.** The owner reviewed the findings with ChatGPT and accepted C1–C3, M1–M8 and the relevant minor findings, with corrections. The disposition of each finding is in `research/reviews/2026-12-09_pr1_review_disposition.md`.
+
+**Corrections to the review's recommendations** (summary):
+- Claim types are separated: objectives withheld during pretraining, compositional utilities over known outcome features, and transfer to new outcome features with limited probe supervision are in scope; genuine zero-shot objective generalisation is not.
+- Non-additive utilities need joint outcome predictions.
+- Oracles are defined separately; exact posteriors must include information carried by actions and their consequences.
+- Expected value of memory is non-negative only in expectation; realised per-instance differences can be negative.
+- Instance properties are recorded as separate attributes, not mutually exclusive strata.
+- Action-only probes are compared against a policy-specific baseline, not chance.
+- Exact oracle checks validate the instrument and are not evidence of representation failure.
+- Additional neural baselines belong to M2, not M1.
+- Round 7 reconstruction is not a blocker.
+
+**Decisions.**
+- E01 is scoped to delayed objectives and within-episode memory. Cross-episode persistence and continual learning are not claimed. The project title and long-term direction are unchanged.
+- v0.1 hypotheses H1–H3 are retired, not erased (text preserved in protocol §11), and replaced by measurable H1 (regret gap against a learned full-history reference), H2 (distractor predictability and capacity), H3 (resistance to known fixes) and a conditional H4.
+- The generic finding that predictive models can lose useful information is prior art and not a contribution.
+- M1 is CPU-first instrument validation with no neural training, using a finite hidden-factor generator and a finite library of observation-independent exploration scripts for exact inference.
+- CALI, LATER, CLWM, Jeen et al. 2025 and Ni et al. 2024 require full-text comparison before M2 approval.
+- The Round 6 diagnostic is in M1 scope if a specification can be written for the public record; otherwise it is dropped with a recorded reason.
+
+**Machine-specific findings to verify before M2** (not M1 blockers): on the Linux machine with the Pascal-generation 4 GB GPU, the GPU driver could not be queried during the review (driver/library version mismatch), and PyTorch was not installed. PyTorch's CUDA 12.8+ builds do not support Pascal GPUs, and published wheels drop Pascal entirely from release 2.15; a compatible version must be pinned or CPU used. No drivers or dependencies were changed.
+
+**Updated milestone gates.** M1 gate: protocol §10. M2 entry: M1 gate passed and reviewed; H1–H3 thresholds reviewed against development evidence; mandatory full-text comparisons done; baselines B5, B7–B9 specified with supervision table; hardware verified.
+
+## Open issues (2026-12-09)
+- Whether a MiniGrid generator can vary distractor predictability independently of quantity, keep exact enumeration tractable, and make capacity bind (M1 questions).
+- Whether a specification of the Round 6 diagnostic can be written for the public record.
+- Choice of Δ_min, sample sizes and seeds after development evidence.
+- Full-text comparison with the five mandatory references; code availability.
+- Compatibility of a memory-augmented forward–backward baseline with E01.
+- Whether 56×56 RGB keeps every hidden attribute distinguishable.
+- Comparison with POPGym, Memory Gym and Memory Maze semantics; the unidentified Thinking Machines reference.
+
+## 2026-12-09 — Round 10: second adjudication and protocol v0.2.1
+
+Round 9 and earlier entries are unchanged.
+
+**Adjudication.** The owner reviewed protocol v0.2 and the review disposition (commit `47d1592`) with ChatGPT. Verdict: approve the research foundation, subject to focused technical corrections. The research direction is not reopened and no further broad literature review is planned.
+
+**Corrections adopted in protocol v0.2.1:**
+- Deterministic distractor sequences by default; stochastic distractors only with an exact, validated inference rule, with prior and inference assumptions stated.
+- Information requirements split into lossless storage, terminal decision classes (with the current observation as side information), sequential memory for a step-by-step update, and predictive classes. None is described as a general exact lower bound on recurrent memory.
+- Action n-gram coverage is a preliminary proxy only; state- or observation-conditioned diagnostics added.
+- The worst-case variance of paired utility differences in [−1, 1] is 1, not 0.25; observed paired variance is used for later power calculations.
+- Development comparisons of random and structured goal-independent candidate banks allowed; the final bank stays independent of hidden state and future objective; informativeness reported.
+
+**Confirmed:** the finite exploration-script library and the exclusion of absolute direction for E01; the distinction between causal effects of manipulated factors and correlational links between fact decodability and regret; the five mandatory full-text comparisons as M2 entry requirements.
+
+**Round 6.** The second reviewer reconstructed and executed the finite-state diagnostic and reported that it reproduced the earlier results exactly. The specification is recorded in `research/experiments/E01/round6_diagnostic_spec.md`; its expected values were independently recomputed with exact rational arithmetic during this amendment. It is a reconstruction, not recovered code; the finding is limited to the constructed problem; uniform weighting is a mandatory baseline, not a contribution. Implementation and regression tests are M1 work. The round 9 open issue about publishing a Round 6 specification is resolved.
+
+**Pre-implementation blockers for M1:** none beyond owner authorisation of implementation. Questions M1 is intended to answer are listed in protocol §2–§5 and §10.
+
+## 2026-12-09 — Round 11: publication objective and consolidated proposal
+
+Earlier entries are unchanged.
+
+**Decision (owner).** Peer-reviewed scientific publication is an explicit long-term objective. The programme should develop as a cumulative trajectory connecting predictive representation learning, persistent predictive states, multimodal learning, latent reasoning and continuous autonomous intelligence. At each substantive scientific milestone, assess whether the findings form an independently publishable contribution.
+
+**Recorded in:**
+- Charter: long-term trajectory, publication section and milestone P (publication-readiness assessment).
+- `research/proposal.md` (new): consolidated Final Research Proposal and Project Plan, drafted from existing records plus the publication strategy. No such document existed in the repository before; it is pending owner approval, and the existing records govern where they differ.
+
+**Constraints.** Publish only substantive, defensible contributions; no publication for engineering milestones alone; no artificial fragmentation; no unsupported novelty claims. Peer-reviewed archival publications are distinguished from preprints, technical reports and non-archival workshop submissions. Venue policies (archival status, preprints, dual submission, AI use) are checked at selection time. Any submission, including preprints and workshops, needs explicit owner approval.
+
+**Follow-up decisions (owner, same day).**
+- Owner approval is required for every public manuscript release: preprints, workshop papers, conference papers and journals.
+- Venue policies and submission requirements are checked when a contribution approaches publication readiness; no venue or deadline is selected now.
+- Incremental scientific writing: publication-quality material (verified references, formulations, hypotheses, methods, versioned results, negative findings) is maintained alongside the research; the complete record is kept separate from concise LaTeX manuscripts, created only when justified; no speculative manuscripts for long-term stages.
+- `research/proposal.md` is the single authoritative draft of the consolidated proposal and project plan, to become standalone over time; ChatGPT will review it independently before the owner sees a final version.
+- The GPU driver detail in the original review stays as part of the historical record (disposition point 5 resolved).
+
+**Not authorised by this amendment:** implementation, model training, manuscript submission, merging PR #1, or approval of the proposal itself.
+
+## 2026-12-09 — Round 12: full-text prior-art comparison and final technical verification
+
+Earlier entries are unchanged.
+
+**Request (owner, after ChatGPT review of `5fcd868`).** The research foundation is substantively accepted as a draft. Complete the five mandatory full-text comparisons, expand `research/proposal.md` into a standalone proposal, and verify two technical points in the protocol. No implementation.
+
+**Full-text comparisons** (details and check levels in the literature register). All five papers were accessible and read in full (Ni et al.: main paper; appendix proofs not checked). Code was inspected only for Jeen et al. (not run); CALI, CLWM and LATER link no code; Ni et al.'s code was not inspected.
+- Already established and therefore not claimable: predictable distractors displacing control information in compact JEPA latents (CALI); decodable states that misrank candidate plans (CALI); counterfactual collapse under partial observability and outcome-based separability audits (CLWM); matched-history interventions, the retention–readout distinction and memory overwriting (LATER); memory helping reward-free pretraining under partial observability (Jeen et al.); the theory linking observation-, self- and value-predictive history representations (Ni et al.).
+- Not reported by these works: the combination E01 targets (objective-withheld pretraining, delayed evidence, exact oracles, quantized budget, predictability varied independently of quantity). This is not taken as evidence of novelty.
+- Consequences for E01: latent-change inverse dynamics added as H3 control (g); evidence-age attribute added; the forward–backward baseline is noted as producing closed-loop policy values, not values of open-loop candidates (its form is an M2 decision); label-using methods such as CLWM are compared only against baselines given the same labels.
+
+**Technical verification (protocol v0.2.2).**
+- *Exact posterior.* The v0.2.1 rule required that replaying the observed actions in a configuration reproduces the observations. That is insufficient: a configuration whose own script would have acted differently must be excluded. Corrected to require both that the configuration's script produces the observed actions and that it then produces the observed observations; the current-observation posterior is stated directly.
+- *Sequential memory.* The v0.2.1 text (drafted by Claude) called the prefix-class count "the minimum" memory. On a finite support, the agreement relation between prefixes is not transitive, and exact minimisation of incompletely specified state machines is NP-hard in general (Pfleeger 1973, checked via citing works). Replaced by a lower bound (pairwise-incompatible prefixes) and an upper bound (a valid equivalence), exact only when they coincide, and valid only for time-indexed deterministic machines with exact decisions.
+- Terminal decision classes are given with and without the current observation as readout side information, and the relation R_term⁰ ≤ R_pred is stated with its condition (outcomes are functions of future observations).
+- Status line: M1 implementation needs explicit owner authorisation; acceptance as a draft does not give it.
+
+**Proposal.** Expanded to a standalone draft (motivation, examples, related work and positioning, mathematical foundations, hypotheses, E01 design, infrastructure vs. contribution, trajectory, potential contributions, publication strategy, feasibility, risks and rejection criteria, governance, open questions). Publication policies preserved verbatim; no venue, deadline or number of papers selected.
+
+**Unresolved, to be answered by M1:** tractability and informativeness of exact enumeration and the sequential-memory bounds; whether predictability can vary independently of quantity; whether capacity binds; candidate-bank informativeness; whether each outcome feature is a function of future observations; RGB distinguishability.
+
+**Unresolved, for later:** readout design (state only or state plus current observation); form and cost of the forward–backward baseline; thresholds and sample sizes; Ni et al.'s appendix proofs and code audits not done.
+
+**Not authorised by this amendment:** M1 implementation, model training, manuscript submission, merging PR #1, or approval of the proposal.
+
+## 2026-12-10 — Round 13: final pre-approval review and protocol v0.2.3
+
+Earlier entries are unchanged.
+
+**Review.** A fresh independent reviewer (Claude Sonnet 5.5 in Claude Code, consulting an Opus 5.5 advisor) reviewed commit `b727a1c` read-only. Recorded in `research/reviews/2026-12-10_final_preapproval_review.md`. Verdict: READY WITH MINOR CORRECTIONS. Round 6 expected values were independently recomputed and matched exactly. The arXiv abstracts of the five compared papers were checked; full texts were not re-read.
+
+**Adjudication (owner, with ChatGPT).** Verdict accepted. The research direction, overall programme and M1 methodology are substantively accepted for final proposal preparation. Implementation is not approved. Disposition in `research/reviews/2026-12-10_final_review_disposition.md`.
+
+**Corrections adopted (protocol v0.2.3 and proposal):**
+- *Predictive and decision sufficiency.*
+  - Predictive equivalence implies decision equivalence only if each outcome is, per candidate, a common function of that candidate's future observations, or a feature set has an identical conditional joint distribution within each predictive class.
+  - Dependence on arbitrary history is not sufficient.
+  - Conclusions about approximation-induced decision insufficiency are conditional on this.
+  - H1–H3 use observation-measurable outcomes; other outcomes are a separately reported diagnostic with an exact predictive-insufficiency loss.
+- *Statistics.*
+  - Minimum meaningful effect, detection criterion, practical significance criterion, equivalence margin and planning effect are distinguished.
+  - Power is computed for the complete acceptance rule: about 50% at Δ_min whatever the sample size; about 619 instances at δ_plan = 0.10; about 3,426 for an equivalence conclusion. All three figures assume worst-case variance and ignore clustering.
+  - Normalized regret is defined.
+  - Exactly one primary H1 cell is locked before confirmatory evaluation.
+  - An ordered decision table covers supported, rejected, reversed and inconclusive results.
+- *Distractor information demand.*
+  - Quantity, predictability, predictive information demand D_dist (excess predictive classes over a matched distractor-free support) and capacity are distinguished.
+  - Library-entry entropy is not equated with necessary predictive memory.
+  - H2 tests the interaction between demand and binding capacity, without assuming the gap vanishes at non-binding capacity.
+  - Gate 6 is rewritten around D_dist and constructive capacity witnesses.
+- *M2 requirements recorded, not implemented:*
+  - constructive capacity evidence;
+  - B10, a high-capacity architecture-matched control;
+  - B11, a budget-matched privileged-supervision diagnostic;
+  - a definition of balanced weighting;
+  - fair tuning budgets;
+  - full-text review of LRC-JEPA and MEMAUDIT;
+  - seed aggregation;
+  - the readout interface.
+  Theoretical state-machine capacity is distinguished from learned capacity.
+- *Proposal.*
+  - Provisional, uncalibrated effort estimates, separating executable commitments (M1, on authorisation) from conditional ambitions.
+  - A bounded fallback if information competition cannot be established: diagnose, at most one simplification or alternative environment, then stop for owner review.
+  - The five-stage trajectory, publication strategy and incremental writing policy are unchanged.
+- *Continuity.* `research/NEXT.md` records the current state, authorisations and next action so that a fresh agent can resume from the repository.
+
+**Not authorised by this amendment:** M1 implementation, model training, merging PR #1, or publication or submission. PR #1 stays in draft.
+
+**Next action:** ChatGPT prepares the consolidated research proposal for the owner's personal assessment and explicit approval.
