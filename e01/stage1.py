@@ -517,7 +517,7 @@ def device_consistency(tr, tl_np, sym_np, bankT_np, cls_id, steps=20):
             h, _, _ = m.core(frames_of(sp, ix, dss, tl, sym), sp.aprev[ix])
             loss = Fn.cross_entropy(m.head(h), ycls[dev][ix])
             opt.zero_grad(); loss.backward(); opt.step()
-            ls.append(float(loss))
+            ls.append(float(loss.detach()))
         losses[dev] = float(np.mean(ls[-5:]))
     res["loss_last5_cpu"], res["loss_last5_mps"] = losses["cpu"], losses["mps"]
     res["loss_relative_difference"] = abs(losses["cpu"] - losses["mps"]) / max(losses["cpu"], 1e-9)
@@ -585,7 +585,7 @@ def main():
     res["device_used"] = use if a.device == "auto" else a.device
     dev = torch.device(res["device_used"])
     tr = tr_c if dev.type == "cpu" else tr_m
-    va = va_c if dev.type == "cpu" else Split(S, rgb, lab, units, va_idx, dev, "val")
+    va = va_c if dev.type == "cpu" else Split(S, rgb, lab, units, va_idx, dev, "val", rev)
     tl = torch.from_numpy(tl_np).float().to(dev) / 255.0
     sym = torch.from_numpy(sym_np).to(dev)
     bankT = torch.from_numpy(bank_np).to(dev)
