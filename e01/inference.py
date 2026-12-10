@@ -108,6 +108,14 @@ def subset_bank(S: Support, cols):
                    None if S.chg is None else S.chg[:, cols], S.explore_loc)
 
 
+def subset_configs(S: Support, idx):
+    """Support restricted to a subset of configurations (no re-simulation)."""
+    idx = list(idx)
+    return Support(S.layouts, S.T, S.bank, S.scripts, [S.configs[i] for i in idx], S.actions[idx], S.obs_keys[idx], S.fut[idx],
+                   S.Y[idx], None if S.loc is None else S.loc[idx], None if S.chg is None else S.chg[idx],
+                   None if S.explore_loc is None else [S.explore_loc[i] for i in idx])
+
+
 def utility_tables(S: Support, utilities: dict):
     """(G, R, K) integer table of U_g(y(s_T, a)) (binary utilities)."""
     return np.stack([np.apply_along_axis(lambda y: f(y), 2, S.Y.astype(np.int64)) for f in utilities.values()])

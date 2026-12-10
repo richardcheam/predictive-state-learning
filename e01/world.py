@@ -183,6 +183,11 @@ class Arena(MiniGridEnv):
         return carry_c + (end_red,)
 
 
+def agent_observation(env):
+    """The ONLY function through which any module reads what the agent sees (audited by checks.observation_interface_audit)."""
+    return env.image()
+
+
 FEATURE_NAMES = tuple(f"carry_{c}" for c in KEY_COLOURS) + ("end_on_red_tile",)
 MEASURABLE_DECLARED = (0, 1, 2, 3)  # declared as final-view predicates (checked, not assumed, in M1)
 
@@ -196,10 +201,10 @@ def make_env(layout: Layout, z: tuple) -> Arena:
 def explore(layout: Layout, z: tuple, script: tuple):
     """Run an exploration script. Returns (env at query state, observation images o_0..o_T)."""
     env = make_env(layout, z)
-    imgs = [env.image()]
+    imgs = [agent_observation(env)]
     for a in script:
         env.step(a)
-        imgs.append(env.image())
+        imgs.append(agent_observation(env))
     return env, imgs
 
 
@@ -209,9 +214,9 @@ def run_candidate(env_q: Arena, seq: tuple):
     imgs, loc, chg = [], [], []
     prev = env.features()
     for a in seq:
-        loc.append(local_key(env.image(), a))
+        loc.append(local_key(agent_observation(env), a))
         env.step(a)
-        imgs.append(env.image())
+        imgs.append(agent_observation(env))
         cur = env.features()
         chg.append(cur != prev)  # this transition changes an outcome feature (protocol §5, outcome-relevant transitions)
         prev = cur
@@ -224,7 +229,7 @@ def reset_replay(layout, z, script, seq):
     imgs = []
     for a in seq:
         env.step(a)
-        imgs.append(env.image())
+        imgs.append(agent_observation(env))
     return imgs, env.features(), env.hash()
 
 

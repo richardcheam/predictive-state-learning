@@ -3,23 +3,43 @@
   "status": "PASS",
   "criteria": [
    {
-    "criterion": "clone replay == reset replay with zero mismatches in layout A",
+    "criterion": "production candidate path (run_candidate): source state unchanged in layout A",
     "met": true
    },
    {
-    "criterion": "clone replay == reset replay with zero mismatches in layout B",
+    "criterion": "production candidate path (run_candidate): source state unchanged in layout B",
     "met": true
    },
    {
-    "criterion": "clone replay == reset replay with zero mismatches in layout C",
+    "criterion": "production candidate path (run_candidate): source state unchanged in layout C",
     "met": true
    },
    {
-    "criterion": "clone replay == reset replay with zero mismatches in layout D",
+    "criterion": "production candidate path (run_candidate): source state unchanged in layout D",
     "met": true
    },
    {
-    "criterion": "clone replay == reset replay with zero mismatches in layout V",
+    "criterion": "production candidate path (run_candidate): source state unchanged in layout V",
+    "met": true
+   },
+   {
+    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout A",
+    "met": true
+   },
+   {
+    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout B",
+    "met": true
+   },
+   {
+    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout C",
+    "met": true
+   },
+   {
+    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout D",
+    "met": true
+   },
+   {
+    "criterion": "production outputs (images, features, local keys) equal independent reset replay in layout V",
     "met": true
    }
   ]
@@ -28,27 +48,83 @@
   "status": "PASS",
   "criteria": [
    {
-    "criterion": "brute-force posterior sets equal factorised posterior sets",
+    "criterion": "[layout A, m=1] brute-force posterior sets == factorised",
     "met": true
    },
    {
-    "criterion": "V(s), V(h), V(o) equal (obs and state utilities)",
+    "criterion": "[layout A, m=1] V(s), V(h), V(o) equal",
     "met": true
    },
    {
-    "criterion": "predictive-class counts equal (state-only and with o_T)",
+    "criterion": "[layout A, m=1] predictive-class counts equal (state-only and with o_T)",
     "met": true
    },
    {
-    "criterion": "decision classes unchanged by distractors",
+    "criterion": "[layout A, m=1] decision classes unchanged by distractors; sequential equivalence bounds equal",
     "met": true
    },
    {
-    "criterion": "sequential equivalence bounds equal",
+    "criterion": "[layout A, m=1] decision witness rebuilt on the brute-force product is deterministic and exact",
     "met": true
    },
    {
-    "criterion": "decision witness rebuilt on the brute-force product is deterministic and exact",
+    "criterion": "[layout A, m=1] constructed predictive product machine deterministic, exact, within rel_t x dist_t^m, terminal states == brute-force classes",
+    "met": true
+   },
+   {
+    "criterion": "[layout B, m=2] brute-force posterior sets == factorised",
+    "met": true
+   },
+   {
+    "criterion": "[layout B, m=2] V(s), V(h), V(o) equal",
+    "met": true
+   },
+   {
+    "criterion": "[layout B, m=2] predictive-class counts equal (state-only and with o_T)",
+    "met": true
+   },
+   {
+    "criterion": "[layout B, m=2] decision classes unchanged by distractors; sequential equivalence bounds equal",
+    "met": true
+   },
+   {
+    "criterion": "[layout B, m=2] decision witness rebuilt on the brute-force product is deterministic and exact",
+    "met": true
+   },
+   {
+    "criterion": "[layout B, m=2] constructed predictive product machine deterministic, exact, within rel_t x dist_t^m, terminal states == brute-force classes",
+    "met": true
+   },
+   {
+    "criterion": "[layout C, m=3] brute-force posterior sets == factorised",
+    "met": true
+   },
+   {
+    "criterion": "[layout C, m=3] V(s), V(h), V(o) equal",
+    "met": true
+   },
+   {
+    "criterion": "[layout C, m=3] predictive-class counts equal (state-only and with o_T)",
+    "met": true
+   },
+   {
+    "criterion": "[layout C, m=3] decision classes unchanged by distractors; sequential equivalence bounds equal",
+    "met": true
+   },
+   {
+    "criterion": "[layout C, m=3] decision witness rebuilt on the brute-force product is deterministic and exact",
+    "met": true
+   },
+   {
+    "criterion": "[layout C, m=3] constructed predictive product machine deterministic, exact, within rel_t x dist_t^m, terminal states == brute-force classes",
+    "met": true
+   },
+   {
+    "criterion": "audit covers at least two layouts",
+    "met": true
+   },
+   {
+    "criterion": "audit covers at least one case with m > 1",
     "met": true
    }
   ]
@@ -78,15 +154,55 @@
   "status": "PASS",
   "criteria": [
    {
-    "criterion": "agent-facing observation is the 7x7x3 image only",
+    "criterion": "[hidden] agent_observation returns a bare 7x7x3 uint8 array",
     "met": true
    },
    {
-    "criterion": "mission is not exposed and the image does not depend on it",
+    "criterion": "[hidden] object alphabet restricted and state channel zero (no embedded identifiers)",
     "met": true
    },
    {
-    "criterion": "action-only Bayes posterior over z equals the prior",
+    "criterion": "[hidden] image unchanged by mutating mission and step count",
+    "met": true
+   },
+   {
+    "criterion": "[hidden] query image independent of never-seen hidden factors",
+    "met": true
+   },
+   {
+    "criterion": "[hidden] 180-degree rotated world gives identical images (no absolute direction or coordinates)",
+    "met": true
+   },
+   {
+    "criterion": "[hidden] action-only Bayes posterior over z equals the prior",
+    "met": true
+   },
+   {
+    "criterion": "[visible] agent_observation returns a bare 7x7x3 uint8 array",
+    "met": true
+   },
+   {
+    "criterion": "[visible] object alphabet restricted and state channel zero (no embedded identifiers)",
+    "met": true
+   },
+   {
+    "criterion": "[visible] image unchanged by mutating mission and step count",
+    "met": true
+   },
+   {
+    "criterion": "[visible] query image independent of never-seen hidden factors",
+    "met": true
+   },
+   {
+    "criterion": "[visible] 180-degree rotated world gives identical images (no absolute direction or coordinates)",
+    "met": true
+   },
+   {
+    "criterion": "[visible] action-only Bayes posterior over z equals the prior",
+    "met": true
+   },
+   {
+    "criterion": "simulator offers privileged fields that are NOT exposed (direction, mission present in gen_obs, absent from the interface)",
     "met": true
    }
   ]
@@ -120,7 +236,7 @@
     "met": true
    },
    {
-    "criterion": "(a) decision classes and decision sequential bounds unchanged by distractors (product audit)",
+    "criterion": "(a) decision classes and decision equivalence bounds unchanged by distractors in every product audit",
     "met": true
    },
    {
@@ -132,15 +248,31 @@
     "met": true
    },
    {
-    "criterion": "(c) a binding capacity range lo <= hi exists for every tested distractor load (witness bits <= B_bind <= R_pred0 - 1)",
+    "criterion": "(c) decision witness cannot beat its own lower bound: witness bits 6 >= ceil(log2 max L_t) = 6",
     "met": true
    },
    {
-    "criterion": "(c) witness bits strictly below the state-only terminal predictive requirement R_pred0 for every load",
+    "criterion": "(c) predictive machine states per time never below the predictive lower bound (L_t <= N_t for all t)",
     "met": true
    },
    {
-    "criterion": "(d) a non-binding level exists: B_free >= predictive-machine upper bound >= terminal R_pred0, with verified relevant and distractor machines",
+    "criterion": "(c) predictive machine deterministic and exact on the complete pooled relevant support",
+    "met": true
+   },
+   {
+    "criterion": "(c) integer B_bind recomputed from per-time state counts: witness bits <= B_bind_hi = ceil(log2 N_T) - 1 for every load",
+    "met": true
+   },
+   {
+    "criterion": "(d) integer B_free recomputed from per-time state counts: B_free = max(ceil(log2 N_T), max_t ceil(log2 N_t)) and exceeds B_bind_hi",
+    "met": true
+   },
+   {
+    "criterion": "(d) distractor stream machines verified (deterministic, exact) for every tested library",
+    "met": true
+   },
+   {
+    "criterion": "(d) the constructed predictive PRODUCT machine is exact on every brute-force product audit (m = 1, 2, 3, two layouts)",
     "met": true
    },
    {
@@ -175,19 +307,31 @@
   "status": "PASS",
   "criteria": [
    {
-    "criterion": "CPU only, no neural training (no torch/jax in the installed packages)",
+    "criterion": "CPU only: no torch/jax/tensorflow in the M1 environment",
     "met": true
    },
    {
-    "criterion": "wall time 1061.0 s <= 12 CPU-hours",
+    "criterion": "ledger has a measured production (cold run) entry and a measured verification (tests) entry, all exit code 0",
     "met": true
    },
    {
-    "criterion": "peak RSS 234.7 MB below the machine memory (8.0 GB)",
+    "criterion": "wall time and CPU time recorded separately (user + system) for the cold run, within 25% of each other for this single-process job",
     "met": true
    },
    {
-    "criterion": "run from a clean source tree (provenance)",
+    "criterion": "run_m1's internal CPU time agrees with the ledger's production entry (within 15%)",
+    "met": true
+   },
+   {
+    "criterion": "total CPU-hours (ledger + documented prior development estimate) = 2.30 <= 12",
+    "met": true
+   },
+   {
+    "criterion": "peak RSS 209.8 MB below machine memory (8.0 GB)",
+    "met": true
+   },
+   {
+    "criterion": "cold run executed from the exact source commit with a clean tree",
     "met": true
    }
   ]

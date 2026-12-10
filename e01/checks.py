@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
+from . import analysis as A
 from . import distractors as D
 from . import inference as I
 from . import world as W
@@ -21,58 +22,135 @@ def _carry(env):
     return None if c is None else (c.type, c.color)
 
 
-def replay_audit(layout, bank, script_names, n=60, seed=0):
-    """Clone replay must equal reset replay (images, features, carried item, step count, state hash);
-    the source environment's state must be unchanged by evaluating candidates."""
+def state_fingerprint(env):
+    """Everything about a simulator state that candidate evaluation must leave untouched."""
+    return dict(hash=env.hash(), steps=env.step_count, carry=_carry(env), pos=tuple(int(v) for v in env.agent_pos),
+                dir=int(env.agent_dir), grid=env.grid.encode().tobytes(), rng=repr(env.np_random.bit_generator.state))
+
+
+def replay_audit(layout, bank, script_names, n=60, seed=0, runner=None):
+    """Gate 1, through the production candidate path.
+
+    `runner` is the function that production code uses to evaluate a candidate from a query state (default
+    world.run_candidate, the one build_support calls). For each sample: (i) the full source-state fingerprint (hash, step
+    count, carried item, position, direction, grid encoding, RNG state) must be identical before and after the production
+    call; (ii) the production outputs (future images, final features, local keys) must equal an independent reset-and-replay
+    (fresh environment, replay exploration script, then candidate)."""
+    runner = runner or W.run_candidate
     rng = np.random.default_rng(seed)
     T = W.script_length(layout)
-    mismatches, checked = [], 0
+    mismatches, mutated, checked = [], [], 0
     for _ in range(n):
         nm = script_names[rng.integers(len(script_names))]
-        z = (W.KEY_COLOURS[rng.integers(len(W.KEY_COLOURS))], W.KEY_COLOURS[rng.integers(len(W.KEY_COLOURS))], W.TILE_COLOURS[rng.integers(2)],
-             W.TILE_COLOURS[rng.integers(2)])
+        z = (W.KEY_COLOURS[rng.integers(len(W.KEY_COLOURS))], W.KEY_COLOURS[rng.integers(len(W.KEY_COLOURS))],
+             W.TILE_COLOURS[rng.integers(2)], W.TILE_COLOURS[rng.integers(2)])
         script = W.build_script(layout, nm, T)
-        env_q, _ = W.explore(layout, z, script)
-        before = (env_q.hash(), env_q.step_count, _carry(env_q), env_q.agent_pos.tolist() if hasattr(env_q.agent_pos, "tolist") else list(env_q.agent_pos))
+        env_q, imgs_e = W.explore(layout, z, script)
         seq = bank[rng.integers(len(bank))]
-        clone = copy.deepcopy(env_q)
-        imgs_c = []
-        for a in seq:
-            clone.step(a)
-            imgs_c.append(clone.image())
-        feats_c = clone.features()
+        before = state_fingerprint(env_q)
+        imgs_p, feats_p, loc_p, _ = runner(env_q, seq)
+        after = state_fingerprint(env_q)
         imgs_r, feats_r, hash_r = W.reset_replay(layout, z, script, seq)
-        # reference env state after reset replay
-        ref, _ = W.explore(layout, z, script)
-        for a in seq:
-            ref.step(a)
-        same = (all(np.array_equal(x, y) for x, y in zip(imgs_c, imgs_r)) and feats_c == feats_r
-                and clone.hash() == hash_r and clone.step_count == ref.step_count
-                and _carry(clone) == _carry(ref))
-        after = (env_q.hash(), env_q.step_count, _carry(env_q), env_q.agent_pos.tolist() if hasattr(env_q.agent_pos, "tolist") else list(env_q.agent_pos))
+        prev = [imgs_e[-1]] + list(imgs_r[:-1])
+        loc_r = [W.local_key(prev[t], seq[t]) for t in range(len(seq))]
+        same = (len(imgs_p) == len(imgs_r) and all(np.array_equal(x, y) for x, y in zip(imgs_p, imgs_r))
+                and tuple(feats_p) == tuple(feats_r) and list(loc_p) == loc_r)
         checked += 1
-        if not same or before != after:
+        if not same:
             mismatches.append((nm, z, seq))
-    return dict(checked=checked, mismatches=len(mismatches), examples=mismatches[:3])
+        if before != after:
+            mutated.append((nm, z, seq, [k for k in before if before[k] != after[k]]))
+    return dict(checked=checked, mismatches=len(mismatches), source_state_violations=len(mutated),
+                examples=mismatches[:3], violation_examples=mutated[:3], production_path=runner.__name__)
 
 
-# ---------------- gate 4: leakage ----------------
+# ---------------- gate 4: observation interface and leakage ----------------
 
-def leakage_audit(S: I.Support):
-    """(i) the agent-facing observation is the egocentric image only; (ii) action-only Bayes posterior over z
-    equals the prior for every script in the library (observation-independent scripts)."""
-    env = W.make_env(next(iter(S.layouts.values())), ("red", "blue", "red", "green"))
-    full = env.gen_obs()
-    exposed = env.image()
-    structural = dict(
-        privileged_keys_present_in_full_obs=sorted(k for k in full if k != "image"),
-        exposed_type=type(exposed).__name__, exposed_shape=list(exposed.shape),
-        exposed_has_mission=hasattr(exposed, "mission"),
-    )
-    env.mission = "changed mission"
-    env.agent_dir = env.agent_dir  # direction is egocentric-only: image must not depend on mission text
-    structural["image_independent_of_mission"] = bool(np.array_equal(exposed, env.image()))
-    # action-only posterior
+ALLOWED_TYPES = {"unseen", "empty", "wall", "floor", "key", "ball"}
+
+
+def _rotated(layout):
+    """The same world rotated by 180 degrees (positions and directions mapped), as an independent Layout."""
+    rot = lambda c: (6 - c[0], 6 - c[1])
+    rows = tuple(row[::-1] for row in layout.rows[::-1])
+    paths = {k: [c if c == "PD" else rot(c) for c in v] for k, v in layout.paths.items()}
+    return W.Layout(name=layout.name + "r", rows=rows, item_a=rot(layout.item_a), item_b=rot(layout.item_b), tile=rot(layout.tile),
+                    tile2=rot(layout.tile2), start=rot(layout.start), start_dir=(layout.start_dir + 2) % 4,
+                    final_dir=(layout.final_dir + 2) % 4, paths=paths, item_visits={})
+
+
+def observation_interface_audit(layouts, agent_obs=None, seed=0, n=12):
+    """Gate 4 (observation part). Every criterion can fail:
+      shape/dtype      - agent_obs returns a bare 7x7x3 uint8 array (a dict, or extra fields, fails)
+      alphabet         - object types are in the declared alphabet and the state channel is all zero (no embedded IDs)
+      view-only        - mutating mission, step count and info leaves the image unchanged
+      hidden state     - at the query after the `none` script, the image is identical for every (za, zb) (never seen)
+      rotation         - the same world rotated by 180 degrees (positions, direction mapped) gives identical images at every
+                         step: neither absolute direction nor absolute coordinates are encoded
+    """
+    from minigrid.core.constants import IDX_TO_OBJECT
+
+    agent_obs = agent_obs or W.agent_observation
+    eq = lambda a, b: isinstance(a, np.ndarray) and isinstance(b, np.ndarray) and a.shape == b.shape and bool((a == b).all())
+    rng = np.random.default_rng(seed)
+    out = dict(shape_ok=True, alphabet_ok=True, view_only_ok=True, hidden_state_ok=True, rotation_ok=True, checked=0)
+    for L in layouts:
+        T = W.script_length(L)
+        full_keys = sorted(W.make_env(L, ("red", "blue", "red", "green")).gen_obs())
+        out["privileged_fields_in_simulator_obs"] = [k for k in full_keys if k != "image"]
+        for _ in range(n):
+            z = tuple(W.KEY_COLOURS[rng.integers(len(W.KEY_COLOURS))] if i < 2 else W.TILE_COLOURS[rng.integers(2)] for i in range(4))
+            nm = list(L.paths)[rng.integers(len(L.paths))]
+            script = W.build_script(L, nm, T)
+            env = W.make_env(L, z)
+            ob = agent_obs(env)
+            if not (isinstance(ob, np.ndarray) and ob.shape == (7, 7, 3) and ob.dtype == np.uint8):
+                out["shape_ok"] = False
+                continue
+            for a in script:
+                env.step(a)
+                ob = agent_obs(env)
+                if not (isinstance(ob, np.ndarray) and ob.shape == (7, 7, 3)):
+                    out["shape_ok"] = False
+                    break
+                types = {IDX_TO_OBJECT[int(t)] for t in np.unique(ob[:, :, 0])}
+                if not types <= ALLOWED_TYPES or ob[:, :, 2].any():
+                    out["alphabet_ok"] = False
+                keep = ob.copy()
+                env.mission, env.step_count = "something else", env.step_count + 17
+                if not eq(keep, agent_obs(env)):
+                    out["view_only_ok"] = False
+                env.step_count -= 17
+            out["checked"] += 1
+        # hidden state never seen: `none` script, query image independent of (za, zb)
+        ims = set()
+        for za in (W.KEY_COLOURS if L.name != "V" else ()):  # the visible control shows the keys by design
+            for zb in W.KEY_COLOURS:
+                env = W.make_env(L, (za, zb, "red", "green"))
+                for a in W.build_script(L, "none", T):
+                    env.step(a)
+                ob_ = agent_obs(env)
+                ims.add(ob_.tobytes() if isinstance(ob_, np.ndarray) else repr(ob_))
+        if len(ims) > 1:
+            out["hidden_state_ok"] = False
+        # rotation test
+        R = _rotated(L)
+        z = ("red", "blue", "green", "red")
+        e1, e2 = W.make_env(L, z), W.make_env(R, z)
+        same = eq(agent_obs(e1), agent_obs(e2))
+        for a in W.build_script(L, "ab", T):
+            e1.step(a)
+            e2.step(a)
+            same = same and eq(agent_obs(e1), agent_obs(e2))
+        if not same:
+            out["rotation_ok"] = False
+    return out
+
+
+def leakage_audit(S: I.Support, agent_obs=None, layouts=None):
+    """Gate 4: observation interface (fail-capable tests above) and the action-only posterior over z."""
+    layouts = layouts or [S.layouts[k] for k in S.layouts]
+    structural = observation_interface_audit(layouts, agent_obs)
     zs = [c[1:] for c in S.configs]
     prior = Counter(zs)
     n = len(zs)
@@ -91,12 +169,19 @@ def leakage_audit(S: I.Support):
 
 # ---------------- gate 2: exact inference vs brute force on the product with distractors ----------------
 
-def product_audit(layout, bank, cols, lib, m=1):  # one layout only: this audits factorisation, not support size
+def product_audit(layout, bank, cols, lib, m=1, keep=None):
+    """Brute-force product audit for ONE layout (it audits factorisation and machine construction, not support size).
+    `keep` optionally restricts the relevant configurations (bounded memory: the pairwise history comparison is N x N x T)."""
+    import resource
+    import time
+    t0, c0 = time.time(), time.process_time()
     """Enumerate the full product (relevant config x distractor states) with the real simulator and overlay and
     compare brute-force posteriors / oracles / predictive classes / sequential bounds with the factorised values."""
     H = W.H
     sub_bank = [bank[c] for c in cols]
     S = I.build_support(layout, sub_bank)
+    if keep is not None:
+        S = I.subset_configs(S, [i for i, c in enumerate(S.configs) if keep(c)])
     T = S.T
     dstates = D.states(lib)
     combos = list(itertools.product(range(len(dstates)), repeat=m))
@@ -204,6 +289,34 @@ def product_audit(layout, bank, cols, lib, m=1):  # one layout only: this audits
     out["witness"] = dict(product=dict(deterministic=w_p["deterministic"], exact=w_p["exact"], bits=w_p["bits"]),
                           relevant=dict(deterministic=w_r["deterministic"], exact=w_r["exact"], bits=w_r["bits"]))
     out["n_product_configs"] = N
+    # the constructed PREDICTIVE product machine (relevant machine x one verified machine per distractor) on the brute-force
+    # product: deterministic, reproduces the brute-force predictive class, and uses at most rel_t x dist_t^m states at t
+    pm_cl = I.greedy_machine(S, o["pred_keys"])
+    pref_rel, _ = I._prefix_suffix_keys(S)
+    d_sizes, d_ok, d_cls = A.stream_machine_sizes(lib, T, H)
+    rel_sizes = [len(set(c.values())) for c in pm_cl]
+    trans, readout, det, exact = {}, {}, True, True
+    seen = [set() for _ in range(T + 1)]
+    for c, (r, cb) in enumerate(cfg):
+        st = [(pm_cl[t][pref_rel[r][t]], tuple(d_cls[t][d] for d in cb)) for t in range(T + 1)]
+        for t in range(T + 1):
+            seen[t].add(st[t])
+        for t in range(T):
+            key = (t, st[t], int(acts[c, t]), int(obs[c, t + 1]))
+            if trans.setdefault(key, st[t + 1]) != st[t + 1]:
+                det = False
+        if readout.setdefault(st[T], sigs[c]) != sigs[c]:
+            exact = False
+    used = [len(x) for x in seen]
+    out["predictive_product_machine"] = dict(
+        deterministic=det, exact=exact, distractor_machine_verified=d_ok, states_used=used, relevant_sizes=rel_sizes,
+        distractor_sizes=d_sizes, bound_per_t=[a * b ** m for a, b in zip(rel_sizes, d_sizes)],
+        within_bound=all(u <= a * b ** m for u, a, b in zip(used, rel_sizes, d_sizes)),
+        terminal_equals_brute_force_classes=used[-1] == n_classes_bf, brute_force_terminal_classes=n_classes_bf)
+    out["budget"] = dict(layout=layout.name, m=m, n_relevant_configs=S.R, n_product_configs=N, n_candidates=S.K,
+                         wall_seconds=round(time.time() - t0, 1), cpu_seconds=round(time.process_time() - c0, 1),
+                         peak_rss_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20, 1),
+                         pairwise_bool_array_mb=round(N * N * (T + 1) / 2 ** 20, 1))
     return out
 
 
@@ -240,11 +353,11 @@ def rgb_check(layouts, lib, seed=0, n_cfg=40):
             env = W.make_env(L, z)
             wrapped = RGBImgPartialObsWrapper(W.Arena(L, z), tile_size=8)
             o0, _ = wrapped.reset(seed=0)
-            frames = [env.image()]
+            frames = [W.agent_observation(env)]
             wobs = [o0["image"]]
             for a in script:
                 env.step(a)
-                frames.append(env.image())
+                frames.append(W.agent_observation(env))
                 wobs.append(wrapped.step(a)[0]["image"])
             fut = W.run_candidate(env, bank[int(rng.integers(len(bank)))])[0]
             imgs = frames + fut

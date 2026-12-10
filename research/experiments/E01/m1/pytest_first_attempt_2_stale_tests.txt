@@ -1,0 +1,51 @@
+...................................F..F................                  [100%]
+=================================== FAILURES ===================================
+_______________ test_distractor_classes_multiply_in_capacity_row _______________
+
+    def test_distractor_classes_multiply_in_capacity_row():
+        stats = dict(R_pred0_rel=5.0, R_pred_rel=5.0, R_term0=3.0, R_term=3.0, witness_bits=4, pred_sizes=[2] * 30, pred_L=[2] * 30)
+        lib = (("cyc", (0, 1), 2),)
+>       r1, r2 = A.capacity_row(stats, lib, 1, 29), A.capacity_row(stats, lib, 2, 29)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_requirements.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+S_stats = {'R_pred0_rel': 5.0, 'R_pred_rel': 5.0, 'R_term0': 3.0, 'R_term': 3.0, ...}
+lib = (('cyc', (0, 1), 2),), m = 1, T = 29
+
+    def capacity_row(S_stats, lib, m, T):
+        """Bit requirements for m distractors drawn from `lib`, combined with the relevant-world statistics."""
+        n_cls, n_cls_o, _ = D.terminal_classes(lib, T, W.H)
+        d_dist = m * math.log2(n_cls)
+        d_dist_o = m * math.log2(n_cls_o)
+        r_pred0 = S_stats["R_pred0_rel"] + d_dist
+        r_pred = S_stats["R_pred_rel"] + d_dist_o
+        dsz, d_ok, _ = stream_machine_sizes(lib, T, W.H)
+        seq_pred_bits = max(math.log2(a) + m * math.log2(b) for a, b in zip(S_stats["pred_sizes"], dsz))
+        seq_pred_lo = max(r_pred0, math.log2(max(S_stats["pred_L"])))
+        hi = math.ceil(r_pred0) - 1
+        return dict(m=m, lib=lib_label(lib), n_states_per_distractor=len(D.states(lib)), predictability=D.predictability(lib, T),
+                    classes_per_distractor=n_cls, D_dist=d_dist, R_pred0=r_pred0, seq_pred_bits_upper=seq_pred_bits,
+                    seq_pred_bits_lower=seq_pred_lo, distractor_machine_verified=d_ok, witness_bits=S_stats["witness_bits"],
+                    R_term0=S_stats["R_term0"], B_bind_range=[S_stats["witness_bits"], hi] if hi >= S_stats["witness_bits"] else None,
+                    B_free=math.ceil(max(r_pred0, seq_pred_bits)), rel_sizes=list(S_stats["pred_sizes"]), dist_sizes=dsz,
+>                   decision_L_max=max(S_stats["decision_L"]),
+                                       ^^^^^^^^^^^^^^^^^^^^^
+                    secondary_oT_readout=dict(D_dist_oT=d_dist_o, R_pred_oT=r_pred, R_term=S_stats["R_term"]))
+E       KeyError: 'decision_L'
+
+e01/analysis.py:260: KeyError
+_____ test_distractor_stream_machine_is_exact_and_matches_terminal_classes _____
+
+    def test_distractor_stream_machine_is_exact_and_matches_terminal_classes():
+        lib = (("cyc", (0, 1), 2), ("end", (2, 2, 1), 1))
+>       sizes, ok = A.stream_machine_sizes(lib, 29, 10)
+        ^^^^^^^^^
+E       ValueError: too many values to unpack (expected 2)
+
+tests/test_requirements.py:88: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_requirements.py::test_distractor_classes_multiply_in_capacity_row
+FAILED tests/test_requirements.py::test_distractor_stream_machine_is_exact_and_matches_terminal_classes
+2 failed, 53 passed in 204.06s (0:03:24)

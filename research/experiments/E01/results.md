@@ -4,10 +4,10 @@
 
 Full report with figures: [`m1/report.md`](m1/report.md); raw numbers `m1/results.json`; criteria `m1/gates.json`.
 
-- **Source commit:** `3f397beeb1a44deb6849dd82f9034dbd255b8c04` on `research/m1-clean`; tree clean outside the artifact directory: True.
-- **Commands:** `python -m e01.run_m1`, then `python -m e01.report`; tests: 24 passed in 203.55s (0:03:23).
+- **Source commit:** `751711dccc6fb7ddea210c7be4a011f06a4b1691` on `research/m1-clean`; tree clean outside the artifact directory: True.
+- **Commands:** `python -m e01.run_m1`, then `python -m e01.report`; tests: 55 passed in 204.86s (0:03:24).
 - **Dependencies:** `requirements.txt` (full freeze); Python 3.12.7.
-- **Hardware / runtime:** Apple M1, 8.0 GB; 1061.0 s wall, peak RSS 234.7 MB; no cache.
+- **Hardware / runtime:** Apple M1, 8.0 GB; 1102.8 s wall, peak RSS 209.8 MB; no cache.
 - **Randomness:** exact enumeration except seeded development bank (0), replay sample (0), library search (1), split hash string.
 - **Status:** instrument validation only; no confirmatory claim.
 

@@ -1,6 +1,6 @@
 # E01 M1 report: instrument validation (protocol v0.2.3, amended)
 
-Source commit `3f397beeb1` on `research/m1-clean` (tree clean outside the artifact directory: **True**). Command: `python -m e01.run_m1`. Python 3.12.7, minigrid 3.3.0, numpy 2.5.5; Apple M1, 8.0 GB, macOS-15.1-arm64-arm-64bit. Everything below is exact enumeration on a finite support; nothing involves a learned model. **M1 is evidence about the instrument, not about representation failure.**
+Source commit `751711dccc` on `research/m1-clean` (tree clean outside the artifact directory: **True**). Command: `python -m e01.run_m1`. Python 3.12.7, minigrid 3.3.0, numpy 2.5.5; Apple M1, 8.0 GB, macOS-15.1-arm64-arm-64bit. Everything below is exact enumeration on a finite support; nothing involves a learned model. **M1 is evidence about the instrument, not about representation failure.**
 
 ## 1. Gate summary
 
@@ -21,6 +21,10 @@ Every status is computed from the explicit criteria in `gates.json` (all criteri
 ## 2. What changed after the first M1 review
 
 The first M1 pass used one layout (144 configurations). The amendment (i) pools four hidden layouts and a fifth exploration script, (ii) adds a fourth key colour, giving **1280 relevant configurations** instead of 144, (iii) reports coverage across the whole bank, (iv) replaces the decision-oriented bound in B_free by a verified predictive machine, (v) validates the 56x56 RGB pipeline, and (vi) removes the support cache and records provenance from a clean tree. See the decision log (round 16) for the full list and the deviations.
+
+### Audit hardening (round 17)
+
+Four audit weaknesses found by the independent review were corrected without touching the generator, bank or population: (1) gate 1 now audits the production `run_candidate` path with a full source-state fingerprint (hash, step count, carried item, pose, grid encoding, RNG state); (2) gate 4 enforces the agent interface (one audited observation function, alphabet, mission/step invariance, hidden-factor independence, 180-degree rotation invariance); (3) gate 6 recomputes every integer capacity level from per-time state counts and requires the constructed predictive product machine to be exact on brute-force products; (4) gate 9 uses a measured ledger (wall and CPU separately, tests and development included). The brute-force product audit now covers three layout/m cases. `tests/test_hardened_gates.py` shows that each hardened gate fails on a deliberately introduced violation.
 
 ## 3. The instrument
 
@@ -152,9 +156,26 @@ The exact enumeration reproduces every value of the specification. This is a con
 
 ## 12. Resources and reproducibility
 
-Cold run (no cache exists; every run rebuilds the supports): 1061.0 s wall, peak RSS 234.7 MB, on Apple M1 (8.0 GB). Phase times (cumulative s): {'round6': 1.9, 'supports': 971.6, 'families': 998.9, 'diagnostics': 1001.6, 'audits': 1059.0, 'distractors': 1060.1, 'figures': 1061.0}. Tests: 24 passed in 203.55s (0:03:23).
+Cold run (no cache exists): 1102.8 s wall and 1102.4 s CPU (user + system of this process), peak RSS 209.8 MB, on Apple M1 (8.0 GB). Phase times (cumulative s): {'round6': 1.9, 'supports': 971.9, 'families': 999.5, 'diagnostics': 1002.1, 'audits': 1100.8, 'distractors': 1101.9, 'figures': 1102.8}.
 
-The earlier first-pass timings (223 s, 146 s, 22.2 s) are superseded: the 22.2 s run was fully warm, and the 146 s run was only partly cold because one cached support had been kept. They are not comparable with the figure above.
+Measured resource ledger (`ledger.jsonl`; wall and CPU time separately, whole child process tree):
+
+| category | commands | wall s | CPU s | failed |
+|---|---|---|---|---|
+| production | 1 | 1103 | 1103 | 0 |
+| verification | 1 | 205 | 205 | 0 |
+
+Development before the ledger existed was timed by wall clock only; the documented estimate (`prior_resource_estimates.json`, upper bound 6982 CPU s, an estimate not a measurement) is added. Total including the estimate: 2.30 CPU-hours against the 12 CPU-hour ceiling.
+
+Product-audit budgets (bounded; CPU seconds, peak memory):
+
+| layout | m | relevant configs | product configs | candidates | CPU s | peak RSS MB |
+|---|---|---|---|---|---|---|
+| A | 1 | 320 | 960 | 16 | 34.1 | 209.8 |
+| B | 2 | 180 | 720 | 18 | 28.9 | 209.8 |
+| C | 3 | 80 | 640 | 17 | 21.7 | 209.8 |
+
+Tests: 55 passed in 204.86s (0:03:24). Earlier first-pass timings (223 s, 146 s, 22.2 s) are superseded: the 22.2 s run was fully warm and the 146 s run only partly cold.
 
 ```
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt   # full pinned freeze
