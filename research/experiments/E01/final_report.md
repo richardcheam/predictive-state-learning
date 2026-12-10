@@ -4,11 +4,20 @@ Status: **E01 terminated as a method-development programme** (owner decision, Ro
 
 ## 1. What E01 was
 
-A controlled study of compact predictive states under capacity competition in a MiniGrid-derived instrument (protocol v0.2.3): can a bounded persistent state, trained on prediction before the decision objective is known, retain the information that later decisions need when predictable distractors compete for the same budget? Hypothesis H1 concerned whether a proposed predictive objective would outperform baselines under such budgets. No H1 test was run: it required a functioning neural memory baseline, which was never obtained.
+A controlled study of compact predictive states under capacity competition in a MiniGrid-derived instrument (authoritative protocol v0.2.3, [protocol.md](protocol.md)): does a frozen, quantised persistent state of budget B, trained with a predictive objective (B2/B3 family) and read out through a shared interface, lose decision-relevant information that a learned full-history reference (B5) keeps, when predictable distractors compete for the budget?
+
+**H1 as defined in protocol v0.2.3 (§7, compact-state regret gap).** In the single primary cell (§9), mean normalised regret of the compact model minus mean normalised regret of the learned full-history reference under the same objective is at least Δ_min; the outcome is decided only by the §9 decision table (equivalent → rejected; lower bound > 0, point estimate ≥ Δ_min and same sign in every seed → supported; reversed; otherwise inconclusive). H2 (gap versus capacity and observability) and H3 (resistance to controls) are secondary; H4 is conditional on H1–H3. The earlier v0.1 wording ("conventional latent predictive training may lose information necessary for held-out decision objectives", preserved in git history and protocol §10) is superseded and is not the hypothesis tested here.
+
+**Status of H1: not tested.** No primary cell was selected or locked, no compact predictive model satisfying the protocol's prerequisites (empirical B11 at the binding capacity, §8 "M2 requirements" item 1) was obtained, the §9 decision table was never applied, and the confirmatory split was never accessed. H1 is therefore neither supported nor rejected, and the "failed" neural attempts below are failed feasibility attempts, not H1 outcomes. Likewise, the Round 25 frontier is a descriptive property of the instrument, not an H1 result.
 
 ## 2. Established findings (instrument and exact analysis)
 
-Scope: the constructed instrument only, development data, one environment. No claim extends to learned representations in general.
+Scope: the constructed instrument only, one environment. No claim extends to learned representations in general.
+
+**Populations (they differ by analysis; do not mix them).**
+- **Full instrument:** 64 independence units (layout, za, zb), 20 configurations each (1,280 relevant configurations; 5 scripts × 4 tile combinations per unit). M1's gate analysis used an evaluation set of 896 distinct configurations and 2,368 (configuration, objective) pairs covering **56 of the 64 units** (gate 7 counts these 56, including units later assigned to the test split).
+- **M2 development population:** 52 units, 1,040 configurations = training 44 units (880 configurations) + validation 8 units (160). The 12 held-out units (240 configurations) are sealed and were never enumerated or evaluated. The 56-unit gate figure and the 52-unit development figure are different quantities.
+- **Round 25 frontier:** training population only (44 units, 880 configurations, 718 distinct histories, 190 predictive classes). Oracle values and memory-recovery figures are on the 8 validation units' revealed rows unless stated.
 
 - **Instrument (M1; PR #3, merged `d0577f6`).** Eight gates passed, gate 7 inconclusive (56 independent units against 619 required; statistical claims exploratory by owner decision), none failed. Independently verified with minor corrections ([M1 report](m1/report.md), [gate record](results.md)). 52 development units, 1,040 configurations; validation 8 units; 12 held-out units were **never opened**.
 - **Round 6 finite-state diagnostic** (reconstructed, exact rational enumeration; [spec](round6_diagnostic_spec.md)): on a three-bit toy, frequency-weighted prediction-optimal encoders reach downstream accuracy 1/2 (B=1) and 2/3 (B=2) against 3/4 and 1 for the task-aware oracle; uniform weighting spans 5/8 to 3/4 across tied optima at B=1. Reconstruction, not recovered original code.
@@ -50,10 +59,11 @@ The decision rests on **insufficient expected scientific novelty and experimenta
 3. Distinguish terminal compression from sequentially realisable memory; the "B10 at 10 bits does not bind" claim was withdrawn.
 4. Separate observed failures (saturation, collapse) from hypothesised causes.
 5. A constructive witness, ledgered resource accounting and sealed held-out data made negative results trustworthy and reproducible.
-6. Stop rules: each failure was stopped rather than repaired, which kept cumulative cost small (about 0.79 host CPU-hours, 0.49 GPU-hours, no paid compute).
+6. Stop rules: each failure was stopped rather than repaired, which kept cumulative cost small (see the scope note in §7).
 
 ## 7. Preserved artefacts and limitations
 
 - **Code:** `e01/` (generator, inference, oracles, gates, neural stages, symbolic memory, audits, frontier). **Results and protocols:** `research/experiments/E01/` (M1, `m2/stage1`, `m2/design_audit`, `m2/memory`, `m2/budget_frontier`), each with `ledger.jsonl` and resource accounting. **Provenance:** [decision log](../../decision_log.md) Rounds 1–26; [`reconstructed_unledgered_runs.json`](m2/stage1/reconstructed_unledgered_runs.json) records runs whose ledger rows were reconstructed.
+- **Scope of resource figures.** The cumulative "about 0.79 host CPU-hours and 0.49 GPU-hours" covers the **M2 neural line and its analyses only**: Stages 1, 1b and 1c (0.60 h, 2,148 s, rows partly reconstructed; the 0.49 GPU-hours are local, reconstructed and partly estimated, not ledgered measurements), the Round 22 design audit (8 s), the Round 23–24 symbolic memory experiment (359 s) and the Round 25 frontier (339 s), against the 3 CPU-hour or 1 GPU-hour Stage 1 allowance; the 0.5 CPU-hour cap applied to the symbolic memory experiment alone. It **excludes** M1 (ledgered separately: 1,350 s CPU, `m1/ledger.jsonl`) and the E0 encoder check, repair and hardware profile (7,890 s CPU in `m2/ledger.jsonl`, local hardware). All E01 work was local; no paid compute was used. CPU seconds are summed user plus system time and may exceed wall time.
 - **Limitations:** single instrument; single seeds; resource figures partly reconstructed (stated in the accounting files); Round 6 is a reconstruction; several references cited from memory; some theorem text of 2611.03414 read from a partly garbled extraction; the held-out split was never evaluated, so no held-out claim exists.
 - **Not preserved (by design):** virtual environments, checkpoints (`checkpoints_e0/`, `checkpoints_stage1/`), caches and bytecode, all excluded by `.gitignore` and untracked.

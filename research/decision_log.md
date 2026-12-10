@@ -365,3 +365,11 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Done.** Final report `experiments/E01/final_report.md`. Repository audit: no checkpoints, caches, environments or bytecode are tracked (`.gitignore` excludes them); the large tracked files are result JSONs and figures kept as research evidence. NEXT.md and this log updated; PR #4 body rewritten as an archival summary.
 
 **Not done (by instruction):** any experiment, theory note, witness distillation, paid compute, held-out evaluation, merge or `gh pr ready`.
+
+## 2026-12-10 — Round 27: final archival corrections
+
+**Owner decision.** Correct the H1 definition against protocol v0.2.3; rewrite NEXT.md as a concise current-state document; update README.md for E01 termination; clarify the scope of resource figures and population counts; rename PR #4 "E01 — Final research report and experimental archive"; run a hygiene and consistency check; after review, mark PR #4 ready and merge it. No experiments, literature expansion, theory development or successor implementation.
+
+**Corrections.** (1) The final report described H1 loosely; it now quotes the protocol v0.2.3 §7 definition (compact-state regret gap decided by the §9 decision table) and records H1 as **not tested** (no primary cell locked, no working B11 at the binding capacity, decision table never applied, confirmatory split never accessed); the v0.1 wording is superseded. (2) Population counts are separated: full instrument 64 units, M1 gate evaluation set 56 of 64 units (896 configurations, 2,368 pairs), M2 development 52 units and 1,040 configurations (training 44 and 880, validation 8 and 160), sealed test 12 units and 240 configurations, Round 25 frontier on the 880 training configurations. (3) Cumulative resource figures (0.79 host CPU-hours, 0.49 GPU-hours) cover the M2 neural line and its analyses only, exclude M1 (1,350 s) and the E0 work (7,890 s, local), and the GPU figure is reconstructed and partly estimated. (4) NEXT.md rewritten (earlier per-round status removed; the decision log holds the history); README updated.
+
+**Preserved unchanged:** all scientific findings, negative results, provenance and limitations.
