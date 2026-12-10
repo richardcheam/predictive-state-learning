@@ -202,6 +202,9 @@ def design_controls(S, tr, va, rev):
         fkeys = [(c[0], c[1] if rev[c[0]][0] else None, c[2] if rev[c[0]][1] else None) for c in Ssub.configs]
         gh, gf = I.groups(hkeys), I.groups(fkeys)
         part = lambda g: {frozenset(v) for v in g.values()}
+        Ux = Utr if nm == "train" else Uva
+        chf, _ = I.decisions_by_info_set(Ux, fkeys, Ssub.R)
+        res[f"factor_oracle_value_{nm}_support"] = fl(I.value(Ux, chf))
         res[f"factor_partition_vs_history_partition_{nm}"] = dict(history_groups=len(gh), factor_groups=len(gf), identical=part(gh) == part(gf),
                                                                   history_refines_factor=all(any(a <= b for b in part(gf)) for a in part(gh)))
     return res
