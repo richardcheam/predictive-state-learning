@@ -26,7 +26,7 @@
   }
  },
  "meta": {
-  "commit": "751711dccc6fb7ddea210c7be4a011f06a4b1691",
+  "commit": "f8af68c07e805923ff6703b18838044f4ef8d1d9",
   "tree_clean": true,
   "dirty_files": [],
   "branch": "research/m1-clean",
@@ -11367,9 +11367,9 @@
     "n_relevant_configs": 320,
     "n_product_configs": 960,
     "n_candidates": 16,
-    "wall_seconds": 34.1,
-    "cpu_seconds": 34.1,
-    "peak_rss_mb": 209.8,
+    "wall_seconds": 34.0,
+    "cpu_seconds": 33.9,
+    "peak_rss_mb": 220.5,
     "pairwise_bool_array_mb": 27.2
    },
    "n_candidates_used": 16,
@@ -11639,9 +11639,9 @@
     "n_relevant_configs": 180,
     "n_product_configs": 720,
     "n_candidates": 18,
-    "wall_seconds": 28.9,
-    "cpu_seconds": 28.9,
-    "peak_rss_mb": 209.8,
+    "wall_seconds": 28.7,
+    "cpu_seconds": 28.7,
+    "peak_rss_mb": 220.5,
     "pairwise_bool_array_mb": 14.8
    },
    "n_candidates_used": 18,
@@ -11905,9 +11905,9 @@
     "n_relevant_configs": 80,
     "n_product_configs": 640,
     "n_candidates": 17,
-    "wall_seconds": 21.7,
+    "wall_seconds": 21.8,
     "cpu_seconds": 21.7,
-    "peak_rss_mb": 209.8,
+    "peak_rss_mb": 220.5,
     "pairwise_bool_array_mb": 11.3
    },
    "n_candidates_used": 17,
@@ -12959,18 +12959,18 @@
   ]
  },
  "resources": {
-  "wall_seconds": 1102.8,
-  "cpu_seconds": 1102.4,
+  "wall_seconds": 1165.1,
+  "cpu_seconds": 1140.7,
   "phases_cumulative_seconds": {
-   "round6": 1.9,
-   "supports": 971.9,
-   "families": 999.5,
-   "diagnostics": 1002.1,
-   "audits": 1100.8,
-   "distractors": 1101.9,
-   "figures": 1102.8
+   "round6": 2.1,
+   "supports": 1031.7,
+   "families": 1059.0,
+   "diagnostics": 1061.6,
+   "audits": 1163.1,
+   "distractors": 1164.2,
+   "figures": 1165.1
   },
-  "peak_rss_mb": 209.8,
+  "peak_rss_mb": 220.5,
   "peak_rss_note": "ru_maxrss of this process (the test suite is a separate process); no cache is used, every run is cold"
  }
 }
