@@ -250,8 +250,10 @@ def run_e0(out, seeds=(0, 1, 2), sizes=(128, 512, 1024, 2048, 4096), n_val=3000,
             sc_novel = group_scores({t: p[t][novel] for t in p}, {t: Yv[t][novel] for t in Yv}) if novel.sum() > 50 else None
             curve.setdefault(str(n), []).append(dict(seed=s, val=sc, presence=presence_scores(p, Yv), val_novel_frames=sc_novel, train_seconds=round(time.time() - ts, 1),
                                                      per_distractor_cell={t: balanced_acc(p[t], Yv[t]) for t in ("dist0", "dist1", "dist2")}))
-            if n == max(sizes) and s == seeds[0]:
-                models["main"] = m
+            if n == max(sizes):
+                models[f"seed{s}"] = m
+                if s == seeds[0]:
+                    models["main"] = m
     res["sample_efficiency"] = curve
     res["encoder_parameters"] = n_params(models["main"])
     res["val_novel_frame_fraction"] = float(novel.mean())
@@ -294,7 +296,59 @@ def run_e0(out, seeds=(0, 1, 2), sizes=(128, 512, 1024, 2048, 4096), n_val=3000,
         dep[t] = dict(follow_target_cell_acc=float((ps == ys).mean()),
                       follow_target_cell_acc_where_label_changes=float((ps[changed] == ys[changed]).mean()) if changed.any() else None,
                       keep_under_context_swap_acc=float((pc == yc).mean()), n_changed=int(changed.sum()))
-    res["dependence"] = dep
+    res["dependence_swap_ood"] = dep
+    res["dependence_swap_ood_note"] = "target cell copied from another frame into this frame's context; composites are out of the training distribution"
+    # in-distribution minimal edits: change only the COLOUR of the object in the target cell (must follow), or only the
+    # colour of an object in a non-target cell (must stay)
+    colour_idx = {"carry": KEY_IDX, "front_key": KEY_IDX, "front_floor": TILE_IDX}
+    tcell = {"carry": (3, 6), "front_key": (3, 5), "front_floor": (3, 5)}
+    ocell = {"carry": (3, 5), "front_key": (3, 6), "front_floor": (3, 6)}
+    otype = {"carry": KEY_T, "front_key": KEY_T, "front_floor": FLOOR_T}
+    edit = {}
+    for sk, mm in models.items():
+        if sk == "main":
+            continue
+        edit[sk] = {}
+        for t in colour_idx:
+            rng = np.random.default_rng(31)
+            ims, ys, base_ims = [], [], []
+            idx_all, sy_all = sample(pool_va, w_va, 6 * n_edit, rng)
+            for i, sy in zip(idx_all, sy_all):
+                b = pool_va[i]
+                lab = labels_of(b, sy)
+                if lab[t] == NONE_IDX[t] or b[tcell[t]][0] != otype[t]:
+                    continue
+                new = (lab[t] + 1 + int(rng.integers(len(colour_idx[t]) - 1))) % len(colour_idx[t])
+                e = b.copy(); e[tcell[t]] = (otype[t], colour_idx[t][new], e[tcell[t]][2])
+                ims.append(render_rgb(D.overlay(e, [int(v) for v in sy]))); ys.append((lab[t], new))
+                if len(ims) >= n_edit:
+                    break
+            Xe = torch.from_numpy(np.stack(ims)).permute(0, 3, 1, 2).float() / 255.0
+            pe = predict(mm, Xe)[t]
+            ys = np.array(ys)
+            # off-target edit: change the colour of the OTHER cell's object; the target prediction must not move
+            oims, oys = [], []
+            for i, sy in zip(idx_all, sy_all):
+                b = pool_va[i]
+                lab = labels_of(b, sy)
+                o = b[ocell[t]]
+                if lab[t] == NONE_IDX[t] or o[0] not in (KEY_T, FLOOR_T) or t == "front_floor" and o[0] != KEY_T and o[0] != FLOOR_T:
+                    continue
+                pool_c = KEY_IDX if o[0] == KEY_T else TILE_IDX
+                e = b.copy(); e[ocell[t]] = (o[0], pool_c[(pool_c.index(o[1]) + 1) % len(pool_c)] if o[1] in pool_c else o[1], o[2])
+                oims.append(render_rgb(D.overlay(e, [int(v) for v in sy]))); oys.append(lab[t])
+                if len(oims) >= n_edit:
+                    break
+            if oims:
+                Xo = torch.from_numpy(np.stack(oims)).permute(0, 3, 1, 2).float() / 255.0
+                keep = float((predict(mm, Xo)[t] == np.array(oys)).mean())
+            else:
+                keep = None
+            edit[sk][t] = dict(n_target_edits=int(len(ys)), follows_edited_colour=float((pe == ys[:, 1]).mean()),
+                               stays_at_old_colour=float((pe == ys[:, 0]).mean()), n_off_target_edits=len(oims), unchanged_under_off_target_edit=keep)
+    res["dependence_colour_edit"] = edit
+    dep = {t: dict(follow_target_cell_acc=float(np.mean([edit[sk][t]["follows_edited_colour"] for sk in edit])),
+                   keep_under_context_swap_acc=dep[t]["keep_under_context_swap_acc"]) if t in colour_idx else dep[t] for t in dep}
     # ---- masked-cell control: a model that cannot see the target cell
     masked = {}
     n_big = max(sizes)
@@ -316,7 +370,7 @@ def run_e0(out, seeds=(0, 1, 2), sizes=(128, 512, 1024, 2048, 4096), n_val=3000,
         reached = [n for n in sizes if best[n] >= THRESH]
         verdict[g] = dict(mean_val_balanced_accuracy_by_n=best, smallest_n_reaching_threshold=reached[0] if reached else None,
                           passes_threshold=bool(reached),
-                          depends_on_target_cell=all(dep[t]["follow_target_cell_acc"] >= 0.95 and dep[t]["keep_under_context_swap_acc"] >= 0.95 for t in ts),
+                          depends_on_target_cell=all(dep[t]["follow_target_cell_acc"] >= 0.95 and (t not in colour_idx or all((edit[sk][t]["unchanged_under_off_target_edit"] or 0) >= 0.95 for sk in edit)) for t in ts),
                           masked_control_near_chance=all(masked[t]["colour_balanced_acc"] <= masked[t]["chance"] + 0.15 for t in ts))
     res["verdict"] = verdict
     res["resources"] = dict(wall_seconds=round(time.time() - t0, 1), cpu_seconds=round(time.process_time() - c0, 1),
@@ -369,7 +423,7 @@ class RecurrentQuantised(nn.Module):
 
     def forward(self, frames, actions):
         B, T = frames.shape[:2]
-        h = torch.zeros(B, self.d)
+        h = torch.zeros(B, self.d, device=frames.device)
         codes = []
         e = self.enc.embed(frames.flatten(0, 1)).view(B, T, -1)
         for t in range(T):

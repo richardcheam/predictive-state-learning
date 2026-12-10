@@ -1,0 +1,578 @@
+{
+ "manifest_sha256_test_units": "544c45dc097dbc336eef575e80321efb189468dd162e9cbc87450679b03d4ab1",
+ "train_units": 44,
+ "val_units": 8,
+ "test_units_loaded": 0,
+ "threshold_balanced_accuracy": 0.99,
+ "torch": "2.15.0",
+ "threads": 4,
+ "render_equals_minigrid": true,
+ "pool": {
+  "train_base_frames": 1135,
+  "val_base_frames": 373,
+  "val_frames_novel_vs_train": 130
+ },
+ "val_class_counts": {
+  "carry": [
+   244,
+   238,
+   243,
+   202,
+   2073
+  ],
+  "front_key": [
+   222,
+   252,
+   220,
+   250,
+   2056
+  ],
+  "front_floor": [
+   242,
+   254,
+   2504
+  ],
+  "dist0": [
+   1010,
+   1009,
+   981
+  ],
+  "dist1": [
+   1014,
+   975,
+   1011
+  ],
+  "dist2": [
+   987,
+   1029,
+   984
+  ]
+ },
+ "sample_efficiency": {
+  "128": [
+   {
+    "seed": 0,
+    "val": {
+     "carried key colour (agent cell)": 0.09618494140108066,
+     "key colour in front cell": 0.08297527397527397,
+     "floor colour in front cell": 0.9244322248975076,
+     "distractor symbol (3 far-row cells)": 0.945971773051133
+    },
+    "presence": {
+     "carry": 0.5972630070391862,
+     "front_key": 0.6029788795093319,
+     "front_floor": 0.9497223796763887
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 0.9948453608247423,
+     "distractor symbol (3 far-row cells)": 0.9642017047924648
+    },
+    "train_seconds": 42.2,
+    "per_distractor_cell": {
+     "dist0": 0.9913680706532144,
+     "dist1": 0.9662599765498646,
+     "dist2": 0.8802872719503201
+    }
+   },
+   {
+    "seed": 1,
+    "val": {
+     "carried key colour (agent cell)": 0.10711707099033875,
+     "key colour in front cell": 0.12241176241176241,
+     "floor colour in front cell": 0.8682241166135225,
+     "distractor symbol (3 far-row cells)": 0.9838761481947578
+    },
+    "presence": {
+     "carry": 0.630440382354732,
+     "front_key": 0.5939437281540593,
+     "front_floor": 0.9168942595073688
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 0.9763268423062237,
+     "distractor symbol (3 far-row cells)": 0.9967325914393896
+    },
+    "train_seconds": 41.3,
+    "per_distractor_cell": {
+     "dist0": 0.9771958370767292,
+     "dist1": 0.9835493203947895,
+     "dist2": 0.9908832871127545
+    }
+   },
+   {
+    "seed": 2,
+    "val": {
+     "carried key colour (agent cell)": 0.09480036421340725,
+     "key colour in front cell": 0.11494721344721345,
+     "floor colour in front cell": 0.7101906683152209,
+     "distractor symbol (3 far-row cells)": 0.914496284234403
+    },
+    "presence": {
+     "carry": 0.6170130058683303,
+     "front_key": 0.6311044977906747,
+     "front_floor": 0.8625714985056168
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 0.9388780126138175
+    },
+    "train_seconds": 41.1,
+    "per_distractor_cell": {
+     "dist0": 0.9636998179106757,
+     "dist1": 0.8474998292939402,
+     "dist2": 0.9322892054985931
+    }
+   }
+  ],
+  "512": [
+   {
+    "seed": 0,
+    "val": {
+     "carried key colour (agent cell)": 0.10660990742428852,
+     "key colour in front cell": 0.11998428298428299,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 0.6407259619362524,
+     "front_key": 0.6129455747543362,
+     "front_floor": 0.9670527156549521
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 55.0,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   },
+   {
+    "seed": 1,
+    "val": {
+     "carried key colour (agent cell)": 0.07488439472566646,
+     "key colour in front cell": 0.09802490152490154,
+     "floor colour in front cell": 0.9899622567840177,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 0.5632902302215104,
+     "front_key": 0.621160472861571,
+     "front_floor": 0.9765890703906008
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 55.0,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   },
+   {
+    "seed": 2,
+    "val": {
+     "carried key colour (agent cell)": 0.08365117229018929,
+     "key colour in front cell": 0.09981047931047932,
+     "floor colour in front cell": 0.9648760330578512,
+     "distractor symbol (3 far-row cells)": 0.9998860398860399
+    },
+    "presence": {
+     "carry": 0.5882263405130223,
+     "front_key": 0.5704078183736727,
+     "front_floor": 0.959899644439864
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 55.5,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 0.9996581196581197,
+     "dist2": 1.0
+    }
+   }
+  ],
+  "1024": [
+   {
+    "seed": 0,
+    "val": {
+     "carried key colour (agent cell)": 0.0893946725674185,
+     "key colour in front cell": 0.0745977535977536,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 0.6179660826436991,
+     "front_key": 0.557357960166194,
+     "front_floor": 0.9832268370607029
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 73.5,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   },
+   {
+    "seed": 1,
+    "val": {
+     "carried key colour (agent cell)": 0.0899358625305521,
+     "key colour in front cell": 0.10715102765102766,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 0.6211398829456238,
+     "front_key": 0.6239489217173383,
+     "front_floor": 1.0
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 73.6,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   },
+   {
+    "seed": 2,
+    "val": {
+     "carried key colour (agent cell)": 0.10037567635958261,
+     "key colour in front cell": 0.1667078312078312,
+     "floor colour in front cell": 0.9917355371900827,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 0.6214739671879317,
+     "front_key": 0.6598339708500957,
+     "front_floor": 0.9809917035968257
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 73.2,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   }
+  ],
+  "2048": [
+   {
+    "seed": 0,
+    "val": {
+     "carried key colour (agent cell)": 1.0,
+     "key colour in front cell": 1.0,
+     "floor colour in front cell": 0.9656569271816229,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 1.0,
+     "front_key": 0.9953793774319066,
+     "front_floor": 0.9828629032258065
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 110.3,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   },
+   {
+    "seed": 1,
+    "val": {
+     "carried key colour (agent cell)": 1.0,
+     "key colour in front cell": 1.0,
+     "floor colour in front cell": 0.9697891585865817,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 0.9980704293294742,
+     "front_key": 1.0,
+     "front_floor": 0.9846793517468824
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 110.1,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   },
+   {
+    "seed": 2,
+    "val": {
+     "carried key colour (agent cell)": 1.0,
+     "key colour in front cell": 1.0,
+     "floor colour in front cell": 0.9938992646580335,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 1.0,
+     "front_key": 0.9997568093385214,
+     "front_floor": 0.9969758064516129
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 110.3,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   }
+  ],
+  "4096": [
+   {
+    "seed": 0,
+    "val": {
+     "carried key colour (agent cell)": 1.0,
+     "key colour in front cell": 1.0,
+     "floor colour in front cell": 0.9980314960629921,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 0.9995176073323686,
+     "front_key": 1.0,
+     "front_floor": 0.9987922549726889
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 144.5,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   },
+   {
+    "seed": 1,
+    "val": {
+     "carried key colour (agent cell)": 1.0,
+     "key colour in front cell": 1.0,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 1.0,
+     "front_key": 1.0,
+     "front_floor": 1.0
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 144.3,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   },
+   {
+    "seed": 2,
+    "val": {
+     "carried key colour (agent cell)": 1.0,
+     "key colour in front cell": 1.0,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "presence": {
+     "carry": 1.0,
+     "front_key": 1.0,
+     "front_floor": 0.9996006389776357
+    },
+    "val_novel_frames": {
+     "carried key colour (agent cell)": NaN,
+     "key colour in front cell": NaN,
+     "floor colour in front cell": 1.0,
+     "distractor symbol (3 far-row cells)": 1.0
+    },
+    "train_seconds": 145.6,
+    "per_distractor_cell": {
+     "dist0": 1.0,
+     "dist1": 1.0,
+     "dist2": 1.0
+    }
+   }
+  ]
+ },
+ "encoder_parameters": 464886,
+ "val_novel_frame_fraction": 0.13766666666666666,
+ "dependence": {
+  "carry": {
+   "follow_target_cell_acc": 0.5406666666666666,
+   "follow_target_cell_acc_where_label_changes": 0.3924162257495591,
+   "keep_under_context_swap_acc": 0.5813333333333334,
+   "n_changed": 1134
+  },
+  "front_key": {
+   "follow_target_cell_acc": 0.5866666666666667,
+   "follow_target_cell_acc_where_label_changes": 0.4526967285587975,
+   "keep_under_context_swap_acc": 0.7326666666666667,
+   "n_changed": 1131
+  },
+  "front_floor": {
+   "follow_target_cell_acc": 0.6666666666666666,
+   "follow_target_cell_acc_where_label_changes": 0.4911550468262227,
+   "keep_under_context_swap_acc": 0.5833333333333334,
+   "n_changed": 961
+  },
+  "dist0": {
+   "follow_target_cell_acc": 1.0,
+   "follow_target_cell_acc_where_label_changes": 1.0,
+   "keep_under_context_swap_acc": 1.0,
+   "n_changed": 1046
+  },
+  "dist1": {
+   "follow_target_cell_acc": 1.0,
+   "follow_target_cell_acc_where_label_changes": 1.0,
+   "keep_under_context_swap_acc": 1.0,
+   "n_changed": 1010
+  },
+  "dist2": {
+   "follow_target_cell_acc": 1.0,
+   "follow_target_cell_acc_where_label_changes": 1.0,
+   "keep_under_context_swap_acc": 1.0,
+   "n_changed": 985
+  }
+ },
+ "masked_cell_control": {
+  "carry": {
+   "colour_balanced_acc": 0.25,
+   "chance": 0.25
+  },
+  "front_key": {
+   "colour_balanced_acc": 0.264,
+   "chance": 0.25
+  },
+  "front_floor": {
+   "colour_balanced_acc": 0.44143294071712114,
+   "chance": 0.5
+  },
+  "dist0": {
+   "colour_balanced_acc": 0.3333333333333333,
+   "chance": 0.3333333333333333
+  },
+  "dist1": {
+   "colour_balanced_acc": 0.3333333333333333,
+   "chance": 0.3333333333333333
+  },
+  "dist2": {
+   "colour_balanced_acc": 0.3333333333333333,
+   "chance": 0.3333333333333333
+  }
+ },
+ "verdict": {
+  "carried key colour (agent cell)": {
+   "mean_val_balanced_accuracy_by_n": {
+    "128": 0.09936745886827557,
+    "512": 0.08838182481338142,
+    "1024": 0.0932354038191844,
+    "2048": 1.0,
+    "4096": 1.0
+   },
+   "smallest_n_reaching_threshold": 2048,
+   "passes_threshold": true,
+   "depends_on_target_cell": false,
+   "masked_control_near_chance": true
+  },
+  "key colour in front cell": {
+   "mean_val_balanced_accuracy_by_n": {
+    "128": 0.10677808327808329,
+    "512": 0.10593988793988796,
+    "1024": 0.11615220415220413,
+    "2048": 1.0,
+    "4096": 1.0
+   },
+   "smallest_n_reaching_threshold": 2048,
+   "passes_threshold": true,
+   "depends_on_target_cell": false,
+   "masked_control_near_chance": true
+  },
+  "floor colour in front cell": {
+   "mean_val_balanced_accuracy_by_n": {
+    "128": 0.8342823366087503,
+    "512": 0.9849460966139564,
+    "1024": 0.997245179063361,
+    "2048": 0.9764484501420793,
+    "4096": 0.9993438320209974
+   },
+   "smallest_n_reaching_threshold": 1024,
+   "passes_threshold": true,
+   "depends_on_target_cell": false,
+   "masked_control_near_chance": true
+  },
+  "distractor symbol (3 far-row cells)": {
+   "mean_val_balanced_accuracy_by_n": {
+    "128": 0.9481147351600979,
+    "512": 0.9999620132953466,
+    "1024": 1.0,
+    "2048": 1.0,
+    "4096": 1.0
+   },
+   "smallest_n_reaching_threshold": 512,
+   "passes_threshold": true,
+   "depends_on_target_cell": true,
+   "masked_control_near_chance": true
+  }
+ },
+ "resources": {
+  "wall_seconds": 1752.7,
+  "cpu_seconds": 3853.7,
+  "peak_rss_mb": 699.8
+ }
+}
