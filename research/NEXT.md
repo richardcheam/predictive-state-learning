@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log Round 28). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-10 (decision log Round 29). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -9,14 +9,15 @@ Updated 2026-12-10 (decision log Round 28). Historical decisions, round-by-round
 - Foundation (PR #1) and the M1 instrument (PR #3, merged `d0577f6`) are on `main`. The M2 readiness work, neural feasibility attempts (all failed), design audit, symbolic memory experiment (failed), Round 25 reassessment and the final report are archived in PR #4 ("E01 — Final research report and experimental archive").
 - Authoritative documents: [proposal](proposal.md), [charter](charter.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md), [final report](experiments/E01/final_report.md), [Round 25 assessment](m2_round25_assessment.md).
 
-## WM01 (pretrained world-model feasibility, Round 28)
+## WM01 (pretrained world-model study)
 
-Assessment done: [experiments/WM01/feasibility_report.md](experiments/WM01/feasibility_report.md). Verdict: conditionally feasible locally for inference only, high novelty risk. Proposed, awaiting owner decision: WM01-A (no training, about one CPU-hour, pre-registered falsification). Branch `research/round5-world-model-feasibility`; no PR opened.
+- Feasibility (Round 28): [feasibility_report.md](experiments/WM01/feasibility_report.md). Conditionally feasible locally for inference only.
+- **WM01-A executed once (Round 29) and closed: criterion not met.** Prospective model-side signals did not beat simple baselines (action magnitude, observable contact geometry), especially among contact interactions; a retrospective error signal ranked contacts better but below the declared margin. Report: [wm01a_report.md](experiments/WM01/wm01a_report.md). No repair, no follow-up, no transfer or property-identification claim. Branch `research/round5-world-model-feasibility`; no PR opened.
 
 ## Not authorised
 
-- Any WM01 experiment beyond the baseline already run (including probes, adaptation, PokeWorld, training), until the owner decides; any further E01 experiment, theory-note development, witness distillation, neural training or repair, paid compute, held-out evaluation, generator expansion.
+- Any further WM01 experiment (repair or variant of WM01-A, probes, adaptation, PokeWorld, training) until the owner decides; any further E01 experiment, theory-note development, witness distillation, neural training or repair, paid compute, held-out evaluation, generator expansion.
 
 ## Next step
 
-Owner decision on WM01-A (run it, revise it, or stop) and on the direction of the broader programme. The E01 record is the input to that decision; nothing is queued.
+Owner decision on the direction of the broader programme given the WM01 outcome (feasible locally, prospective signal did not add value, prior art dense). The E01 record is the input to that decision; nothing is queued.
