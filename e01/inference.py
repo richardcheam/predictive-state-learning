@@ -26,24 +26,25 @@ def _h(*parts) -> int:
     return int.from_bytes(m.digest(), "big")
 
 
-# ---------------- utilities (objectives g) over outcome features y = (carry_red, carry_blue, carry_yellow, end_red) --------
-UTILITIES_OBS = {  # over observation-measurable features only
+# ---------------- utilities (objectives g) over outcome features y = (carry_red, carry_blue, carry_yellow, carry_purple, end_red) --------
+UTILITIES_OBS = {  # over observation-measurable features only (y[0..3] = carried key colour)
     "carry_red": lambda y: y[0],
     "carry_blue": lambda y: y[1],
     "carry_yellow": lambda y: y[2],
+    "carry_purple": lambda y: y[3],
     "red_or_blue": lambda y: y[0] | y[1],
-    "key_not_red": lambda y: (y[0] | y[1] | y[2]) & (1 - y[0]),
+    "key_not_red": lambda y: (y[0] | y[1] | y[2] | y[3]) & (1 - y[0]),
 }
-UTILITIES_STATE = {  # use the tile feature, which a single candidate often cannot observe
-    "end_on_red_tile": lambda y: y[3],
-    "red_and_end_red": lambda y: y[0] & y[3],
+UTILITIES_STATE = {  # use the tile feature y[4], which a single candidate often cannot observe
+    "end_on_red_tile": lambda y: y[4],
+    "red_and_end_red": lambda y: y[0] & y[4],
 }
 
 
 @dataclass
 class Support:
-    """Enumerated relevant support for one layout and one candidate bank."""
-    layout: W.Layout
+    """Enumerated relevant support for a set of layouts and one candidate bank."""
+    layouts: dict            # layout name -> Layout (script names are "<layout>/<script>")
     T: int
     bank: list
     scripts: dict            # name -> action tuple
@@ -53,6 +54,7 @@ class Support:
     fut: np.ndarray          # (R, K) hash of future observation sequence under each candidate
     Y: np.ndarray            # (R, K, 4) outcome features
     loc: np.ndarray = None   # (R, K, H) local (observation, action) keys of each candidate step
+    chg: np.ndarray = None   # (R, K, H) bool: the step changes an outcome feature (outcome-relevant transition)
     explore_loc: list = None # per config: local keys of the exploration steps
     zs: list = field(default_factory=list)
 
@@ -65,40 +67,45 @@ class Support:
         return len(self.bank)
 
 
-def build_support(layout: W.Layout, bank, T=None, script_names=None):
-    names = script_names or list(layout.paths)
+def build_support(layouts, bank, T=None):
+    """Enumerate every (layout, exploration script, z) configuration with the real simulator."""
+    layouts = list(layouts) if isinstance(layouts, (list, tuple)) else [layouts]
     if T is None:
-        T = max(len([a for a in W.build_script(layout, n, 200) if a != W.DONE]) for n in layout.paths)
-    scripts = {n: W.build_script(layout, n, T) for n in names}
-    configs = [(n, za, zb, zq, zt) for n in names for za in W.KEY_COLOURS for zb in W.KEY_COLOURS
-               for zq in W.TILE_COLOURS for zt in W.TILE_COLOURS]
-    R, K = len(configs), len(bank)
+        T = W.script_length(layouts)
+    scripts = {f"{L.name}/{n}": W.build_script(L, n, T) for L in layouts for n in L.paths}
+    by_name = {L.name: L for L in layouts}
+    configs = [(f"{L.name}/{n}", za, zb, zq, zt) for L in layouts for n in L.paths for za in W.KEY_COLOURS
+               for zb in W.KEY_COLOURS for zq in W.TILE_COLOURS for zt in W.TILE_COLOURS]
+    R, K, F = len(configs), len(bank), len(W.FEATURE_NAMES)
     actions = np.zeros((R, T), dtype=np.int64)
     obs_keys = np.zeros((R, T + 1), dtype=np.uint64)
     fut = np.zeros((R, K), dtype=np.uint64)
-    Y = np.zeros((R, K, 4), dtype=np.int8)
+    Y = np.zeros((R, K, F), dtype=np.int8)
     loc = np.zeros((R, K, W.H), dtype=np.int64)
+    chg = np.zeros((R, K, W.H), dtype=bool)
     explore_loc = []
     for i, (n, za, zb, zq, zt) in enumerate(configs):
         actions[i] = scripts[n]
-        env, imgs = W.explore(layout, (za, zb, zq, zt), scripts[n])
+        env, imgs = W.explore(by_name[n.split("/")[0]], (za, zb, zq, zt), scripts[n])
         assert all((im[:, 0, 0] == 0).all() for im in imgs), "far row must be unseen so the overlay occludes nothing"
         obs_keys[i] = [_h(im.tobytes()) for im in imgs]
         explore_loc.append([W.local_key(imgs[t], scripts[n][t]) for t in range(T)])
         for k, seq in enumerate(bank):
-            fi, feat, lk = W.run_candidate(env, seq)
+            fi, feat, lk, cg = W.run_candidate(env, seq)
             assert all((im[:, 0, 0] == 0).all() for im in fi)
             fut[i, k] = _h(*[im.tobytes() for im in fi])
             Y[i, k] = feat
             loc[i, k] = lk
-    return Support(layout, T, bank, scripts, configs, actions, obs_keys, fut, Y, loc, explore_loc)
+            chg[i, k] = cg
+    return Support(by_name, T, bank, scripts, configs, actions, obs_keys, fut, Y, loc, chg, explore_loc)
 
 
 def subset_bank(S: Support, cols):
     """Support restricted to a subset of candidate columns (no re-simulation)."""
     cols = list(cols)
-    return Support(S.layout, S.T, [S.bank[c] for c in cols], S.scripts, S.configs, S.actions, S.obs_keys,
-                   S.fut[:, cols], S.Y[:, cols], None if S.loc is None else S.loc[:, cols], S.explore_loc)
+    return Support(S.layouts, S.T, [S.bank[c] for c in cols], S.scripts, S.configs, S.actions, S.obs_keys,
+                   S.fut[:, cols], S.Y[:, cols], None if S.loc is None else S.loc[:, cols],
+                   None if S.chg is None else S.chg[:, cols], S.explore_loc)
 
 
 def utility_tables(S: Support, utilities: dict):
@@ -413,3 +420,18 @@ def build_witness(S: Support, sb, dec_of_config, class_of=None):
     bits_per_time = [math.ceil(math.log2(max(len(set(class_of[t].values())), 1))) if len(set(class_of[t].values())) > 1 else 0
                      for t in range(T + 1)]
     return dict(deterministic=ok, exact=correct == S.R, bits=max(bits_per_time), bits_per_time=bits_per_time)
+
+
+def predictive_machine(S: Support, o):
+    """Sequential *predictive* machine (state-only readout): terminal label = the history-level predictive class pi(h_T).
+
+    The decision equivalence bound is not a valid bound for prediction, so the predictive bounds are built with the
+    predictive class as the label: lower bound = max pairwise-incompatible prefixes, upper bound = verified constructive
+    time-indexed machine (deterministic, reproduces pi(h_T) for every configuration).
+    """
+    pk = o["pred_keys"]  # history-level label: configurations sharing a history share the label
+    sb = sequential_bounds(S, pk)
+    cl = greedy_machine(S, pk)
+    wit = build_witness(S, sb, pk, cl)
+    sizes = [len(set(c.values())) for c in cl]
+    return dict(L=sb["L"], L_exact=all(sb["L_exact"]), U_equiv=sb["U"], greedy=sizes, witness=wit)

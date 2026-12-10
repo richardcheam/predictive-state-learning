@@ -25,11 +25,11 @@ def replay_audit(layout, bank, script_names, n=60, seed=0):
     """Clone replay must equal reset replay (images, features, carried item, step count, state hash);
     the source environment's state must be unchanged by evaluating candidates."""
     rng = np.random.default_rng(seed)
-    T = max(len([a for a in W.build_script(layout, nm, 200) if a != W.DONE]) for nm in layout.paths)
+    T = W.script_length(layout)
     mismatches, checked = [], 0
     for _ in range(n):
         nm = script_names[rng.integers(len(script_names))]
-        z = (W.KEY_COLOURS[rng.integers(3)], W.KEY_COLOURS[rng.integers(3)], W.TILE_COLOURS[rng.integers(2)],
+        z = (W.KEY_COLOURS[rng.integers(len(W.KEY_COLOURS))], W.KEY_COLOURS[rng.integers(len(W.KEY_COLOURS))], W.TILE_COLOURS[rng.integers(2)],
              W.TILE_COLOURS[rng.integers(2)])
         script = W.build_script(layout, nm, T)
         env_q, _ = W.explore(layout, z, script)
@@ -61,7 +61,7 @@ def replay_audit(layout, bank, script_names, n=60, seed=0):
 def leakage_audit(S: I.Support):
     """(i) the agent-facing observation is the egocentric image only; (ii) action-only Bayes posterior over z
     equals the prior for every script in the library (observation-independent scripts)."""
-    env = W.make_env(S.layout, ("red", "blue", "red", "green"))
+    env = W.make_env(next(iter(S.layouts.values())), ("red", "blue", "red", "green"))
     full = env.gen_obs()
     exposed = env.image()
     structural = dict(
@@ -77,8 +77,10 @@ def leakage_audit(S: I.Support):
     prior = Counter(zs)
     n = len(zs)
     post_equal = True
-    for nm in S.scripts:
-        idx = [i for i, c in enumerate(S.configs) if c[0] == nm]
+    by_actions = defaultdict(list)  # configurations that share an action sequence (possibly across layouts)
+    for i in range(S.R):
+        by_actions[S.actions[i].tobytes()].append(i)
+    for idx in by_actions.values():
         post = Counter(zs[i] for i in idx)
         m = len(idx)
         for z in prior:
@@ -89,7 +91,7 @@ def leakage_audit(S: I.Support):
 
 # ---------------- gate 2: exact inference vs brute force on the product with distractors ----------------
 
-def product_audit(layout, bank, cols, lib, m=1):
+def product_audit(layout, bank, cols, lib, m=1):  # one layout only: this audits factorisation, not support size
     """Enumerate the full product (relevant config x distractor states) with the real simulator and overlay and
     compare brute-force posteriors / oracles / predictive classes / sequential bounds with the factorised values."""
     H = W.H
@@ -112,7 +114,7 @@ def product_audit(layout, bank, cols, lib, m=1):
     obs = np.zeros((N, T + 1), dtype=np.uint64)
     fut = np.zeros((N, S.K), dtype=np.uint64)
     acts = np.zeros((N, T), dtype=np.int64)
-    Yp = np.zeros((N, S.K, 4), dtype=np.int8)
+    Yp = np.zeros((N, S.K, len(W.FEATURE_NAMES)), dtype=np.int8)
     for i, (r, cb) in enumerate(cfg):
         acts[i] = S.actions[r]
         for t in range(T + 1):
@@ -194,6 +196,96 @@ def product_audit(layout, bank, cols, lib, m=1):
     pred_u = [sb_r["U"][t] * ud[t] ** m for t in range(T + 1)]
     out["sequential"] = dict(U_product=sb_p["U"], U_factorised=pred_u, equal=sb_p["U"] == pred_u,
                              L_product_max=max(sb_p["L"]), L_relevant_max=max(sb_r["L"]))
-    # projected witness (ignores overlay cells) is exact on the product
+    # the constructive decision witness, rebuilt on the brute-force product, is deterministic and exact
+    cl_p = I.greedy_machine(P, dc_p)
+    w_p = I.build_witness(P, sb_p, dc_p, cl_p)
+    cl_r = I.greedy_machine(S, [dec_r[k] for k in o["hist_keys"]])
+    w_r = I.build_witness(S, sb_r, [dec_r[k] for k in o["hist_keys"]], cl_r)
+    out["witness"] = dict(product=dict(deterministic=w_p["deterministic"], exact=w_p["exact"], bits=w_p["bits"]),
+                          relevant=dict(deterministic=w_r["deterministic"], exact=w_r["exact"], bits=w_r["bits"]))
     out["n_product_configs"] = N
+    return out
+
+
+# ---------------- RGB distinguishability (M2 prerequisite, protocol §2 observations) ----------------
+
+def rgb_check(layouts, lib, seed=0, n_cfg=40):
+    """56x56 RGB (8 px tiles) validation of the symbolic observation.
+
+    (1) our decode-and-render path equals MiniGrid's own agent-POV frame (RGBImgPartialObsWrapper) on states without
+    overlay; (2) distinct symbolic images give distinct RGB images (no collisions) across sampled exploration and
+    candidate-replay frames, including distractor overlays; (3) tile level: the minimum number of differing pixels
+    between any two distinct cell encodings that occur (non-agent cells and agent cells carrying each object).
+    """
+    from minigrid.core.grid import Grid
+    from minigrid.wrappers import RGBImgPartialObsWrapper
+
+    rng = np.random.default_rng(seed)
+
+    def render(image):
+        grid, vis = Grid.decode(image)  # MiniGridEnv.get_pov_render highlights visible cells (highlight=True)
+        return grid.render(8, agent_pos=(3, 6), agent_dir=3, highlight_mask=vis)
+
+    out = dict(wrapper_equal=0, wrapper_checked=0)
+    sym, rgb = {}, {}
+    cells = set()
+    dstates = D.states(lib)
+    bank = W.structured_bank()
+    for L in layouts:
+        T = W.script_length(L)
+        for _ in range(n_cfg):
+            nm = list(L.paths)[rng.integers(len(L.paths))]
+            z = tuple(W.KEY_COLOURS[rng.integers(len(W.KEY_COLOURS))] if i < 2 else W.TILE_COLOURS[rng.integers(2)] for i in range(4))
+            script = W.build_script(L, nm, T)
+            env = W.make_env(L, z)
+            wrapped = RGBImgPartialObsWrapper(W.Arena(L, z), tile_size=8)
+            o0, _ = wrapped.reset(seed=0)
+            frames = [env.image()]
+            wobs = [o0["image"]]
+            for a in script:
+                env.step(a)
+                frames.append(env.image())
+                wobs.append(wrapped.step(a)[0]["image"])
+            fut = W.run_candidate(env, bank[int(rng.integers(len(bank)))])[0]
+            imgs = frames + fut
+            for im in frames:
+                for d in range(min(len(dstates), 3)):
+                    syms = [D.symbol(lib, dstates[(d + i) % len(dstates)], len(sym) % 7) for i in range(3)]
+                    imgs.append(D.overlay(im, syms))
+            for i, im in enumerate(imgs):
+                r = render(im)
+                key = im.tobytes()
+                sym[key] = im
+                rgb.setdefault(key, r.tobytes())
+                if i < len(wobs):
+                    out["wrapper_checked"] += 1
+                    out["wrapper_equal"] += int(np.array_equal(r, wobs[i]))
+                for x in range(7):
+                    for y in range(7):
+                        cells.add((tuple(int(v) for v in im[x, y]), x == 3 and y == 6))
+    n_sym = len(sym)
+    rgb_distinct = len(set(rgb.values()))
+    out.update(n_symbolic_images=n_sym, n_rgb_images=rgb_distinct, collisions=n_sym - rgb_distinct)
+    # tile-level distinguishability
+    def tile(cell, agent):
+        im = np.full((7, 7, 3), (1, 0, 0), dtype=np.uint8)   # visible empty background
+        if agent:
+            im[3, 6] = cell
+        else:
+            im[3, 3] = cell
+        r = render(im)
+        return r[24:32, 24:32] if not agent else r[48:56, 24:32]
+    keys = sorted(cells)
+    tiles = {k: tile(k[0], k[1]) for k in keys}
+    def min_pairs(sel):
+        ks = [k for k in keys if sel(k)]
+        best, arg = 10 ** 9, None
+        for i in range(len(ks)):
+            for j in range(i + 1, len(ks)):
+                n = int((tiles[ks[i]] != tiles[ks[j]]).any(axis=2).sum())
+                if n < best:
+                    best, arg = n, (ks[i][0], ks[j][0])
+        return dict(n_cells=len(ks), min_differing_pixels=best if best < 10 ** 9 else None, pair=arg)
+    out["tile_level"] = dict(non_agent=min_pairs(lambda k: not k[1]), agent_cell=min_pairs(lambda k: k[1]),
+                             tile_pixels=64)
     return out

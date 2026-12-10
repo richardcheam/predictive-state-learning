@@ -9,7 +9,7 @@ from e01 import world as W
 
 def test_scripts_have_common_length_and_end_at_query():
     for L in W.LAYOUTS.values():
-        T = max(len([a for a in W.build_script(L, n, 200) if a != W.DONE]) for n in L.paths)
+        T = W.script_length(L)
         for n in L.paths:
             s = W.build_script(L, n, T)
             assert len(s) == T
@@ -58,8 +58,8 @@ def test_bank_is_goal_and_state_independent():
 
 def test_strict_measurability_of_carry_features(S_hidden):
     m = I.strict_measurability(S_hidden)
-    assert m[:, :3].all()          # carried-key colour is visible in the final view
-    assert not m[:, 3].all()       # tile colour under the agent is not
+    assert m[:, :4].all()          # carried-key colour is visible in the final view
+    assert not m[:, 4].all()       # tile colour under the agent is not
 
 
 def test_product_audit_matches_brute_force(small_bank):
@@ -72,3 +72,21 @@ def test_product_audit_matches_brute_force(small_bank):
     assert r["pred_classes"]["brute_with_oT"] == r["pred_classes"]["factorised_with_oT"]
     assert r["decision_classes"]["product"] == r["decision_classes"]["relevant_only"]
     assert r["sequential"]["equal"]
+    assert r["witness"]["product"]["exact"] and r["witness"]["product"]["deterministic"]
+    assert r["witness"]["relevant"]["exact"]
+
+
+def test_every_hidden_layout_is_reachable_and_informative():
+    bank = W.structured_bank()
+    for L in W.HIDDEN_LAYOUTS:
+        S = I.build_support(L, bank[::7] + [b for b in bank if b[-1] == W.PICKUP and b[0] == W.LEFT][:40])
+        assert S.Y[:, :, :4].any(), L.name                      # some candidate picks up some key
+        assert len({tuple(y) for y in S.Y.reshape(-1, S.Y.shape[-1])}) >= 5
+
+
+def test_rgb_pipeline_matches_minigrid_and_has_no_collisions():
+    r = C.rgb_check(list(W.LAYOUTS.values()), (("cyc", (0, 1), 2),), n_cfg=3)
+    assert r["wrapper_equal"] == r["wrapper_checked"] > 0
+    assert r["collisions"] == 0
+    assert r["tile_level"]["non_agent"]["min_differing_pixels"] >= 8
+    assert r["tile_level"]["agent_cell"]["min_differing_pixels"] >= 8

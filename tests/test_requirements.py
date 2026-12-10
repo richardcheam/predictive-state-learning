@@ -47,7 +47,7 @@ def test_demand_zero_for_constant_distractor():
 
 
 def test_distractor_classes_multiply_in_capacity_row():
-    stats = dict(R_pred0_rel=5.0, R_pred_rel=5.0, R_term0=3.0, R_term=3.0, witness_bits=4, U_equiv=[1] * 30)
+    stats = dict(R_pred0_rel=5.0, R_pred_rel=5.0, R_term0=3.0, R_term=3.0, witness_bits=4, pred_sizes=[2] * 30, pred_L=[2] * 30)
     lib = (("cyc", (0, 1), 2),)
     r1, r2 = A.capacity_row(stats, lib, 1, 29), A.capacity_row(stats, lib, 2, 29)
     assert math.isclose(r2["D_dist"], 2 * r1["D_dist"])
@@ -71,3 +71,36 @@ def test_predictive_insufficiency_loss_detects_unrevealed_fact():
     o = I.oracles(S, U)
     assert o["V_s"] == o["V_h"] == 1
     assert o["V_pi"] < o["V_h"] and o["pred_insufficiency_loss"] > 0
+
+
+def test_predictive_machine_is_exact_and_not_below_its_lower_bound(S_hidden):
+    U = I.utility_tables(S_hidden, I.UTILITIES_OBS)
+    o = I.oracles(S_hidden, U)
+    pm = I.predictive_machine(S_hidden, o)
+    assert pm["witness"]["deterministic"] and pm["witness"]["exact"]
+    assert max(pm["L"]) <= max(pm["greedy"])
+    # terminal predictive classes are a lower bound on the state count at T
+    assert pm["greedy"][-1] == I.terminal_requirements(S_hidden, U, o)["n_pred_classes_rel"]
+
+
+def test_distractor_stream_machine_is_exact_and_matches_terminal_classes():
+    lib = (("cyc", (0, 1), 2), ("end", (2, 2, 1), 1))
+    sizes, ok = A.stream_machine_sizes(lib, 29, 10)
+    assert ok and sizes[-1] == D.terminal_classes(lib, 29, 10)[0]
+
+
+def test_coverage_counts_whole_bank_and_n_min_is_monotone(S_hidden):
+    c1, c5 = A.coverage_arrays(S_hidden, 1), A.coverage_arrays(S_hidden, 5)
+    assert c1["loc_frac"].shape == (S_hidden.R, S_hidden.K)
+    assert (c1["loc_frac"] >= c5["loc_frac"]).all()
+    assert (c1["chg_ok"] >= c5["chg_ok"]).all()
+
+
+def test_eval_diversity_splits_are_unit_disjoint_and_replicas_not_counted(S_hidden):
+    U = I.utility_tables(S_hidden, I.UTILITIES_OBS)
+    o = I.oracles(S_hidden, U)
+    rows = A.instance_attributes(S_hidden, U, o, list(I.UTILITIES_OBS))
+    d = A.eval_diversity(S_hidden, rows)
+    assert d["splits_disjoint"]
+    assert d["units"] <= d["configs"] <= d["pairs"]
+    assert d["decision_problems"] <= d["pairs"]
