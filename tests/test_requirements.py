@@ -47,7 +47,7 @@ def test_demand_zero_for_constant_distractor():
 
 
 def test_distractor_classes_multiply_in_capacity_row():
-    stats = dict(R_pred0_rel=5.0, R_pred_rel=5.0, R_term0=3.0, R_term=3.0, witness_bits=4, pred_sizes=[2] * 30, pred_L=[2] * 30)
+    stats = dict(R_pred0_rel=5.0, R_pred_rel=5.0, R_term0=3.0, R_term=3.0, witness_bits=4, pred_sizes=[2] * 30, pred_L=[2] * 30, decision_L=[2] * 30)
     lib = (("cyc", (0, 1), 2),)
     r1, r2 = A.capacity_row(stats, lib, 1, 29), A.capacity_row(stats, lib, 2, 29)
     assert math.isclose(r2["D_dist"], 2 * r1["D_dist"])
@@ -85,7 +85,7 @@ def test_predictive_machine_is_exact_and_not_below_its_lower_bound(S_hidden):
 
 def test_distractor_stream_machine_is_exact_and_matches_terminal_classes():
     lib = (("cyc", (0, 1), 2), ("end", (2, 2, 1), 1))
-    sizes, ok = A.stream_machine_sizes(lib, 29, 10)
+    sizes, ok, _ = A.stream_machine_sizes(lib, 29, 10)
     assert ok and sizes[-1] == D.terminal_classes(lib, 29, 10)[0]
 
 
