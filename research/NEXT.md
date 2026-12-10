@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 18). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 19). Update this file with every amendment.
 
 ## Current state
 
@@ -9,6 +9,11 @@ Updated 2026-12-10 (decision log round 18). Update this file with every amendmen
 - PR #2 and branch `research/m1-instrument` retired (owner approval, checks in round 17).
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
+
+## Round 19 status
+
+- **Stage 1 run (one seed per condition, 3,000 steps each, declared in `experiments/E01/m2/stage1_protocol.md`): neural feasibility NOT established.** Both models collapsed to a single code (B11 at chance, B10 reduced to a state-free predictor); diagnosed as a saturated recurrent core caused by unnormalised, rapidly growing frame embeddings (final-checkpoint gradient norm exactly 0). Expenditure: 0.52 host CPU-hours, about 0.29 local GPU-hours, no paid compute. E0 accepted by the owner as sufficient for Stage 1 as an explicit limitation (verdict unchanged). No architecture change, sweep, Stage 2, held-out evaluation or generator change.
+- Proposed, not authorised: one declared stabilisation of the first implementation (embedding normalisation, single bounding in the quantiser, collapse-abort rule), same budgets, one seed.
 
 ## Round 18 status
 
@@ -22,11 +27,11 @@ Updated 2026-12-10 (decision log round 18). Update this file with every amendmen
 
 ## Not authorised
 
-- Stage 1 (unless the owner accepts the E0 result), Stage 2, balanced-weighting experiments, new learning mechanisms, generator expansion, held-out model evaluation, paid compute, manuscript submission or release.
+- Any further Stage 1 training (until a declared stabilisation is approved), Stage 2, balanced-weighting experiments, new learning mechanisms, generator expansion, held-out model evaluation, paid compute, manuscript submission or release.
 
 ## Next action
 
-Owner decision: (1) accept E0 as sufficient for Stage 1 despite the four-key-image limit (then Stage 1 can run as declared in `stage1_protocol_proposal.md`), or (2) require more varied key frames (a generator change, not proposed) or stop here; (3) review `m2_readiness.md`. PR #4 (readiness and E0) is open against `main`.
+Owner decision: (1) approve or reject the single declared stabilisation of the Stage 1 implementation (readiness section 8b) or stop here; (2) review `m2_readiness.md` and PR #4.
 
 ## Open before M2
 
