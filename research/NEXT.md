@@ -1,13 +1,14 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 14). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 17). Update this file with every amendment.
 
 ## Current state
 
-- The research foundation (PR #1) is **merged** (approved foundation `72313a6`, merge `027b670`). The owner approved the proposal and protocol v0.2.3.
-- **M1 is complete including the completion amendment** (decision log round 16), on branch `research/m1-clean` (draft PR, supersedes PR #2, which tracked `.venv/` files and was left untouched). Gates: 8 PASS, gate 7 INCONCLUSIVE (56 independent units against 619), none FAIL. Report: [m1/report.md](experiments/E01/m1/report.md).
-- Authoritative documents: [proposal](proposal.md) and [E01 protocol v0.2.3](experiments/E01/protocol.md).
-- Code: `e01/`, `tests/`; pinned `requirements.txt`; gate record [`results.md`](experiments/E01/results.md).
+- Foundation merged (PR #1; approved foundation `72313a6`, merge `027b670`). Proposal and protocol v0.2.3 approved.
+- **M1 complete and independently verified with minor corrections** (PR #3, head `e5056b2`, results source `3f397be`; decision log rounds 16 and 17). Gates: 8 PASS, gate 7 INCONCLUSIVE (56 independent units against 619; statistical claims exploratory by owner decision), none FAIL. PR #3 is **not merged**.
+- PR #2 and branch `research/m1-instrument` retired (owner approval, checks in round 17).
+- The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
+- Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
 
 ## Authorised
 
@@ -19,7 +20,7 @@ Updated 2026-12-10 (decision log round 14). Update this file with every amendmen
 
 ## Next action
 
-Independent verification of the new draft PR. Then owner decisions: (1) close PR #2 and branch `research/m1-instrument` (history contains `.venv/`); (2) gate 7: accept exploratory status for statistical claims or authorise a larger generator (more niches or colours would raise independent units; 619 needs roughly 10x); (3) the recorded design choices (toggle padding, idle-while-carrying). Do not start M2 or merge without owner authorisation.
+Owner review of PR #3 (merge decision) and of `m2_readiness.md`. Decisions needed: (1) approve hardening of four weak M1 audit criteria and one product-audit extension (P3; changes the verified head, needs a new cold run and verification); (2) approve the encoder-distinguishability check E0 (small supervised training) and a hardware profiling run; (3) approve the provisional definitions and the bounded development-only pilot (at most 24 CPU-hours, to be re-estimated after profiling), or amend them. Do not start M2, neural training, generator changes or held-out access without separate approval.
 
 ## Open before M2
 

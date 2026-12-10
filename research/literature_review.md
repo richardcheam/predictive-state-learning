@@ -80,11 +80,27 @@ Environment documentation: [MiniGrid](https://minigrid.farama.org/) and [reposit
 #### Combined assessment
 None of the five papers reports the combination E01 targets: objective-withheld predictive pretraining, delayed evidence under partial observability, exact oracles separating unavailable from discarded from unexploited information, a quantized state budget, and distractor predictability varied independently of quantity. Each component has close precedent. This is not evidence of novelty; it identifies where E01 could add evidence if its hypotheses hold, and where the generic versions of its claims are already established.
 
-### Mandatory full-text comparisons before M2 approval (added 2026-12-10, not yet done)
+### Mandatory full-text comparisons before M2 approval (completed 2026-12-10)
 
-The final pre-approval review noted that two works known only at abstract level overlap elements of the combination above. Both must be read in full, and compared as above, before M2 approval:
-- **LRC-JEPA** ([arXiv 2609.34375](https://arxiv.org/abs/2609.34375)): competition between dynamics and predictable context in compact latents; overlaps information competition (protocol §4, H2). Check level: abstract.
-- **MEMAUDIT** ([arXiv 2605.02199](https://arxiv.org/abs/2605.02199)): exact-oracle evaluation of budgeted memory writing before queries are known; overlaps E01's exact oracles and objective-unknown budgeted retention. Check level: abstract.
+Read level matters and is stated: the PDF endpoints returned unreadable binary, so both were read from the arXiv HTML rendering. Main text verbatim; some appendices were available only as a model-extracted summary and are marked. Nothing here is a claim of novelty for E01.
+
+#### LRC-JEPA (arXiv 2609.34375v1, Huang, Chu, Liang, Zhao; 28 Sep 2026)
+- **Read level.** Verbatim: Sections 1-6, Theorem 2 statement, Appendix A. Summary only (not verbatim): Appendix B.1 onward (assumptions, proof details, Tables 4-8, Figs 7-8).
+- **Method.** A method paper. A compact predictive state z (the only quantity rolled forward and planned over) is separated from a training-only residual-context embedding u used by a reconstruction decoder; loss = prediction + SIGReg on z + a temporal VICReg-style regulariser on u + reconstruction. Planning is CEM on z toward an image-goal.
+- **"Competition".** Informal: described as a capacity-allocation problem; no formal definition. Capacity is swept only through latent width, number of context queries and PCA rank. The distractor is an action-independent, trajectory-persistent static pattern blended into frames at varying opacity; its predictability and information demand are not measured.
+- **Evaluation.** Fully observed 224x224 frames with 3-frame context; simulated image-goal planning (Cube, Push-T, TwoRoom), offline action recovery on Bridge-v2; probes use simulator quantities or pseudo-labels. No exact oracle, no partial observability or delayed evidence, no objective-withheld comparison across objectives, no history/observation/privileged comparison.
+- **Caveats on its claims.** The headline "120x" and "38%" figures could not be traced to a table in the text read; theory assumes Gaussian linear-controlled dynamics and a global minimiser.
+- **Overlap with E01.** Closest neighbour on the motivation: a compact predictive latent loses control-relevant content to a persistent, predictable nuisance, and capacity is swept. **Differences:** E01 asks an evaluation question with exact finite-support oracles, delayed evidence, a quantised bit budget, and distractor demand separated from predictability; LRC-JEPA proposes an architectural bypass (u) and tests planning success.
+- **Implications for E01.** (i) The bypass is a candidate *control* (a compact state plus a training-only context path); implementing it is a new method component and needs separate owner approval. (ii) The report must not describe persistent-distractor interference as new. (iii) Its PCA-rank logistic-curve analysis is a usable template for capacity-response curves.
+
+#### MemAudit (arXiv 2605.02199v1, Bhargava & Barrento; 4 May 2026)
+- **Read level.** Verbatim: abstract, Sections 1-7 and the start of Section 8, Tables 1-4. Summary only (not verbatim): rest of Section 8 and Appendices A-E.
+- **Method.** An evaluation protocol for budgeted long-term LLM memory writing: a finite package (candidate memory items, costs, evidence units, coverage matrix, budget) with a monotone submodular coverage utility, an exact package oracle (branch-and-bound certified by an independent MILP; 1,200 of 1,200 matches), union denominators for external memory stores, and an analysis-only bound that separates extraction from selection.
+- **Differences from E01.** The oracle is a hindsight optimum over the realised package (query requirements known to it), not a Bayes oracle over a latent state; no learned representations, distractors, history/current-observation/privileged-state comparison, or decision value. Capacity is one scalar knapsack. No balanced weighting, tuning-budget or held-out-tuning protocol is described.
+- **Reusable practice for E01.** Certify oracles two independent ways and report the match rate (M1 does this for posteriors and values); report ratio-to-oracle with bootstrap intervals over seeds; separate extraction from selection (analogous to B10/B11); run a cost-model sensitivity check (here: quantiser design and bit accounting); keep candidate generation blind to queries and audit labelling.
+
+#### Cumulative assessment after all seven mandatory comparisons
+No paper read reports the combination E01 targets: objective-withheld predictive pretraining, delayed evidence under partial observability, exact Bayes oracles separating unavailable, discarded and unexploited information, a quantised state budget with constructive witnesses, and distractor predictive demand varied separately from predictability. Each component has close precedent (LRC-JEPA for persistent-predictable-nuisance competition; MemAudit for exact budgeted-memory oracles; CALI, LATER, Ni et al. and the others in the earlier entries). This is an assessment of non-overlap in the papers read, not evidence of novelty; the review must be revisited if new work appears.
 
 ### Foundations and adjacent work
 
@@ -111,13 +127,13 @@ The final pre-approval review noted that two works known only at abstract level 
 | [Gelada et al., DeepMDP (arXiv 1906.02736)](https://arxiv.org/abs/1906.02736); [Zhang et al., Learning Invariant Representations for RL without Reconstruction (arXiv 2006.10742)](https://arxiv.org/abs/2006.10742); [Allen et al., Learning Markov State Abstractions (arXiv 2106.04379)](https://arxiv.org/abs/2106.04379); [Lamb et al., Multi-Step Inverse Models (arXiv 2207.08229)](https://arxiv.org/abs/2207.08229); [Bellemare et al., A Geometric Perspective on Optimal Representations (arXiv 1901.11530)](https://arxiv.org/abs/1901.11530) | State abstraction and representation theory. | Bibliographic |
 | [Morad et al., POPGym (arXiv 2303.01859)](https://arxiv.org/abs/2303.01859); [Pleines et al., Memory Gym (arXiv 2309.17207)](https://arxiv.org/abs/2309.17207) | Alternative memory benchmarks; semantics not yet compared. | Bibliographic |
 | [Lehnert, Frank, Littman, Reward-Predictive Clustering (arXiv 2211.03281)](https://arxiv.org/abs/2211.03281) | Deep reward-predictive abstractions and transfer. | Abstract |
-| [Bhargava & Barrento, MEMAUDIT (arXiv 2605.02199)](https://arxiv.org/abs/2605.02199) | Exact oracle evaluation of budgeted memory writing before queries are known (LLM memory); relevant to round 7. | Abstract |
+| [Bhargava & Barrento, MEMAUDIT (arXiv 2605.02199)](https://arxiv.org/abs/2605.02199) | Exact oracle evaluation of budgeted memory writing before queries are known (LLM memory); relevant to round 7. | Full text (HTML; appendices summarised), 2026-12-10 |
 | [Penzkofer et al., CORA (arXiv 2611.40967)](https://arxiv.org/abs/2611.40967) | Fixed recurrent memory on MiniGrid MemoryS11 with probing. | Abstract |
 
 ## Prior discussion leads
 
 Carried forward from discussions. On 2026-12-09 every arXiv identifier below was resolved through the arXiv API and its title matched the name given; abstracts were read for those marked *(abstract)*. This is not an assessment of their claims.
-- AD-E2E-JEPA: https://arxiv.org/abs/2609.34085 (user-supplied); LRC-JEPA: https://arxiv.org/abs/2609.34375 *(abstract)*; H-JEPA: https://arxiv.org/abs/2610.06805 *(abstract)*; PAST-WM: https://arxiv.org/abs/2612.06840 *(abstract; persistent action-consequence states, close to the project framing)*.
+- AD-E2E-JEPA: https://arxiv.org/abs/2609.34085 (user-supplied); LRC-JEPA: https://arxiv.org/abs/2609.34375 *(full text via HTML, above)*; H-JEPA: https://arxiv.org/abs/2610.06805 *(abstract)*; PAST-WM: https://arxiv.org/abs/2612.06840 *(abstract; persistent action-consequence states, close to the project framing)*.
 - D-JEPA: https://arxiv.org/abs/2609.24749 *(abstract; "decision-local prediction gap")*; CALI: https://arxiv.org/abs/2612.07779 (full text, above); controlled world-model identifiability: https://arxiv.org/abs/2607.22430.
 - LATER: https://arxiv.org/abs/2611.25671 (full text, above); LeMémoire: https://arxiv.org/abs/2611.38780 *(abstract)*; Later-Use Memory: https://arxiv.org/abs/2612.11121 *(abstract; deciding what to keep before the question arrives, streaming video)*.
 - Olaf-World: https://arxiv.org/abs/2602.10104; cross-world action transfer: https://arxiv.org/abs/2612.06101.
