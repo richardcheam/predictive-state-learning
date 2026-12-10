@@ -69,6 +69,7 @@ class Data:
             assert all(np.array_equal(ref, uh[s]) for s in uh if s[0] == L), "selector differs between scripts of one layout"
             self.uh[LAYOUTS.index(L)] = ref                                         # (G, K, 4, 4)
         self.G, self.K = ref.shape[0], ref.shape[1]
+        self.U = I.utility_tables(S, S1.UTIL)                                       # (G, R, K) realised simulator outcomes (not the fitted selector)
         self.percepts = {}
 
     def _determination(self):
@@ -129,6 +130,11 @@ def choice_from_mixture(D, mix):
 
 
 def value_row(D, r, choice):
+    """Realised utility from the simulator's outcomes for configuration r (D.U), not the fitted selector's prediction."""
+    return float(np.mean([D.U[g, r, choice[g]] for g in range(D.G)]))
+
+
+def selector_value_row(D, r, choice):
     return float(np.mean([D.uh[D.layout[r]][g, choice[g], D.za[r], D.zb[r]] for g in range(D.G)]))
 
 
@@ -249,10 +255,10 @@ def evaluate(model, D, orc, mode, split="val"):
     out["per_step_label_accuracy_mean_over_steps"] = {n: float(np.mean([(lg[n][:, t].argmax(-1) == yt[i][:, t]).float().mean() for t in range(T + 1)]))
                                                       for i, n in enumerate(("layout", "za", "zb"))}
     out["distinct_final_codes"] = int(len({tuple(c) for c in cs[:, T].tolist()}))
-    # decisions from the heads only (no configuration identifier in the readout)
+    # decisions from the heads only (no configuration identifier in the readout); realised simulator outcomes
     allc = list(range(4))
     fb = choice_from_mixture(D, [(0.25, L, allc, allc) for L in range(4)])
-    vals = []
+    vals, agree, selv = [], [], []
     for n_, rr in enumerate(r):
         lay = int(pred["layout"][n_])
         if lay >= 4:
@@ -261,13 +267,42 @@ def evaluate(model, D, orc, mode, split="val"):
             a_ = int(pred["za"][n_]); b_ = int(pred["zb"][n_])
             ch = choice_from_mixture(D, [(1, lay, [a_] if a_ < 4 else allc, [b_] if b_ < 4 else allc)])
         vals.append(value_row(D, rr, ch))
-    vals = np.array(vals)
+        selv.append(selector_value_row(D, rr, ch))
+        rvv = bool(D.revealed[rr])
+        ch_or = choice_from_mixture(D, [(1, D.layout[rr], [D.za[rr]] if rvv else allc, [D.zb[rr]] if rvv else allc)])
+        agree.append(bool((ch == ch_or).all()))
+    vals, agree = np.array(vals), np.array(agree)
     o = orc["val" if split == "val" else "train"]
     out["decision_value"] = dict(revealed=float(vals[rv].mean()), unrevealed=float(vals[~rv].mean()), all=float(vals.mean()))
     evm = o["EVM_revealed"]
     out["memory_value_recovery_revealed"] = (float(vals[rv].mean()) - o["V_o"]["revealed"]) / evm if evm > 0 else None
     out["oracle_prior"] = dict(V_h=o["V_h"]["revealed"], V_o=o["V_o"]["revealed"], V_a=o["V_a"]["revealed"], V_0=o["V_0"]["revealed"])
     out["unrevealed_rows_value_vs_prior_oracle"] = dict(model=float(vals[~rv].mean()), V_h_prior=o["V_h"]["unrevealed"], V_o_prior=o["V_o"]["unrevealed"])
+    out["decision_tuple_agreement_with_fixed_prior_oracle"] = dict(revealed_rows=float(agree[rv].mean()), unrevealed_rows=float(agree[~rv].mean()))
+    # unrevealed handling, separately: prediction of the class, and per-factor wrong colour claims on unrevealed rows
+    out["unrevealed_rows_detail"] = dict(both_factors_predicted_unrevealed=float(((pred["za"][~rv] == UNREV) & (pred["zb"][~rv] == UNREV)).mean()),
+                                         any_colour_claimed=float(((pred["za"][~rv] < 4) | (pred["zb"][~rv] < 4)).mean()),
+                                         layout_correct=float((pred["layout"][~rv] == D.layout[r][~rv]).mean()))
+    # per-factor retention: accuracy at each step on rows already revealed at that step
+    ret = {}
+    for fi, nm in ((1, "za"), (2, "zb")):
+        acc = []
+        for t in range(T + 1):
+            msk = (yt[fi][:, t] < 4)
+            acc.append(float((lg[nm][:, t].argmax(-1)[msk] == yt[fi][:, t][msk]).float().mean()) if msk.any() else None)
+        ret[nm] = acc
+    out["retention_accuracy_by_step_on_revealed_rows"] = ret
+    # compositional validation: per unit and per colour (validation units are unseen (layout, za, zb) combinations)
+    per_unit = {}
+    for n_, rr in enumerate(r):
+        if rv[n_]:
+            u = D.units[rows[n_]]
+            e = per_unit.setdefault("/".join(map(str, u)), [])
+            e.append(bool(pred["za"][n_] == D.za[rr]) and bool(pred["zb"][n_] == D.zb[rr]) and bool(pred["layout"][n_] == D.layout[rr]))
+    out["per_unit_joint_factor_accuracy_revealed"] = {k: float(np.mean(v)) for k, v in per_unit.items()}
+    out["per_colour_accuracy_revealed"] = {nm: {KC[c]: (float((pred[nm][rv][D.__dict__[nm][r][rv] == c] == c).mean()) if (D.__dict__[nm][r][rv] == c).any() else None) for c in range(4)}
+                                          for nm in ("za", "zb")}
+    out["max_abs_difference_selector_prediction_vs_realised_value"] = float(np.abs(np.array(selv) - vals).max())
     return out
 
 
@@ -281,7 +316,7 @@ def panel_stats(model, D, pidx, mode):
                 preact_std=float(zs.std()), final_preact_std_across_rows=float(zs[:, T].std(0).mean()))
 
 
-def train_model(model, D, orc, mode, steps, pidx, abort_rule):
+def train_model(model, D, orc, mode, steps, pidx, abort_rule, cpu_cap):
     torch.manual_seed(0)
     g = torch.Generator().manual_seed(0)
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WD)
@@ -325,8 +360,8 @@ def train_model(model, D, orc, mode, steps, pidx, abort_rule):
         opt.step(); sched.step()
         if step % 100 == 0 or step == steps - 1:
             curve.append(dict(update=step, loss=round(float(loss.detach()), 5)))
-        if time.process_time() - c0 > CPU_BUDGET_S / 4:
-            aborted = "per-model CPU budget exhausted"
+        if time.process_time() - c0 > cpu_cap:
+            aborted = "CPU budget exhausted"
             break
     if aborted is None:
         checkpoint(steps)
@@ -358,8 +393,69 @@ def witness(D):
     return out
 
 
+def verify_revelation(D):
+    """Round 24: check the revelation labels against observable key evidence, never against the absence of alternatives in the population."""
+    from minigrid.core.constants import COLOR_TO_IDX
+    S, T = D.S, D.T
+    pref, _ = I._prefix_suffix_keys(S)
+    ylab = D.y.numpy()
+    # (1) identical observation-action histories never receive conflicting labels (all development configurations, every step)
+    conflicts = groups = 0
+    for t in range(T + 1):
+        g = defaultdict(set)
+        for r in range(S.R):
+            g[pref[r][t]].add(tuple(int(ylab[f, r, t]) for f in range(3)))
+        groups += len(g)
+        conflicts += sum(1 for v in g.values() if len(v) > 1)
+    # (2) colour evidence: a colour label is allowed only once a key of that colour has actually appeared in the observation history
+    obj = D.base[..., 0].reshape(S.R, T + 1, 49)
+    col = D.base[..., 1].reshape(S.R, T + 1, 49)
+    viol, checked, slack = 0, 0, []
+    for r in range(S.R):
+        for f, arr in ((1, D.za), (2, D.zb)):
+            t0 = D.tdet[(D.script[r], f)]
+            if t0 > T:
+                continue
+            checked += 1
+            ci = COLOR_TO_IDX[KC[arr[r]]]
+            seen = [t for t in range(T + 1) if ((obj[r, t] == KEY_OBJ) & (col[r, t] == ci)).any()]
+            if not seen or seen[0] > t0:
+                viol += 1
+            else:
+                slack.append(t0 - seen[0])
+    # (3) counterfactual evidence: pairs of configurations that differ only in the factor; the observation must differ from a colour-independent time
+    pairs = defaultdict(dict)
+    for r, c in enumerate(S.configs):
+        pairs[(c[0], 1, c[2], c[3], c[4])][c[1]] = r
+        pairs[(c[0], 2, c[1], c[3], c[4])][c[2]] = r
+    fd = defaultdict(set); npairs = defaultdict(int)
+    for (script, f, _, _, _), vals in pairs.items():
+        items = list(vals.values())
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                a, b = S.obs_keys[items[i]], S.obs_keys[items[j]]
+                d = np.nonzero(a != b)[0]
+                fd[(script, f)].add(int(d[0]) if len(d) else None)
+                npairs[(script, f)] += 1
+    bad = []
+    for (script, f) in sorted(D.tdet):
+        if f == 0:
+            continue
+        t0, fds = D.tdet[(script, f)], fd.get((script, f), set())
+        if t0 > T:
+            ok = fds <= {None} and npairs[(script, f)] > 0
+        else:
+            ok = len(fds) == 1 and None not in fds and next(iter(fds)) <= t0 and npairs[(script, f)] > 0
+        if not ok:
+            bad.append(dict(script=script, factor=("za", "zb")[f - 1], label_time=t0, first_observation_differences=sorted(map(str, fds)), pairs=npairs[(script, f)]))
+    return dict(identical_history_groups=groups, conflicting_label_groups=conflicts, colour_evidence_cells_checked=checked, colour_evidence_violations=viol,
+                max_label_delay_after_first_colour_appearance=int(max(slack)) if slack else None, counterfactual_script_factor_pairs_failing=bad,
+                counterfactual_pair_counts={f"{k[0]}:{('za','zb')[k[1]-1]}": v for k, v in sorted(npairs.items()) if k[1] > 0},
+                passes=bool(conflicts == 0 and viol == 0 and not bad))
+
+
 def preflight(D, model_cls):
-    out = dict(mandatory=["percept_leakage", "gradients", "pre_quantisation_sensitivity", "quantiser", "code_only_replay", "witness_within_budget", "determination_labels", "sealed_test"])
+    out = dict(mandatory=["percept_leakage", "gradients", "pre_quantisation_sensitivity", "quantiser", "code_only_replay", "witness_within_budget", "revelation_verified", "decision_uses_realised_outcomes", "sealed_test"])
     res = {}
     # 1. percepts are functions of the observation only: identical within every prefix group (train and val), and no percept uses a configuration field
     S = D.S
@@ -380,7 +476,11 @@ def preflight(D, model_cls):
     res["witness_within_budget"] = dict(dev_bits=wt["dev"]["bits"], full_grid_bits_ceiling=wt["full_grid_factored_bits_ceiling"], budget_bits=wt["budget_bits"],
                                          dev_exact=wt["dev"]["exact"], passes=bool(wt["dev"]["exact"] and wt["dev"]["bits"] <= wt["budget_bits"] and wt["full_grid_factored_bits_ceiling"] <= wt["budget_bits"]))
     res["witness"] = wt
-    res["determination_labels"] = dict(monotone=D.monotone, group_vs_script_mismatches=D.det_group_vs_script_mismatch, passes=bool(D.monotone and D.det_group_vs_script_mismatch == 0))
+    rv_ = verify_revelation(D)
+    rv_["label_times_monotone"] = D.monotone
+    rv_["passes"] = bool(rv_["passes"] and D.monotone)
+    rv_["original_failed_check_retained_group_vs_script_equality_mismatches"] = D.det_group_vs_script_mismatch
+    res["revelation_verified"] = rv_
     # 3-5. model checks
     torch.manual_seed(0)
     m = model_cls("main")
@@ -394,8 +494,20 @@ def preflight(D, model_cls):
     with torch.no_grad():
         perm = torch.roll(torch.arange(BATCH), 7)
         z2 = m(X[rows][perm], D.aprev[rows])[2]
-        dz = float((zs[:, -1] - z2[:, -1]).abs().mean())
-    res["pre_quantisation_sensitivity"] = dict(mean_abs_dz_final_step=dz, threshold=1e-3, passes=dz >= 1e-3)
+        dz = float((zs[:, -1] - z2[:, -1]).abs().mean())                       # original criterion (final step), retained
+        per_step, informative = [], []
+        for t in range(D.T + 1):
+            mp = ms[:, t - 1] if t else torch.zeros(BATCH, D_M)
+            a = m.step(mp, X[rows][:, t], D.aprev[rows][:, t], t)[2]
+            b = m.step(mp, X[rows][perm][:, t], D.aprev[rows][:, t], t)[2]
+            per_step.append(float((a - b).abs().mean()))
+            if bool((X[rows][:, t] != X[rows][perm][:, t]).any()):
+                informative.append(t)
+        sens = float(np.mean([per_step[t] for t in informative])) if informative else 0.0
+    res["pre_quantisation_sensitivity"] = dict(one_step_mean_abs_dz_over_informative_steps=sens, informative_steps=len(informative), threshold=1e-3, min_informative_steps=5,
+                                               per_step=per_step, passes=bool(sens >= 1e-3 and len(informative) >= 5),
+                                               original_failed_check_retained=dict(final_step_mean_abs_dz=dz, threshold=1e-3, passes=dz >= 1e-3,
+                                                                                    reason="the final percept is identical across all configurations"))
     zz = torch.rand(2000, D_M) * 2 - 1
     u = (torch.tanh(zz) + 1) / 2 * (L_LEV - 1)
     near = torch.round(u) + (u - torch.round(u)) * 0.5
@@ -412,6 +524,16 @@ def preflight(D, model_cls):
             m_t, c_t, _ = m.step(ms[:, t - 1], X[rows][:, t], D.aprev[rows][:, t], t)
             mism += int((c_t != cs[:, t]).any(1).sum())
     res["code_only_replay"] = dict(mismatching_steps=mism, steps_checked=BATCH * D.T, passes=mism == 0)
+    rng = np.random.default_rng(3)
+    ok_eval, mism = True, 0
+    for r_ in rng.choice(S.R, 40, replace=False):
+        ch = rng.integers(0, D.K, D.G)
+        ok_eval &= abs(value_row(D, int(r_), ch) - float(np.mean([D.U[g, r_, ch[g]] for g in range(D.G)]))) < 1e-12
+    for r_ in range(S.R):
+        mism += int((D.uh[D.layout[r_]][:, :, D.za[r_], D.zb[r_]] != D.U[:, r_, :]).sum())
+    res["decision_uses_realised_outcomes"] = dict(evaluation_values_read_from_simulator_utility_table=bool(ok_eval),
+                                                   fitted_selector_vs_simulator_utility_mismatches_over_all_dev_configurations=mism,
+                                                   passes=bool(ok_eval))
     res["sealed_test"] = dict(test_units_enumerated=0, passes=True)
     out["informational_not_mandatory"] = dict(distinct_final_codes_on_panel_at_init=None)
     out.update(res)
@@ -442,10 +564,17 @@ def main():
         raise SystemExit(0 if pf["passes"] else 2)
     orc = res["oracles_fixed_prior"]
     pidx = torch.tensor(np.random.default_rng(77).choice(D.tr, PANEL_N, replace=False))
+    prior_cpu = sum(r["user_cpu_seconds"] + r["system_cpu_seconds"] for r in map(json.loads, open(f"{OUT}/ledger.jsonl")))
+    res["cumulative_cpu_seconds_before_training"] = prior_cpu
     for mode in only:
+        spent = time.process_time() - c0
+        remaining = CPU_BUDGET_S - prior_cpu - spent
+        if remaining < 60:
+            res[mode] = dict(mode=mode, skipped="cumulative CPU budget exhausted before this model")
+            continue
         torch.manual_seed(0)
         m = Memory(mode)
-        tm, curve, mon, cks, fin = train_model(m, D, orc, mode, steps, pidx, abort_rule=(mode == "main"))
+        tm, curve, mon, cks, fin = train_model(m, D, orc, mode, steps, pidx, abort_rule=(mode == "main"), cpu_cap=min(450.0, remaining - 30))
         res[mode] = dict(mode=mode, parameters=sum(p.numel() for p in m.parameters()), train=tm, curve=curve, monitor=mon, checkpoints=cks, final_val=fin,
                          final_train=evaluate(m, D, orc, mode, "train"))
         torch.save(m.state_dict(), f"checkpoints_stage1/memory_{mode}{'_smoke' if smoke else ''}.pt")

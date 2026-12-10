@@ -74,7 +74,8 @@
    "quantiser",
    "code_only_replay",
    "witness_within_budget",
-   "determination_labels",
+   "revelation_verified",
+   "decision_uses_realised_outcomes",
    "sealed_test"
   ],
   "informational_not_mandatory": {
@@ -221,10 +222,58 @@
    "budget_bits": 8,
    "note": "dev rows: exact constructive machine verified by simulation on all 1,040 configurations; full-grid figures (4 layouts x 16 colour pairs + 4 unrevealed = 68 terminal classes; at most 4 x 5 x 5 = 100 partially revealed intermediate states) are counting arguments, not simulated, because the held-out units cannot be enumerated"
   },
-  "determination_labels": {
-   "monotone": true,
-   "group_vs_script_mismatches": 64,
-   "passes": false
+  "revelation_verified": {
+   "identical_history_groups": 18130,
+   "conflicting_label_groups": 0,
+   "colour_evidence_cells_checked": 1664,
+   "colour_evidence_violations": 0,
+   "max_label_delay_after_first_colour_appearance": 11,
+   "counterfactual_script_factor_pairs_failing": [],
+   "counterfactual_pair_counts": {
+    "A/a:za": 52,
+    "A/a:zb": 52,
+    "A/ab:za": 52,
+    "A/ab:zb": 52,
+    "A/b:za": 52,
+    "A/b:zb": 52,
+    "A/ba:za": 52,
+    "A/ba:zb": 52,
+    "A/none:za": 52,
+    "A/none:zb": 52,
+    "B/a:za": 48,
+    "B/a:zb": 60,
+    "B/ab:za": 48,
+    "B/ab:zb": 60,
+    "B/b:za": 48,
+    "B/b:zb": 60,
+    "B/ba:za": 48,
+    "B/ba:zb": 60,
+    "B/none:za": 48,
+    "B/none:zb": 60,
+    "C/a:za": 60,
+    "C/a:zb": 64,
+    "C/ab:za": 60,
+    "C/ab:zb": 64,
+    "C/b:za": 60,
+    "C/b:zb": 64,
+    "C/ba:za": 60,
+    "C/ba:zb": 64,
+    "C/none:za": 60,
+    "C/none:zb": 64,
+    "D/a:za": 84,
+    "D/a:zb": 84,
+    "D/ab:za": 84,
+    "D/ab:zb": 84,
+    "D/b:za": 84,
+    "D/b:zb": 84,
+    "D/ba:za": 84,
+    "D/ba:zb": 84,
+    "D/none:za": 84,
+    "D/none:zb": 84
+   },
+   "passes": true,
+   "label_times_monotone": true,
+   "original_failed_check_retained_group_vs_script_equality_mismatches": 64
   },
   "gradients": {
    "norms": {
@@ -234,9 +283,50 @@
    "passes": true
   },
   "pre_quantisation_sensitivity": {
-   "mean_abs_dz_final_step": 0.0,
+   "one_step_mean_abs_dz_over_informative_steps": 0.0041391010008131465,
+   "informative_steps": 30,
    "threshold": 0.001,
-   "passes": false
+   "min_informative_steps": 5,
+   "per_step": [
+    0.0036838804371654987,
+    0.005968223791569471,
+    0.002926610643044114,
+    0.004102191887795925,
+    0.0028523551300168037,
+    0.0027179380413144827,
+    0.0032112307380884886,
+    0.0024128039367496967,
+    0.0017081464175134897,
+    0.007280138321220875,
+    0.005034796427935362,
+    0.00444196118041873,
+    0.006767771672457457,
+    0.004947632551193237,
+    0.0069939265958964825,
+    0.003081848146393895,
+    0.0043761166743934155,
+    0.0036679415497928858,
+    0.003759214421734214,
+    0.003137584775686264,
+    0.004021014552563429,
+    0.0028919235337525606,
+    0.003218832891434431,
+    0.004645076580345631,
+    0.003485670778900385,
+    0.006958599202334881,
+    0.0049370634369552135,
+    0.005852344445884228,
+    0.0037308011669665575,
+    0.0013593900948762894,
+    0.0
+   ],
+   "passes": true,
+   "original_failed_check_retained": {
+    "final_step_mean_abs_dz": 0.0,
+    "threshold": 0.001,
+    "passes": false,
+    "reason": "the final percept is identical across all configurations"
+   }
   },
   "quantiser": {
    "bin_perturbation_invariant": true,
@@ -251,11 +341,16 @@
    "steps_checked": 960,
    "passes": true
   },
+  "decision_uses_realised_outcomes": {
+   "evaluation_values_read_from_simulator_utility_table": true,
+   "fitted_selector_vs_simulator_utility_mismatches_over_all_dev_configurations": 0,
+   "passes": true
+  },
   "sealed_test": {
    "test_units_enumerated": 0,
    "passes": true
   },
-  "passes": false
+  "passes": true
  },
- "stopped": "mandatory pre-run criterion failed; no override; no training"
+ "stopped": "prep only"
 }
