@@ -42,6 +42,28 @@ def test_gate1_detects_wrong_outputs():
     assert C.replay_audit(W.HIDDEN, _bank(), list(W.HIDDEN.paths), n=6, runner=wrong)["mismatches"] > 0
 
 
+def test_gate1_detects_corrupted_chg():
+    def bad(env_q, seq):
+        imgs, feats, loc, chg = W.run_candidate(env_q, seq)
+        return imgs, feats, loc, [not c for c in chg]
+    bad.__name__ = "bad_chg"
+    assert C.replay_audit(W.HIDDEN, _bank(), list(W.HIDDEN.paths), n=6, runner=bad)["mismatches"] > 0
+
+
+def test_gate1_detects_mission_and_attribute_mutation():
+    def bad(env_q, seq):
+        env_q.mission = "changed"
+        return W.run_candidate(env_q, seq)
+    bad.__name__ = "bad_mission"
+    assert C.replay_audit(W.HIDDEN, _bank(), list(W.HIDDEN.paths), n=4, runner=bad)["source_state_violations"] > 0
+
+    def bad2(env_q, seq):
+        env_q.extra_attr = 1
+        return W.run_candidate(env_q, seq)
+    bad2.__name__ = "bad_attr"
+    assert C.replay_audit(W.HIDDEN, _bank(), list(W.HIDDEN.paths), n=4, runner=bad2)["source_state_violations"] > 0
+
+
 def test_gate1_passes_on_production_path():
     r = C.replay_audit(W.HIDDEN, _bank(), list(W.HIDDEN.paths), n=8)
     assert r["source_state_violations"] == 0 and r["mismatches"] == 0 and r["production_path"] == "run_candidate"
@@ -72,6 +94,8 @@ def _with(fn):
     ("x-coordinate", _with(lambda env, im: im.__setitem__((0, 0, 1), int(env.agent_pos[0]))), "rotation_ok"),
     ("step-count", _with(lambda env, im: im.__setitem__((0, 0, 1), env.step_count % 5)), "view_only_ok"),
     ("hidden-key-colour", _with(lambda env, im: im.__setitem__((0, 0, 1), W.KEY_COLOURS.index(env.z[0]))), "hidden_state_ok"),
+    ("hidden-tile-colour", _with(lambda env, im: im.__setitem__((0, 0, 1), W.TILE_COLOURS.index(env.z[2]))), "hidden_state_ok"),
+    ("step-count-mod-17", _with(lambda env, im: im.__setitem__((0, 0, 1), env.step_count % 17)), "view_only_ok"),
 ])
 def test_gate4_detects_leaks(label, leak, flag):
     fn = leak if label == "dict" else leak
@@ -92,7 +116,7 @@ RESULTS = os.path.join(os.path.dirname(__file__), "..", "research", "experiments
 
 def _ledger(r):
     row = lambda cat, cpu: dict(category=cat, exit_code=0, wall_seconds=cpu, user_cpu_seconds=cpu * 0.99, system_cpu_seconds=cpu * 0.01,
-                                commit=r["meta"]["commit"], tree_clean=True)
+                                commit=r["meta"]["commit"], tree_clean=True, output_file="pytest.txt")
     cpu = r["resources"]["cpu_seconds"]
     rows = [row("production", cpu), row("verification", 200.0)]
     return dict(entries=2, wall_seconds=cpu + 200, cpu_seconds=cpu + 200, rows=rows, prior_estimate_cpu_seconds=7000,
@@ -159,3 +183,26 @@ def test_gate9_is_fail_capable(results):
     assert _status(results, 9, mismatch) == "FAIL"
     assert _status(_tamper(results, lambda r: r["meta"].__setitem__("tree_clean", False)), 9) == "FAIL"
     assert _status(_tamper(results, lambda r: r["meta"]["packages"].__setitem__("torch", "2.0")), 9) == "FAIL"
+
+
+def test_gate9_requires_real_test_status_and_matching_commit(results):
+    led = _ledger(results)
+    bad_status = copy.deepcopy(led)
+    bad_status["rows"][1]["exit_code"] = 1
+    assert _status(results, 9, bad_status) == "FAIL"
+    piped = copy.deepcopy(led)
+    del piped["rows"][1]["output_file"]            # a shell-pipeline run has no recorded own-status output
+    assert _status(results, 9, piped) == "FAIL"
+    other = copy.deepcopy(led)
+    other["rows"][1]["commit"] = "0" * 40           # tests ran at a different commit than the source
+    assert _status(results, 9, other) == "FAIL"
+
+
+def test_account_records_the_commands_own_exit_status(tmp_path):
+    import json as _json
+    import subprocess
+    import sys
+    from e01 import account
+    led = str(tmp_path / "l.jsonl")
+    code = account.run(led, "t", "verification", [sys.executable, "-c", "import sys; print('x'); sys.exit(3)"], output=str(tmp_path / "o.txt"))
+    assert code == 3 and _json.loads(open(led).read())["exit_code"] == 3 and "x" in open(tmp_path / "o.txt").read()

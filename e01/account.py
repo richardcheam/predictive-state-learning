@@ -19,14 +19,20 @@ def _git(*a):
     return subprocess.run(["git", *a], capture_output=True, text=True).stdout.strip()
 
 
-def run(ledger, label, category, cmd, exclude=("research/experiments/E01/m1", "research/experiments/E01/m2")):
+def run(ledger, label, category, cmd, output=None, exclude=("research/experiments/E01/m1", "research/experiments/E01/m2")):
     r0, t0 = resource.getrusage(resource.RUSAGE_CHILDREN), time.time()
     dirty = _git("status", "--porcelain", "--", ".", *[f":!{e}" for e in exclude])
-    code = subprocess.run(cmd).returncode
+    if output:  # capture the child's own stdout/stderr (no shell pipeline, so the recorded status is the command's own)
+        os.makedirs(os.path.dirname(output) or ".", exist_ok=True)
+        with open(output, "w") as fo:
+            code = subprocess.run(cmd, stdout=fo, stderr=subprocess.STDOUT).returncode
+        sys.stdout.write(open(output).read()[-2000:])
+    else:
+        code = subprocess.run(cmd).returncode
     r1, wall = resource.getrusage(resource.RUSAGE_CHILDREN), time.time() - t0
     rec = dict(label=label, category=category, command=" ".join(cmd), exit_code=code, wall_seconds=round(wall, 1),
                user_cpu_seconds=round(r1.ru_utime - r0.ru_utime, 1), system_cpu_seconds=round(r1.ru_stime - r0.ru_stime, 1),
-               peak_rss_mb_children_max=round(r1.ru_maxrss / 2 ** 20, 1), commit=_git("rev-parse", "HEAD"),
+               peak_rss_mb_children_max=round(r1.ru_maxrss / 2 ** 20, 1), commit=_git("rev-parse", "HEAD"), output_file=output,
                tree_clean=dirty == "", cpu_count=os.cpu_count(), timestamp=time.strftime("%Y-%m-%dT%H:%M:%S"))
     os.makedirs(os.path.dirname(ledger) or ".", exist_ok=True)
     with open(ledger, "a") as f:
@@ -56,10 +62,11 @@ def main():
     ap.add_argument("--ledger", required=True)
     ap.add_argument("--label", required=True)
     ap.add_argument("--category", required=True, choices=["production", "verification", "dev", "e0"])
+    ap.add_argument("--output", default=None, help="write the command's stdout+stderr here; the exit code recorded is the command's own")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     cmd = a.cmd[1:] if a.cmd and a.cmd[0] == "--" else a.cmd
-    sys.exit(run(a.ledger, a.label, a.category, cmd))
+    sys.exit(run(a.ledger, a.label, a.category, cmd, a.output))
 
 
 if __name__ == "__main__":

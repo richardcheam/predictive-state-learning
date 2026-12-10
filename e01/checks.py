@@ -25,7 +25,21 @@ def _carry(env):
 def state_fingerprint(env):
     """Everything about a simulator state that candidate evaluation must leave untouched."""
     return dict(hash=env.hash(), steps=env.step_count, carry=_carry(env), pos=tuple(int(v) for v in env.agent_pos),
-                dir=int(env.agent_dir), grid=env.grid.encode().tobytes(), rng=repr(env.np_random.bit_generator.state))
+                dir=int(env.agent_dir), grid=env.grid.encode().tobytes(), rng=repr(env.np_random.bit_generator.state),
+                mission=getattr(env, "mission", None), max_steps=getattr(env, "max_steps", None), z=getattr(env, "z", None),
+                attrs=tuple(sorted(k for k in vars(env) if k not in ("np_random",))))
+
+
+def _reset_replay_chg(layout, z, script, seq):
+    """Independent outcome-change flags: fresh environment, replay exploration, then compare features before/after each step."""
+    env, _ = W.explore(layout, z, script)
+    out, prev = [], env.features()
+    for a in seq:
+        env.step(a)
+        cur = env.features()
+        out.append(cur != prev)
+        prev = cur
+    return out
 
 
 def replay_audit(layout, bank, script_names, n=60, seed=0, runner=None):
@@ -34,7 +48,7 @@ def replay_audit(layout, bank, script_names, n=60, seed=0, runner=None):
     `runner` is the function that production code uses to evaluate a candidate from a query state (default
     world.run_candidate, the one build_support calls). For each sample: (i) the full source-state fingerprint (hash, step
     count, carried item, position, direction, grid encoding, RNG state) must be identical before and after the production
-    call; (ii) the production outputs (future images, final features, local keys) must equal an independent reset-and-replay
+    call; (ii) the production outputs (future images, final features, local keys, outcome-change flags `chg`) must equal an independent reset-and-replay
     (fresh environment, replay exploration script, then candidate)."""
     runner = runner or W.run_candidate
     rng = np.random.default_rng(seed)
@@ -48,13 +62,15 @@ def replay_audit(layout, bank, script_names, n=60, seed=0, runner=None):
         env_q, imgs_e = W.explore(layout, z, script)
         seq = bank[rng.integers(len(bank))]
         before = state_fingerprint(env_q)
-        imgs_p, feats_p, loc_p, _ = runner(env_q, seq)
+        imgs_p, feats_p, loc_p, chg_p = runner(env_q, seq)
         after = state_fingerprint(env_q)
         imgs_r, feats_r, hash_r = W.reset_replay(layout, z, script, seq)
+        chg_r = _reset_replay_chg(layout, z, script, seq)
         prev = [imgs_e[-1]] + list(imgs_r[:-1])
         loc_r = [W.local_key(prev[t], seq[t]) for t in range(len(seq))]
         same = (len(imgs_p) == len(imgs_r) and all(np.array_equal(x, y) for x, y in zip(imgs_p, imgs_r))
-                and tuple(feats_p) == tuple(feats_r) and list(loc_p) == loc_r)
+                and tuple(feats_p) == tuple(feats_r) and list(loc_p) == loc_r
+                and [bool(c) for c in chg_p] == chg_r)
         checked += 1
         if not same:
             mismatches.append((nm, z, seq))
@@ -117,10 +133,12 @@ def observation_interface_audit(layouts, agent_obs=None, seed=0, n=12):
                 if not types <= ALLOWED_TYPES or ob[:, :, 2].any():
                     out["alphabet_ok"] = False
                 keep = ob.copy()
-                env.mission, env.step_count = "something else", env.step_count + 17
-                if not eq(keep, agent_obs(env)):
-                    out["view_only_ok"] = False
-                env.step_count -= 17
+                old_mission, old_steps = env.mission, env.step_count
+                for shift in (1, 2, 3, 5, 17):
+                    env.mission, env.step_count = "something else", old_steps + shift
+                    if not eq(keep, agent_obs(env)):
+                        out["view_only_ok"] = False
+                env.mission, env.step_count = old_mission, old_steps
             out["checked"] += 1
         # hidden state never seen: `none` script, query image independent of (za, zb)
         ims = set()
@@ -133,15 +151,38 @@ def observation_interface_audit(layouts, agent_obs=None, seed=0, n=12):
                 ims.add(ob_.tobytes() if isinstance(ob_, np.ndarray) else repr(ob_))
         if len(ims) > 1:
             out["hidden_state_ok"] = False
+        # tile-colour factors (zq, zt): the image may differ only in cells showing a floor tile (the colour is observable
+        # when the tile is in view, by design); everywhere else it must be identical, at every step of a random script
+        for _ in range(max(2, n // 3)):
+            za, zb = (W.KEY_COLOURS[rng.integers(len(W.KEY_COLOURS))] for _ in range(2))
+            nm = list(L.paths)[rng.integers(len(L.paths))]
+            script = W.build_script(L, nm, T)
+            envs = [W.make_env(L, (za, zb, c1, c2)) for c1, c2 in (("red", "green"), ("green", "red"), ("green", "green"))]
+            for step in range(len(script) + 1):
+                if step:
+                    for e_ in envs:
+                        e_.step(script[step - 1])
+                obs_ = [agent_obs(e_) for e_ in envs]
+                if not all(isinstance(o, np.ndarray) and o.shape == (7, 7, 3) for o in obs_):
+                    out["shape_ok"] = False
+                    break
+                floor_idx = [k for k, v in IDX_TO_OBJECT.items() if v == "floor"][0]
+                keepm = np.ones((7, 7), dtype=bool)
+                for o in obs_:
+                    keepm &= o[:, :, 0] != floor_idx
+                for o in obs_[1:]:
+                    if not np.array_equal(o[keepm], obs_[0][keepm]):
+                        out["hidden_state_ok"] = False
         # rotation test
         R = _rotated(L)
-        z = ("red", "blue", "green", "red")
-        e1, e2 = W.make_env(L, z), W.make_env(R, z)
-        same = eq(agent_obs(e1), agent_obs(e2))
-        for a in W.build_script(L, "ab", T):
-            e1.step(a)
-            e2.step(a)
+        same = True
+        for z in (("red", "blue", "green", "red"), ("yellow", "purple", "red", "green"), ("blue", "red", "green", "green")):
+            e1, e2 = W.make_env(L, z), W.make_env(R, z)
             same = same and eq(agent_obs(e1), agent_obs(e2))
+            for a in W.build_script(L, "ab", T):
+                e1.step(a)
+                e2.step(a)
+                same = same and eq(agent_obs(e1), agent_obs(e2))
         if not same:
             out["rotation_ok"] = False
     return out

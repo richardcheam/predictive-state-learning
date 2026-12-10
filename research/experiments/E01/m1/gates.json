@@ -272,7 +272,7 @@
     "met": true
    },
    {
-    "criterion": "(d) the constructed predictive PRODUCT machine is exact on every brute-force product audit (m = 1, 2, 3, two layouts)",
+    "criterion": "(d) the constructed predictive PRODUCT machine is exact on each of the three brute-force product audits actually run (scope in the report table: small libraries, final steps only for m >= 2)",
     "met": true
    },
    {
@@ -311,7 +311,11 @@
     "met": true
    },
    {
-    "criterion": "ledger has a measured production (cold run) entry and a measured verification (tests) entry, all exit code 0",
+    "criterion": "ledger has a measured production (cold run) entry and a measured verification (tests) entry, all exit code 0 (the recorded status is the command's own: tests run without a shell pipeline via --output)",
+    "met": true
+   },
+   {
+    "criterion": "verification (tests) entries record a commit and a clean tree, and the test commit equals the production source commit",
     "met": true
    },
    {
@@ -323,11 +327,11 @@
     "met": true
    },
    {
-    "criterion": "total CPU-hours (ledger + documented prior development estimate) = 2.30 <= 12",
+    "criterion": "total CPU-hours (ledger + documented prior development estimate) = 2.31 <= 12",
     "met": true
    },
    {
-    "criterion": "peak RSS 209.8 MB below machine memory (8.0 GB)",
+    "criterion": "peak RSS 220.5 MB below machine memory (8.0 GB)",
     "met": true
    },
    {

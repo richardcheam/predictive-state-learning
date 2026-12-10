@@ -1,6 +1,6 @@
 # E01 M1 report: instrument validation (protocol v0.2.3, amended)
 
-Source commit `751711dccc` on `research/m1-clean` (tree clean outside the artifact directory: **True**). Command: `python -m e01.run_m1`. Python 3.12.7, minigrid 3.3.0, numpy 2.5.5; Apple M1, 8.0 GB, macOS-15.1-arm64-arm-64bit. Everything below is exact enumeration on a finite support; nothing involves a learned model. **M1 is evidence about the instrument, not about representation failure.**
+**Provenance.** Source commit (code that produced these results; the cold run's commit): `f8af68c07e` on `research/m1-clean`, tree clean outside the artifact directory: **True**. Test commit (the commit the test suite ran at, from the ledger): `f8af68c07e`. Artifact commit: the later git commit that adds this directory; it changes no code. Command: `python -m e01.run_m1`. Python 3.12.7, minigrid 3.3.0, numpy 2.5.5; Apple M1, 8.0 GB, macOS-15.1-arm64-arm-64bit. Everything below is exact enumeration on a finite support; nothing involves a learned model. **M1 is evidence about the instrument, not about representation failure.**
 
 ## 1. Gate summary
 
@@ -24,7 +24,7 @@ The first M1 pass used one layout (144 configurations). The amendment (i) pools 
 
 ### Audit hardening (round 17)
 
-Four audit weaknesses found by the independent review were corrected without touching the generator, bank or population: (1) gate 1 now audits the production `run_candidate` path with a full source-state fingerprint (hash, step count, carried item, pose, grid encoding, RNG state); (2) gate 4 enforces the agent interface (one audited observation function, alphabet, mission/step invariance, hidden-factor independence, 180-degree rotation invariance); (3) gate 6 recomputes every integer capacity level from per-time state counts and requires the constructed predictive product machine to be exact on brute-force products; (4) gate 9 uses a measured ledger (wall and CPU separately, tests and development included). The brute-force product audit now covers three layout/m cases. `tests/test_hardened_gates.py` shows that each hardened gate fails on a deliberately introduced violation.
+Four audit weaknesses found by the independent review were corrected without touching the generator, bank or population: (1) gate 1 now audits the production `run_candidate` path with a full source-state fingerprint (hash, step count, carried item, pose, grid encoding, RNG state); (2) gate 4 enforces the agent interface (one audited observation function, alphabet, mission/step invariance, hidden-factor independence, 180-degree rotation invariance); (3) gate 6 recomputes every integer capacity level from per-time state counts and requires the constructed predictive product machine to be exact on brute-force products; (4) gate 9 uses a measured ledger (wall and CPU separately, tests and development included). The brute-force product audit now covers three layout/m cases. `tests/test_hardened_gates.py` shows that each hardened gate fails on a deliberately introduced violation. Round 18 closed the five remaining review findings: gate 1 also compares the outcome-change flags `chg`; gate 4 also varies the tile-colour factors, uses several step shifts and rotation worlds; gate 9 records the test process's own exit status (no shell pipeline) and requires the test commit to equal the source commit; provenance distinguishes source, test and artifact commits; product-audit claims are narrowed to what was brute-forced (table in section 12).
 
 ## 3. The instrument
 
@@ -84,7 +84,7 @@ In the hidden family no instance is identifiable from the current observation (0
 
 ![sequential bounds](figures/sequential_bounds.png)
 
-**Correction to B_free.** The first pass set B_free from the decision equivalence bound. That bound merges prefixes that share decisions, so it says nothing about prediction. B_free now comes from a constructive *predictive* machine whose terminal label is the history-level predictive class, combined with a verified machine for each distractor stream (product of per-time class counts, valid because streams are independent of the relevant world and of each other). These are statements about theoretical state machines, not about what a trained recurrent or JEPA model will learn.
+**Correction to B_free.** The first pass set B_free from the decision equivalence bound. That bound merges prefixes that share decisions, so it says nothing about prediction. B_free now comes from a constructive *predictive* machine whose terminal label is the history-level predictive class, combined with a verified machine for each distractor stream (product of per-time class counts, valid by independence of the streams from the relevant world and from each other; verified by brute force only in the three small product audits below, not for the 9-class library of the capacity table). These are statements about theoretical state machines, not about what a trained recurrent or JEPA model will learn.
 
 | m | library | D_dist (bits) | R_pred0 | predictive machine, upper bound (bits) | witness bits | B_bind | B_free |
 |---|---|---|---|---|---|---|---|
@@ -156,26 +156,34 @@ The exact enumeration reproduces every value of the specification. This is a con
 
 ## 12. Resources and reproducibility
 
-Cold run (no cache exists): 1102.8 s wall and 1102.4 s CPU (user + system of this process), peak RSS 209.8 MB, on Apple M1 (8.0 GB). Phase times (cumulative s): {'round6': 1.9, 'supports': 971.9, 'families': 999.5, 'diagnostics': 1002.1, 'audits': 1100.8, 'distractors': 1101.9, 'figures': 1102.8}.
+Cold run (no cache exists): 1165.1 s wall and 1140.7 s CPU (user + system of this process), peak RSS 220.5 MB, on Apple M1 (8.0 GB). Phase times (cumulative s): {'round6': 2.1, 'supports': 1031.7, 'families': 1059.0, 'diagnostics': 1061.6, 'audits': 1163.1, 'distractors': 1164.2, 'figures': 1165.1}.
 
 Measured resource ledger (`ledger.jsonl`; wall and CPU time separately, whole child process tree):
 
 | category | commands | wall s | CPU s | failed |
 |---|---|---|---|---|
-| production | 1 | 1103 | 1103 | 0 |
-| verification | 1 | 205 | 205 | 0 |
+| production | 1 | 1166 | 1141 | 0 |
+| verification | 1 | 209 | 209 | 0 |
 
-Development before the ledger existed was timed by wall clock only; the documented estimate (`prior_resource_estimates.json`, upper bound 6982 CPU s, an estimate not a measurement) is added. Total including the estimate: 2.30 CPU-hours against the 12 CPU-hour ceiling.
+Development before the ledger existed was timed by wall clock only; the documented estimate (`prior_resource_estimates.json`, upper bound 6982 CPU s, an estimate not a measurement) is added. Total including the estimate: 2.31 CPU-hours against the 12 CPU-hour ceiling.
 
 Product-audit budgets (bounded; CPU seconds, peak memory):
 
 | layout | m | relevant configs | product configs | candidates | CPU s | peak RSS MB |
 |---|---|---|---|---|---|---|
-| A | 1 | 320 | 960 | 16 | 34.1 | 209.8 |
-| B | 2 | 180 | 720 | 18 | 28.9 | 209.8 |
-| C | 3 | 80 | 640 | 17 | 21.7 | 209.8 |
+| A | 1 | 320 | 960 | 16 | 33.9 | 220.5 |
+| B | 2 | 180 | 720 | 18 | 28.7 | 220.5 |
+| C | 3 | 80 | 640 | 17 | 21.7 | 220.5 |
 
-Tests: 55 passed in 204.86s (0:03:24). Earlier first-pass timings (223 s, 146 s, 22.2 s) are superseded: the 22.2 s run was fully warm and the 146 s run only partly cold.
+Product-audit scope (what was actually brute-forced; no claim beyond it): the factorisation and the constructed product machine are verified only for these libraries, layouts and sizes. In cases B and C the distractor factor is 1 before the last one or two time steps, so the product structure over time is exercised only at the end; all m streams in a case share one library; o_T multiplication is exercised only where the o_T distractor factor exceeds 1.
+
+| layout | m | library | brute-force terminal classes | distractor class counts over t (distinct values) | first t with distractor factor > 1 | product configs |
+|---|---|---|---|---|---|---|
+| A | 1 | cyc01x2+end221x1 | 204 | [1, 2, 3] | 1 of 30 | 960 |
+| B | 2 | cyc01x1+end21x1 | 152 | [1, 2] | 28 of 29 | 720 |
+| C | 3 | cyc01x1+end21x1 | 160 | [1, 2] | 28 of 28 | 640 |
+
+Tests: 61 passed in 208.44s (0:03:28). Earlier first-pass timings (223 s, 146 s, 22.2 s) are superseded: the 22.2 s run was fully warm and the 146 s run only partly cold.
 
 ```
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt   # full pinned freeze

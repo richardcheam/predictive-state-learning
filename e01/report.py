@@ -99,7 +99,7 @@ def evaluate(r, ledger=None):
                  ("(c) integer B_bind recomputed from per-time state counts: witness bits <= B_bind_hi = ceil(log2 N_T) - 1 for every load", all(x["bind_ok"] for x in ic)),
                  ("(d) integer B_free recomputed from per-time state counts: B_free = max(ceil(log2 N_T), max_t ceil(log2 N_t)) and exceeds B_bind_hi", all(x["free_ok"] and x["nonbinding_above_binding"] for x in ic)),
                  ("(d) distractor stream machines verified (deterministic, exact) for every tested library", all(c["distractor_machine_verified"] for c in caps)),
-                 ("(d) the constructed predictive PRODUCT machine is exact on every brute-force product audit (m = 1, 2, 3, two layouts)", all(pa["predictive_product_machine"]["exact"] and pa["predictive_product_machine"]["deterministic"] and pa["predictive_product_machine"]["within_bound"] for pa in pas)),
+                 ("(d) the constructed predictive PRODUCT machine is exact on each of the three brute-force product audits actually run (scope in the report table: small libraries, final steps only for m >= 2)", all(pa["predictive_product_machine"]["exact"] and pa["predictive_product_machine"]["deterministic"] and pa["predictive_product_machine"]["within_bound"] for pa in pas)),
                  ("(e) predictability varies >= 2x at equal predictive demand", sep)])
     dv = h["diversity"]
     g[7] = gate([("evaluation set is non-empty and the splits are unit-disjoint", dv["pairs"] > 0 and dv["splits_disjoint"]),
@@ -114,7 +114,8 @@ def evaluate(r, ledger=None):
     total_cpu_h = (led["cpu_seconds"] + (prior or 0)) / 3600
     prod = [x for x in led["rows"] if x["category"] == "production"]
     g[9] = gate([("CPU only: no torch/jax/tensorflow in the M1 environment", not any(k.lower() in ("torch", "jax", "tensorflow") for k in r["meta"]["packages"])),
-                 ("ledger has a measured production (cold run) entry and a measured verification (tests) entry, all exit code 0", bool(prod) and "verification" in cats and all(x["exit_code"] == 0 for x in led["rows"])),
+                 ("ledger has a measured production (cold run) entry and a measured verification (tests) entry, all exit code 0 (the recorded status is the command's own: tests run without a shell pipeline via --output)", bool(prod) and "verification" in cats and all(x["exit_code"] == 0 for x in led["rows"]) and all(x.get("output_file") for x in led["rows"] if x["category"] == "verification")),
+                 ("verification (tests) entries record a commit and a clean tree, and the test commit equals the production source commit", all(x["commit"] and x["tree_clean"] for x in led["rows"] if x["category"] == "verification") and bool(prod) and all(x["commit"] == prod[-1]["commit"] for x in led["rows"] if x["category"] == "verification")),
                  ("wall time and CPU time recorded separately (user + system) for the cold run, within 25% of each other for this single-process job", bool(prod) and 0.75 <= (prod[-1]["user_cpu_seconds"] + prod[-1]["system_cpu_seconds"]) / max(prod[-1]["wall_seconds"], 1) <= 1.25),
                  ("run_m1's internal CPU time agrees with the ledger's production entry (within 15%)", bool(prod) and abs(res["cpu_seconds"] - (prod[-1]["user_cpu_seconds"] + prod[-1]["system_cpu_seconds"])) <= 0.15 * max(res["cpu_seconds"], 1)),
                  (f"total CPU-hours (ledger + documented prior development estimate) = {total_cpu_h:.2f} <= {CPU_HOURS_CEILING}", prior is not None and total_cpu_h <= CPU_HOURS_CEILING),
@@ -127,7 +128,7 @@ def pct(x):
     return f"{100 * x:.0f}%"
 
 
-def render(r, g, out, pytest_line, led=None):
+def render(r, g, out, pytest_line, led=None):  # led first used for provenance below
     h, v, m = r["hidden"], r["visible"], r["meta"]
     t, sq, sp = h["terminal"], h["sequential"], h["sequential_predictive"]
     ao, dv, cov = h["attributes_obs"], h["diversity"], h["coverage_bank"]["n_min=5"]
@@ -135,7 +136,9 @@ def render(r, g, out, pytest_line, led=None):
     L = []
     A = L.append
     A("# E01 M1 report: instrument validation (protocol v0.2.3, amended)\n")
-    A(f"Source commit `{m['commit'][:10]}` on `{m['branch']}` (tree clean outside the artifact directory: **{m['tree_clean']}**). Command: `{m['command']}`. "
+    vrows = [x for x in (led or {}).get("rows", []) if x["category"] == "verification"] if led else []
+    tc = ", ".join(sorted({x["commit"][:10] for x in vrows})) or "not recorded"
+    A(f"**Provenance.** Source commit (code that produced these results; the cold run's commit): `{m['commit'][:10]}` on `{m['branch']}`, tree clean outside the artifact directory: **{m['tree_clean']}**. Test commit (the commit the test suite ran at, from the ledger): `{tc}`. Artifact commit: the later git commit that adds this directory; it changes no code. Command: `{m['command']}`. "
       f"Python {m['python']}, minigrid {m['packages'].get('minigrid')}, numpy {m['packages'].get('numpy')}; {m['hardware']['cpu']}, {m['hardware']['memory_gb']} GB, {m['hardware']['platform']}. "
       "Everything below is exact enumeration on a finite support; nothing involves a learned model. **M1 is evidence about the instrument, not about representation failure.**\n")
     A("## 1. Gate summary\n")
@@ -150,7 +153,7 @@ def render(r, g, out, pytest_line, led=None):
       f"giving **{h['R']} relevant configurations** instead of 144, (iii) reports coverage across the whole bank, (iv) replaces the decision-oriented bound in B_free by a verified predictive machine, "
       "(v) validates the 56x56 RGB pipeline, and (vi) removes the support cache and records provenance from a clean tree. See the decision log (round 16) for the full list and the deviations.\n")
     A("### Audit hardening (round 17)\n")
-    A("Four audit weaknesses found by the independent review were corrected without touching the generator, bank or population: (1) gate 1 now audits the production `run_candidate` path with a full source-state fingerprint (hash, step count, carried item, pose, grid encoding, RNG state); (2) gate 4 enforces the agent interface (one audited observation function, alphabet, mission/step invariance, hidden-factor independence, 180-degree rotation invariance); (3) gate 6 recomputes every integer capacity level from per-time state counts and requires the constructed predictive product machine to be exact on brute-force products; (4) gate 9 uses a measured ledger (wall and CPU separately, tests and development included). The brute-force product audit now covers three layout/m cases. `tests/test_hardened_gates.py` shows that each hardened gate fails on a deliberately introduced violation.\n")
+    A("Four audit weaknesses found by the independent review were corrected without touching the generator, bank or population: (1) gate 1 now audits the production `run_candidate` path with a full source-state fingerprint (hash, step count, carried item, pose, grid encoding, RNG state); (2) gate 4 enforces the agent interface (one audited observation function, alphabet, mission/step invariance, hidden-factor independence, 180-degree rotation invariance); (3) gate 6 recomputes every integer capacity level from per-time state counts and requires the constructed predictive product machine to be exact on brute-force products; (4) gate 9 uses a measured ledger (wall and CPU separately, tests and development included). The brute-force product audit now covers three layout/m cases. `tests/test_hardened_gates.py` shows that each hardened gate fails on a deliberately introduced violation. Round 18 closed the five remaining review findings: gate 1 also compares the outcome-change flags `chg`; gate 4 also varies the tile-colour factors, uses several step shifts and rotation worlds; gate 9 records the test process's own exit status (no shell pipeline) and requires the test commit to equal the source commit; provenance distinguishes source, test and artifact commits; product-audit claims are narrowed to what was brute-forced (table in section 12).\n")
     A("## 3. The instrument\n")
     A("![environment](figures/environment.png)\n")
     A(f"- **World.** 7x7 MiniGrid rooms. Hidden factors z = (za, zb, zq, zt): colours of the keys in two niches (4 colours each) and of two floor tiles (2 each): 64 combinations.")
@@ -190,7 +193,7 @@ def render(r, g, out, pytest_line, led=None):
     A(f"| Predictive memory, lower / constructive upper bound | {sp['R_seq_pred_bits_interval'][0]:.2f} / {sp['R_seq_pred_bits_interval'][1]:.2f} bits ({max(sp['L'])} / {max(sp['greedy'])} states) |")
     A(f"| Predictive machine | {sp['witness']['bits']} bits, deterministic {sp['witness']['deterministic']}, exact {sp['witness']['exact']} |")
     A("\n![sequential bounds](figures/sequential_bounds.png)\n")
-    A("**Correction to B_free.** The first pass set B_free from the decision equivalence bound. That bound merges prefixes that share decisions, so it says nothing about prediction. B_free now comes from a constructive *predictive* machine whose terminal label is the history-level predictive class, combined with a verified machine for each distractor stream (product of per-time class counts, valid because streams are independent of the relevant world and of each other). "
+    A("**Correction to B_free.** The first pass set B_free from the decision equivalence bound. That bound merges prefixes that share decisions, so it says nothing about prediction. B_free now comes from a constructive *predictive* machine whose terminal label is the history-level predictive class, combined with a verified machine for each distractor stream (product of per-time class counts, valid by independence of the streams from the relevant world and from each other; verified by brute force only in the three small product audits below, not for the 9-class library of the capacity table). "
       "These are statements about theoretical state machines, not about what a trained recurrent or JEPA model will learn.\n")
     A("| m | library | D_dist (bits) | R_pred0 | predictive machine, upper bound (bits) | witness bits | B_bind | B_free |\n|---|---|---|---|---|---|---|---|")
     for c in caps:
@@ -242,6 +245,13 @@ def render(r, g, out, pytest_line, led=None):
     for pa in r["product_audits"]:
         b = pa["budget"]
         A(f"| {b['layout']} | {b['m']} | {b['n_relevant_configs']} | {b['n_product_configs']} | {b['n_candidates']} | {b['cpu_seconds']} | {b['peak_rss_mb']} |")
+    A("\nProduct-audit scope (what was actually brute-forced; no claim beyond it): the factorisation and the constructed product machine are verified only for these libraries, layouts and sizes. In cases B and C the distractor factor is 1 before the last one or two time steps, so the product structure over time is exercised only at the end; all m streams in a case share one library; o_T multiplication is exercised only where the o_T distractor factor exceeds 1.\n")
+    A("| layout | m | library | brute-force terminal classes | distractor class counts over t (distinct values) | first t with distractor factor > 1 | product configs |\n|---|---|---|---|---|---|---|")
+    for pa in r["product_audits"]:
+        pm = pa["predictive_product_machine"]
+        ds = pm["distractor_sizes"]
+        first = next((t for t, v in enumerate(ds) if v > 1), None)
+        A(f"| {pa['layout']} | {pa['m']} | {pa['library']} | {pm['brute_force_terminal_classes']} | {sorted(set(ds))} | {first} of {len(ds) - 1} | {pa['n_product_configs']} |")
     A(f"\nTests: {pytest_line}. Earlier first-pass timings (223 s, 146 s, 22.2 s) are superseded: the 22.2 s run was fully warm and the 146 s run only partly cold.\n")
     A("```\npython3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt   # full pinned freeze\n.venv/bin/python -m pytest -q tests | tee research/experiments/E01/m1/pytest.txt\nPYTHONPATH=. .venv/bin/python -m e01.run_m1\nPYTHONPATH=. .venv/bin/python -m e01.report\n```\n")
     A("Seeds: random development bank 0, replay sample 0, library search 1, split hash seed string `e01-m1-split-v1`; every other computation is exact and deterministic. Configuration echoed in `results.json`.\n")
@@ -259,7 +269,7 @@ def write_results_md(r, g, path, pytest_line):
 
 Full report with figures: [`m1/report.md`](m1/report.md); raw numbers `m1/results.json`; criteria `m1/gates.json`.
 
-- **Source commit:** `{m['commit']}` on `{m['branch']}`; tree clean outside the artifact directory: {m['tree_clean']}.
+- **Source commit** (the cold run's code commit): `{m['commit']}` on `{m['branch']}`; tree clean outside the artifact directory: {m['tree_clean']}. The test commit is the one recorded in the ledger (`m1/ledger.jsonl`); the artifact commit is the later git commit that adds these files.
 - **Commands:** `{m['command']}`, then `python -m e01.report`; tests: {pytest_line}.
 - **Dependencies:** `requirements.txt` (full freeze); Python {m['python']}.
 - **Hardware / runtime:** {m['hardware']['cpu']}, {m['hardware']['memory_gb']} GB; {res['wall_seconds']} s wall, peak RSS {res['peak_rss_mb']} MB; no cache.
