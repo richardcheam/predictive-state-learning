@@ -158,7 +158,7 @@ def labels_of(sp, cfg):
 
 def class_tables(tr, cls_id):
     """Per training class and objective: the candidate maximising summed training utility. Keyed by class label (not by state value)."""
-    U = tr.U.cpu().numpy()
+    U = np.asarray(tr.U)
     G = U.shape[0]
     byc = {}
     for r, t in enumerate(tr.cls_tuple):
@@ -173,7 +173,7 @@ def b11_head_metrics(model, hva, rva_cfg, va, tr, cls_id, tab, fallback, device)
     with torch.no_grad():
         pred = model.head(hva.to(device)).argmax(1).cpu().numpy()
     inv = {i: t for t, i in cls_id.items()}
-    Uv = va.U.cpu().numpy()
+    Uv = np.asarray(va.U)
     G = Uv.shape[0]
     true_t = [va.cls_tuple[c] for c in rva_cfg]
     seen = np.array([t in cls_id for t in true_t])

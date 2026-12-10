@@ -1,0 +1,99 @@
+{
+ "criteria": {
+  "grad_norm_min": 1e-06,
+  "frame_sensitivity_mean_abs_dz_min": 0.001,
+  "panel_state_std_at_init_min": 0.001,
+  "manual_gru_match_max_abs_diff": 1e-05,
+  "cpu_vs_device_max_abs_state_diff": 0.005,
+  "init_weights_equal_to_stage1b": true
+ },
+ "mandatory_all": true,
+ "B11": {
+  "grad_norms_one_batch": {
+   "encoder": 7.256584610512101,
+   "layer_norm": 0.07934046801389615,
+   "recurrent_cell": 0.20201584711246545,
+   "head": 0.6159005199372248
+  },
+  "frame_sensitivity_mean_abs_dz": 0.027332285419106483,
+  "panel_at_init": {
+   "final_state_std_mean_over_dims": 0.04878237098455429,
+   "final_state_std_per_dim": [
+    2e-05,
+    0.10438,
+    0.06347,
+    0.02726
+   ],
+   "final_state_mean_abs": 0.5774036645889282,
+   "raw_embedding_abs_mean": 0.006110279820859432,
+   "normalised_embedding_abs_mean": 0.7259297370910645,
+   "manual_vs_grucell_max_abs_diff": 5.960464477539063e-08,
+   "input_preact_std": 2.2268688678741455,
+   "recurrent_preact_std": 0.3055589497089386,
+   "reset_gate_saturated_fraction": 0.029422882944345474,
+   "update_gate_saturated_fraction": 0.0907888114452362,
+   "candidate_tanh_saturated_fraction": 0.2490549385547638,
+   "mean_abs_state_change_per_step": 0.11603358387947083,
+   "final_state_saturated_fraction": 0.25
+  },
+  "cpu_vs_device_max_abs_state_diff": 3.382563591003418e-06,
+  "initial_weights_equal_to_stage1b": true,
+  "fan_in": 136,
+  "hidden_dim": 4,
+  "gru_default_init_bound": 0.5,
+  "checks": {
+   "gradients": true,
+   "frame_sensitivity": true,
+   "panel_state_variation": true,
+   "manual_gru_match": true,
+   "cpu_device_agreement": true,
+   "init_equal_stage1b": true
+  },
+  "passes": true
+ },
+ "B10": {
+  "grad_norms_one_batch": {
+   "encoder": 0.19560163855927845,
+   "layer_norm": 0.0018645423115808792,
+   "recurrent_cell": 0.0058572232194291935,
+   "head": 0.23644694238663713
+  },
+  "frame_sensitivity_mean_abs_dz": 0.005646980367600918,
+  "panel_at_init": {
+   "final_state_std_mean_over_dims": 0.016201676800847054,
+   "final_state_std_per_dim": [
+    0.00618,
+    0.01071,
+    0.0291,
+    0.01398,
+    0.02104
+   ],
+   "final_state_mean_abs": 0.8234792947769165,
+   "raw_embedding_abs_mean": 0.00808093510568142,
+   "normalised_embedding_abs_mean": 0.7911573648452759,
+   "manual_vs_grucell_max_abs_diff": 1.1920928955078125e-07,
+   "input_preact_std": 1.7262911796569824,
+   "recurrent_preact_std": 0.3347679674625397,
+   "reset_gate_saturated_fraction": 0.1786794364452362,
+   "update_gate_saturated_fraction": 0.20126007497310638,
+   "candidate_tanh_saturated_fraction": 0.005544354673475027,
+   "mean_abs_state_change_per_step": 0.10935873538255692,
+   "final_state_saturated_fraction": 0.0
+  },
+  "cpu_vs_device_max_abs_state_diff": 4.172325134277344e-06,
+  "initial_weights_equal_to_stage1b": true,
+  "fan_in": 136,
+  "hidden_dim": 5,
+  "gru_default_init_bound": 0.4472135954999579,
+  "checks": {
+   "gradients": true,
+   "frame_sensitivity": true,
+   "panel_state_variation": true,
+   "manual_gru_match": true,
+   "cpu_device_agreement": true,
+   "init_equal_stage1b": true
+  },
+  "passes": true
+ },
+ "passes": true
+}
