@@ -49,7 +49,7 @@
    "encoder": 0.19120793637235717,
    "layer_norm": 0.0018183255806449978,
    "recurrent_cell": 0.005731948333192145,
-   "head": 0.23683480439078672
+   "head": 0.23683480436774546
   },
   "frame_sensitivity_mean_abs_dz": 0.007568687200546265,
   "final_code_changes_when_frames_replaced": 0.25,

@@ -280,3 +280,17 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 
 **Proposed, not authorised:** one declared stabilisation (embedding normalisation, single bounding in the quantiser, collapse-abort rule), same budgets, one seed. **Not done:** any sweep or architecture change, Stage 2, balanced weighting, held-out evaluation, generator change.
 
+## 2026-12-10 — Round 20: controlled stabilisation of Stage 1 (failed)
+
+**Owner decision.** Stage 1 accepted as a failed feasibility attempt, not evidence against H1 or theoretical capacity sufficiency. One stabilisation authorised: layer-normalise the frame embedding before the recurrent cell; remove the redundant tanh before quantisation; same budgets, objectives, seeds, data, step limits; the remaining Stage 1 resource budget; no sweep. Pre-run verification of gradients, frame sensitivity and the quantiser; monitoring of code diversity, embedding scale, saturation and gradient norms on a fixed panel; abort after 200 consecutive collapsed steps; B10 controls (trained constant-state head, state ablations); B11 supervision audit; separation of observed saturation from the hypothesised cause; corrected resource accounting; sealed held-out split; stop if it fails.
+
+**What was done.** Protocol `stage1b_protocol.md` and code `e01/stage1_stab.py` committed before execution (`a438fe6`). The first pre-run verification failed one criterion I had declared (initial final-code diversity on the panel: 1 for B11) while all three owner-specified verifications passed; I recorded a **deviation from my own pre-registration** and proceeded under the training-time abort rule (`fc1b956`). The full run's first invocation crashed after both trainings because the B10 controls call lacked an argument (my bug); the B11 record was kept and B10 was re-executed alone (both runs in the ledger).
+
+**Result.** Both models aborted at step 200: one distinct final code on the panel at steps 0, 50, 100, 150, 200. Observed: gradients healthy at step 0, vanishing (<= 0.0005, exactly 0.0 for B10) with 48% and 97% of recurrent pre-activations saturated by step 50; normalised embedding scale stable (0.7 to 0.9) while the raw embedding grew. B10 is 3.2% worse than the trained constant-state head (criterion: at least 2% better than it and than both ablations; not met). B11 memory-value recovery -0.71 (target 0.90), mutual information between code and za, zb 0.0 bits; joint-class accuracy capped at 0.2 by unseen classes (a supervision limitation separate from the failure). Capacity, replay and consistency checks pass trivially.
+
+**Interpretation.** Saturation and vanishing gradients are observed; the cause is not established. The embedding-scale hypothesis from Stage 1 is not sufficient (the failure persists when the embedding scale is fixed by layer normalisation), and the two simultaneous changes cannot be separated. Not evidence against H1 or capacity sufficiency.
+
+**Resources, corrected to include every smoke run, failed attempt and diagnostic:** 0.54 host CPU-hours (1,943 s) and about 0.31 local GPU-hours (1,116 s, partly estimated) against caps of 3 and 1; no paid compute; held-out manifest sealed.
+
+**Proposed, not authorised:** a single quantiser-free control (float recurrent state, same model, budget, seed, abort rule) to separate quantiser effects from the optimisation setup; or stop the neural line. **Not done:** any further repair, architecture change, sweep, Stage 2, held-out evaluation.
+

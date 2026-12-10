@@ -28,6 +28,27 @@
    "wall_seconds": 0.0,
    "cpu_seconds": 0.0,
    "gpu_wall_seconds": 0.0
+  },
+  {
+   "label": "stage1b-first-invocation-gpu-training",
+   "basis": "ledgered (exit 1) for wall and CPU; GPU training wall: B11 23.3 s recorded in stage1b_results.json, B10 ESTIMATED 24.4 s (same abort step as the re-execution) because its record was lost in the crash",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 47.7
+  },
+  {
+   "label": "stage1b-b10-only-rerun-gpu-training",
+   "basis": "ledgered for wall and CPU; GPU training wall 24.4 s from stage1b_results.json",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 24.4
+  },
+  {
+   "label": "stage1b-preflight",
+   "basis": "ledgered (exit 2, then rerun inside the full run); GPU time of the forward and backward passes is negligible and was not measured",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 0.0
   }
  ]
 }

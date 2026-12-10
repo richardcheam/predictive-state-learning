@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 19). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 20). Update this file with every amendment.
 
 ## Current state
 
@@ -9,6 +9,11 @@ Updated 2026-12-10 (decision log round 19). Update this file with every amendmen
 - PR #2 and branch `research/m1-instrument` retired (owner approval, checks in round 17).
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
+
+## Round 20 status
+
+- **The single authorised stabilisation (embedding layer norm, no redundant tanh) failed:** both models were aborted at step 200 by the collapse rule (one distinct final code on the fixed panel from step 0). Observed: healthy gradients at step 0, vanishing gradients and saturation within 50 steps. The Stage 1 hypothesis (embedding scale) is not sufficient; the cause is not established. B10 does not beat the constant-state head or its ablations; B11 recovers -0.71 of the memory value (target 0.90); the code carries 0.0 bits about za and zb. Stage 1 and 1b are failed feasibility attempts, not evidence against H1 or theoretical capacity sufficiency. Total expenditure for Stage 1 and 1b, corrected to include every run: 0.54 host CPU-hours, about 0.31 local GPU-hours (partly estimated), no paid compute. One declared deviation (an init-code preflight criterion) is recorded in `stage1b_protocol.md`.
+- Stopped per the round-20 stop condition. Nothing else authorised.
 
 ## Round 19 status
 
@@ -27,11 +32,11 @@ Updated 2026-12-10 (decision log round 19). Update this file with every amendmen
 
 ## Not authorised
 
-- Any further Stage 1 training (until a declared stabilisation is approved), Stage 2, balanced-weighting experiments, new learning mechanisms, generator expansion, held-out model evaluation, paid compute, manuscript submission or release.
+- Any further Stage 1 training or repair cycle (including the quantiser-free control until approved), Stage 2, balanced-weighting experiments, new learning mechanisms, generator expansion, held-out model evaluation, paid compute, manuscript submission or release.
 
 ## Next action
 
-Owner decision: (1) approve or reject the single declared stabilisation of the Stage 1 implementation (readiness section 8b) or stop here; (2) review `m2_readiness.md` and PR #4.
+Owner decision: (1) approve or reject one control run with the quantiser removed (float recurrent state, same budget and seed, same abort rule) to separate quantiser effects from the optimisation setup (readiness section 8c), or stop the neural line here; (2) review `m2_readiness.md` and PR #4.
 
 ## Open before M2
 
