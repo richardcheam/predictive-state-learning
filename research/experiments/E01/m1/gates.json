@@ -1,0 +1,38 @@
+{
+ "1": {
+  "status": "PASS",
+  "evidence": "clone replay == reset replay (images, features, carried item, step count, state hash) on 100+100 audited (config, candidate) pairs; mismatches 0+0; source state unchanged"
+ },
+ "2": {
+  "status": "PASS",
+  "evidence": "factorised posterior == brute-force p(c|h) on all 432 product configurations (16 candidates, one distractor, library cyc01x2+end221x1): posterior-set mismatches 0; V(s), V(h), V(o) equal; predictive-class counts equal; decision classes equal; sequential U_t equal"
+ },
+ "3": {
+  "status": "PASS",
+  "evidence": "V(s) >= V(h) >= V(o) exact in both families and both utility sets; EVM = 1/6 > 0 (hidden, positive control), EVM = 0 (visible, non-memory control). Deviation: the positive control is an in-generator memory family, not stock MemoryEnv (see report)"
+ },
+ "4": {
+  "status": "PASS",
+  "evidence": "agent-facing observation is the 7x7x3 egocentric image only (mission, direction, info, coordinates not exposed; asserted); action-only Bayes posterior over z equals the analytical prior (uniform) for every exploration script"
+ },
+ "5": {
+  "status": "PASS",
+  "evidence": "all protocol \u00a73 attributes (history/observation identifiability, decision dependence, bank informativeness, tie counts, support coverage, evidence age, measurability) and \u00a75 counts reported per family; hidden evaluation set 120 of 720 (config, objective) pairs"
+ },
+ "6": {
+  "status": "PASS",
+  "evidence": "(a) 6 distinct distractor demand levels D_dist > 0 (1.0..9.51 bits) with unchanged decision classes (10) and unchanged sequential bounds; (b) non-empty observation-measurable evaluation set (120 pairs); (c) exact witness machine of 4 bits (R_seq = 3.32 bits, bounds coincide) below R_pred0 = 5.32 bits (+ D_dist) for every tested distractor load; binding and non-binding levels in the capacity table; (d) predictability can be varied at fixed demand (library search); caveat: with a readout that also sees o_T, D_dist is 0 for two of three tested libraries"
+ },
+ "7": {
+  "status": "INCONCLUSIVE",
+  "evidence": "the generator yields 120 distinct relevant evaluation (config, objective) pairs (72 configurations, 24 factor combinations) against the planning figures 619 (H1 at delta_plan = 0.10) and 3,426 (equivalence). Replicating over distractor states raises the raw instance count but not the number of independent relevant groups. Not enough independent groups for group-level splits and bootstrap as designed; enlarge the relevant support before M2 (see report)"
+ },
+ "8": {
+  "status": "PASS",
+  "evidence": "all 12 exact values of research/experiments/E01/round6_diagnostic_spec.md reproduced (256 and 65,536 encoders, exact rationals); regression tests in tests/test_round6.py"
+ },
+ "9": {
+  "status": "PASS",
+  "evidence": "CPU only, no neural training; cold-cache wall time on an Apple M1 (8 GB): see resources; peak RSS 119.3 MB; far below the 12 CPU-hour ceiling"
+ }
+}
