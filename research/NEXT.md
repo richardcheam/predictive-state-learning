@@ -12,7 +12,7 @@ Updated 2026-12-10 (decision log round 17, continued). Update this file with eve
 
 ## Round 17b status
 
-- M1 hardening done on `research/m1-clean`: code `751711d`, stale-test fix `c56954d`, artifacts `4eeee69` (cold run from clean `751711d`, 1,103 s; tests 55 passed at `c56954d`; scientific values identical to the verified `e5056b2` results). Tag `m1-verified-e5056b2` keeps the previously verified head. Independent verification of the amended head: **pending**.
+- M1 hardening done on `research/m1-clean`: code `751711d`, stale-test fix `c56954d`, artifacts `4eeee69` (cold run from clean `751711d`, 1,103 s; tests 55 passed at `c56954d`; scientific values identical to the verified `e5056b2` results). Tag `m1-verified-e5056b2` keeps the previously verified head. Independent verification of the amended head: **verified with minor corrections** (decision log round 17 continued; six residual audit gaps listed, not fixed; production commit `751711d`, tests at `c56954d`).
 - E0 done (development units only): learnable, but off-target invariance missing and cell-swap fails; see `m2_readiness.md` section 8. Held-out manifest sealed at `bf2ce87`. Expenditure 3,874 s wall, 8,345 CPU-seconds (2.32 CPU-hours).
 - `m2_readiness.md` corrected (power MDE 0.33 for 56 units, 0.75 for about 11 held-out units; staged plan).
 
@@ -26,7 +26,7 @@ Updated 2026-12-10 (decision log round 17, continued). Update this file with eve
 
 ## Next action
 
-Owner decisions: (1) review the independent verification of the amended M1 head (pending) and the merge of PR #3; (2) whether to authorise the E0 repair (off-target and re-render checks, about 35 CPU-minutes) and Stage 1 neural feasibility (cap 3 CPU-hours); (3) review of `m2_readiness.md`.
+Owner decisions: (1) review the amended-head verification (residual gaps 1 to 5 in the decision log; decide whether to fix them with another cold run before merging PR #3); (2) whether to authorise the E0 repair (off-target and re-render checks, about 35 CPU-minutes) and Stage 1 neural feasibility (cap 3 CPU-hours); (3) review of `m2_readiness.md`.
 
 ## Open before M2
 
