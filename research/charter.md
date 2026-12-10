@@ -1,6 +1,6 @@
 # Research charter
 
-Status: provisional research commitment, December 2026. Amended 2026-12-09 after independent review (decision log round 9).
+Status: provisional research commitment, December 2026. Amended 2026-12-09 after independent review (decision log round 9) and 2026-12-10 after the final pre-approval review (round 13).
 
 ## Question
 Can a compact learned predictive state preserve evidence from experience needed to evaluate alternative future interactions under partial observability and changes in downstream objectives?
@@ -28,7 +28,7 @@ Scientific significance 25%; original contribution potential 20%; feasibility 20
 ## Milestones
 M0: preliminary selection complete; not a claim of novelty.
 M1: validate environment and memory-dependent task protocol (current). CPU-first, no neural training; exact oracles validate the instrument and are not evidence of representation failure.
-M2: train shared-backbone baselines under matched resources. Entry requires the reviewed M1 gate, full-text comparison with the mandatory references in the literature register (completed 2026-12-09; revisited if closer work appears), and verified hardware.
+M2: train shared-backbone baselines under matched resources. Entry requires the reviewed M1 gate, full-text comparison with the mandatory references in the literature register (five completed 2026-12-09; LRC-JEPA and MEMAUDIT added 2026-12-10 and outstanding; revisited if closer work appears), the M2 requirements recorded in E01 protocol §8, and verified hardware.
 M3: diagnose representation, predictor and readout failures separately.
 M4: only if a robust unresolved failure remains, propose a learning mechanism and adversarially review prior art.
 M5: validate beyond the toy environment. No commitment to a specific application or architecture.

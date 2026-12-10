@@ -80,6 +80,12 @@ Environment documentation: [MiniGrid](https://minigrid.farama.org/) and [reposit
 #### Combined assessment
 None of the five papers reports the combination E01 targets: objective-withheld predictive pretraining, delayed evidence under partial observability, exact oracles separating unavailable from discarded from unexploited information, a quantized state budget, and distractor predictability varied independently of quantity. Each component has close precedent. This is not evidence of novelty; it identifies where E01 could add evidence if its hypotheses hold, and where the generic versions of its claims are already established.
 
+### Mandatory full-text comparisons before M2 approval (added 2026-12-10, not yet done)
+
+The final pre-approval review noted that two works known only at abstract level overlap elements of the combination above. Both must be read in full, and compared as above, before M2 approval:
+- **LRC-JEPA** ([arXiv 2609.34375](https://arxiv.org/abs/2609.34375)): competition between dynamics and predictable context in compact latents; overlaps information competition (protocol §4, H2). Check level: abstract.
+- **MEMAUDIT** ([arXiv 2605.02199](https://arxiv.org/abs/2605.02199)): exact-oracle evaluation of budgeted memory writing before queries are known; overlaps E01's exact oracles and objective-unknown budgeted retention. Check level: abstract.
+
 ### Foundations and adjacent work
 
 | Reference | Relevance | Check level |

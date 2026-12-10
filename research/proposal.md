@@ -2,7 +2,7 @@
 
 **Predictive State Learning for Continuous Intelligence**
 
-Status: **single authoritative draft of the consolidated research proposal and project plan, 2026-12-09; not yet approved.** It consolidates the [charter](charter.md), [decision log](decision_log.md), [literature register](literature_review.md) and [E01 protocol v0.2.2](experiments/E01/protocol.md). Detailed experimental specifications stay in the protocol, which governs where the two differ. Approval of this document would not by itself authorise implementation, training, manuscript submission or merging; each needs a separate explicit owner decision (§12).
+Status: **single authoritative draft of the consolidated research proposal and project plan, amended 2026-12-10 after the final pre-approval review; not yet approved.** It consolidates the [charter](charter.md), [decision log](decision_log.md), [literature register](literature_review.md) and [E01 protocol v0.2.3](experiments/E01/protocol.md). The current state and next action are in [NEXT.md](NEXT.md). Detailed experimental specifications stay in the protocol, which governs where the two differ. Approval of this document would not by itself authorise implementation, training, manuscript submission or merging; each needs a separate explicit owner decision (§12).
 
 ## Summary
 
@@ -76,7 +76,7 @@ LeWorldModel and PLDM (reward-free JEPA latent dynamics for planning), PAST-WM (
 
 Established, and not claimed by this project: predictive models can discard useful information; predictable distractors can displace task-relevant state; decodability does not imply decision quality; memory helps objective-agnostic pretraining under partial observability; matched-history interventions and candidate-bank evaluation against simulator outcomes are existing methods.
 
-Not reported by any of the works read in full, and therefore where E01 could add evidence if its hypotheses hold: the combination of objective-withheld predictive pretraining, delayed evidence under partial observability, exact oracles separating unavailable, discarded and unexploited information, a quantized state budget, and distractor predictability varied independently of quantity. This is a statement about what was found, not a novelty claim; positioning will be revisited against the literature at each publication-readiness assessment.
+Not reported by any of the works read in full, and therefore where E01 could add evidence if its hypotheses hold: the combination of objective-withheld predictive pretraining, delayed evidence under partial observability, exact oracles separating unavailable, discarded and unexploited information, a quantized state budget, and distractor predictive information demand (and, where separable, predictability) varied independently of quantity. This is a statement about what was found, not a novelty claim; positioning will be revisited against the literature at each publication-readiness assessment.
 
 ## 4. Mathematical foundations
 
@@ -99,7 +99,7 @@ Information carried by actions and their consequences is included automatically.
 
 ### 4.3 Representations, budgets and regret
 
-A persistent state m_t = f(m_{t−1}, a_{t−1}, o_t) is a function of the history. Its budget is the number of bits of **all** state carried between steps after a declared quantizer; floating-point dimensions are not a budget. Because m_T is a function of h_T, a Bayes-optimal readout on m_T can achieve at most V(h_T): any decision loss relative to the history Bayes policy is caused by what the representation discarded or by the readout. Regret of a method is the mean over evaluation instances of max_a U_g(y(s_T, a)) − U_g(y(s_T, â)), where â is the method's choice.
+A persistent state m_t = f(m_{t−1}, a_{t−1}, o_t) is a function of the history. Its budget is the number of bits of **all** state carried between steps after a declared quantizer; floating-point dimensions are not a budget. Because m_T is a function of h_T, a Bayes-optimal readout on m_T can achieve at most V(h_T): any decision loss relative to the history Bayes policy is caused by what the representation discarded or by the readout. The regret of a method on an (instance, objective) pair is r = max_a U_g(y(s_T, a)) − U_g(y(s_T, â)), where â is the method's choice. **Normalized regret** divides r by the bank's utility range under s_T, max_a U_g − min_a U_g; it lies in [0, 1], is defined on the evaluation set (which is bank-informative) and equals r for binary utilities. The primary metric is mean normalized regret; raw regret is reported alongside.
 
 ### 4.4 Information requirements and competition
 
@@ -109,7 +109,21 @@ Computed by enumeration on the finite support (protocol §4):
 - **Sequential memory**: for step-by-step updates, exact minimisation is NP-hard in general (incompletely specified state machines; Pfleeger 1973), so E01 reports a lower bound from pairwise-incompatible prefixes and an upper bound from a valid equivalence, calling the value exact only when they coincide.
 - **Predictive classes** R_pred: histories with identical distributions of future observations under every candidate.
 
-If every outcome feature is a function of the history and the candidate's future observations, histories in the same predictive class have the same Bayes decisions, so R_term⁰ ≤ R_pred. An exactly observation-predictive state is then decision-sufficient for every utility over those outcomes, consistent with Ni et al.'s implication results. A decision gap in a learned predictive state must therefore come from approximation: limited capacity, data or coverage, loss weighting, or latent rather than observation targets. Predictable distractors raise R_pred without raising the decision requirements. With a budget between the two, a state can preserve decisions only by dropping predictable but irrelevant content, which a prediction loss penalises. This is the **information competition** E01 manipulates.
+**When predictive sufficiency implies decision sufficiency.** Call an outcome feature **observation-measurable** if, for each candidate a, it is a common function φ_a (the same for every history) of the observations that a produces over the candidate horizon, and of nothing else: not of the current observation and not of any other part of the history. More weakly, a set of features may have an identical conditional joint distribution, under every candidate, across all histories in the same predictive class; M1 checks this by enumeration. Under either condition, histories in the same predictive class have the same outcome distributions and the same Bayes decisions, so R_term⁰ ≤ R_pred, and an exactly observation-predictive state with a Bayes readout is decision-sufficient for every utility over those outcomes, consistent with Ni et al.'s implication results. **Dependence of an outcome on arbitrary historical information is not sufficient.** An outcome such as "door i open at end" may depend on a fact that the candidate's future egocentric views never show; then two histories in one predictive class can need different decisions, and even an exact predictive state loses value. E01 computes this loss exactly as the **predictive-insufficiency loss** V(h_T) − V(π), where π is the predictive class of the history.
+
+Consequently:
+- *Only for observation-measurable outcomes* (or feature sets meeting the weaker condition) must a decision gap in a learned predictive state come from approximation: limited capacity, data or coverage, loss weighting, or latent rather than observation targets. The primary investigation (H1–H3) uses utilities over such outcomes.
+- For other outcomes a gap may reflect fundamental predictive insufficiency rather than approximation. These are kept as a separately reported diagnostic, not as evidence about approximation.
+
+**Information competition.** Four quantities are distinguished:
+- distractor **quantity** m;
+- distractor **predictability**: how quickly the next distractor observation becomes predictable from the past;
+- distractor **predictive information demand** D_dist: the excess of R_pred over a matched distractor-free support, which depends on the prediction horizon;
+- persistent-state **capacity** B.
+
+Predictability alone is not storage demand. A short periodic distractor is predictable and costs few bits, while two library entries that agree over the next H steps need not be distinguished at all, so library-entry entropy is not taken as the memory needed. Distractors raise R_pred by D_dist without raising the decision requirements. With a budget that admits a decision-preserving state but not a state that also predicts the distractors, a state can preserve decisions only by dropping predictable but irrelevant content, which a prediction loss penalises. This is the **information competition** E01 manipulates. Whether predictability can be varied independently of information demand is an M1 question; if it cannot, claims are restricted to information demand.
+
+**Theoretical versus learned capacity.** These requirements describe time-indexed deterministic machines on the enumerated support. M1 exhibits a constructive witness (an explicit machine within the budget that achieves good decisions) for each capacity level used. A recurrent network with a quantized state may need more, or may not find such a solution by training; that is an empirical M2 question.
 
 ### 4.5 Failure taxonomy
 
@@ -121,7 +135,7 @@ If every outcome feature is a function of the history and the candidate's future
 | 4. Insufficient action coverage | Support diagnostics conditioned on local state and outcome-relevant transitions |
 | 5. Evaluation artefact | Clone-vs-reset replay, source-state hashes, tie and informativeness reports |
 
-Evidence age (steps between a fact becoming identifiable and the query) separates loss from limited capacity from overwriting by later updates.
+Evidence age (steps between a fact becoming identifiable and the query) separates loss from limited capacity from overwriting by later updates. A further category sits between 1 and 2: evidence available in the history but **not reflected in future observations**, so that even an exact predictive state loses it. It is measured by the exact predictive-insufficiency loss (§4.4) and kept out of the primary investigation.
 
 ### 4.6 A minimal instance: the Round 6 diagnostic
 
@@ -129,36 +143,62 @@ Three independent bits x, y, n; queries n, x, y, x XOR y; all deterministic enco
 
 ## 5. Hypotheses
 
-Tested in M2/M3, not M1. The evaluation set contains instances that are history-identifiable for the decision, decision-dependent on history, bank-informative and in support.
+Tested in M2/M3, not M1. The evaluation set contains instances that are history-identifiable for the decision, decision-dependent on history, bank-informative and in support, with utilities over observation-measurable outcomes (§4.4); instances using other outcomes are reported separately.
 
-- **H1 (primary).** At pre-declared levels of distractor load, predictability and capacity, the regret of a compact quantized predictive state exceeds that of a learned full-history reference trained with the same objective by at least Δ_min (provisionally 0.05). Supported if the one-sided 95% lower bound of the paired gap is above zero and the point estimate is at least Δ_min; rejected if the 90% interval lies within ±Δ_min; otherwise inconclusive.
-- **H2 (mechanism).** At fixed distractor quantity, the gap increases with distractor predictability and decreases with capacity, and relevant-fact decodability falls in the same conditions. If the gap exists while decodability is at ceiling, the failure is reclassified as retained but not exploited. Manipulated factors give causal effects within the environment; the decodability–regret link is correlational.
-- **H3 (resistance).** The gap survives a stronger readout, balanced target weighting, longer predictive horizons, diverse action-conditioned auxiliary predictions, a memory-augmented forward–backward representation (or documented incompatibility), a counterfactual contrastive objective if compatible, and latent-change inverse dynamics. If any of these closes the gap, the failure is attributed to that factor.
+- **H1 (primary).** In a single primary cell (one distractor quantity, demand level, capacity, compact method and readout interface, selected on development evidence and locked before confirmatory evaluation), the mean normalized regret of a compact quantized predictive state exceeds that of a learned full-history reference trained with the same objective by at least Δ_min (provisionally 0.05). The outcome is decided by an ordered decision table (§6.4): equivalent → rejected; detected and practically significant with agreement across seeds → supported; reliably negative → reversed (not supported; the reference is audited); anything else → inconclusive.
+- **H2 (mechanism).** At fixed distractor quantity, the gap increases with distractor predictive information demand when capacity binds, more than it does when capacity does not bind (an interaction contrast). The gap at non-binding capacity is not assumed to vanish. Predictability is tested separately only if it can be varied at fixed demand. Relevant-fact decodability is reported in the same cells; if the gap exists while decodability is at ceiling, the failure is reclassified as retained but not exploited. Manipulated factors give causal effects within the environment; the decodability–regret link is correlational.
+- **H3 (resistance).** The gap survives a stronger readout, balanced target weighting, longer predictive horizons, diverse action-conditioned auxiliary predictions, a memory-augmented forward–backward representation (or documented incompatibility), a counterfactual contrastive objective if compatible, and latent-change inverse dynamics, each with a declared and fair tuning budget. If any of these makes the gap equivalent to zero, the failure is attributed to that factor.
 - **H4 (conditional).** A new learning mechanism is designed only if H1–H3 leave a robust unresolved failure and an adversarial prior-art review does not explain it.
 
 ## 6. E01 experimental design
 
-Detailed specification: [protocol v0.2.2](experiments/E01/protocol.md).
+Detailed specification: [protocol v0.2.3](experiments/E01/protocol.md).
 
 ### 6.1 Instrument
 
 - Custom MiniGrid environment (minigrid 3.3.0) with egocentric 7×7 views (symbolic for debugging, 56×56 RGB for validation); mission strings, absolute direction, full renders and privileged fields excluded and asserted absent.
-- Finite hidden-factor generator with independently configurable relevant evidence load, predictable-distractor load, distractor predictability (deterministic sequences by default) and persistent-state capacity.
+- Finite hidden-factor generator with configurable relevant evidence load, distractor quantity, distractor predictability, distractor predictive information demand (deterministic sequences by default) and persistent-state capacity; which of these can be varied independently is established in M1.
+- Declared outcome features classified by observation measurability; the primary investigation uses observation-measurable outcomes.
 - Finite library of observation-independent exploration scripts, so exact posteriors are computable for every evaluation instance.
 - Fixed open-loop candidate bank (provisionally 64 sequences of length 10), independent of hidden state and future objective; random and structured goal-independent banks compared during development only.
 - Outcome features computed from the simulator; objectives withheld from pretraining; splits by configuration groups with untouched confirmatory and held-out objective/feature splits.
 
 ### 6.2 Controls
 
-Stock MemoryEnv as a positive memory control; a non-memory control where all relevant facts are visible at query time; exact oracles (current-observation Bayes, history Bayes, privileged candidate oracle); leakage tests against policy-specific baselines; support diagnostics; replay and hash checks; the Round 6 diagnostic.
+Stock MemoryEnv as a positive memory control; a non-memory control where all relevant facts are visible at query time; exact oracles (current-observation Bayes, history Bayes, predictive-class Bayes, privileged candidate oracle); constructive capacity witnesses; leakage tests against policy-specific baselines; support diagnostics; replay and hash checks; the Round 6 diagnostic.
 
 ### 6.3 Baselines (M2)
 
-Current observation only; recurrent reconstruction; one-step latent prediction with anti-collapse; multi-step action-conditioned latent prediction; diverse action-conditioned auxiliary predictions with balanced weighting; learned full-history reference with the same objective; privileged oracle; random frozen encoder; fact-oracle readout; memory-augmented forward–backward representation (or documented incompatibility). Each method's supervision, including any overlap between auxiliary targets and outcome features, is reported.
+Current observation only; recurrent reconstruction; one-step latent prediction with anti-collapse; multi-step action-conditioned latent prediction; diverse action-conditioned auxiliary predictions with balanced weighting; learned full-history reference with the same objective; privileged oracle; random frozen encoder; fact-oracle readout; memory-augmented forward–backward representation (or documented incompatibility); a high-capacity compact model with the same architecture and objective (B10, an architecture-matched control whose regret is not assumed to be zero); and a budget-matched fact- or decision-supervised compact model (B11, a **privileged-supervision diagnostic**, not an objective-free baseline). Each method's supervision, including any overlap between auxiliary targets and outcome features, is reported.
+
+**Recorded M2 requirements** (protocol §8; not implemented): constructive evidence that each capacity level permits good decisions in principle; B10 and B11 as above; a precise definition of balanced prediction weighting, including any privileged information used to identify distractors or relevant targets; fair, explicitly reported tuning budgets; full-text review of LRC-JEPA and MEMAUDIT; a defined seed-aggregation method; and a declared readout interface (state only, or state plus current observation) consistent with the information-budget analysis.
 
 ### 6.4 Evaluation and statistics
 
-Regret on the evaluation set is the primary metric, with a single pre-declared primary comparison (H1), Holm correction for secondary contrasts, equivalence tests for claims that a gap closed, paired bootstrap over configuration groups within seeds, per-seed reporting and same-sign agreement across seeds. Sample sizes come from observed paired variance in development; for planning, the worst-case variance of paired differences in [−1, 1] is 1, giving about 2,500 independent instances at Δ_min = 0.05 as an upper figure. Thresholds are locked by commit before confirmatory data are accessed.
+Mean normalized regret on the evaluation set (utilities over observation-measurable outcomes) is the primary metric. The predictive-insufficiency diagnostic on other outcomes is reported separately. There is one pre-declared primary comparison (H1 in one locked cell), Holm correction for secondary contrasts and equivalence tests for claims that a gap closed.
+
+Five quantities are kept distinct (protocol §9):
+
+| Quantity | Provisional value |
+|---|---|
+| Minimum scientifically meaningful effect Δ_min | 0.05 normalized regret |
+| Statistical detection criterion | one-sided 95% lower bound of the paired gap > 0 |
+| Practical significance criterion | point estimate ≥ Δ_min |
+| Equivalence margin ε_eq | Δ_min (90% interval within ±ε_eq) |
+| Planning effect size δ_plan | 0.10 |
+
+**Decision table**, evaluated in order:
+1. Equivalent → rejected.
+2. Lower bound > 0, point estimate ≥ Δ_min and the same sign in every seed → supported.
+3. Upper bound < 0 and not equivalent → reversed: not supported, and the reference model is audited.
+4. Anything else → inconclusive.
+
+**Power.** Because every criterion thresholds the same estimate, the full rule has only about 50% power when the true gap equals Δ_min, whatever the sample size; E01 does not claim 80% power there.
+- At δ_plan = 0.10 and worst-case per-instance variance 1, about 619 independent instances give 80% power for the full rule.
+- An equivalence conclusion at a true zero needs about 3,426.
+- Clustering and the seed-sign requirement lower power further. Final sizes are set from development variance by simulating the complete rule.
+
+**Seeds and uncertainty.** Seeds share configuration groups. A bootstrap over groups, common to all seeds, gives the interval for the seed-averaged gap; seeds are treated as fixed and per-seed results are reported. The primary cell, thresholds, sample sizes and analysis code are locked by commit before confirmatory data are accessed.
 
 ### 6.5 Infrastructure versus scientific contribution
 
@@ -261,6 +301,19 @@ Publication-quality material is developed alongside the research, not reconstruc
 - **Scale relative to prior work.** CLWM reports about 24 A100-hours per run and Jeen et al. about 20 A100-hours per forward–backward run (about 65 GPU-days overall). E01 is deliberately far smaller; a forward–backward baseline at MiniGrid scale must be profiled before it is committed to.
 - **Constraints.** No paid compute, large-scale pretraining, paid APIs or cloud infrastructure without explicit owner approval and a cost cap. Dependencies are added only for a demonstrated need.
 
+### 10.1 Provisional effort estimate
+
+Uncalibrated estimates of focused working days for one researcher with AI assistance, to be re-estimated after M1 profiling. Only M1 is an executable commitment, and only once the owner authorises it; later stages are conditional on evidence and owner decisions.
+
+| Stage | Nature | Provisional effort |
+|---|---|---|
+| M1 instrument validation (generator, exact inference, oracles, information requirements, witnesses, controls, Round 6, tests, report) | Executable commitment on authorisation | 15–25 working days |
+| M1 bounded fallback (one simplification or alternative environment), if gate 6 fails | Conditional | up to 10 further working days, then owner review |
+| M2 baselines and development runs | Conditional on reviewed M1 gate and owner approval | 20–35 working days |
+| M3 confirmatory analysis and diagnosis | Conditional | 10–20 working days |
+| M4 mechanism, M5 external validation | Conditional on robust unresolved failure | Not estimated |
+| S2–S5 | Long-term conditional ambitions | Not estimated; each needs its own proposal |
+
 ## 11. Risks, alternative explanations and rejection criteria
 
 | Risk or alternative explanation | How E01 addresses it | Consequence |
@@ -268,7 +321,12 @@ Publication-quality material is developed alongside the research, not reconstruc
 | Evidence was never available | Exact history posterior; information-unavailable loss | Excluded from the evaluation set; not a representation failure |
 | Action coverage, not representation | Support diagnostics; out-of-support analysis | Diagnose data before changing methods |
 | Weak readout | Readout ladder; fact-oracle readout; H3(a) | Reclassified as not exploited, or attributed to readout |
-| Capacity never binds | Information-requirement reports; M1 gate 6 | Stop before M2 if competition cannot be created |
+| Capacity never binds | Information-requirement reports; M1 gate 6 | Bounded fallback (§11.1) if competition cannot be created |
+| Outcomes not observation-measurable, so even an exact predictive state is decision-insufficient | Per-feature measurability check; exact predictive-insufficiency loss; H1–H3 restricted to observation-measurable outcomes | Gaps on other outcomes reported as predictive insufficiency, not approximation |
+| Predictability confounded with distractor information demand | D_dist measured separately; predictability tested only at fixed D_dist | Claims restricted to information demand if the two cannot be separated |
+| Budget usable in theory but not by a learned model | Constructive witness in M1; B11 budget-matched supervised diagnostic and B10 high-capacity control in M2 | Gap attributed to learnability or architecture, not to the predictive objective |
+| Acceptance rule underpowered at Δ_min | Power computed for the complete rule; planning effect δ_plan; simulation from development variance | Underpowered results labelled exploratory |
+| Remedies under-tuned (strawman controls) | Equal, reported tuning budgets | Unequal tuning invalidates an H3 "survives" claim |
 | Overwriting rather than capacity | Evidence-age attribute | Separate mechanism reported |
 | Loss weighting (Round 6 mechanism) | Uniform weighting baseline; H3(b) | Gap attributed to weighting; uniform weighting is a baseline, not a contribution |
 | Choice of predictive target | Observation-predictive vs. latent-predictive baselines | Reported as such |
@@ -279,15 +337,21 @@ Publication-quality material is developed alongside the research, not reconstruc
 | Instrument intractable | M1 profiling; bounds rather than exact minima | Scope of factors reduced, with reasons recorded |
 | Scope creep | Stage entry conditions; owner gates | Later stages wait for evidence |
 
-**Rejection criteria.** H1 is rejected when the paired gap is equivalent to zero within ±Δ_min. A gap that any H3 control closes is attributed to that control. If all models, including the full-history reference, fail, the experiment is revised rather than taken as evidence for a new method. If M1 cannot construct information competition, the project stops before M2 and records why.
+**Rejection criteria.** H1 is rejected when the paired gap in the primary cell is equivalent to zero within ±ε_eq; a reliably negative gap is reported as reversed and triggers an audit of the reference; other non-supporting results are inconclusive (§6.4). A gap that any H3 control makes equivalent to zero is attributed to that control. If all models, including the full-history reference, fail, the experiment is revised rather than taken as evidence for a new method. If M1 cannot construct information competition, the bounded fallback applies.
+
+### 11.1 Bounded fallback if information competition cannot be established
+
+1. Diagnose and record which assumption failed (for example: distractors cannot add predictive demand without changing decision requirements; no decision-preserving machine fits below the predictive requirement; no observation-measurable utility family; enumeration intractable).
+2. Consider at most one controlled simplification or alternative environment aimed at that assumption, such as an observation overlay for distractors, fewer hidden factors, a shorter horizon, or a non-MiniGrid gridworld with the same oracle definitions, and repeat the M1 gate.
+3. If that fails, or the change would alter the research question, stop and seek owner review before expanding scope.
 
 ## 12. Governance and approval gates
 
 | Milestone | Content | Gate | Approval |
 |---|---|---|---|
 | M0 | Preliminary selection | Complete; not a novelty claim | Done |
-| M1 | Instrument validation, CPU only, Round 6 diagnostic | Protocol §10 | Owner authorises implementation; independent review of the gate |
-| M2 | Baselines under matched resources | Reviewed M1 gate; thresholds reviewed against development evidence; hardware verified; full-text comparisons (done 2026-12-09, revisited if new work appears) | Owner |
+| M1 | Instrument validation, CPU only, Round 6 diagnostic | Protocol §10, with bounded fallback (§11.1) | Owner authorises implementation; independent review of the gate |
+| M2 | Baselines under matched resources | Reviewed M1 gate; thresholds reviewed against development evidence; hardware verified; full-text comparisons (five done 2026-12-09; LRC-JEPA and MEMAUDIT outstanding; revisited if new work appears); recorded M2 requirements (§6.3) | Owner |
 | M3 | Diagnosis of representation, predictor and readout failures | Pre-registered H1–H3 analysis; confirmatory split untouched until thresholds are locked | Owner |
 | M4 | Learning mechanism, only if a robust unresolved failure remains | Adversarial prior-art review | Owner |
 | M5 | Validation beyond the toy environment | Scope decision | Owner |
@@ -295,20 +359,26 @@ Publication-quality material is developed alongside the research, not reconstruc
 
 The owner approves scientific scope, confirmatory protocols, milestone transitions, any publication or release, and merging the research foundation. Implementation agents report evidence; independent reviewers challenge it; no agent changes scope or claims novelty on its own. Decisions are recorded chronologically in the decision log.
 
+**Research continuity.** [`research/NEXT.md`](NEXT.md) is a short next-action record: current commit and document versions, what is and is not authorised, the next action and the first step of the next milestone. It is updated with every amendment so that a fresh agent can resume from the repository alone, starting from NEXT.md, this proposal and the decision log.
+
 ## 13. Open questions
 
 Questions that M1 itself is designed to answer:
-- whether distractor predictability can be varied independently of quantity in MiniGrid;
-- whether exact enumeration and the sequential-memory bounds stay tractable and informative at useful evidence loads;
-- whether capacity levels can be made to bind;
+- whether distractor predictive information demand can be raised without raising decision requirements, and whether predictability can be varied independently of demand and of quantity in MiniGrid;
+- whether exact enumeration and the sequential-memory bounds stay tractable and informative at useful evidence loads (the support will need to factorise over the separable distractors);
+- whether binding capacity levels with a constructive witness exist below the predictive requirement;
 - how informative the candidate banks are;
-- whether each outcome feature is a function of future observations (the condition for R_term⁰ ≤ R_pred);
+- which outcome features are observation-measurable (the condition for R_term⁰ ≤ R_pred), and whether a useful utility family remains over them;
+- how many distinct evaluation instances and configuration groups the enumerable support provides against the planning figures;
 - whether 56×56 RGB keeps every hidden attribute distinguishable.
 
 Questions for later milestones:
-- the readout design (state only, or state plus current observation) and hence which terminal decision count applies;
+- the readout interface (state only, or state plus current observation) and hence which terminal decision count applies;
 - the form of the forward–backward baseline (frozen-state probe or closed-loop evaluation) and its cost at MiniGrid scale;
-- Δ_min, sample sizes and seeds after development evidence;
+- the definition of balanced prediction weighting and the tuning budgets;
+- Δ_min, δ_plan, the primary cell, sample sizes and seeds after development evidence;
+- whether a learned recurrent model can use budgets that time-indexed machines can (B10, B11);
+- full-text review of LRC-JEPA and MEMAUDIT;
 - Ni et al.'s appendix proofs and the code of CALI, CLWM and LATER (not released in the papers) have not been audited.
 
 ## Selected references

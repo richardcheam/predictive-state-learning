@@ -17,6 +17,7 @@ Reconstructed from preliminary research discussions; not an exhaustive systemati
 | 10 (2026-12-09) | Second adjudication of protocol v0.2: research foundation approved subject to focused technical corrections; Round 6 diagnostic reconstructed by the second reviewer. | E01 protocol v0.2.1 and Round 6 specification. See dated entry below. |
 | 11 (2026-12-09) | Owner sets peer-reviewed publication as an explicit long-term objective and a cumulative trajectory from predictive representation learning to continuous autonomous intelligence. | Publication-readiness gate added to the charter; consolidated proposal created. See dated entry below. |
 | 12 (2026-12-09) | Final preparation of the proposal: full-text comparison of the five mandatory references; final technical verification of the protocol. | Protocol v0.2.2; literature register at full-text level for five entries; proposal expanded into a standalone draft. See dated entry below. |
+| 13 (2026-12-10) | Final pre-approval review adjudicated: READY WITH MINOR CORRECTIONS. | Protocol v0.2.3; proposal amended; next-action record created. See dated entry below. |
 
 ## Rejected standalone proposals
 Simple hidden physical property estimation; generic vision–tactile alignment; generic compact/hierarchical JEPA; appearance/dynamics factorisation alone; generic physical-state supervision; generic decision-aware or invariant JEPA; generic information bottleneck; query-frequency reweighting as an invention; recovery-cost memory selection; full streaming assistant or complete world-model reproduction as the main contribution.
@@ -133,3 +134,48 @@ Earlier entries are unchanged.
 **Unresolved, for later:** readout design (state only or state plus current observation); form and cost of the forward–backward baseline; thresholds and sample sizes; Ni et al.'s appendix proofs and code audits not done.
 
 **Not authorised by this amendment:** M1 implementation, model training, manuscript submission, merging PR #1, or approval of the proposal.
+
+## 2026-12-10 — Round 13: final pre-approval review and protocol v0.2.3
+
+Earlier entries are unchanged.
+
+**Review.** A fresh independent reviewer (Claude Sonnet 5.5 in Claude Code, consulting an Opus 5.5 advisor) reviewed commit `b727a1c` read-only. Recorded in `research/reviews/2026-12-10_final_preapproval_review.md`. Verdict: READY WITH MINOR CORRECTIONS. Round 6 expected values were independently recomputed and matched exactly. The arXiv abstracts of the five compared papers were checked; full texts were not re-read.
+
+**Adjudication (owner, with ChatGPT).** Verdict accepted. The research direction, overall programme and M1 methodology are substantively accepted for final proposal preparation. Implementation is not approved. Disposition in `research/reviews/2026-12-10_final_review_disposition.md`.
+
+**Corrections adopted (protocol v0.2.3 and proposal):**
+- *Predictive and decision sufficiency.*
+  - Predictive equivalence implies decision equivalence only if each outcome is, per candidate, a common function of that candidate's future observations, or a feature set has an identical conditional joint distribution within each predictive class.
+  - Dependence on arbitrary history is not sufficient.
+  - Conclusions about approximation-induced decision insufficiency are conditional on this.
+  - H1–H3 use observation-measurable outcomes; other outcomes are a separately reported diagnostic with an exact predictive-insufficiency loss.
+- *Statistics.*
+  - Minimum meaningful effect, detection criterion, practical significance criterion, equivalence margin and planning effect are distinguished.
+  - Power is computed for the complete acceptance rule: about 50% at Δ_min whatever the sample size; about 619 instances at δ_plan = 0.10; about 3,426 for an equivalence conclusion. All three figures assume worst-case variance and ignore clustering.
+  - Normalized regret is defined.
+  - Exactly one primary H1 cell is locked before confirmatory evaluation.
+  - An ordered decision table covers supported, rejected, reversed and inconclusive results.
+- *Distractor information demand.*
+  - Quantity, predictability, predictive information demand D_dist (excess predictive classes over a matched distractor-free support) and capacity are distinguished.
+  - Library-entry entropy is not equated with necessary predictive memory.
+  - H2 tests the interaction between demand and binding capacity, without assuming the gap vanishes at non-binding capacity.
+  - Gate 6 is rewritten around D_dist and constructive capacity witnesses.
+- *M2 requirements recorded, not implemented:*
+  - constructive capacity evidence;
+  - B10, a high-capacity architecture-matched control;
+  - B11, a budget-matched privileged-supervision diagnostic;
+  - a definition of balanced weighting;
+  - fair tuning budgets;
+  - full-text review of LRC-JEPA and MEMAUDIT;
+  - seed aggregation;
+  - the readout interface.
+  Theoretical state-machine capacity is distinguished from learned capacity.
+- *Proposal.*
+  - Provisional, uncalibrated effort estimates, separating executable commitments (M1, on authorisation) from conditional ambitions.
+  - A bounded fallback if information competition cannot be established: diagnose, at most one simplification or alternative environment, then stop for owner review.
+  - The five-stage trajectory, publication strategy and incremental writing policy are unchanged.
+- *Continuity.* `research/NEXT.md` records the current state, authorisations and next action so that a fresh agent can resume from the repository.
+
+**Not authorised by this amendment:** M1 implementation, model training, merging PR #1, or publication or submission. PR #1 stays in draft.
+
+**Next action:** ChatGPT prepares the consolidated research proposal for the owner's personal assessment and explicit approval.
