@@ -1,0 +1,33 @@
+{
+ "note": "Stage 1 runs that are not in ledger.jsonl or whose GPU time is not recorded there. Values are taken from each run's own resource record unless marked estimated.",
+ "runs": [
+  {
+   "label": "stage1-smoke-30-steps",
+   "basis": "scratch run before the declaration was final; resources record: wall 700.0, cpu 683.2, gpu training 7.1",
+   "wall_seconds": 700.0,
+   "cpu_seconds": 683.2,
+   "gpu_wall_seconds": 7.1
+  },
+  {
+   "label": "stage1-first-run-b11-gpu-training",
+   "basis": "ledgered (exit 1) for wall and CPU; GPU training wall ESTIMATED from the rerun's B11 training (340.8 s) because the crashed run did not write its record",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 340.8
+  },
+  {
+   "label": "stage1-rerun-gpu-training",
+   "basis": "ledgered for wall and CPU; GPU training wall from stage1_results.json resources (gpu_training_wall_seconds 696.3)",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 696.3
+  },
+  {
+   "label": "stage1-diagnoses",
+   "basis": "ledgered (CPU only, no GPU)",
+   "wall_seconds": 0.0,
+   "cpu_seconds": 0.0,
+   "gpu_wall_seconds": 0.0
+  }
+ ]
+}
