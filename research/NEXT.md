@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 23). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 24). Update this file with every amendment.
 
 ## Current state
 
@@ -9,6 +9,11 @@ Updated 2026-12-10 (decision log round 23). Update this file with every amendmen
 - PR #2 and branch `research/m1-instrument` retired (owner approval, checks in round 17).
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
+
+## Round 24 status
+
+- **Symbolic memory experiment executed once; the 0.90 recovery criterion was NOT met.** Main model recovery -1.30 on revealed validation rows (controls -1.35, -1.22, -0.80, all below 0.5 as required). Key colours are not retained even on training rows (za 0.30, zb 0.32, chance 0.25); the code uses 4 distinct final codes and 1.6 bits (extreme levels only, 81% of pre-activations saturated); not a capacity or split limitation. Cause not established. Preflight amendments applied with evidence-based revelation verification (0 conflicts, 0 evidence violations); decision values use realised simulator outcomes. Cumulative memory-experiment CPU 359 s of 1,800 s; no GPU; held-out sealed. Stopped per the no-repair rule.
+- Predictive objective: B10 remains the reference; normalisation by current-observation uncertainty does not necessarily equalise the value of remembering different factors; alternatives are exploratory and not approved.
 
 ## Round 23 status
 
@@ -50,7 +55,7 @@ Updated 2026-12-10 (decision log round 23). Update this file with every amendmen
 
 ## Next action
 
-Owner decision: approve (or amend) the two corrected pre-run criteria in `memory_protocol.md` (a: mean sensitivity over steps 0..T-1; b: script labels never earlier than any configuration's group time). With approval, the four models (main, current-observation-only, action-only, colour-blind) train within the declared 0.5 CPU-hour budget and the 0.90 recovery criterion is tested; otherwise stop. Review `m2_readiness.md` and PR #4.
+Owner decision on what the failure means: the memory instrument is well-posed (witness 6 bits, oracle recovery 1.0) but a neural network trained as specified did not retain the key colours even on training rows. Options are to stop the neural line, or to authorise a reconsideration of the training setup as a new design (not a repair): the diagnosis in readiness 8g and `memory_main_diagnosis.json` shows saturated, extreme-level codes. Review `m2_readiness.md` and PR #4.
 
 ## Open before M2
 

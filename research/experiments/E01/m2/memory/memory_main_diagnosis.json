@@ -1,0 +1,296 @@
+{
+ "main": {
+  "train": {
+   "rows": 880,
+   "distinct_final_codes": 4,
+   "terminal_label_classes": 48,
+   "final_code_entropy_bits": 1.5982088441853115,
+   "terminal_label_entropy_bits": 5.488876410944896,
+   "mutual_information_final_code_vs_terminal_label_bits": 1.5982088441853115,
+   "distinct_codes_per_step": [
+    5,
+    12,
+    10,
+    11,
+    11,
+    8,
+    8,
+    7,
+    7,
+    11,
+    5,
+    5,
+    8,
+    5,
+    6,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "level_usage_per_dim": [
+    {
+     "3": 5940,
+     "0": 20664,
+     "2": 334,
+     "1": 342
+    },
+    {
+     "0": 10272,
+     "3": 16660,
+     "2": 334,
+     "1": 14
+    },
+    {
+     "3": 26304,
+     "2": 272,
+     "0": 692,
+     "1": 12
+    },
+    {
+     "2": 403,
+     "3": 9758,
+     "0": 16511,
+     "1": 608
+    }
+   ],
+   "fraction_preact_saturated": 0.8073222041130066,
+   "MI_final_code_za_bits": 0.014806100243269782,
+   "entropy_za_bits": 1.9907458723805056,
+   "MI_final_code_zb_bits": 0.011021116239970041,
+   "entropy_zb_bits": 1.9880103241183076,
+   "MI_final_code_layout_bits": 0.876280749297949,
+   "entropy_layout_bits": 1.9970151057384782
+  },
+  "val": {
+   "rows": 160,
+   "distinct_final_codes": 4,
+   "terminal_label_classes": 12,
+   "final_code_entropy_bits": 1.6763620978123273,
+   "terminal_label_entropy_bits": 3.503055907333276,
+   "mutual_information_final_code_vs_terminal_label_bits": 1.6763620978123273,
+   "distinct_codes_per_step": [
+    5,
+    12,
+    9,
+    11,
+    10,
+    8,
+    8,
+    7,
+    7,
+    9,
+    5,
+    5,
+    7,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "level_usage_per_dim": [
+    {
+     "3": 1100,
+     "0": 3734,
+     "2": 68,
+     "1": 58
+    },
+    {
+     "0": 1776,
+     "2": 50,
+     "3": 3128,
+     "1": 6
+    },
+    {
+     "3": 4750,
+     "2": 46,
+     "1": 4,
+     "0": 160
+    },
+    {
+     "2": 112,
+     "3": 2194,
+     "0": 2564,
+     "1": 90
+    }
+   ],
+   "fraction_preact_saturated": 0.805544376373291,
+   "MI_final_code_za_bits": 0.45443400292496516,
+   "entropy_za_bits": 1.75,
+   "MI_final_code_zb_bits": 0.45443400292496516,
+   "entropy_zb_bits": 1.75,
+   "MI_final_code_layout_bits": 0.9544340029249647,
+   "entropy_layout_bits": 1.9056390622295665
+  }
+ },
+ "blind": {
+  "train": {
+   "rows": 880,
+   "distinct_final_codes": 5,
+   "terminal_label_classes": 48,
+   "final_code_entropy_bits": 2.3195401794781447,
+   "terminal_label_entropy_bits": 5.488876410944896,
+   "mutual_information_final_code_vs_terminal_label_bits": 2.319540179478145,
+   "distinct_codes_per_step": [
+    1,
+    10,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "level_usage_per_dim": [
+    {
+     "3": 9700,
+     "2": 572,
+     "0": 17008
+    },
+    {
+     "0": 6160,
+     "3": 20248,
+     "2": 734,
+     "1": 138
+    },
+    {
+     "3": 15352,
+     "0": 11884,
+     "1": 44
+    },
+    {
+     "0": 18068,
+     "3": 9168,
+     "1": 44
+    }
+   ],
+   "fraction_preact_saturated": 0.8439332842826843,
+   "MI_final_code_za_bits": 0.05751600755314756,
+   "entropy_za_bits": 1.9907458723805056,
+   "MI_final_code_zb_bits": 0.026482447976483137,
+   "entropy_zb_bits": 1.9880103241183076,
+   "MI_final_code_layout_bits": 1.5976120845907822,
+   "entropy_layout_bits": 1.9970151057384782
+  },
+  "val": {
+   "rows": 160,
+   "distinct_final_codes": 5,
+   "terminal_label_classes": 12,
+   "final_code_entropy_bits": 2.2464393446710154,
+   "terminal_label_entropy_bits": 3.503055907333276,
+   "mutual_information_final_code_vs_terminal_label_bits": 2.246439344671015,
+   "distinct_codes_per_step": [
+    1,
+    10,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "level_usage_per_dim": [
+    {
+     "3": 1654,
+     "2": 122,
+     "0": 3184
+    },
+    {
+     "0": 1120,
+     "3": 3680,
+     "2": 128,
+     "1": 32
+    },
+    {
+     "3": 2464,
+     "0": 2492,
+     "1": 4
+    },
+    {
+     "0": 2840,
+     "3": 2112,
+     "1": 8
+    }
+   ],
+   "fraction_preact_saturated": 0.8481854796409607,
+   "MI_final_code_za_bits": 0.9056390622295662,
+   "entropy_za_bits": 1.75,
+   "MI_final_code_zb_bits": 0.9056390622295662,
+   "entropy_zb_bits": 1.75,
+   "MI_final_code_layout_bits": 1.5245112497836533,
+   "entropy_layout_bits": 1.9056390622295665
+  }
+ }
+}

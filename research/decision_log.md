@@ -332,3 +332,17 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 
 **Decision requested:** approve or amend the two corrected criteria (protocol), or stop. **Not done:** any training, predictive training, sweep, generator change, held-out access.
 
+## 2026-12-10 — Round 24: symbolic memory training (executed once; failed)
+
+**Owner decision.** Approve the two preflight amendments (informative-step one-step sensitivity; conservative revelation times verified against observable key evidence and conflict-free labels), keep the 8-bit budget, architecture, one seed, four conditions and the 0.5 CPU-hour cumulative cap; verify evaluation uses realised simulator outcomes; keep the 90% recovery target and negative controls; separate unrevealed prediction from agreement with fixed-prior decisions; report per-factor retention, code diversity, stability and compositional validation; no repair if it fails. B10 stays the reference; normalisation and isolated-family designs are exploratory only, and normalising by current-observation uncertainty is not claimed to equalise the value of remembering different factors. No generator change, predictive training, sweep, paid compute or held-out access.
+
+**Verification before training.** Sensitivity 0.0041 over 30 informative steps (original final-step check retained as failed). Revelation: 0 conflicting labels in 18,130 identical-history groups; 0 colour-evidence violations in 1,664 cells (labels lag first appearance by at most 11 steps); counterfactual pairs (48 to 84 per script and factor) consistent. Realised utilities used for all values; the fitted selector matches the simulator on all 1,040 configurations. A smoke run (60 updates, four models) preceded the full run; both ledgered.
+
+**Result.** One run, 3,000 updates per model, no abort. Main: recovery -1.30 (target 0.90); current-observation-only -1.35; action-only -1.22; colour-blind -0.80. Validation (revealed rows): za 0.25 (always one colour), zb 0.0, joint 0.0 in all eight units, layout 0.625; training rows za 0.30, zb 0.32 (chance 0.25). "Unrevealed" predicted on 100% of none rows and never claimed on revealed rows, but decisions on none rows agree with the fixed-prior decision on 87.5% (layout errors). Code diversity: 4 distinct final codes, 1.6 of 5.5 label bits, mutual information with za and zb on training rows 0.015 and 0.011 bits; extreme levels only; 81% saturation. Training stable (loss 1.02 to 0.46, gradients 0.02 to 0.19).
+
+**Interpretation.** A retention failure of this training setup, visible on training rows, so not a split or generalisation artefact; not a capacity limit (1.6 of 8 bits used); cause not established (saturated extreme-level codes are observed, not shown to be causal). The instrument itself (witness 6 bits, oracle recovery 1.0, controls at or below the main model) is not shown to be at fault. Not evidence for or against H1.
+
+**Resources:** memory experiment 359 s host CPU of the 1,800 s cap (all rows ledgered), no GPU, no paid compute; cumulative about 0.64 host CPU-hours and 0.49 GPU-hours; held-out sealed.
+
+**Not done:** any repair, further training, predictive training, sweep, generator change. Stopped.
+

@@ -40,3 +40,7 @@ Percept leakage 0 violations: PASS. Gradients (transition 0.026, heads 0.56): PA
 5. **Criteria and controls unchanged:** recovery of at least 0.90 on revealed validation rows with the fixed-prior oracles; current-observation-only, action-only and colour-blind controls below 0.5 recovery. Unrevealed predictions (both factors predicted unrevealed; any colour claimed) and agreement of the decision tuple with the fixed-prior oracle are reported separately for revealed and unrevealed rows.
 6. **Reported:** per-factor retention (accuracy by step on revealed rows), per-unit and per-colour accuracy (validation units are unseen combinations), code diversity (distinct final codes, distinct codes at all steps), training stability (loss, gradient norms, saturation, panel code diversity every 50 updates).
 7. **Stop rule:** if the experiment fails, stop and report; no second training attempt.
+
+
+## Round 24 outcome (executed once; no repair)
+**The success criterion was not met.** Main model: memory-value recovery on revealed validation rows -1.30 (target 0.90); current-observation-only -1.35, action-only -1.22, colour-blind -0.80 (all controls below 0.5, as required, but the main model is no better than them). All four models trained the full 3,000 updates; no abort. Details in `memory_results.json` and `memory_main_diagnosis.json`. Cumulative CPU of the whole memory experiment: 359 s of the 1,800 s cap; no GPU.
