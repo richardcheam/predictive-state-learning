@@ -1,0 +1,119 @@
+{
+ "protocol": "research/experiments/E01/m2/stage1b_protocol.md",
+ "prior_accounting": {
+  "ledger_rows": 4,
+  "reconstructed_rows": 4,
+  "cpu_seconds": 1867.0,
+  "wall_seconds": 2492.9,
+  "gpu_wall_seconds_reconstructed_and_estimated": 1044.2,
+  "cpu_hours": 0.5186111111111111,
+  "gpu_hours": 0.29005555555555557
+ },
+ "torch": "2.15.0",
+ "test_units_enumerated": 0,
+ "panel": {
+  "n": 128,
+  "seed": 77,
+  "distractor_states_cycled": true,
+  "monitored_every_steps": 50,
+  "abort_after_consecutive_steps": 200
+ },
+ "device_consistency": {
+  "max_abs_logit_diff": 8.940696716308594e-08,
+  "code_agreement": 1.0,
+  "passes": true
+ },
+ "device_used": "mps",
+ "preflight": {
+  "criteria": {
+   "grad_norm_min": 1e-06,
+   "frame_sensitivity_mean_abs_dz_min": 0.001,
+   "distinct_panel_codes_at_init_min": 2
+  },
+  "B11": {
+   "grad_norms_one_batch": {
+    "encoder": 8.701574687753151,
+    "layer_norm": 0.09429334109241631,
+    "recurrent_cell": 0.22133870335775682,
+    "head": 0.6066476070624939
+   },
+   "frame_sensitivity_mean_abs_dz": 0.03470131754875183,
+   "final_code_changes_when_frames_replaced": 0.375,
+   "panel_at_init": {
+    "distinct_final": 1,
+    "distinct_all_times": 8,
+    "raw_embedding_abs_mean": 0.006110279820859432,
+    "normalised_embedding_abs_mean": 0.7259297370910645,
+    "saturated_fraction": 0.24105343222618103,
+    "final_z_std_across_rows": 0.0459163635969162
+   },
+   "code_values_used_per_dim_on_batch": [
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   "bin_perturbation_invariant": true,
+   "straight_through_grad_min": 1.0,
+   "passes": false
+  },
+  "B10": {
+   "grad_norms_one_batch": {
+    "encoder": 0.19120793637235717,
+    "layer_norm": 0.0018183255806449978,
+    "recurrent_cell": 0.005731948333192145,
+    "head": 0.23683480437542587
+   },
+   "frame_sensitivity_mean_abs_dz": 0.007568687200546265,
+   "final_code_changes_when_frames_replaced": 0.25,
+   "panel_at_init": {
+    "distinct_final": 3,
+    "distinct_all_times": 15,
+    "raw_embedding_abs_mean": 0.00808093510568142,
+    "normalised_embedding_abs_mean": 0.7911573648452759,
+    "saturated_fraction": 0.030393145978450775,
+    "final_z_std_across_rows": 0.02387162111699581
+   },
+   "code_values_used_per_dim_on_batch": [
+    [
+     0,
+     1
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bin_perturbation_invariant": true,
+   "straight_through_grad_min": 1.0,
+   "passes": true
+  },
+  "passes": false
+ },
+ "stopped": "pre-run verification failed; full run not started"
+}

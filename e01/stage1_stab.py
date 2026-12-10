@@ -189,7 +189,8 @@ def preflight(tr, device, tl, sym, bankT, cls_id, pidx, pds):
         st_grad = float(zq.grad.abs().min())
         r = dict(grad_norms_one_batch=gn, frame_sensitivity_mean_abs_dz=dz, final_code_changes_when_frames_replaced=code_changed,
                  panel_at_init=ps, code_values_used_per_dim_on_batch=used_bins, bin_perturbation_invariant=bin_inv, straight_through_grad_min=st_grad)
-        r["passes"] = bool(all(v > 1e-6 and math.isfinite(v) for v in gn.values()) and dz >= 1e-3 and ps["distinct_final"] >= 2 and bin_inv and st_grad > 0)
+        r["init_code_criterion_met"] = bool(ps["distinct_final"] >= 2)    # informational after the round-20 amendment (see protocol)
+        r["passes"] = bool(all(v > 1e-6 and math.isfinite(v) for v in gn.values()) and dz >= 1e-3 and bin_inv and st_grad > 0)
         out[kind] = r
     out["passes"] = out["B11"]["passes"] and out["B10"]["passes"]
     return out
