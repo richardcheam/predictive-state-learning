@@ -1,0 +1,500 @@
+{
+ "test_units_enumerated": 0,
+ "development_units": 52,
+ "configurations": {
+  "train": 880,
+  "val": 160
+ },
+ "scripts_per_unit": 5,
+ "tile_combinations": 4,
+ "note": "exact enumeration on development data only; the held-out units are neither enumerated nor evaluated",
+ "coverage": {
+  "train_units": 44,
+  "val_units": 8,
+  "per_layout_training_coverage": {
+   "A": {
+    "train_units": 10,
+    "val_units": 2,
+    "za_colours_seen_in_train": [
+     "red",
+     "blue",
+     "yellow",
+     "purple"
+    ],
+    "zb_colours_seen_in_train": [
+     "red",
+     "blue",
+     "yellow",
+     "purple"
+    ],
+    "train_pairs": 10,
+    "pairs_possible": 16
+   },
+   "B": {
+    "train_units": 11,
+    "val_units": 1,
+    "za_colours_seen_in_train": [
+     "red",
+     "blue",
+     "yellow",
+     "purple"
+    ],
+    "zb_colours_seen_in_train": [
+     "red",
+     "blue",
+     "yellow",
+     "purple"
+    ],
+    "train_pairs": 11,
+    "pairs_possible": 16
+   },
+   "C": {
+    "train_units": 11,
+    "val_units": 2,
+    "za_colours_seen_in_train": [
+     "red",
+     "blue",
+     "yellow",
+     "purple"
+    ],
+    "zb_colours_seen_in_train": [
+     "red",
+     "blue",
+     "yellow",
+     "purple"
+    ],
+    "train_pairs": 11,
+    "pairs_possible": 16
+   },
+   "D": {
+    "train_units": 12,
+    "val_units": 3,
+    "za_colours_seen_in_train": [
+     "red",
+     "blue",
+     "yellow",
+     "purple"
+    ],
+    "zb_colours_seen_in_train": [
+     "red",
+     "blue",
+     "yellow",
+     "purple"
+    ],
+    "train_pairs": 12,
+    "pairs_possible": 16
+   }
+  },
+  "validation_units": [
+   {
+    "unit": [
+     "A",
+     "blue",
+     "yellow"
+    ],
+    "pair_seen_in_train_same_layout": false,
+    "za_seen_same_layout": true,
+    "zb_seen_same_layout": true,
+    "za_seen_any_layout": true,
+    "zb_seen_any_layout": true,
+    "pair_seen_any_layout": true
+   },
+   {
+    "unit": [
+     "A",
+     "yellow",
+     "purple"
+    ],
+    "pair_seen_in_train_same_layout": false,
+    "za_seen_same_layout": true,
+    "zb_seen_same_layout": true,
+    "za_seen_any_layout": true,
+    "zb_seen_any_layout": true,
+    "pair_seen_any_layout": true
+   },
+   {
+    "unit": [
+     "B",
+     "blue",
+     "red"
+    ],
+    "pair_seen_in_train_same_layout": false,
+    "za_seen_same_layout": true,
+    "zb_seen_same_layout": true,
+    "za_seen_any_layout": true,
+    "zb_seen_any_layout": true,
+    "pair_seen_any_layout": true
+   },
+   {
+    "unit": [
+     "C",
+     "purple",
+     "purple"
+    ],
+    "pair_seen_in_train_same_layout": false,
+    "za_seen_same_layout": true,
+    "zb_seen_same_layout": true,
+    "za_seen_any_layout": true,
+    "zb_seen_any_layout": true,
+    "pair_seen_any_layout": true
+   },
+   {
+    "unit": [
+     "C",
+     "yellow",
+     "red"
+    ],
+    "pair_seen_in_train_same_layout": false,
+    "za_seen_same_layout": true,
+    "zb_seen_same_layout": true,
+    "za_seen_any_layout": true,
+    "zb_seen_any_layout": true,
+    "pair_seen_any_layout": true
+   },
+   {
+    "unit": [
+     "D",
+     "red",
+     "purple"
+    ],
+    "pair_seen_in_train_same_layout": false,
+    "za_seen_same_layout": true,
+    "zb_seen_same_layout": true,
+    "za_seen_any_layout": true,
+    "zb_seen_any_layout": true,
+    "pair_seen_any_layout": true
+   },
+   {
+    "unit": [
+     "D",
+     "yellow",
+     "blue"
+    ],
+    "pair_seen_in_train_same_layout": false,
+    "za_seen_same_layout": true,
+    "zb_seen_same_layout": true,
+    "za_seen_any_layout": true,
+    "zb_seen_any_layout": true,
+    "pair_seen_any_layout": true
+   },
+   {
+    "unit": [
+     "D",
+     "yellow",
+     "purple"
+    ],
+    "pair_seen_in_train_same_layout": false,
+    "za_seen_same_layout": true,
+    "zb_seen_same_layout": true,
+    "za_seen_any_layout": true,
+    "zb_seen_any_layout": true,
+    "pair_seen_any_layout": true
+   }
+  ],
+  "validation_units_summary": {
+   "pair_seen_in_train_same_layout": 0.0,
+   "za_seen_same_layout": 1.0,
+   "zb_seen_same_layout": 1.0,
+   "za_seen_any_layout": 1.0,
+   "zb_seen_any_layout": 1.0,
+   "pair_seen_any_layout": 1.0
+  },
+  "joint_class_overlap_between_train_and_val_units": 0,
+  "revealed_by_script_train_support": {
+   "A/ab": [
+    true,
+    true
+   ],
+   "A/ba": [
+    true,
+    true
+   ],
+   "A/a": [
+    true,
+    true
+   ],
+   "A/b": [
+    true,
+    true
+   ],
+   "A/none": [
+    false,
+    false
+   ],
+   "B/ab": [
+    true,
+    true
+   ],
+   "B/ba": [
+    true,
+    true
+   ],
+   "B/a": [
+    true,
+    true
+   ],
+   "B/b": [
+    true,
+    true
+   ],
+   "B/none": [
+    false,
+    false
+   ],
+   "C/ab": [
+    true,
+    true
+   ],
+   "C/ba": [
+    true,
+    true
+   ],
+   "C/a": [
+    true,
+    true
+   ],
+   "C/b": [
+    true,
+    true
+   ],
+   "C/none": [
+    false,
+    false
+   ],
+   "D/ab": [
+    true,
+    true
+   ],
+   "D/ba": [
+    true,
+    true
+   ],
+   "D/a": [
+    true,
+    true
+   ],
+   "D/b": [
+    true,
+    true
+   ],
+   "D/none": [
+    false,
+    false
+   ]
+  }
+ },
+ "decisions": {
+  "oracle_train_support": {
+   "V_s": 0.571969696969697,
+   "V_h": 0.5409090909090909,
+   "V_o": 0.4015151515151515
+  },
+  "oracle_val_support": {
+   "V_s": 0.5833333333333334,
+   "V_h": 0.575,
+   "V_o": 0.4583333333333333
+  },
+  "action_only_train_support": 0.4166666666666667,
+  "state_free_train_support": 0.4015151515151515,
+  "action_only_val_support": 0.5416666666666666,
+  "state_free_val_support": 0.4583333333333333,
+  "train_fit_action_only_val": 0.3125,
+  "train_fit_current_observation_val": 0.375,
+  "train_fit_current_observation_unseen_key_share_val": 0.0,
+  "train_fit_history_keyed_table_val": 0.3625,
+  "train_fit_history_keyed_table_unseen_key_share_val": 0.8,
+  "selector": {
+   "script_candidate_pairs": 4360,
+   "explained_by_training_fit_rule": 4360,
+   "unexplained": 0,
+   "ambiguous_in_training": 0,
+   "ambiguous_examples": [],
+   "rule_counts": {
+    "none": 4300,
+    "za": 30,
+    "zb": 30
+   },
+   "validation_carried_colour_mismatches": 0,
+   "validation_pairs_checked": 34880,
+   "note": "rule set: none / za / zb / constant colour; ambiguity means more than one rule reproduces training, so the training split cannot identify the selector"
+  },
+  "compositional_readout_val": {
+   "value_all": 0.5416666666666666,
+   "value_revealed_rows": 0.5833333333333334,
+   "value_unrevealed_rows": 0.375,
+   "exact_history_oracle_all": 0.575,
+   "exact_history_oracle_revealed_rows": 0.5833333333333334,
+   "exact_history_oracle_unrevealed_rows": 0.5416666666666666,
+   "exact_current_obs_oracle_all": 0.4583333333333333,
+   "exact_current_obs_oracle_revealed_rows": 0.4583333333333333,
+   "revealed_row_share": 0.8,
+   "recovery_all": 0.7142857142857143,
+   "recovery_revealed_rows": 1.0,
+   "assumptions": "revealed factor values are given exactly (perfect factor memory and decoding); selector fitted on training only; uniform prior over unrevealed colours"
+  },
+  "factor_oracle_value_train_support": 0.5409090909090909,
+  "factor_partition_vs_history_partition_train": {
+   "history_groups": 718,
+   "factor_groups": 180,
+   "identical": false,
+   "history_refines_factor": true
+  },
+  "factor_oracle_value_val_support": 0.575,
+  "factor_partition_vs_history_partition_val": {
+   "history_groups": 142,
+   "factor_groups": 36,
+   "identical": false,
+   "history_refines_factor": true
+  }
+ },
+ "b10_objective": {
+  "train_support": {
+   "rows": 4400,
+   "configurations": 880,
+   "normalised_cross_entropy_floor": {
+    "state_free": {
+     "carry": 0.0028642189696792843,
+     "front_key": 0.0018251271509225075,
+     "front_floor": 0.10616936963876678,
+     "distractor": 0.4554859150035952,
+     "overall": 0.14158615769074095
+    },
+    "current_observation": {
+     "carry": 0.0028642189696792843,
+     "front_key": 0.0018251271509225075,
+     "front_floor": 0.10616936963876678,
+     "distractor": 0.0,
+     "overall": 0.02771467893984214
+    },
+    "history_world_only": {
+     "carry": 0.00031039309201823256,
+     "front_key": 0.0002321406220829837,
+     "front_floor": 0.004254434576835056,
+     "distractor": 0.4554859150035952,
+     "overall": 0.11507072082363287
+    },
+    "history_distractor_only": {
+     "carry": 0.0028642189696792843,
+     "front_key": 0.0018251271509225075,
+     "front_floor": 0.10616936963876678,
+     "distractor": 0.0,
+     "overall": 0.02771467893984214
+    },
+    "full_history": {
+     "carry": 0.00031039309201823256,
+     "front_key": 0.0002321406220829837,
+     "front_floor": 0.004254434576835056,
+     "distractor": 0.0,
+     "overall": 0.001199242072734068
+    }
+   },
+   "final_step_carry_floor": {
+    "state_free": 0.018251271509225075,
+    "current_observation": 0.018251271509225075,
+    "history_world_only": 0.0023214062208298386,
+    "history_distractor_only": 0.018251271509225075,
+    "full_history": 0.0023214062208298386
+   },
+   "memory_benefit_in_overall_loss_units": {
+    "world_memory_beyond_current_observation": {
+     "per_target": {
+      "carry": 0.000638456469415263,
+      "front_key": 0.00039824663220988096,
+      "front_floor": 0.02547873376548293
+     },
+     "total": 0.026515436867108076
+    },
+    "distractor_memory_beyond_current_symbol": 0.0,
+    "distractor_memory_over_state_free": 0.1138714787508988,
+    "ratio_distractor_to_world_memory_benefit": 0.0,
+    "key_colour_targets_only_carry_and_front_key": 0.001036703101625144
+   },
+   "predictive_state_counts": {
+    "world_history_groups": 718,
+    "world_predictive_classes_B10_features": 190,
+    "world_predictive_classes_current_observation": 1,
+    "distractor_histories": 2,
+    "distractor_future_sequences": 2,
+    "distractor_current_symbol_classes": 2,
+    "bits_world": 7.569855608330948,
+    "bits_distractor": 1.0,
+    "bits_joint_upper_bound_product": 8.569855608330947
+   }
+  },
+  "val_support": {
+   "rows": 800,
+   "configurations": 160,
+   "normalised_cross_entropy_floor": {
+    "state_free": {
+     "carry": 0.0020534982092729167,
+     "front_key": 0.0013724756994201452,
+     "front_floor": 0.10493025531195455,
+     "distractor": 0.4554859150035952,
+     "overall": 0.1409605360560607
+    },
+    "current_observation": {
+     "carry": 0.0020534982092729167,
+     "front_key": 0.0013724756994201452,
+     "front_floor": 0.10493025531195455,
+     "distractor": 0.0,
+     "overall": 0.027089057305161902
+    },
+    "history_world_only": {
+     "carry": 0.00011369243768492428,
+     "front_key": 9.020827961774588e-05,
+     "front_floor": 0.002127217288417528,
+     "distractor": 0.4554859150035952,
+     "overall": 0.11445425825232886
+    },
+    "history_distractor_only": {
+     "carry": 0.0020534982092729167,
+     "front_key": 0.0013724756994201452,
+     "front_floor": 0.10493025531195455,
+     "distractor": 0.0,
+     "overall": 0.027089057305161902
+    },
+    "full_history": {
+     "carry": 0.00011369243768492428,
+     "front_key": 9.020827961774588e-05,
+     "front_floor": 0.002127217288417528,
+     "distractor": 0.0,
+     "overall": 0.0005827795014300496
+    }
+   },
+   "final_step_carry_floor": {
+    "state_free": 0.013724756994201455,
+    "current_observation": 0.013724756994201455,
+    "history_world_only": 0.0009020827961774587,
+    "history_distractor_only": 0.013724756994201455,
+    "full_history": 0.0009020827961774587
+   },
+   "memory_benefit_in_overall_loss_units": {
+    "world_memory_beyond_current_observation": {
+     "per_target": {
+      "carry": 0.0004849514428969981,
+      "front_key": 0.00032056685495059984,
+      "front_floor": 0.025700759505884255
+     },
+     "total": 0.026506277803731854
+    },
+    "distractor_memory_beyond_current_symbol": 0.0,
+    "distractor_memory_over_state_free": 0.1138714787508988,
+    "ratio_distractor_to_world_memory_benefit": 0.0,
+    "key_colour_targets_only_carry_and_front_key": 0.000805518297847598
+   },
+   "predictive_state_counts": {
+    "world_history_groups": 142,
+    "world_predictive_classes_B10_features": 46,
+    "world_predictive_classes_current_observation": 1,
+    "distractor_histories": 2,
+    "distractor_future_sequences": 2,
+    "distractor_current_symbol_classes": 2,
+    "bits_world": 5.523561956057013,
+    "bits_distractor": 1.0,
+    "bits_joint_upper_bound_product": 6.523561956057013
+   }
+  },
+  "loss": "mean over the four targets of cross-entropy / ln(#classes), uniform weights, candidates uniform over the 218-candidate bank, horizon 10, distractor states uniform over 5"
+ },
+ "wall_seconds": 2.9
+}

@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 21). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 22). Update this file with every amendment.
 
 ## Current state
 
@@ -9,6 +9,11 @@ Updated 2026-12-10 (decision log round 21). Update this file with every amendmen
 - PR #2 and branch `research/m1-instrument` retired (owner approval, checks in round 17).
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
+
+## Round 22 status
+
+- **Design audit done (CPU-only, exact enumeration, development data; `research/m2_neural_design.md`).** Stage 1, 1b and 1c closed as failed feasibility experiments. Findings: (1) joint-class generalisation is structurally impossible on revealed rows (the split unit is the class), but per-factor memory and recombination are testable and an oracle factor-wise readout recovers 100% of the memory value on revealed validation rows; (2) B10's objective rewards perceiving the current distractor symbol (80% of its loss, no memory needed) and remembering irrelevant tile colours (96% of the memory reward); key colours are 3.9% of it; B10 at 10 bits does not bind; (3) the "class-limited ceiling" wording corrected (it is a limit of class-keyed readouts, not of achievable utility). Cumulative: 0.60 host CPU-hours, about 0.49 GPU-hours, no paid compute.
+- Proposed design (not implemented): staged perception, retention, composition, prediction, capacity; wide stateless transition over a quantised persistent code. Stopped per the round-22 restrictions.
 
 ## Round 21 status
 
@@ -41,7 +46,7 @@ Updated 2026-12-10 (decision log round 21). Update this file with every amendmen
 
 ## Next action
 
-Owner decision: reconsider the neural experimental design (readiness 8d: e.g. whether the instrument can test generalisation of remembered factors at all, given four distinct key images and an 80% unseen-class share in the joint-class objective), or stop the neural line; review `m2_readiness.md` and PR #4.
+Owner decision: approve, amend or reject the staged design in `research/m2_neural_design.md` (first step would be the perception and symbolic-percept control N0 plus factor-wise retention N1, one seed, within the remaining Stage 1 budget), and decide whether the B10 target definition may be revisited; or stop the neural line. Review `m2_readiness.md` and PR #4.
 
 ## Open before M2
 

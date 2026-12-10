@@ -1,0 +1,20 @@
+{
+ "stage1_and_1b_and_1c": {
+  "ledger_rows": 10,
+  "reconstructed_rows": 10,
+  "cpu_seconds": 2147.5,
+  "wall_seconds": 3394.5,
+  "gpu_wall_seconds_reconstructed_and_estimated": 1751.0,
+  "cpu_hours": 0.5965277777777778,
+  "gpu_hours": 0.48638888888888887
+ },
+ "round22_design_audit": {
+  "ledger_rows": 2,
+  "cpu_seconds": 8.2,
+  "wall_seconds": 9.4,
+  "gpu_seconds": 0.0
+ },
+ "cumulative_cpu_seconds": 2155.7,
+ "cumulative_cpu_hours": 0.5988055555555555,
+ "cumulative_gpu_hours": 0.48638888888888887
+}
