@@ -35,3 +35,6 @@ If M1 does not meet the decision rule, WM01-A is closed: no repair cycle, no new
 
 ## Locked after the timing pilot (addendum, before the evaluation seeds are touched)
 Filled in `wm01a_locked.json`: horizon `n`, linear-path coefficient, strongest baselines per metric, pilot timing.
+
+### Lock record (committed before the evaluation seeds were touched)
+Pilot on calibration seeds 3000–3039 (38 kept; 2 dropped for warm-up contact; 0 context mismatches): contact fraction 54% (directed pushes 79%, non-directed 2%) so `n = 3`; linear path coefficient 0.398; strongest deployable baselines on the pilot: **B4 for P1 (0.37), B1 for P2 (0.53)**; collection cost 176 CPU-s for 38 seeds (about 4.6 CPU-s per seed), so 200 evaluation seeds fit well inside the budget. The pilot analysis also printed the model signals' pilot values (M1: P1 0.41, P2 0.28); these were visible but **not used for any choice and no signal definition, threshold or rule was changed**. Values are in `wm01a_locked.json`.
