@@ -46,10 +46,9 @@ def evaluate(r):
     g[4] = gate([("agent-facing observation is the 7x7x3 image only", all(x["structural"]["exposed_shape"] == [7, 7, 3] for x in lk.values())),
                  ("mission is not exposed and the image does not depend on it", all((not x["structural"]["exposed_has_mission"]) and x["structural"]["image_independent_of_mission"] for x in lk.values())),
                  ("action-only Bayes posterior over z equals the prior", all(x["action_only_posterior_equals_prior"] for x in lk.values()))])
-    need = ("ident_h", "ident_o", "dec_dep", "informative", "ties", "evalset", "ev_prev", "ev_ngram") 
     ao = h["attributes_obs"]
     g[5] = gate([("protocol §3 attribute counts reported for both families", all(k in ao and k in v["attributes_obs"] for k in ("ident_h", "ident_o", "dec_dep", "informative", "evalset", "ev_prev", "ev_ngram", "generated"))),
-                 ("generated == configurations x objectives", ao["generated"] == h["R"] * len(set(g_ for _, g_ in h["eval_pairs"]) | set(range(6))) or ao["generated"] % h["R"] == 0),
+                 ("generated == configurations x objectives", ao["generated"] == h["R"] * 6),
                  ("coverage reported across the whole bank (three diagnostics, three n_min values)", len(h["coverage_bank"]) == 3),
                  ("bank informativeness, tie counts, evidence age, measurability reported", all(k in h for k in ("bank_informativeness", "evidence_age_hist", "measurability")) and "mean_tie_count_when_informative" in ao)])
     caps = r["capacity"]["rows"]
@@ -159,6 +158,7 @@ def render(r, g, out, pytest_line):
     A("Counting unit: one occurrence = one exploration step of one configuration. The diagnostics are the protocol's three: local (observation, action) coverage, outcome-changing transitions, and the preliminary length-3 action n-gram proxy.\n")
     A(f"- Across the **whole bank** only {pct(cov['frac_pairs_fully_covered'])} of (configuration, candidate) pairs are fully covered by the local key (mean step coverage {pct(cov['mean_step_coverage'])}); outcome-changing transitions are covered for {pct(cov['frac_pairs_outcome_transitions_covered'])} of pairs; the 3-gram proxy holds for {pct(cov['frac_candidates_ngram_covered'])} of candidates. Results are insensitive to n_min in {{1, 5, 20}} (see `results.json`) because contexts are either absent or replicated many times.")
     A(f"- Evaluation-set membership (pairs): base {ao['base']}; + chosen candidate locally covered {ao['ev_prev']}; + outcome transitions and an optimal candidate covered (**primary rule**) {ao['evalset']}; + 3-gram proxy {ao['ev_ngram']}. The 3-gram proxy removes every instance, so it is reported as a sensitivity label, not used as a filter; candidates failing it are the large majority and are analysed separately.")
+    A("- **Caveat.** The local and outcome-transition filters remove no instance here because of two generator choices made for this amendment (toggle padding shared by exploration and candidates, and an idle step while carrying). Before them, only layout A instances with unpadded candidates were in support (120 pairs in the first pass). The filters are therefore informative about the bank (most pairs uncovered), not selective on the evaluation set.")
     A("- Coverage of the oracle's chosen candidate says little about the rest of the bank: most candidates are out of support for most configurations, which is why predictions about counterfactual candidates will extrapolate.\n")
     A("## 8. Evaluation diversity (gate 7)\n")
     A("![diversity](figures/evaluation_diversity.png)\n")

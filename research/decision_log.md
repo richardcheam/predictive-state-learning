@@ -206,3 +206,19 @@ Earlier entries are unchanged.
 **Open items for the owner before M2.** Enlarge the relevant support or accept exploratory status (gate 7); fix the readout interface (state-only vs plus o_T) because it changes D_dist; hardware and 56x56 RGB distinguishability checks.
 
 **Not authorised and not done:** neural training, M2, paid compute, submission, merging the M1 PR.
+
+## 2026-12-10 — Round 16: M1 completion amendment (owner decisions after review of PR #2)
+
+**Owner decisions recorded.** Accept the custom hidden-key positive control and the structured K = 218 bank; accept the tighter constructive sequential bound subject to verification; **state-only readout is the primary M2 interface**; enlarge the relevant support before confirmatory neural experiments.
+
+**Repository hygiene.** PR #2 (`research/m1-instrument`, head `36f92f7`) tracks about 7,000 `.venv/` files: commit `36ccc8c` was made with `git add -A` before `.gitignore` was tracked. Nothing was rewritten remotely. The clean history is on `research/m1-clean` (from `main`, no environments, caches or machine files); PR #2 and its branch are untouched, and closing them is the owner's decision. A tracked-file audit is in the PR description.
+
+**Corrections.** (1) *Provenance:* the first report stamped the parent commit, not the code commit. The run now records `git rev-parse HEAD`, a clean-tree flag, the full package list and hardware, and was run from a clean tree in a fresh virtual environment built from the full pinned freeze. (2) *Runtimes:* the 22.2 s figure was fully warm and the 146 s figure was only partly cold (one cached support was kept); both were mislabelled. The cache is removed; the genuine cold run took 1061 s. (3) *B_free:* the decision-oriented equivalence bound is not a predictive bound. B_free now uses a verified constructive predictive machine (label = history-level predictive class) times verified per-stream distractor machines; the terminal count R_pred0 is the lower bound. (4) *Witness verification:* the decision witness is rebuilt and verified exact on the complete pooled support and on the brute-force product with distractors. (5) *Coverage:* reported across the whole bank for the three protocol diagnostics, with n_min sensitivity; the evaluation-set rule (declared before analysis) requires the oracle's choice and one optimal candidate to be covered locally and for outcome transitions; the 3-gram proxy is a sensitivity label (it removes every instance). (6) *Gate evaluator:* every status is now computed from explicit criteria listed in `gates.json`.
+
+**Generator enlargement (bounded, within the accepted instrument).** Four hidden layouts (spur and arm lengths differ), a fifth exploration script, and four key colours: 1,280 relevant configurations instead of 144. Two design choices, both about coverage honesty: exploration scripts pad with the no-op toggle (also used by candidates) instead of `done`, and each key trip includes one idle step while carrying. Without them candidates padded with toggles were out of support in every layout except A, which made the enlargement not count. The bank is unchanged.
+
+**Gate 7 rule (declared before the numbers).** Independence unit (layout, za, zb) for carry objectives; scripts, tile factors, distractor replicas and objectives are not independent. Splits are unit-disjoint by seeded hash; leave-one-layout-out is reported. The gate stays INCONCLUSIVE unless units reach the planning figure. Exact finite-population evaluation and statistical generalisation are reported separately.
+
+**RGB.** 56x56 RGB (8 px tiles): our render path equals MiniGrid's `RGBImgPartialObsWrapper` frames; zero collisions; minimum tile difference reported including the agent cell.
+
+**Not authorised and not done:** neural training, M2, new learning mechanisms, paid compute, merging.

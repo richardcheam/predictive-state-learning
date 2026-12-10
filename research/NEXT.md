@@ -4,10 +4,10 @@ Updated 2026-12-10 (decision log round 14). Update this file with every amendmen
 
 ## Current state
 
-- The research foundation (PR #1) is **merged** into `main` (approved foundation `72313a6`, merge `027b670`). The owner has approved the proposal and E01 protocol v0.2.3.
-- **M1 is complete** on branch `research/m1-instrument`: 8 gates pass, gate 7 inconclusive, none fail (see [report](experiments/E01/m1/report.md)). A draft PR awaits independent verification.
+- The research foundation (PR #1) is **merged** (approved foundation `72313a6`, merge `027b670`). The owner approved the proposal and protocol v0.2.3.
+- **M1 is complete including the completion amendment** (decision log round 16), on branch `research/m1-clean` (draft PR, supersedes PR #2, which tracked `.venv/` files and was left untouched). Gates: 8 PASS, gate 7 INCONCLUSIVE (56 independent units against 619), none FAIL. Report: [m1/report.md](experiments/E01/m1/report.md).
 - Authoritative documents: [proposal](proposal.md) and [E01 protocol v0.2.3](experiments/E01/protocol.md).
-- M1 code: `e01/` (package) and `tests/`; artifacts and results report: `research/experiments/E01/m1/`; gate record: [`results.md`](experiments/E01/results.md).
+- Code: `e01/`, `tests/`; pinned `requirements.txt`; gate record [`results.md`](experiments/E01/results.md).
 
 ## Authorised
 
@@ -19,8 +19,8 @@ Updated 2026-12-10 (decision log round 14). Update this file with every amendmen
 
 ## Next action
 
-Independent verification of the M1 draft PR, then an owner decision on: (1) enlarging the relevant support or accepting exploratory status for gate 7, (2) the readout interface, (3) the recorded deviations (decision log round 15). Do not start M2 or merge the PR without owner authorisation.
+Independent verification of the new draft PR. Then owner decisions: (1) close PR #2 and branch `research/m1-instrument` (history contains `.venv/`); (2) gate 7: accept exploratory status for statistical claims or authorise a larger generator (more niches or colours would raise independent units; 619 needs roughly 10x); (3) the recorded design choices (toggle padding, idle-while-carrying). Do not start M2 or merge without owner authorisation.
 
 ## Open before M2
 
-The M2 requirements in protocol §8, including full-text review of LRC-JEPA and MEMAUDIT, plus hardware verification (decision log round 9).
+The M2 requirements in protocol §8, including full-text review of LRC-JEPA and MEMAUDIT, plus hardware verification (decision log round 9), and an M2 check that a small encoder separates key colours in the agent cell of the 56x56 RGB frames.
