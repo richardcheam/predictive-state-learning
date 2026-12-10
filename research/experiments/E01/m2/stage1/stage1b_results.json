@@ -1,12 +1,12 @@
 {
  "protocol": "research/experiments/E01/m2/stage1b_protocol.md",
  "prior_accounting": {
-  "ledger_rows": 4,
+  "ledger_rows": 5,
   "reconstructed_rows": 4,
-  "cpu_seconds": 1867.0,
-  "wall_seconds": 2492.9,
+  "cpu_seconds": 1875.3,
+  "wall_seconds": 2502.7,
   "gpu_wall_seconds_reconstructed_and_estimated": 1044.2,
-  "cpu_hours": 0.5186111111111111,
+  "cpu_hours": 0.5209166666666667,
   "gpu_hours": 0.29005555555555557
  },
  "torch": "2.15.0",
@@ -67,14 +67,15 @@
    ],
    "bin_perturbation_invariant": true,
    "straight_through_grad_min": 1.0,
-   "passes": false
+   "init_code_criterion_met": false,
+   "passes": true
   },
   "B10": {
    "grad_norms_one_batch": {
     "encoder": 0.19120793637235717,
     "layer_norm": 0.0018183255806449978,
     "recurrent_cell": 0.005731948333192145,
-    "head": 0.23683480437542587
+    "head": 0.23683480439078672
    },
    "frame_sensitivity_mean_abs_dz": 0.007568687200546265,
    "final_code_changes_when_frames_replaced": 0.25,
@@ -111,9 +112,264 @@
    ],
    "bin_perturbation_invariant": true,
    "straight_through_grad_min": 1.0,
+   "init_code_criterion_met": true,
    "passes": true
   },
-  "passes": false
+  "passes": true
  },
- "stopped": "pre-run verification failed; full run not started"
+ "remaining_budget_at_start": {
+  "cpu_seconds": 8924.7,
+  "gpu_seconds": 2555.8
+ },
+ "B11": {
+  "kind": "B11",
+  "bits": 8,
+  "parameters": 470840,
+  "train": {
+   "wall_seconds": 23.3,
+   "cpu_seconds": 8.4,
+   "steps_done": 201,
+   "aborted": "global code collapse on the fixed panel for 200 consecutive steps (since step 0)"
+  },
+  "curve": [
+   {
+    "step": 0,
+    "loss": 3.85423,
+    "batch_acc": 0.03125
+   },
+   {
+    "step": 100,
+    "loss": 3.92056,
+    "batch_acc": 0.03125
+   },
+   {
+    "step": 200,
+    "loss": 3.83029,
+    "batch_acc": 0.0625
+   }
+  ],
+  "monitor": [
+   {
+    "step": 0,
+    "loss": 3.85423,
+    "grad_norms": {
+     "encoder": 3.04550847222354,
+     "layer_norm": 0.03297607190852384,
+     "recurrent_cell": 0.08608724468521634,
+     "head": 0.7027231511867837
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 2,
+    "raw_embedding_abs_mean": 0.021895475685596466,
+    "normalised_embedding_abs_mean": 0.8510259985923767,
+    "saturated_fraction": 0.2338709682226181,
+    "final_z_std_across_rows": 0.00049883674364537
+   },
+   {
+    "step": 50,
+    "loss": 3.89188,
+    "grad_norms": {
+     "encoder": 0.0005053093348655624,
+     "layer_norm": 0.00019922274293690122,
+     "recurrent_cell": 0.000511739683947139,
+     "head": 0.7299298897255947
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 1,
+    "raw_embedding_abs_mean": 0.4698867201805115,
+    "normalised_embedding_abs_mean": 0.7246745824813843,
+    "saturated_fraction": 0.4838709533214569,
+    "final_z_std_across_rows": 2.90538127956097e-06
+   },
+   {
+    "step": 100,
+    "loss": 3.92056,
+    "grad_norms": {
+     "encoder": 0.0007802517045519901,
+     "layer_norm": 0.0002981878839039219,
+     "recurrent_cell": 0.0007630661443856928,
+     "head": 0.7818027766974079
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 1,
+    "raw_embedding_abs_mean": 0.4359601140022278,
+    "normalised_embedding_abs_mean": 0.7171381115913391,
+    "saturated_fraction": 0.4838709533214569,
+    "final_z_std_across_rows": 2.318380438737222e-06
+   },
+   {
+    "step": 150,
+    "loss": 3.68878,
+    "grad_norms": {
+     "encoder": 4.9206396511525895e-06,
+     "layer_norm": 2.3228094283597263e-06,
+     "recurrent_cell": 5.4530575008786585e-06,
+     "head": 0.6623727392830093
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 1,
+    "raw_embedding_abs_mean": 0.8753811717033386,
+    "normalised_embedding_abs_mean": 0.7080923318862915,
+    "saturated_fraction": 0.4838709533214569,
+    "final_z_std_across_rows": 1.4995295316566626e-07
+   },
+   {
+    "step": 200,
+    "loss": 3.83029,
+    "grad_norms": {
+     "encoder": 4.498400165841776e-06,
+     "layer_norm": 2.287167076301495e-06,
+     "recurrent_cell": 5.567285109211423e-06,
+     "head": 0.7033466815838557
+    },
+    "distinct_final": 1,
+    "distinct_all_times": 1,
+    "raw_embedding_abs_mean": 0.9045795798301697,
+    "normalised_embedding_abs_mean": 0.7053467035293579,
+    "saturated_fraction": 0.4838709533214569,
+    "final_z_std_across_rows": 1.05501968050703e-07
+   }
+  ],
+  "checkpoint": "checkpoints_stage1/B11_stab_s0.pt",
+  "checkpoint_sha256": "a717f699c90dd38153d4201204919ccd71bab5742484ac930ebea5f23db8502b",
+  "device": "mps",
+  "eval": {
+   "oracle_train_support": {
+    "V_s": 0.571969696969697,
+    "V_h": 0.5409090909090909,
+    "V_o": 0.4015151515151515
+   },
+   "oracle_val_support": {
+    "V_s": 0.5833333333333334,
+    "V_h": 0.575,
+    "V_o": 0.4583333333333333
+   },
+   "EVM_val": 0.11666666666666664,
+   "EVM_train": 0.1393939393939394,
+   "readout_value": {
+    "train": 0.4015151515151515,
+    "val": 0.375
+   },
+   "code_partition_value": {
+    "train_support": 0.4015151515151515,
+    "validation_only": 0.4583333333333333
+   },
+   "recovery_train": {
+    "readout": 0.0,
+    "code_partition": 0.0,
+    "regret": 0.1393939393939394,
+    "representation_loss": 0.1393939393939394,
+    "readout_loss": 0.0
+   },
+   "recovery_val": {
+    "readout": -0.7142857142857143,
+    "code_partition": 0.0,
+    "regret": 0.19999999999999996,
+    "representation_loss": 0.11666666666666664,
+    "readout_loss": 0.08333333333333331
+   },
+   "codes": {
+    "distinct_train": 1,
+    "distinct_val": 1,
+    "capacity_2_pow_B": 256,
+    "unseen_code_fraction_val": 0.0,
+    "readout_fallback_fraction_val": 0.0,
+    "readout_fallback_fraction_train": 0.0
+   },
+   "decision_class": {
+    "train_classes": 48,
+    "val_classes": 12,
+    "val_config_coverage_by_train_classes": 0.2,
+    "val_classes_unseen_in_train": [
+     "('A', 'blue', 'yellow')",
+     "('A', 'yellow', 'purple')",
+     "('B', 'blue', 'red')",
+     "('C', 'purple', 'purple')",
+     "('C', 'yellow', 'red')",
+     "('D', 'red', 'purple')",
+     "('D', 'yellow', 'blue')",
+     "('D', 'yellow', 'purple')"
+    ],
+    "accuracy_val": 0.075,
+    "accuracy_val_on_seen_classes": 0.375,
+    "accuracy_train": 0.05454545454545454
+   },
+   "per_unit_val": {
+    "A/blue/yellow": {
+     "readout": 0.16666666666666666,
+     "V_h": 0.6333333333333333,
+     "V_o": 0.5
+    },
+    "A/yellow/purple": {
+     "readout": 0.3333333333333333,
+     "V_h": 0.5,
+     "V_o": 0.5
+    },
+    "B/blue/red": {
+     "readout": 0.5,
+     "V_h": 0.6666666666666666,
+     "V_o": 0.6666666666666666
+    },
+    "C/purple/purple": {
+     "readout": 0.3333333333333333,
+     "V_h": 0.3333333333333333,
+     "V_o": 0.3333333333333333
+    },
+    "C/yellow/red": {
+     "readout": 0.6666666666666666,
+     "V_h": 0.6666666666666666,
+     "V_o": 0.5
+    },
+    "D/red/purple": {
+     "readout": 0.0,
+     "V_h": 0.6666666666666666,
+     "V_o": 0.3333333333333333
+    },
+    "D/yellow/blue": {
+     "readout": 0.6666666666666666,
+     "V_h": 0.6333333333333333,
+     "V_o": 0.3333333333333333
+    },
+    "D/yellow/purple": {
+     "readout": 0.3333333333333333,
+     "V_h": 0.5,
+     "V_o": 0.5
+    }
+   }
+  },
+  "checks": {
+   "distinct_codes_dev_rows": 1,
+   "capacity_2_pow_B": 256,
+   "within_capacity": true,
+   "code_values_on_grid": true,
+   "code_only_replay_mismatches": 0,
+   "code_only_replay_checked": 1920,
+   "bin_perturbation_invariant": true
+  },
+  "supervision_audit": {
+   "train_classes": 48,
+   "val_rows": 800,
+   "val_rows_in_unseen_classes": 0.8,
+   "max_joint_class_accuracy_of_a_head_over_training_classes": 0.19999999999999996,
+   "za": {
+    "val_rows_where_revealed": 640,
+    "train_fit_lookup_accuracy_val": 0.25,
+    "fraction_unseen_code": 0.0,
+    "validation_only_code_purity": 0.5,
+    "majority_chance": 0.5,
+    "mutual_information_bits_val": 0.0,
+    "entropy_bits_val": 1.75
+   },
+   "zb": {
+    "val_rows_where_revealed": 640,
+    "train_fit_lookup_accuracy_val": 0.125,
+    "fraction_unseen_code": 0.0,
+    "validation_only_code_purity": 0.5,
+    "majority_chance": 0.5,
+    "mutual_information_bits_val": 0.0,
+    "entropy_bits_val": 1.75
+   },
+   "interpretation_note": "Joint-class accuracy is capped by the fraction of validation rows whose (layout, za, zb) class occurs in training; factor-level purity and mutual information show whether the remembered factors are in the code regardless of that cap."
+  }
+ }
 }

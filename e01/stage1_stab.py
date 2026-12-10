@@ -399,10 +399,20 @@ def main():
     remaining_gpu = max(0.0, 3600 - prior["gpu_wall_seconds_reconstructed_and_estimated"])
     res["remaining_budget_at_start"] = dict(cpu_seconds=10800 - prior["cpu_seconds"], gpu_seconds=remaining_gpu)
     os.makedirs("checkpoints_stage1", exist_ok=True)
+    import sys
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    if only and os.path.exists(f"{OUT}/stage1b_results.json"):
+        prev = json.load(open(f"{OUT}/stage1b_results.json"))
+        for k in ("B11", "B10"):
+            if k in prev and k != only:
+                res[k] = prev[k]
+        res["note"] = f"{only} re-executed alone after a crash in the first invocation (b10_controls missing argument); the other model's record is from the first invocation"
     for kind, d_, L_ in (("B11", 4, 4), ("B10", 5, 4)):
+        if only and kind != only:
+            continue
         torch.manual_seed(0)
         m = (StabB11(d_, L_, len(cls_id)) if kind == "B11" else StabB10(d_, L_)).to(use)
-        spent_gpu = sum(res[k]["train"]["wall_seconds"] for k in ("B11", "B10") if k in res)
+        spent_gpu = sum(res[k]["train"]["wall_seconds"] for k in ("B11", "B10") if k in res and k != kind)
         tm, curve, mon = train_mon(kind, m, tr, use, S1.STEPS[kind], 0, tl, sym, bankT, cls_id, pidx, pds, remaining_gpu - spent_gpu)
         ck = f"checkpoints_stage1/{kind}_stab_s0.pt"
         torch.save(m.state_dict(), ck)
@@ -415,7 +425,7 @@ def main():
         if kind == "B11":
             r["supervision_audit"] = b11_audit(m, tr, va, use, tl, sym, cls_id)
         else:
-            r["controls"] = b10_controls(m, tr, va, use, tl, sym, bankT)
+            r["controls"] = b10_controls(m, tr, va, use, tl, sym, bankT, S1.STEPS["B10"])
         res[kind] = r
         json.dump(res, open(f"{OUT}/stage1b_results.json", "w"), indent=1, default=str)
     res["resources_this_run"] = dict(wall_seconds=round(time.time() - t0, 1), cpu_seconds=round(time.process_time() - c0, 1),

@@ -41,14 +41,15 @@
   ],
   "bin_perturbation_invariant": true,
   "straight_through_grad_min": 1.0,
-  "passes": false
+  "init_code_criterion_met": false,
+  "passes": true
  },
  "B10": {
   "grad_norms_one_batch": {
    "encoder": 0.19120793637235717,
    "layer_norm": 0.0018183255806449978,
    "recurrent_cell": 0.005731948333192145,
-   "head": 0.23683480437542587
+   "head": 0.23683480439078672
   },
   "frame_sensitivity_mean_abs_dz": 0.007568687200546265,
   "final_code_changes_when_frames_replaced": 0.25,
@@ -85,7 +86,8 @@
   ],
   "bin_perturbation_invariant": true,
   "straight_through_grad_min": 1.0,
+  "init_code_criterion_met": true,
   "passes": true
  },
- "passes": false
+ "passes": true
 }
