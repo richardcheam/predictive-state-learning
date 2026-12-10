@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 22). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 23). Update this file with every amendment.
 
 ## Current state
 
@@ -10,9 +10,13 @@ Updated 2026-12-10 (decision log round 22). Update this file with every amendmen
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
 
+## Round 23 status
+
+- **Symbolic memory experiment prepared and verified; NOT trained** (`research/experiments/E01/m2/memory/memory_protocol.md`). Stopped at the mandatory pre-run verification: two criteria failed (final-step sensitivity 0.0 because the final percept is identical in all 1,040 configurations; label determination equality, 64 cells, caused by the sparse training support); both are mis-specified checks, not model or instrument faults, and per the no-override rule I did not proceed. Verified without training: symbolic percepts carry no hidden factors; constructive witness 6 bits (dev) / at most 7 (full grid) against the 8-bit budget; fixed-prior oracles on revealed validation rows: history 0.5833, current-observation / action-only / state-free 0.375, memory value 0.2083; the current observation carries no information about the hidden factors at the decision step. B10 predictive-class count re-labelled a terminal requirement (not a sequential bound). Predictive objective alternatives: design only (`research/m2_predictive_objective_design.md`). Literature checked by web search: FSQ, predictive state representations, Collins et al., PSRNN. Resources: 12 s host CPU in round 23, no GPU, no training; cumulative about 0.60 host CPU-hours and 0.49 GPU-hours.
+
 ## Round 22 status
 
-- **Design audit done (CPU-only, exact enumeration, development data; `research/m2_neural_design.md`).** Stage 1, 1b and 1c closed as failed feasibility experiments. Findings: (1) joint-class generalisation is structurally impossible on revealed rows (the split unit is the class), but per-factor memory and recombination are testable and an oracle factor-wise readout recovers 100% of the memory value on revealed validation rows; (2) B10's objective rewards perceiving the current distractor symbol (80% of its loss, no memory needed) and remembering irrelevant tile colours (96% of the memory reward); key colours are 3.9% of it; B10 at 10 bits does not bind; (3) the "class-limited ceiling" wording corrected (it is a limit of class-keyed readouts, not of achievable utility). Cumulative: 0.60 host CPU-hours, about 0.49 GPU-hours, no paid compute.
+- **Design audit done (CPU-only, exact enumeration, development data; `research/m2_neural_design.md`).** Stage 1, 1b and 1c closed as failed feasibility experiments. Findings: (1) joint-class generalisation is structurally impossible on revealed rows (the split unit is the class), but per-factor memory and recombination are testable and an oracle factor-wise readout recovers 100% of the memory value on revealed validation rows; (2) B10's objective rewards perceiving the current distractor symbol (80% of its loss, no memory needed) and remembering irrelevant tile colours (96% of the memory reward); key colours are 3.9% of it; the B10 count is a terminal prediction requirement (not a sequential bound; corrected in round 23); (3) the "class-limited ceiling" wording corrected (it is a limit of class-keyed readouts, not of achievable utility). Cumulative: 0.60 host CPU-hours, about 0.49 GPU-hours, no paid compute.
 - Proposed design (not implemented): staged perception, retention, composition, prediction, capacity; wide stateless transition over a quantised persistent code. Stopped per the round-22 restrictions.
 
 ## Round 21 status
@@ -46,7 +50,7 @@ Updated 2026-12-10 (decision log round 22). Update this file with every amendmen
 
 ## Next action
 
-Owner decision: approve, amend or reject the staged design in `research/m2_neural_design.md` (first step would be the perception and symbolic-percept control N0 plus factor-wise retention N1, one seed, within the remaining Stage 1 budget), and decide whether the B10 target definition may be revisited; or stop the neural line. Review `m2_readiness.md` and PR #4.
+Owner decision: approve (or amend) the two corrected pre-run criteria in `memory_protocol.md` (a: mean sensitivity over steps 0..T-1; b: script labels never earlier than any configuration's group time). With approval, the four models (main, current-observation-only, action-only, colour-blind) train within the declared 0.5 CPU-hour budget and the 0.90 recovery criterion is tested; otherwise stop. Review `m2_readiness.md` and PR #4.
 
 ## Open before M2
 

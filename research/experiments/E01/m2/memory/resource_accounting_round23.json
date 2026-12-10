@@ -1,0 +1,12 @@
+{
+ "round23": {
+  "ledger_rows": 2,
+  "cpu_seconds": 12.4,
+  "wall_seconds": 15.0,
+  "gpu_seconds": 0.0,
+  "training_runs": 0
+ },
+ "cumulative_cpu_seconds": 2168.1,
+ "cumulative_cpu_hours": 0.60225,
+ "cumulative_gpu_hours": 0.48638888888888887
+}

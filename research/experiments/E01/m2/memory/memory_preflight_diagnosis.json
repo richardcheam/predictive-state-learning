@@ -1,0 +1,370 @@
+{
+ "determination_mismatches": [
+  {
+   "script": "B/a",
+   "factor": "zb",
+   "t": 1,
+   "group_says_determined": true,
+   "group_size": 4,
+   "configs": 4
+  },
+  {
+   "script": "B/a",
+   "factor": "zb",
+   "t": 2,
+   "group_says_determined": true,
+   "group_size": 4,
+   "configs": 4
+  },
+  {
+   "script": "B/a",
+   "factor": "zb",
+   "t": 3,
+   "group_says_determined": true,
+   "group_size": 4,
+   "configs": 4
+  },
+  {
+   "script": "B/a",
+   "factor": "zb",
+   "t": 4,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  },
+  {
+   "script": "B/a",
+   "factor": "zb",
+   "t": 5,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  },
+  {
+   "script": "B/a",
+   "factor": "zb",
+   "t": 6,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  },
+  {
+   "script": "B/a",
+   "factor": "zb",
+   "t": 7,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  },
+  {
+   "script": "B/a",
+   "factor": "zb",
+   "t": 8,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  },
+  {
+   "script": "B/ab",
+   "factor": "zb",
+   "t": 1,
+   "group_says_determined": true,
+   "group_size": 4,
+   "configs": 4
+  },
+  {
+   "script": "B/ab",
+   "factor": "zb",
+   "t": 2,
+   "group_says_determined": true,
+   "group_size": 4,
+   "configs": 4
+  },
+  {
+   "script": "B/ab",
+   "factor": "zb",
+   "t": 3,
+   "group_says_determined": true,
+   "group_size": 4,
+   "configs": 4
+  },
+  {
+   "script": "B/ab",
+   "factor": "zb",
+   "t": 4,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  },
+  {
+   "script": "B/ab",
+   "factor": "zb",
+   "t": 5,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  },
+  {
+   "script": "B/ab",
+   "factor": "zb",
+   "t": 6,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  },
+  {
+   "script": "B/ab",
+   "factor": "zb",
+   "t": 7,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  },
+  {
+   "script": "B/ab",
+   "factor": "zb",
+   "t": 8,
+   "group_says_determined": true,
+   "group_size": 2,
+   "configs": 4
+  }
+ ],
+ "determination_mismatch_total": 64,
+ "tdet_by_script": {
+  "A/a": [
+   0,
+   1,
+   9
+  ],
+  "A/ab": [
+   0,
+   1,
+   9
+  ],
+  "A/b": [
+   0,
+   12,
+   1
+  ],
+  "A/ba": [
+   0,
+   12,
+   1
+  ],
+  "A/none": [
+   0,
+   31,
+   31
+  ],
+  "B/a": [
+   0,
+   1,
+   9
+  ],
+  "B/ab": [
+   0,
+   1,
+   9
+  ],
+  "B/b": [
+   0,
+   12,
+   1
+  ],
+  "B/ba": [
+   0,
+   12,
+   1
+  ],
+  "B/none": [
+   0,
+   31,
+   31
+  ],
+  "C/a": [
+   0,
+   1,
+   3
+  ],
+  "C/ab": [
+   0,
+   1,
+   3
+  ],
+  "C/b": [
+   0,
+   4,
+   1
+  ],
+  "C/ba": [
+   0,
+   4,
+   1
+  ],
+  "C/none": [
+   0,
+   31,
+   31
+  ],
+  "D/a": [
+   0,
+   1,
+   4
+  ],
+  "D/ab": [
+   0,
+   1,
+   4
+  ],
+  "D/b": [
+   0,
+   3,
+   1
+  ],
+  "D/ba": [
+   0,
+   3,
+   1
+  ],
+  "D/none": [
+   0,
+   31,
+   31
+  ]
+ },
+ "final_percept_distinct_rows_over_all_train_configs": 1,
+ "final_percept_distinct_in_batch": 1,
+ "mean_abs_dz_pre_quantisation_per_step_after_percept_swap": [
+  0.0036838804371654987,
+  0.005968223791569471,
+  0.004516990389674902,
+  0.004102191887795925,
+  0.0028523551300168037,
+  0.0038457068149000406,
+  0.0032112307380884886,
+  0.0024128039367496967,
+  0.0017081464175134897,
+  0.007556299678981304,
+  0.00501821655780077,
+  0.005037195980548859,
+  0.006767771672457457,
+  0.005129292607307434,
+  0.007055928930640221,
+  0.0035404080990701914,
+  0.004335235338658094,
+  0.0045164464972913265,
+  0.003759214421734214,
+  0.003583075013011694,
+  0.004021014552563429,
+  0.0028919235337525606,
+  0.0028726591262966394,
+  0.004645076580345631,
+  0.003485670778900385,
+  0.006958599202334881,
+  0.004824583884328604,
+  0.005409441888332367,
+  0.003858159761875868,
+  0.0013593900948762894,
+  0.0
+ ],
+ "distinct_codes_per_step_in_batch": [
+  1,
+  5,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  2,
+  4,
+  2,
+  1,
+  3,
+  2,
+  4,
+  2,
+  3,
+  1,
+  2,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  2,
+  3,
+  2,
+  1,
+  1,
+  1
+ ],
+ "mean_abs_dz_one_step_percept_swap_code_fixed": [
+  0.0036838804371654987,
+  0.005968223791569471,
+  0.002926610643044114,
+  0.004102191887795925,
+  0.0028523551300168037,
+  0.0027179380413144827,
+  0.0032112307380884886,
+  0.0024128039367496967,
+  0.0017081464175134897,
+  0.007280138321220875,
+  0.005034796427935362,
+  0.00444196118041873,
+  0.006767771672457457,
+  0.004947632551193237,
+  0.0069939265958964825,
+  0.003081848146393895,
+  0.0043761166743934155,
+  0.0036679415497928858,
+  0.003759214421734214,
+  0.003137584775686264,
+  0.004021014552563429,
+  0.0028919235337525606,
+  0.003218832891434431,
+  0.004645076580345631,
+  0.003485670778900385,
+  0.006958599202334881,
+  0.0049370634369552135,
+  0.005852344445884228,
+  0.0037308011669665575,
+  0.0013593900948762894,
+  0.0
+ ],
+ "distinct_percepts_per_step_in_batch": [
+  4,
+  12,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  32,
+  4,
+  4,
+  32,
+  16,
+  16,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  32,
+  12,
+  12,
+  4,
+  2,
+  1
+ ],
+ "preact_std_final_step": 0.020259730517864227
+}

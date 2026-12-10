@@ -1,0 +1,261 @@
+{
+ "protocol": "research/experiments/E01/m2/memory/memory_protocol.md",
+ "smoke": false,
+ "torch": "2.15.0",
+ "device": "cpu",
+ "test_units_enumerated": 0,
+ "budget": {
+  "state_dims": 4,
+  "levels": 4,
+  "bits": 8,
+  "transition_width": 256,
+  "head_width": 128,
+  "steps": 3000,
+  "batch": 32,
+  "cpu_seconds_cap": 1800.0
+ },
+ "configurations": {
+  "train": 880,
+  "val": 160
+ },
+ "oracles_fixed_prior": {
+  "val": {
+   "V_h": {
+    "revealed": 0.5833333333333333,
+    "unrevealed": 0.375,
+    "all": 0.5416666666666666
+   },
+   "V_o": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "V_a": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "V_0": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "EVM_revealed": 0.20833333333333337
+  },
+  "train": {
+   "V_h": {
+    "revealed": 0.5719696969696969,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.5333333333333333
+   },
+   "V_o": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "V_a": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "V_0": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "EVM_revealed": 0.19318181818181807
+  }
+ },
+ "preflight": {
+  "mandatory": [
+   "percept_leakage",
+   "gradients",
+   "pre_quantisation_sensitivity",
+   "quantiser",
+   "code_only_replay",
+   "witness_within_budget",
+   "determination_labels",
+   "sealed_test"
+  ],
+  "informational_not_mandatory": {
+   "distinct_final_codes_on_panel_at_init": null
+  },
+  "percept_leakage": {
+   "prefix_groups_with_differing_percepts": 0,
+   "passes": true
+  },
+  "witness_within_budget": {
+   "dev_bits": 6,
+   "full_grid_bits_ceiling": 7,
+   "budget_bits": 8,
+   "dev_exact": true,
+   "passes": true
+  },
+  "witness": {
+   "train": {
+    "terminal_labels": 48,
+    "lower_bound_states": 48,
+    "machine_states_per_step": [
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     12,
+     23,
+     23,
+     33,
+     38,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48
+    ],
+    "max_states": 48,
+    "deterministic": true,
+    "exact": true,
+    "bits": 6
+   },
+   "val": {
+    "terminal_labels": 12,
+    "lower_bound_states": 12,
+    "machine_states_per_step": [
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     9,
+     10,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "max_states": 12,
+    "deterministic": true,
+    "exact": true,
+    "bits": 4
+   },
+   "dev": {
+    "terminal_labels": 56,
+    "lower_bound_states": 56,
+    "machine_states_per_step": [
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     15,
+     28,
+     28,
+     40,
+     44,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56
+    ],
+    "max_states": 56,
+    "deterministic": true,
+    "exact": true,
+    "bits": 6
+   },
+   "full_grid_factored_terminal_classes": 68,
+   "full_grid_factored_bits_ceiling": 7,
+   "full_grid_intermediate_states_upper_bound": 100,
+   "budget_bits": 8,
+   "note": "dev rows: exact constructive machine verified by simulation on all 1,040 configurations; full-grid figures (4 layouts x 16 colour pairs + 4 unrevealed = 68 terminal classes; at most 4 x 5 x 5 = 100 partially revealed intermediate states) are counting arguments, not simulated, because the held-out units cannot be enumerated"
+  },
+  "determination_labels": {
+   "monotone": true,
+   "group_vs_script_mismatches": 64,
+   "passes": false
+  },
+  "gradients": {
+   "norms": {
+    "transition": 0.02634563043160006,
+    "heads": 0.560999913177059
+   },
+   "passes": true
+  },
+  "pre_quantisation_sensitivity": {
+   "mean_abs_dz_final_step": 0.0,
+   "threshold": 0.001,
+   "passes": false
+  },
+  "quantiser": {
+   "bin_perturbation_invariant": true,
+   "straight_through_grad_min": 0.4869173765182495,
+   "levels": 4,
+   "dims": 4,
+   "bits": 8,
+   "passes": true
+  },
+  "code_only_replay": {
+   "mismatching_steps": 0,
+   "steps_checked": 960,
+   "passes": true
+  },
+  "sealed_test": {
+   "test_units_enumerated": 0,
+   "passes": true
+  },
+  "passes": false
+ },
+ "stopped": "mandatory pre-run criterion failed; no override; no training"
+}
