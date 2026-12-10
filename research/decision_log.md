@@ -191,3 +191,18 @@ Earlier entries are unchanged.
 **Not authorised:** neural model training, M2, new learning mechanisms, paid compute, manuscript submission, and merging the M1 pull request.
 
 **Stop conditions:** the fallback fails; the resource budget is exceeded; a substantive scientific scope change becomes necessary.
+
+## 2026-12-10 — Round 15: M1 executed and gates evaluated
+
+**Outcome.** Eight gates pass, gate 7 (sample adequacy) is inconclusive, none failed. The bounded fallback was not invoked. Evidence: `research/experiments/E01/m1/report.md`.
+
+**Implementation decisions taken within the authorisation (all recorded for review).**
+- Positive control is an in-generator hidden-key family with a visible-key twin (EVM exactly 0), not stock MemoryEnv, which has no hidden-factor generator for exact oracles.
+- Candidate bank is the enumerated grammar (K = 218), not the provisional K = 64: a random 64-sample finds no informative candidate (informative fraction 0 vs 0.69).
+- Distractors are an observation overlay on far-row cells asserted never visible; independence from the relevant world is verified by a brute-force product audit.
+- Sequential memory: besides the protocol equivalence bound (loose, about 3 bits), a constructive backward machine gives an exact witness; the lower bound is a greedy clique.
+- Predictability (mean conditional entropy) equals H(S_0..S_T)/(T+1) for deterministic streams, so it is independent of predictive demand; D_dist is the operative variable.
+
+**Open items for the owner before M2.** Enlarge the relevant support or accept exploratory status (gate 7); fix the readout interface (state-only vs plus o_T) because it changes D_dist; hardware and 56x56 RGB distinguishability checks.
+
+**Not authorised and not done:** neural training, M2, paid compute, submission, merging the M1 PR.

@@ -5,7 +5,7 @@ Updated 2026-12-10 (decision log round 14). Update this file with every amendmen
 ## Current state
 
 - The research foundation (PR #1) is **merged** into `main` (approved foundation `72313a6`, merge `027b670`). The owner has approved the proposal and E01 protocol v0.2.3.
-- **M1 is in progress** on branch `research/m1-instrument` (draft PR for independent verification once the gate is evaluated).
+- **M1 is complete** on branch `research/m1-instrument`: 8 gates pass, gate 7 inconclusive, none fail (see [report](experiments/E01/m1/report.md)). A draft PR awaits independent verification.
 - Authoritative documents: [proposal](proposal.md) and [E01 protocol v0.2.3](experiments/E01/protocol.md).
 - M1 code: `e01/` (package) and `tests/`; artifacts and results report: `research/experiments/E01/m1/`; gate record: [`results.md`](experiments/E01/results.md).
 
@@ -19,7 +19,7 @@ Updated 2026-12-10 (decision log round 14). Update this file with every amendmen
 
 ## Next action
 
-Complete M1, evaluate all nine gates, and stop for independent review of the evidence. Stop earlier for owner review if the bounded fallback fails, the resource budget is exceeded, or a substantive scope change becomes necessary.
+Independent verification of the M1 draft PR, then an owner decision on: (1) enlarging the relevant support or accepting exploratory status for gate 7, (2) the readout interface, (3) the recorded deviations (decision log round 15). Do not start M2 or merge the PR without owner authorisation.
 
 ## Open before M2
 
