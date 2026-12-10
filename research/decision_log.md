@@ -342,7 +342,7 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 
 **Interpretation.** A retention failure of this training setup, visible on training rows, so not a split or generalisation artefact; not a capacity limit (1.6 of 8 bits used); cause not established (saturated extreme-level codes are observed, not shown to be causal). The instrument itself (witness 6 bits, oracle recovery 1.0, controls at or below the main model) is not shown to be at fault. Not evidence for or against H1.
 
-**Resources:** memory experiment 359 s host CPU of the 1,800 s cap (all rows ledgered), no GPU, no paid compute; cumulative about 0.64 host CPU-hours and 0.49 GPU-hours; held-out sealed.
+**Resources:** memory experiment 359 s host CPU of the 1,800 s cap (all rows ledgered), no GPU, no paid compute; cumulative about 0.70 host CPU-hours (the memory experiment itself used 359 s) and 0.49 GPU-hours; held-out sealed.
 
 **Not done:** any repair, further training, predictive training, sweep, generator change. Stopped.
 
