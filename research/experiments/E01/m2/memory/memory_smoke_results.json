@@ -1,0 +1,3476 @@
+{
+ "protocol": "research/experiments/E01/m2/memory/memory_protocol.md",
+ "smoke": true,
+ "torch": "2.15.0",
+ "device": "cpu",
+ "test_units_enumerated": 0,
+ "budget": {
+  "state_dims": 4,
+  "levels": 4,
+  "bits": 8,
+  "transition_width": 256,
+  "head_width": 128,
+  "steps": 60,
+  "batch": 32,
+  "cpu_seconds_cap": 1800.0
+ },
+ "configurations": {
+  "train": 880,
+  "val": 160
+ },
+ "oracles_fixed_prior": {
+  "val": {
+   "V_h": {
+    "revealed": 0.5833333333333333,
+    "unrevealed": 0.375,
+    "all": 0.5416666666666666
+   },
+   "V_o": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "V_a": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "V_0": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "EVM_revealed": 0.20833333333333337
+  },
+  "train": {
+   "V_h": {
+    "revealed": 0.5719696969696969,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.5333333333333333
+   },
+   "V_o": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "V_a": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "V_0": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "EVM_revealed": 0.19318181818181807
+  }
+ },
+ "preflight": {
+  "mandatory": [
+   "percept_leakage",
+   "gradients",
+   "pre_quantisation_sensitivity",
+   "quantiser",
+   "code_only_replay",
+   "witness_within_budget",
+   "revelation_verified",
+   "decision_uses_realised_outcomes",
+   "sealed_test"
+  ],
+  "informational_not_mandatory": {
+   "distinct_final_codes_on_panel_at_init": null
+  },
+  "percept_leakage": {
+   "prefix_groups_with_differing_percepts": 0,
+   "passes": true
+  },
+  "witness_within_budget": {
+   "dev_bits": 6,
+   "full_grid_bits_ceiling": 7,
+   "budget_bits": 8,
+   "dev_exact": true,
+   "passes": true
+  },
+  "witness": {
+   "train": {
+    "terminal_labels": 48,
+    "lower_bound_states": 48,
+    "machine_states_per_step": [
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     12,
+     23,
+     23,
+     33,
+     38,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48,
+     48
+    ],
+    "max_states": 48,
+    "deterministic": true,
+    "exact": true,
+    "bits": 6
+   },
+   "val": {
+    "terminal_labels": 12,
+    "lower_bound_states": 12,
+    "machine_states_per_step": [
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     9,
+     10,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "max_states": 12,
+    "deterministic": true,
+    "exact": true,
+    "bits": 4
+   },
+   "dev": {
+    "terminal_labels": 56,
+    "lower_bound_states": 56,
+    "machine_states_per_step": [
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     15,
+     28,
+     28,
+     40,
+     44,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56
+    ],
+    "max_states": 56,
+    "deterministic": true,
+    "exact": true,
+    "bits": 6
+   },
+   "full_grid_factored_terminal_classes": 68,
+   "full_grid_factored_bits_ceiling": 7,
+   "full_grid_intermediate_states_upper_bound": 100,
+   "budget_bits": 8,
+   "note": "dev rows: exact constructive machine verified by simulation on all 1,040 configurations; full-grid figures (4 layouts x 16 colour pairs + 4 unrevealed = 68 terminal classes; at most 4 x 5 x 5 = 100 partially revealed intermediate states) are counting arguments, not simulated, because the held-out units cannot be enumerated"
+  },
+  "revelation_verified": {
+   "identical_history_groups": 18130,
+   "conflicting_label_groups": 0,
+   "colour_evidence_cells_checked": 1664,
+   "colour_evidence_violations": 0,
+   "max_label_delay_after_first_colour_appearance": 11,
+   "counterfactual_script_factor_pairs_failing": [],
+   "counterfactual_pair_counts": {
+    "A/a:za": 52,
+    "A/a:zb": 52,
+    "A/ab:za": 52,
+    "A/ab:zb": 52,
+    "A/b:za": 52,
+    "A/b:zb": 52,
+    "A/ba:za": 52,
+    "A/ba:zb": 52,
+    "A/none:za": 52,
+    "A/none:zb": 52,
+    "B/a:za": 48,
+    "B/a:zb": 60,
+    "B/ab:za": 48,
+    "B/ab:zb": 60,
+    "B/b:za": 48,
+    "B/b:zb": 60,
+    "B/ba:za": 48,
+    "B/ba:zb": 60,
+    "B/none:za": 48,
+    "B/none:zb": 60,
+    "C/a:za": 60,
+    "C/a:zb": 64,
+    "C/ab:za": 60,
+    "C/ab:zb": 64,
+    "C/b:za": 60,
+    "C/b:zb": 64,
+    "C/ba:za": 60,
+    "C/ba:zb": 64,
+    "C/none:za": 60,
+    "C/none:zb": 64,
+    "D/a:za": 84,
+    "D/a:zb": 84,
+    "D/ab:za": 84,
+    "D/ab:zb": 84,
+    "D/b:za": 84,
+    "D/b:zb": 84,
+    "D/ba:za": 84,
+    "D/ba:zb": 84,
+    "D/none:za": 84,
+    "D/none:zb": 84
+   },
+   "passes": true,
+   "label_times_monotone": true,
+   "original_failed_check_retained_group_vs_script_equality_mismatches": 64
+  },
+  "gradients": {
+   "norms": {
+    "transition": 0.02634563043160006,
+    "heads": 0.560999913177059
+   },
+   "passes": true
+  },
+  "pre_quantisation_sensitivity": {
+   "one_step_mean_abs_dz_over_informative_steps": 0.0041391010008131465,
+   "informative_steps": 30,
+   "threshold": 0.001,
+   "min_informative_steps": 5,
+   "per_step": [
+    0.0036838804371654987,
+    0.005968223791569471,
+    0.002926610643044114,
+    0.004102191887795925,
+    0.0028523551300168037,
+    0.0027179380413144827,
+    0.0032112307380884886,
+    0.0024128039367496967,
+    0.0017081464175134897,
+    0.007280138321220875,
+    0.005034796427935362,
+    0.00444196118041873,
+    0.006767771672457457,
+    0.004947632551193237,
+    0.0069939265958964825,
+    0.003081848146393895,
+    0.0043761166743934155,
+    0.0036679415497928858,
+    0.003759214421734214,
+    0.003137584775686264,
+    0.004021014552563429,
+    0.0028919235337525606,
+    0.003218832891434431,
+    0.004645076580345631,
+    0.003485670778900385,
+    0.006958599202334881,
+    0.0049370634369552135,
+    0.005852344445884228,
+    0.0037308011669665575,
+    0.0013593900948762894,
+    0.0
+   ],
+   "passes": true,
+   "original_failed_check_retained": {
+    "final_step_mean_abs_dz": 0.0,
+    "threshold": 0.001,
+    "passes": false,
+    "reason": "the final percept is identical across all configurations"
+   }
+  },
+  "quantiser": {
+   "bin_perturbation_invariant": true,
+   "straight_through_grad_min": 0.4869173765182495,
+   "levels": 4,
+   "dims": 4,
+   "bits": 8,
+   "passes": true
+  },
+  "code_only_replay": {
+   "mismatching_steps": 0,
+   "steps_checked": 960,
+   "passes": true
+  },
+  "decision_uses_realised_outcomes": {
+   "evaluation_values_read_from_simulator_utility_table": true,
+   "fitted_selector_vs_simulator_utility_mismatches_over_all_dev_configurations": 0,
+   "passes": true
+  },
+  "sealed_test": {
+   "test_units_enumerated": 0,
+   "passes": true
+  },
+  "passes": true
+ },
+ "cumulative_cpu_seconds_before_training": 24.8,
+ "main": {
+  "mode": "main",
+  "parameters": 232467,
+  "train": {
+   "wall_seconds": 1.7,
+   "cpu_seconds": 1.6,
+   "updates_done": 60,
+   "aborted": null
+  },
+  "curve": [
+   {
+    "update": 0,
+    "loss": 1.0182
+   },
+   {
+    "update": 59,
+    "loss": 0.95428
+   }
+  ],
+  "monitor": [
+   {
+    "updates": 0,
+    "loss": 1.0182,
+    "grad_norms": {
+     "transition": 0.03384017016435749,
+     "heads": 0.26623405885459095
+    },
+    "distinct_final_codes": 2,
+    "distinct_codes_all_steps": 8,
+    "preact_saturated_fraction": 0.0,
+    "preact_std": 0.026462366804480553,
+    "final_preact_std_across_rows": 0.0013795924605801702
+   },
+   {
+    "updates": 50,
+    "loss": 0.91036,
+    "grad_norms": {
+     "transition": 0.09016430453101083,
+     "heads": 0.2677294117356645
+    },
+    "distinct_final_codes": 3,
+    "distinct_codes_all_steps": 7,
+    "preact_saturated_fraction": 0.5586567521095276,
+    "preact_std": 2.7870678901672363,
+    "final_preact_std_across_rows": 0.12190656363964081
+   },
+   {
+    "updates": 59,
+    "loss": 0.95428,
+    "grad_norms": {
+     "transition": 0.16397778566054594,
+     "heads": 0.270612398272326
+    },
+    "distinct_final_codes": 2,
+    "distinct_codes_all_steps": 7,
+    "preact_saturated_fraction": 0.5602318644523621,
+    "preact_std": 2.8084511756896973,
+    "final_preact_std_across_rows": 0.12791100144386292
+   }
+  ],
+  "checkpoints": {
+   "0": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.0,
+    "za_acc_revealed": 0.125,
+    "zb_acc_revealed": 0.5,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 0.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 0.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.10826613008975983,
+     "za": 0.12298385798931122,
+     "zb": 0.2671371102333069
+    },
+    "distinct_final_codes": 2,
+    "decision_value": {
+     "revealed": 0.3749999999999999,
+     "unrevealed": 0.375,
+     "all": 0.375
+    },
+    "memory_value_recovery_revealed": 0.0,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 0.0,
+     "any_colour_claimed": 1.0,
+     "layout_correct": 0.0
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.125,
+      0.125,
+      0.09090909361839294,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.09615384787321091,
+      0.1538461595773697,
+      0.125,
+      0.09375,
+      0.09375,
+      0.0625,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.09375,
+      0.125,
+      0.125,
+      0.1015625,
+      0.1171875,
+      0.125,
+      0.0625,
+      0.125,
+      0.125,
+      0.125,
+      0.125
+     ],
+     "zb": [
+      null,
+      0.25,
+      0.25,
+      0.5,
+      0.5384615659713745,
+      0.1538461595773697,
+      0.3076923191547394,
+      0.5384615659713745,
+      0.4615384638309479,
+      0.390625,
+      0.40625,
+      0.1875,
+      0.203125,
+      0.375,
+      0.125,
+      0.34375,
+      0.3125,
+      0.53125,
+      0.46875,
+      0.4375,
+      0.5,
+      0.390625,
+      0.171875,
+      0.4140625,
+      0.40625,
+      0.34375,
+      0.53125,
+      0.3125,
+      0.375,
+      0.4375,
+      0.5
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 1.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.5,
+      "purple": 0.875
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   },
+   "50": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.375,
+    "za_acc_revealed": 0.0,
+    "zb_acc_revealed": 0.0,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 1.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.2881048321723938,
+     "za": 0.309677392244339,
+     "zb": 0.2945564389228821
+    },
+    "distinct_final_codes": 3,
+    "decision_value": {
+     "revealed": 0.35156249999999994,
+     "unrevealed": 0.375,
+     "all": 0.35625
+    },
+    "memory_value_recovery_revealed": -0.11249999999999971,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 1.0,
+     "any_colour_claimed": 0.0,
+     "layout_correct": 0.375
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.125,
+      0.0,
+      0.09090909361839294,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.09375,
+      0.09375,
+      0.03125,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.03125,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0625,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "zb": [
+      null,
+      0.125,
+      0.0,
+      0.10000000149011612,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.109375,
+      0.09375,
+      0.078125,
+      0.09375,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0390625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   },
+   "60": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.375,
+    "za_acc_revealed": 0.0,
+    "zb_acc_revealed": 0.0,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 1.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.3100806176662445,
+     "za": 0.3080644905567169,
+     "zb": 0.29556453227996826
+    },
+    "distinct_final_codes": 2,
+    "decision_value": {
+     "revealed": 0.34374999999999994,
+     "unrevealed": 0.375,
+     "all": 0.35
+    },
+    "memory_value_recovery_revealed": -0.14999999999999972,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 1.0,
+     "any_colour_claimed": 0.0,
+     "layout_correct": 0.375
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.125,
+      0.0,
+      0.09090909361839294,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.09375,
+      0.09375,
+      0.03125,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.03125,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0625,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "zb": [
+      null,
+      0.125,
+      0.0,
+      0.10000000149011612,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.109375,
+      0.09375,
+      0.09375,
+      0.09375,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   }
+  },
+  "final_val": {
+   "rows": 160,
+   "revealed_rows": 128,
+   "layout_acc": 0.375,
+   "za_acc_revealed": 0.0,
+   "zb_acc_revealed": 0.0,
+   "joint_factors_acc_revealed": 0.0,
+   "unrevealed_predicted_on_unrevealed_rows": 1.0,
+   "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+   "chance_colour_accuracy": 0.25,
+   "per_step_label_accuracy_mean_over_steps": {
+    "layout": 0.3100806176662445,
+    "za": 0.3080644905567169,
+    "zb": 0.29556453227996826
+   },
+   "distinct_final_codes": 2,
+   "decision_value": {
+    "revealed": 0.34374999999999994,
+    "unrevealed": 0.375,
+    "all": 0.35
+   },
+   "memory_value_recovery_revealed": -0.14999999999999972,
+   "oracle_prior": {
+    "V_h": 0.5833333333333333,
+    "V_o": 0.3749999999999999,
+    "V_a": 0.3749999999999999,
+    "V_0": 0.3749999999999999
+   },
+   "unrevealed_rows_value_vs_prior_oracle": {
+    "model": 0.375,
+    "V_h_prior": 0.375,
+    "V_o_prior": 0.375
+   },
+   "decision_tuple_agreement_with_fixed_prior_oracle": {
+    "revealed_rows": 0.0,
+    "unrevealed_rows": 0.625
+   },
+   "unrevealed_rows_detail": {
+    "both_factors_predicted_unrevealed": 1.0,
+    "any_colour_claimed": 0.0,
+    "layout_correct": 0.375
+   },
+   "retention_accuracy_by_step_on_revealed_rows": {
+    "za": [
+     null,
+     0.125,
+     0.0,
+     0.09090909361839294,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.07692307978868484,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.125,
+     0.09375,
+     0.09375,
+     0.03125,
+     0.09375,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.03125,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0,
+     0.0625,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zb": [
+     null,
+     0.125,
+     0.0,
+     0.10000000149011612,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.125,
+     0.125,
+     0.125,
+     0.125,
+     0.109375,
+     0.09375,
+     0.09375,
+     0.09375,
+     0.09375,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0,
+     0.0
+    ]
+   },
+   "per_unit_joint_factor_accuracy_revealed": {
+    "A/blue/yellow": 0.0,
+    "A/yellow/purple": 0.0,
+    "B/blue/red": 0.0,
+    "C/yellow/red": 0.0,
+    "C/purple/purple": 0.0,
+    "D/red/purple": 0.0,
+    "D/yellow/blue": 0.0,
+    "D/yellow/purple": 0.0
+   },
+   "per_colour_accuracy_revealed": {
+    "za": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    },
+    "zb": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    }
+   },
+   "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+  },
+  "final_train": {
+   "rows": 880,
+   "revealed_rows": 704,
+   "layout_acc": 0.2727272727272727,
+   "za_acc_revealed": 0.0,
+   "zb_acc_revealed": 0.045454545454545456,
+   "joint_factors_acc_revealed": 0.0,
+   "unrevealed_predicted_on_unrevealed_rows": 1.0,
+   "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+   "chance_colour_accuracy": 0.25,
+   "per_step_label_accuracy_mean_over_steps": {
+    "layout": 0.2777126431465149,
+    "za": 0.36392953991889954,
+    "zb": 0.3750000298023224
+   },
+   "distinct_final_codes": 2,
+   "decision_value": {
+    "revealed": 0.37121212121212127,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.37272727272727274
+   },
+   "memory_value_recovery_revealed": -0.03921568627450979,
+   "oracle_prior": {
+    "V_h": 0.5719696969696969,
+    "V_o": 0.37878787878787884,
+    "V_a": 0.37878787878787884,
+    "V_0": 0.37878787878787884
+   },
+   "unrevealed_rows_value_vs_prior_oracle": {
+    "model": 0.37878787878787884,
+    "V_h_prior": 0.37878787878787884,
+    "V_o_prior": 0.37878787878787884
+   },
+   "decision_tuple_agreement_with_fixed_prior_oracle": {
+    "revealed_rows": 0.0,
+    "unrevealed_rows": 0.5
+   },
+   "unrevealed_rows_detail": {
+    "both_factors_predicted_unrevealed": 1.0,
+    "any_colour_claimed": 0.0,
+    "layout_correct": 0.2727272727272727
+   },
+   "retention_accuracy_by_step_on_revealed_rows": {
+    "za": [
+     null,
+     0.27272728085517883,
+     0.22727273404598236,
+     0.1071428582072258,
+     0.17910447716712952,
+     0.26865673065185547,
+     0.26865673065185547,
+     0.26865673065185547,
+     0.20895522832870483,
+     0.23880596458911896,
+     0.26865673065185547,
+     0.26865673065185547,
+     0.27272728085517883,
+     0.23863635957241058,
+     0.23863635957241058,
+     0.10227272659540176,
+     0.125,
+     0.1306818127632141,
+     0.13636364042758942,
+     0.13636364042758942,
+     0.125,
+     0.11363636702299118,
+     0.10227272659540176,
+     0.13636364042758942,
+     0.13636364042758942,
+     0.13636364042758942,
+     0.06818182021379471,
+     0.13636364042758942,
+     0.0,
+     0.022727273404598236,
+     0.0
+    ],
+    "zb": [
+     null,
+     0.2954545319080353,
+     0.22727273404598236,
+     0.1090909093618393,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.2954545319080353,
+     0.2954545319080353,
+     0.2954545319080353,
+     0.2954545319080353,
+     0.2869318127632141,
+     0.2613636255264282,
+     0.2443181872367859,
+     0.17045454680919647,
+     0.22727273404598236,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.11931817978620529,
+     0.04545454680919647,
+     0.04545454680919647
+    ]
+   },
+   "per_unit_joint_factor_accuracy_revealed": {
+    "A/red/red": 0.0,
+    "A/red/blue": 0.0,
+    "A/red/purple": 0.0,
+    "A/blue/blue": 0.0,
+    "A/blue/purple": 0.0,
+    "A/yellow/red": 0.0,
+    "A/yellow/blue": 0.0,
+    "A/yellow/yellow": 0.0,
+    "A/purple/blue": 0.0,
+    "A/purple/yellow": 0.0,
+    "B/red/yellow": 0.0,
+    "B/blue/blue": 0.0,
+    "B/blue/yellow": 0.0,
+    "B/blue/purple": 0.0,
+    "B/yellow/red": 0.0,
+    "B/yellow/blue": 0.0,
+    "B/yellow/purple": 0.0,
+    "B/purple/red": 0.0,
+    "B/purple/blue": 0.0,
+    "B/purple/yellow": 0.0,
+    "B/purple/purple": 0.0,
+    "C/red/red": 0.0,
+    "C/red/yellow": 0.0,
+    "C/blue/red": 0.0,
+    "C/blue/blue": 0.0,
+    "C/blue/yellow": 0.0,
+    "C/blue/purple": 0.0,
+    "C/yellow/blue": 0.0,
+    "C/yellow/yellow": 0.0,
+    "C/yellow/purple": 0.0,
+    "C/purple/red": 0.0,
+    "C/purple/blue": 0.0,
+    "D/red/red": 0.0,
+    "D/red/blue": 0.0,
+    "D/red/yellow": 0.0,
+    "D/blue/red": 0.0,
+    "D/blue/blue": 0.0,
+    "D/blue/purple": 0.0,
+    "D/yellow/red": 0.0,
+    "D/yellow/yellow": 0.0,
+    "D/purple/red": 0.0,
+    "D/purple/blue": 0.0,
+    "D/purple/yellow": 0.0,
+    "D/purple/purple": 0.0
+   },
+   "per_colour_accuracy_revealed": {
+    "za": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    },
+    "zb": {
+     "red": 0.0,
+     "blue": 0.15384615384615385,
+     "yellow": 0.0,
+     "purple": 0.0
+    }
+   },
+   "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+  }
+ },
+ "cur": {
+  "mode": "cur",
+  "parameters": 232467,
+  "train": {
+   "wall_seconds": 1.7,
+   "cpu_seconds": 1.7,
+   "updates_done": 60,
+   "aborted": null
+  },
+  "curve": [
+   {
+    "update": 0,
+    "loss": 1.01782
+   },
+   {
+    "update": 59,
+    "loss": 0.9598
+   }
+  ],
+  "monitor": [
+   {
+    "updates": 0,
+    "loss": 1.01782,
+    "grad_norms": {
+     "transition": 0.03226844477917133,
+     "heads": 0.26819355834613867
+    },
+    "distinct_final_codes": 2,
+    "distinct_codes_all_steps": 8,
+    "preact_saturated_fraction": 0.0,
+    "preact_std": 0.026283064857125282,
+    "final_preact_std_across_rows": 0.001546284882351756
+   },
+   {
+    "updates": 50,
+    "loss": 0.91952,
+    "grad_norms": {
+     "transition": 0.1011486362105762,
+     "heads": 0.2599079101037124
+    },
+    "distinct_final_codes": 1,
+    "distinct_codes_all_steps": 7,
+    "preact_saturated_fraction": 0.5483871102333069,
+    "preact_std": 2.6386077404022217,
+    "final_preact_std_across_rows": 0.049617767333984375
+   },
+   {
+    "updates": 59,
+    "loss": 0.9598,
+    "grad_norms": {
+     "transition": 0.0982604548819067,
+     "heads": 0.2686409863413026
+    },
+    "distinct_final_codes": 1,
+    "distinct_codes_all_steps": 7,
+    "preact_saturated_fraction": 0.5514742732048035,
+    "preact_std": 2.6496691703796387,
+    "final_preact_std_across_rows": 0.050167206674814224
+   }
+  ],
+  "checkpoints": {
+   "0": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.0,
+    "za_acc_revealed": 0.125,
+    "zb_acc_revealed": 0.5,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 0.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 0.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.0995967760682106,
+     "za": 0.11391127854585648,
+     "zb": 0.2606855034828186
+    },
+    "distinct_final_codes": 2,
+    "decision_value": {
+     "revealed": 0.3749999999999999,
+     "unrevealed": 0.375,
+     "all": 0.375
+    },
+    "memory_value_recovery_revealed": 0.0,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 0.0,
+     "any_colour_claimed": 1.0,
+     "layout_correct": 0.0
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.125,
+      0.125,
+      0.09090909361839294,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.11538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.09375,
+      0.09375,
+      0.0625,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.09375,
+      0.125,
+      0.125,
+      0.109375,
+      0.1171875,
+      0.125,
+      0.0625,
+      0.125,
+      0.125,
+      0.125,
+      0.125
+     ],
+     "zb": [
+      null,
+      0.25,
+      0.25,
+      0.4000000059604645,
+      0.6153846383094788,
+      0.1538461595773697,
+      0.3076923191547394,
+      0.6153846383094788,
+      0.4615384638309479,
+      0.375,
+      0.3125,
+      0.1875,
+      0.21875,
+      0.375,
+      0.109375,
+      0.34375,
+      0.34375,
+      0.53125,
+      0.4375,
+      0.4375,
+      0.3125,
+      0.375,
+      0.1640625,
+      0.4375,
+      0.40625,
+      0.3515625,
+      0.5,
+      0.3203125,
+      0.375,
+      0.4375,
+      0.5
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 1.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.5,
+      "purple": 0.875
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   },
+   "50": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.375,
+    "za_acc_revealed": 0.0,
+    "zb_acc_revealed": 0.0,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 1.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.31129032373428345,
+     "za": 0.30241936445236206,
+     "zb": 0.28790321946144104
+    },
+    "distinct_final_codes": 1,
+    "decision_value": {
+     "revealed": 0.3749999999999999,
+     "unrevealed": 0.375,
+     "all": 0.375
+    },
+    "memory_value_recovery_revealed": 0.0,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 1.0,
+     "any_colour_claimed": 0.0,
+     "layout_correct": 0.375
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.125,
+      0.0,
+      0.09090909361839294,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.09375,
+      0.078125,
+      0.03125,
+      0.078125,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.03125,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.03125,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "zb": [
+      null,
+      0.125,
+      0.0,
+      0.10000000149011612,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.09375,
+      0.09375,
+      0.03125,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0625,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   },
+   "60": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.375,
+    "za_acc_revealed": 0.0,
+    "zb_acc_revealed": 0.0,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 1.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.31512096524238586,
+     "za": 0.3036290109157562,
+     "zb": 0.28790321946144104
+    },
+    "distinct_final_codes": 1,
+    "decision_value": {
+     "revealed": 0.3749999999999999,
+     "unrevealed": 0.375,
+     "all": 0.375
+    },
+    "memory_value_recovery_revealed": 0.0,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 1.0,
+     "any_colour_claimed": 0.0,
+     "layout_correct": 0.375
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.125,
+      0.0,
+      0.09090909361839294,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.09375,
+      0.078125,
+      0.03125,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.03125,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0625,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "zb": [
+      null,
+      0.125,
+      0.0,
+      0.10000000149011612,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.09375,
+      0.09375,
+      0.03125,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0625,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   }
+  },
+  "final_val": {
+   "rows": 160,
+   "revealed_rows": 128,
+   "layout_acc": 0.375,
+   "za_acc_revealed": 0.0,
+   "zb_acc_revealed": 0.0,
+   "joint_factors_acc_revealed": 0.0,
+   "unrevealed_predicted_on_unrevealed_rows": 1.0,
+   "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+   "chance_colour_accuracy": 0.25,
+   "per_step_label_accuracy_mean_over_steps": {
+    "layout": 0.31512096524238586,
+    "za": 0.3036290109157562,
+    "zb": 0.28790321946144104
+   },
+   "distinct_final_codes": 1,
+   "decision_value": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "memory_value_recovery_revealed": 0.0,
+   "oracle_prior": {
+    "V_h": 0.5833333333333333,
+    "V_o": 0.3749999999999999,
+    "V_a": 0.3749999999999999,
+    "V_0": 0.3749999999999999
+   },
+   "unrevealed_rows_value_vs_prior_oracle": {
+    "model": 0.375,
+    "V_h_prior": 0.375,
+    "V_o_prior": 0.375
+   },
+   "decision_tuple_agreement_with_fixed_prior_oracle": {
+    "revealed_rows": 0.0,
+    "unrevealed_rows": 0.625
+   },
+   "unrevealed_rows_detail": {
+    "both_factors_predicted_unrevealed": 1.0,
+    "any_colour_claimed": 0.0,
+    "layout_correct": 0.375
+   },
+   "retention_accuracy_by_step_on_revealed_rows": {
+    "za": [
+     null,
+     0.125,
+     0.0,
+     0.09090909361839294,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.07692307978868484,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.125,
+     0.09375,
+     0.078125,
+     0.03125,
+     0.09375,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.03125,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0,
+     0.0625,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zb": [
+     null,
+     0.125,
+     0.0,
+     0.10000000149011612,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.07692307978868484,
+     0.125,
+     0.125,
+     0.125,
+     0.125,
+     0.09375,
+     0.09375,
+     0.03125,
+     0.09375,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0,
+     0.0625,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "per_unit_joint_factor_accuracy_revealed": {
+    "A/blue/yellow": 0.0,
+    "A/yellow/purple": 0.0,
+    "B/blue/red": 0.0,
+    "C/yellow/red": 0.0,
+    "C/purple/purple": 0.0,
+    "D/red/purple": 0.0,
+    "D/yellow/blue": 0.0,
+    "D/yellow/purple": 0.0
+   },
+   "per_colour_accuracy_revealed": {
+    "za": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    },
+    "zb": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    }
+   },
+   "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+  },
+  "final_train": {
+   "rows": 880,
+   "revealed_rows": 704,
+   "layout_acc": 0.2727272727272727,
+   "za_acc_revealed": 0.0,
+   "zb_acc_revealed": 0.0,
+   "joint_factors_acc_revealed": 0.0,
+   "unrevealed_predicted_on_unrevealed_rows": 1.0,
+   "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+   "chance_colour_accuracy": 0.25,
+   "per_step_label_accuracy_mean_over_steps": {
+    "layout": 0.265065997838974,
+    "za": 0.3587976396083832,
+    "zb": 0.3601539433002472
+   },
+   "distinct_final_codes": 1,
+   "decision_value": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "memory_value_recovery_revealed": 0.0,
+   "oracle_prior": {
+    "V_h": 0.5719696969696969,
+    "V_o": 0.37878787878787884,
+    "V_a": 0.37878787878787884,
+    "V_0": 0.37878787878787884
+   },
+   "unrevealed_rows_value_vs_prior_oracle": {
+    "model": 0.37878787878787884,
+    "V_h_prior": 0.37878787878787884,
+    "V_o_prior": 0.37878787878787884
+   },
+   "decision_tuple_agreement_with_fixed_prior_oracle": {
+    "revealed_rows": 0.0,
+    "unrevealed_rows": 0.5
+   },
+   "unrevealed_rows_detail": {
+    "both_factors_predicted_unrevealed": 1.0,
+    "any_colour_claimed": 0.0,
+    "layout_correct": 0.2727272727272727
+   },
+   "retention_accuracy_by_step_on_revealed_rows": {
+    "za": [
+     null,
+     0.27272728085517883,
+     0.22727273404598236,
+     0.1071428582072258,
+     0.17910447716712952,
+     0.26865673065185547,
+     0.26865673065185547,
+     0.26865673065185547,
+     0.20895522832870483,
+     0.23880596458911896,
+     0.26865673065185547,
+     0.20895522832870483,
+     0.27272728085517883,
+     0.23863635957241058,
+     0.22159090638160706,
+     0.10227272659540176,
+     0.125,
+     0.1306818127632141,
+     0.13636364042758942,
+     0.13636364042758942,
+     0.125,
+     0.11363636702299118,
+     0.10227272659540176,
+     0.13636364042758942,
+     0.10227272659540176,
+     0.13636364042758942,
+     0.06818182021379471,
+     0.13636364042758942,
+     0.0,
+     0.011363636702299118,
+     0.0
+    ],
+    "zb": [
+     null,
+     0.2954545319080353,
+     0.22727273404598236,
+     0.1090909093618393,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.23880596458911896,
+     0.1818181872367859,
+     0.2954545319080353,
+     0.2954545319080353,
+     0.2954545319080353,
+     0.27414771914482117,
+     0.2613636255264282,
+     0.1306818127632141,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.11363636702299118,
+     0.14772726595401764,
+     0.0,
+     0.04545454680919647,
+     0.0
+    ]
+   },
+   "per_unit_joint_factor_accuracy_revealed": {
+    "A/red/red": 0.0,
+    "A/red/blue": 0.0,
+    "A/red/purple": 0.0,
+    "A/blue/blue": 0.0,
+    "A/blue/purple": 0.0,
+    "A/yellow/red": 0.0,
+    "A/yellow/blue": 0.0,
+    "A/yellow/yellow": 0.0,
+    "A/purple/blue": 0.0,
+    "A/purple/yellow": 0.0,
+    "B/red/yellow": 0.0,
+    "B/blue/blue": 0.0,
+    "B/blue/yellow": 0.0,
+    "B/blue/purple": 0.0,
+    "B/yellow/red": 0.0,
+    "B/yellow/blue": 0.0,
+    "B/yellow/purple": 0.0,
+    "B/purple/red": 0.0,
+    "B/purple/blue": 0.0,
+    "B/purple/yellow": 0.0,
+    "B/purple/purple": 0.0,
+    "C/red/red": 0.0,
+    "C/red/yellow": 0.0,
+    "C/blue/red": 0.0,
+    "C/blue/blue": 0.0,
+    "C/blue/yellow": 0.0,
+    "C/blue/purple": 0.0,
+    "C/yellow/blue": 0.0,
+    "C/yellow/yellow": 0.0,
+    "C/yellow/purple": 0.0,
+    "C/purple/red": 0.0,
+    "C/purple/blue": 0.0,
+    "D/red/red": 0.0,
+    "D/red/blue": 0.0,
+    "D/red/yellow": 0.0,
+    "D/blue/red": 0.0,
+    "D/blue/blue": 0.0,
+    "D/blue/purple": 0.0,
+    "D/yellow/red": 0.0,
+    "D/yellow/yellow": 0.0,
+    "D/purple/red": 0.0,
+    "D/purple/blue": 0.0,
+    "D/purple/yellow": 0.0,
+    "D/purple/purple": 0.0
+   },
+   "per_colour_accuracy_revealed": {
+    "za": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    },
+    "zb": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    }
+   },
+   "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+  }
+ },
+ "act": {
+  "mode": "act",
+  "parameters": 232467,
+  "train": {
+   "wall_seconds": 1.4,
+   "cpu_seconds": 1.5,
+   "updates_done": 60,
+   "aborted": null
+  },
+  "curve": [
+   {
+    "update": 0,
+    "loss": 1.02115
+   },
+   {
+    "update": 59,
+    "loss": 0.98223
+   }
+  ],
+  "monitor": [
+   {
+    "updates": 0,
+    "loss": 1.02115,
+    "grad_norms": {
+     "transition": 0.017430411521266388,
+     "heads": 0.3052821284485222
+    },
+    "distinct_final_codes": 2,
+    "distinct_codes_all_steps": 2,
+    "preact_saturated_fraction": 0.0,
+    "preact_std": 0.027527082711458206,
+    "final_preact_std_across_rows": 0.0014691810356453061
+   },
+   {
+    "updates": 50,
+    "loss": 0.93673,
+    "grad_norms": {
+     "transition": 0.048863516420161617,
+     "heads": 0.22394516042953064
+    },
+    "distinct_final_codes": 2,
+    "distinct_codes_all_steps": 4,
+    "preact_saturated_fraction": 0.0,
+    "preact_std": 0.8637236952781677,
+    "final_preact_std_across_rows": 0.12751972675323486
+   },
+   {
+    "updates": 59,
+    "loss": 0.98223,
+    "grad_norms": {
+     "transition": 0.10158221017448255,
+     "heads": 0.2594883188033838
+    },
+    "distinct_final_codes": 2,
+    "distinct_codes_all_steps": 5,
+    "preact_saturated_fraction": 0.0,
+    "preact_std": 0.8731561899185181,
+    "final_preact_std_across_rows": 0.13033707439899445
+   }
+  ],
+  "checkpoints": {
+   "0": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.0,
+    "za_acc_revealed": 0.125,
+    "zb_acc_revealed": 0.125,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 0.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 0.125,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.15000000596046448,
+     "za": 0.15806449949741364,
+     "zb": 0.20080645382404327
+    },
+    "distinct_final_codes": 2,
+    "decision_value": {
+     "revealed": 0.35416666666666663,
+     "unrevealed": 0.375,
+     "all": 0.3583333333333333
+    },
+    "memory_value_recovery_revealed": -0.09999999999999963,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 0.0,
+     "any_colour_claimed": 1.0,
+     "layout_correct": 0.0
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.0,
+      0.0,
+      0.0,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.0,
+      0.07692307978868484,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.0,
+      0.0625,
+      0.09375,
+      0.0,
+      0.0,
+      0.09375,
+      0.0,
+      0.125,
+      0.125,
+      0.03125,
+      0.125,
+      0.125,
+      0.09375,
+      0.09375,
+      0.125,
+      0.0,
+      0.0625,
+      0.125,
+      0.125,
+      0.125
+     ],
+     "zb": [
+      null,
+      0.5,
+      0.5,
+      0.5,
+      0.23076923191547394,
+      0.07692307978868484,
+      0.3076923191547394,
+      0.5384615659713745,
+      0.3076923191547394,
+      0.3125,
+      0.125,
+      0.5,
+      0.3125,
+      0.15625,
+      0.5,
+      0.5,
+      0.21875,
+      0.5,
+      0.125,
+      0.125,
+      0.40625,
+      0.125,
+      0.125,
+      0.21875,
+      0.21875,
+      0.125,
+      0.5,
+      0.3125,
+      0.125,
+      0.125,
+      0.125
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 1.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.5,
+      "purple": 0.125
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   },
+   "50": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.375,
+    "za_acc_revealed": 0.0,
+    "zb_acc_revealed": 0.0,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 1.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.375,
+     "za": 0.2983870804309845,
+     "zb": 0.28548386693000793
+    },
+    "distinct_final_codes": 2,
+    "decision_value": {
+     "revealed": 0.3749999999999999,
+     "unrevealed": 0.375,
+     "all": 0.375
+    },
+    "memory_value_recovery_revealed": 0.0,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 1.0,
+     "any_colour_claimed": 0.0,
+     "layout_correct": 0.375
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "zb": [
+      null,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   },
+   "60": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.375,
+    "za_acc_revealed": 0.0,
+    "zb_acc_revealed": 0.0,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 1.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.37580645084381104,
+     "za": 0.2983870804309845,
+     "zb": 0.2862902879714966
+    },
+    "distinct_final_codes": 2,
+    "decision_value": {
+     "revealed": 0.3749999999999999,
+     "unrevealed": 0.375,
+     "all": 0.375
+    },
+    "memory_value_recovery_revealed": 0.0,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 1.0,
+     "any_colour_claimed": 0.0,
+     "layout_correct": 0.375
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "zb": [
+      null,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.03125,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   }
+  },
+  "final_val": {
+   "rows": 160,
+   "revealed_rows": 128,
+   "layout_acc": 0.375,
+   "za_acc_revealed": 0.0,
+   "zb_acc_revealed": 0.0,
+   "joint_factors_acc_revealed": 0.0,
+   "unrevealed_predicted_on_unrevealed_rows": 1.0,
+   "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+   "chance_colour_accuracy": 0.25,
+   "per_step_label_accuracy_mean_over_steps": {
+    "layout": 0.37580645084381104,
+    "za": 0.2983870804309845,
+    "zb": 0.2862902879714966
+   },
+   "distinct_final_codes": 2,
+   "decision_value": {
+    "revealed": 0.3749999999999999,
+    "unrevealed": 0.375,
+    "all": 0.375
+   },
+   "memory_value_recovery_revealed": 0.0,
+   "oracle_prior": {
+    "V_h": 0.5833333333333333,
+    "V_o": 0.3749999999999999,
+    "V_a": 0.3749999999999999,
+    "V_0": 0.3749999999999999
+   },
+   "unrevealed_rows_value_vs_prior_oracle": {
+    "model": 0.375,
+    "V_h_prior": 0.375,
+    "V_o_prior": 0.375
+   },
+   "decision_tuple_agreement_with_fixed_prior_oracle": {
+    "revealed_rows": 0.0,
+    "unrevealed_rows": 0.625
+   },
+   "unrevealed_rows_detail": {
+    "both_factors_predicted_unrevealed": 1.0,
+    "any_colour_claimed": 0.0,
+    "layout_correct": 0.375
+   },
+   "retention_accuracy_by_step_on_revealed_rows": {
+    "za": [
+     null,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zb": [
+     null,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.03125,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "per_unit_joint_factor_accuracy_revealed": {
+    "A/blue/yellow": 0.0,
+    "A/yellow/purple": 0.0,
+    "B/blue/red": 0.0,
+    "C/yellow/red": 0.0,
+    "C/purple/purple": 0.0,
+    "D/red/purple": 0.0,
+    "D/yellow/blue": 0.0,
+    "D/yellow/purple": 0.0
+   },
+   "per_colour_accuracy_revealed": {
+    "za": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    },
+    "zb": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    }
+   },
+   "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+  },
+  "final_train": {
+   "rows": 880,
+   "revealed_rows": 704,
+   "layout_acc": 0.2727272727272727,
+   "za_acc_revealed": 0.0,
+   "zb_acc_revealed": 0.0,
+   "joint_factors_acc_revealed": 0.0,
+   "unrevealed_predicted_on_unrevealed_rows": 1.0,
+   "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+   "chance_colour_accuracy": 0.25,
+   "per_step_label_accuracy_mean_over_steps": {
+    "layout": 0.27419358491897583,
+    "za": 0.31026390194892883,
+    "zb": 0.29750731587409973
+   },
+   "distinct_final_codes": 2,
+   "decision_value": {
+    "revealed": 0.37878787878787884,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.3787878787878788
+   },
+   "memory_value_recovery_revealed": 0.0,
+   "oracle_prior": {
+    "V_h": 0.5719696969696969,
+    "V_o": 0.37878787878787884,
+    "V_a": 0.37878787878787884,
+    "V_0": 0.37878787878787884
+   },
+   "unrevealed_rows_value_vs_prior_oracle": {
+    "model": 0.37878787878787884,
+    "V_h_prior": 0.37878787878787884,
+    "V_o_prior": 0.37878787878787884
+   },
+   "decision_tuple_agreement_with_fixed_prior_oracle": {
+    "revealed_rows": 0.0,
+    "unrevealed_rows": 0.5
+   },
+   "unrevealed_rows_detail": {
+    "both_factors_predicted_unrevealed": 1.0,
+    "any_colour_claimed": 0.0,
+    "layout_correct": 0.2727272727272727
+   },
+   "retention_accuracy_by_step_on_revealed_rows": {
+    "za": [
+     null,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zb": [
+     null,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.039772726595401764,
+     0.0,
+     0.0,
+     0.0,
+     0.034090910106897354,
+     0.0,
+     0.09659090638160706,
+     0.0,
+     0.039772726595401764,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "per_unit_joint_factor_accuracy_revealed": {
+    "A/red/red": 0.0,
+    "A/red/blue": 0.0,
+    "A/red/purple": 0.0,
+    "A/blue/blue": 0.0,
+    "A/blue/purple": 0.0,
+    "A/yellow/red": 0.0,
+    "A/yellow/blue": 0.0,
+    "A/yellow/yellow": 0.0,
+    "A/purple/blue": 0.0,
+    "A/purple/yellow": 0.0,
+    "B/red/yellow": 0.0,
+    "B/blue/blue": 0.0,
+    "B/blue/yellow": 0.0,
+    "B/blue/purple": 0.0,
+    "B/yellow/red": 0.0,
+    "B/yellow/blue": 0.0,
+    "B/yellow/purple": 0.0,
+    "B/purple/red": 0.0,
+    "B/purple/blue": 0.0,
+    "B/purple/yellow": 0.0,
+    "B/purple/purple": 0.0,
+    "C/red/red": 0.0,
+    "C/red/yellow": 0.0,
+    "C/blue/red": 0.0,
+    "C/blue/blue": 0.0,
+    "C/blue/yellow": 0.0,
+    "C/blue/purple": 0.0,
+    "C/yellow/blue": 0.0,
+    "C/yellow/yellow": 0.0,
+    "C/yellow/purple": 0.0,
+    "C/purple/red": 0.0,
+    "C/purple/blue": 0.0,
+    "D/red/red": 0.0,
+    "D/red/blue": 0.0,
+    "D/red/yellow": 0.0,
+    "D/blue/red": 0.0,
+    "D/blue/blue": 0.0,
+    "D/blue/purple": 0.0,
+    "D/yellow/red": 0.0,
+    "D/yellow/yellow": 0.0,
+    "D/purple/red": 0.0,
+    "D/purple/blue": 0.0,
+    "D/purple/yellow": 0.0,
+    "D/purple/purple": 0.0
+   },
+   "per_colour_accuracy_revealed": {
+    "za": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    },
+    "zb": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    }
+   },
+   "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+  }
+ },
+ "blind": {
+  "mode": "blind",
+  "parameters": 232467,
+  "train": {
+   "wall_seconds": 1.5,
+   "cpu_seconds": 1.5,
+   "updates_done": 60,
+   "aborted": null
+  },
+  "curve": [
+   {
+    "update": 0,
+    "loss": 1.01833
+   },
+   {
+    "update": 59,
+    "loss": 0.95747
+   }
+  ],
+  "monitor": [
+   {
+    "updates": 0,
+    "loss": 1.01833,
+    "grad_norms": {
+     "transition": 0.033616563104004835,
+     "heads": 0.2673802917308441
+    },
+    "distinct_final_codes": 2,
+    "distinct_codes_all_steps": 8,
+    "preact_saturated_fraction": 0.0,
+    "preact_std": 0.02602432109415531,
+    "final_preact_std_across_rows": 0.0013795924605801702
+   },
+   {
+    "updates": 50,
+    "loss": 0.92204,
+    "grad_norms": {
+     "transition": 0.19293582849770466,
+     "heads": 0.2662644019673977
+    },
+    "distinct_final_codes": 2,
+    "distinct_codes_all_steps": 7,
+    "preact_saturated_fraction": 0.561743974685669,
+    "preact_std": 2.7882118225097656,
+    "final_preact_std_across_rows": 0.11732753366231918
+   },
+   {
+    "updates": 59,
+    "loss": 0.95747,
+    "grad_norms": {
+     "transition": 0.10281677697476277,
+     "heads": 0.2690369615238704
+    },
+    "distinct_final_codes": 2,
+    "distinct_codes_all_steps": 7,
+    "preact_saturated_fraction": 0.5615549683570862,
+    "preact_std": 2.7852678298950195,
+    "final_preact_std_across_rows": 0.11642974615097046
+   }
+  ],
+  "checkpoints": {
+   "0": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.0,
+    "za_acc_revealed": 0.125,
+    "zb_acc_revealed": 0.5,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 0.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 0.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.09133065491914749,
+     "za": 0.114314503967762,
+     "zb": 0.24677421152591705
+    },
+    "distinct_final_codes": 2,
+    "decision_value": {
+     "revealed": 0.3749999999999999,
+     "unrevealed": 0.375,
+     "all": 0.375
+    },
+    "memory_value_recovery_revealed": 0.0,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 0.0,
+     "any_colour_claimed": 1.0,
+     "layout_correct": 0.0
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.125,
+      0.125,
+      0.0,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.09615384787321091,
+      0.1538461595773697,
+      0.125,
+      0.09375,
+      0.125,
+      0.0625,
+      0.09375,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.1015625,
+      0.125,
+      0.125,
+      0.0625,
+      0.125,
+      0.125,
+      0.125,
+      0.125
+     ],
+     "zb": [
+      null,
+      0.15625,
+      0.0625,
+      0.4000000059604645,
+      0.38461539149284363,
+      0.1538461595773697,
+      0.38461539149284363,
+      0.38461539149284363,
+      0.3076923191547394,
+      0.390625,
+      0.40625,
+      0.171875,
+      0.28125,
+      0.359375,
+      0.1875,
+      0.2890625,
+      0.28125,
+      0.4375,
+      0.4375,
+      0.40625,
+      0.40625,
+      0.390625,
+      0.171875,
+      0.4375,
+      0.390625,
+      0.3515625,
+      0.46875,
+      0.3125,
+      0.375,
+      0.4375,
+      0.5
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 1.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.5,
+      "purple": 0.875
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   },
+   "50": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.375,
+    "za_acc_revealed": 0.0,
+    "zb_acc_revealed": 0.0,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 1.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.30403223633766174,
+     "za": 0.3008064329624176,
+     "zb": 0.2959677577018738
+    },
+    "distinct_final_codes": 2,
+    "decision_value": {
+     "revealed": 0.34374999999999994,
+     "unrevealed": 0.375,
+     "all": 0.35
+    },
+    "memory_value_recovery_revealed": -0.14999999999999972,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 1.0,
+     "any_colour_claimed": 0.0,
+     "layout_correct": 0.375
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.125,
+      0.0,
+      0.09090909361839294,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.09375,
+      0.09375,
+      0.03125,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.03125,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0078125,
+      0.0625,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "zb": [
+      null,
+      0.125,
+      0.0,
+      0.10000000149011612,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.09375,
+      0.09375,
+      0.09375,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   },
+   "60": {
+    "rows": 160,
+    "revealed_rows": 128,
+    "layout_acc": 0.375,
+    "za_acc_revealed": 0.0,
+    "zb_acc_revealed": 0.0,
+    "joint_factors_acc_revealed": 0.0,
+    "unrevealed_predicted_on_unrevealed_rows": 1.0,
+    "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+    "chance_colour_accuracy": 0.25,
+    "per_step_label_accuracy_mean_over_steps": {
+     "layout": 0.30161288380622864,
+     "za": 0.30483871698379517,
+     "zb": 0.29576611518859863
+    },
+    "distinct_final_codes": 2,
+    "decision_value": {
+     "revealed": 0.34374999999999994,
+     "unrevealed": 0.375,
+     "all": 0.35
+    },
+    "memory_value_recovery_revealed": -0.14999999999999972,
+    "oracle_prior": {
+     "V_h": 0.5833333333333333,
+     "V_o": 0.3749999999999999,
+     "V_a": 0.3749999999999999,
+     "V_0": 0.3749999999999999
+    },
+    "unrevealed_rows_value_vs_prior_oracle": {
+     "model": 0.375,
+     "V_h_prior": 0.375,
+     "V_o_prior": 0.375
+    },
+    "decision_tuple_agreement_with_fixed_prior_oracle": {
+     "revealed_rows": 0.0,
+     "unrevealed_rows": 0.625
+    },
+    "unrevealed_rows_detail": {
+     "both_factors_predicted_unrevealed": 1.0,
+     "any_colour_claimed": 0.0,
+     "layout_correct": 0.375
+    },
+    "retention_accuracy_by_step_on_revealed_rows": {
+     "za": [
+      null,
+      0.125,
+      0.0,
+      0.09090909361839294,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.07692307978868484,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.09375,
+      0.09375,
+      0.03125,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.03125,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0625,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "zb": [
+      null,
+      0.125,
+      0.0,
+      0.10000000149011612,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.1538461595773697,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.1171875,
+      0.09375,
+      0.09375,
+      0.09375,
+      0.09375,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0
+     ]
+    },
+    "per_unit_joint_factor_accuracy_revealed": {
+     "A/blue/yellow": 0.0,
+     "A/yellow/purple": 0.0,
+     "B/blue/red": 0.0,
+     "C/yellow/red": 0.0,
+     "C/purple/purple": 0.0,
+     "D/red/purple": 0.0,
+     "D/yellow/blue": 0.0,
+     "D/yellow/purple": 0.0
+    },
+    "per_colour_accuracy_revealed": {
+     "za": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     },
+     "zb": {
+      "red": 0.0,
+      "blue": 0.0,
+      "yellow": 0.0,
+      "purple": 0.0
+     }
+    },
+    "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+   }
+  },
+  "final_val": {
+   "rows": 160,
+   "revealed_rows": 128,
+   "layout_acc": 0.375,
+   "za_acc_revealed": 0.0,
+   "zb_acc_revealed": 0.0,
+   "joint_factors_acc_revealed": 0.0,
+   "unrevealed_predicted_on_unrevealed_rows": 1.0,
+   "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+   "chance_colour_accuracy": 0.25,
+   "per_step_label_accuracy_mean_over_steps": {
+    "layout": 0.30161288380622864,
+    "za": 0.30483871698379517,
+    "zb": 0.29576611518859863
+   },
+   "distinct_final_codes": 2,
+   "decision_value": {
+    "revealed": 0.34374999999999994,
+    "unrevealed": 0.375,
+    "all": 0.35
+   },
+   "memory_value_recovery_revealed": -0.14999999999999972,
+   "oracle_prior": {
+    "V_h": 0.5833333333333333,
+    "V_o": 0.3749999999999999,
+    "V_a": 0.3749999999999999,
+    "V_0": 0.3749999999999999
+   },
+   "unrevealed_rows_value_vs_prior_oracle": {
+    "model": 0.375,
+    "V_h_prior": 0.375,
+    "V_o_prior": 0.375
+   },
+   "decision_tuple_agreement_with_fixed_prior_oracle": {
+    "revealed_rows": 0.0,
+    "unrevealed_rows": 0.625
+   },
+   "unrevealed_rows_detail": {
+    "both_factors_predicted_unrevealed": 1.0,
+    "any_colour_claimed": 0.0,
+    "layout_correct": 0.375
+   },
+   "retention_accuracy_by_step_on_revealed_rows": {
+    "za": [
+     null,
+     0.125,
+     0.0,
+     0.09090909361839294,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.07692307978868484,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.125,
+     0.09375,
+     0.09375,
+     0.03125,
+     0.09375,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.03125,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0,
+     0.0625,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zb": [
+     null,
+     0.125,
+     0.0,
+     0.10000000149011612,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.1538461595773697,
+     0.125,
+     0.125,
+     0.125,
+     0.125,
+     0.1171875,
+     0.09375,
+     0.09375,
+     0.09375,
+     0.09375,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0,
+     0.0
+    ]
+   },
+   "per_unit_joint_factor_accuracy_revealed": {
+    "A/blue/yellow": 0.0,
+    "A/yellow/purple": 0.0,
+    "B/blue/red": 0.0,
+    "C/yellow/red": 0.0,
+    "C/purple/purple": 0.0,
+    "D/red/purple": 0.0,
+    "D/yellow/blue": 0.0,
+    "D/yellow/purple": 0.0
+   },
+   "per_colour_accuracy_revealed": {
+    "za": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    },
+    "zb": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    }
+   },
+   "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+  },
+  "final_train": {
+   "rows": 880,
+   "revealed_rows": 704,
+   "layout_acc": 0.2727272727272727,
+   "za_acc_revealed": 0.0,
+   "zb_acc_revealed": 0.045454545454545456,
+   "joint_factors_acc_revealed": 0.0,
+   "unrevealed_predicted_on_unrevealed_rows": 1.0,
+   "unrevealed_predicted_wrongly_on_revealed_rows": 1.0,
+   "chance_colour_accuracy": 0.25,
+   "per_step_label_accuracy_mean_over_steps": {
+    "layout": 0.2584311366081238,
+    "za": 0.35916417837142944,
+    "zb": 0.37452346086502075
+   },
+   "distinct_final_codes": 2,
+   "decision_value": {
+    "revealed": 0.37121212121212127,
+    "unrevealed": 0.37878787878787884,
+    "all": 0.37272727272727274
+   },
+   "memory_value_recovery_revealed": -0.03921568627450979,
+   "oracle_prior": {
+    "V_h": 0.5719696969696969,
+    "V_o": 0.37878787878787884,
+    "V_a": 0.37878787878787884,
+    "V_0": 0.37878787878787884
+   },
+   "unrevealed_rows_value_vs_prior_oracle": {
+    "model": 0.37878787878787884,
+    "V_h_prior": 0.37878787878787884,
+    "V_o_prior": 0.37878787878787884
+   },
+   "decision_tuple_agreement_with_fixed_prior_oracle": {
+    "revealed_rows": 0.0,
+    "unrevealed_rows": 0.5
+   },
+   "unrevealed_rows_detail": {
+    "both_factors_predicted_unrevealed": 1.0,
+    "any_colour_claimed": 0.0,
+    "layout_correct": 0.2727272727272727
+   },
+   "retention_accuracy_by_step_on_revealed_rows": {
+    "za": [
+     null,
+     0.27272728085517883,
+     0.22727273404598236,
+     0.1071428582072258,
+     0.17910447716712952,
+     0.26865673065185547,
+     0.26865673065185547,
+     0.26865673065185547,
+     0.20895522832870483,
+     0.23880596458911896,
+     0.26865673065185547,
+     0.26865673065185547,
+     0.27272728085517883,
+     0.23863635957241058,
+     0.23863635957241058,
+     0.10227272659540176,
+     0.125,
+     0.13636364042758942,
+     0.13636364042758942,
+     0.13636364042758942,
+     0.125,
+     0.11363636702299118,
+     0.10227272659540176,
+     0.13636364042758942,
+     0.13636364042758942,
+     0.13636364042758942,
+     0.06818182021379471,
+     0.13636364042758942,
+     0.0,
+     0.022727273404598236,
+     0.0
+    ],
+    "zb": [
+     null,
+     0.2954545319080353,
+     0.22727273404598236,
+     0.1090909093618393,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.28358209133148193,
+     0.2954545319080353,
+     0.2954545319080353,
+     0.2954545319080353,
+     0.2954545319080353,
+     0.2911931872367859,
+     0.2613636255264282,
+     0.23863635957241058,
+     0.14772726595401764,
+     0.22727273404598236,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.14772726595401764,
+     0.125,
+     0.04545454680919647,
+     0.04545454680919647
+    ]
+   },
+   "per_unit_joint_factor_accuracy_revealed": {
+    "A/red/red": 0.0,
+    "A/red/blue": 0.0,
+    "A/red/purple": 0.0,
+    "A/blue/blue": 0.0,
+    "A/blue/purple": 0.0,
+    "A/yellow/red": 0.0,
+    "A/yellow/blue": 0.0,
+    "A/yellow/yellow": 0.0,
+    "A/purple/blue": 0.0,
+    "A/purple/yellow": 0.0,
+    "B/red/yellow": 0.0,
+    "B/blue/blue": 0.0,
+    "B/blue/yellow": 0.0,
+    "B/blue/purple": 0.0,
+    "B/yellow/red": 0.0,
+    "B/yellow/blue": 0.0,
+    "B/yellow/purple": 0.0,
+    "B/purple/red": 0.0,
+    "B/purple/blue": 0.0,
+    "B/purple/yellow": 0.0,
+    "B/purple/purple": 0.0,
+    "C/red/red": 0.0,
+    "C/red/yellow": 0.0,
+    "C/blue/red": 0.0,
+    "C/blue/blue": 0.0,
+    "C/blue/yellow": 0.0,
+    "C/blue/purple": 0.0,
+    "C/yellow/blue": 0.0,
+    "C/yellow/yellow": 0.0,
+    "C/yellow/purple": 0.0,
+    "C/purple/red": 0.0,
+    "C/purple/blue": 0.0,
+    "D/red/red": 0.0,
+    "D/red/blue": 0.0,
+    "D/red/yellow": 0.0,
+    "D/blue/red": 0.0,
+    "D/blue/blue": 0.0,
+    "D/blue/purple": 0.0,
+    "D/yellow/red": 0.0,
+    "D/yellow/yellow": 0.0,
+    "D/purple/red": 0.0,
+    "D/purple/blue": 0.0,
+    "D/purple/yellow": 0.0,
+    "D/purple/purple": 0.0
+   },
+   "per_colour_accuracy_revealed": {
+    "za": {
+     "red": 0.0,
+     "blue": 0.0,
+     "yellow": 0.0,
+     "purple": 0.0
+    },
+    "zb": {
+     "red": 0.0,
+     "blue": 0.15384615384615385,
+     "yellow": 0.0,
+     "purple": 0.0
+    }
+   },
+   "max_abs_difference_selector_prediction_vs_realised_value": 0.0
+  }
+ },
+ "resources_this_run": {
+  "wall_seconds": 20.1,
+  "cpu_seconds": 19.5
+ }
+}
