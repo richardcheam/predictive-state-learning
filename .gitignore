@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .cache/
 checkpoints_e0/
+checkpoints_stage1/
