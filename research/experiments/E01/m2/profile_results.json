@@ -1,0 +1,79 @@
+{
+ "torch": "2.15.0",
+ "threads": 4,
+ "mps_available": true,
+ "batch": 32,
+ "T": 30,
+ "budgets": {
+  "6": {
+   "state_dims": 6,
+   "levels": 2,
+   "theoretical_code_capacity_bits": 6.0,
+   "distinct_codes_theoretical": 64,
+   "distinct_codes_empirical_random_inputs": 4,
+   "bin_perturbation_invariant": true,
+   "parameters": 465063,
+   "train_step_seconds": 0.501,
+   "train_seqs_per_second": 63.87,
+   "frames_per_second": 1916.2,
+   "peak_rss_mb_so_far": 556.5
+  },
+  "8": {
+   "state_dims": 4,
+   "levels": 4,
+   "theoretical_code_capacity_bits": 8.0,
+   "distinct_codes_theoretical": 256,
+   "distinct_codes_empirical_random_inputs": 1,
+   "bin_perturbation_invariant": true,
+   "parameters": 464055,
+   "train_step_seconds": 0.476,
+   "train_seqs_per_second": 67.18,
+   "frames_per_second": 2015.5,
+   "peak_rss_mb_so_far": 556.5
+  },
+  "10": {
+   "state_dims": 5,
+   "levels": 4,
+   "theoretical_code_capacity_bits": 10.0,
+   "distinct_codes_theoretical": 1024,
+   "distinct_codes_empirical_random_inputs": 6,
+   "bin_perturbation_invariant": true,
+   "parameters": 464556,
+   "train_step_seconds": 0.486,
+   "train_seqs_per_second": 65.83,
+   "frames_per_second": 1974.8,
+   "peak_rss_mb_so_far": 556.5
+  },
+  "12": {
+   "state_dims": 6,
+   "levels": 4,
+   "theoretical_code_capacity_bits": 12.0,
+   "distinct_codes_theoretical": 4096,
+   "distinct_codes_empirical_random_inputs": 4,
+   "bin_perturbation_invariant": true,
+   "parameters": 465063,
+   "train_step_seconds": 0.555,
+   "train_seqs_per_second": 57.66,
+   "frames_per_second": 1729.8,
+   "peak_rss_mb_so_far": 556.5
+  }
+ },
+ "encoder": {
+  "parameters": 464886,
+  "train_step_seconds_batch64": 0.2112,
+  "train_frames_per_second": 303.1,
+  "inference_frames_per_second": 3051.6
+ },
+ "dev_train_configs": 880,
+ "epoch_seconds_estimate_B10": 13.4,
+ "mps_B10": {
+  "train_step_seconds": 0.079,
+  "train_seqs_per_second": 404.9,
+  "note": "local Metal GPU; not a paid resource; same code path as CPU"
+ },
+ "resources": {
+  "wall_seconds": 21.6,
+  "cpu_seconds": 44.2,
+  "peak_rss_mb": 556.5
+ }
+}

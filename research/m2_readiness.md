@@ -6,7 +6,7 @@ Evidence base: M1 report (`research/experiments/E01/m1/report.md`; the verified 
 
 ## 1. Verdict
 
-**Not ready to start M2; ready to ask for approval of a bounded, development-only pilot once the items in section 2 are settled.** No scientific blocker was found. The blockers are (a) owner approval of this design, (b) hardening of four weak M1 audit criteria found by the independent review, (c) an encoder-distinguishability check that itself needs a small supervised training and therefore separate approval, and (d) a hardware profile. Statistical claims remain exploratory (owner decision, gate 7).
+**Not ready for the full M2 comparison. The M1 audit hardening is done (independent verification of the amended head pending), and the E0 encoder check gives a qualified pass: the colour targets are learnable at 56x56 RGB, but the evidence that predictions depend on the target cell is incomplete (section 8).** A staged feasibility plan (section 9) replaces the earlier 252-run pilot; Stage 1 needs separate approval. Statistical claims remain exploratory (section 10). No scientific blocker was found, but R3/R4 (zero predictive insufficiency; theory is not learned capacity) bound what any M2 result can mean.
 
 ## 2. Prerequisites and open risks
 
@@ -41,6 +41,8 @@ Prediction loss over target components j (a component = one cell of one future o
 - Equal wall-clock cap per tuning run and equal epochs or gradient steps cap per method family; the full search log (configuration, seed, validation regret, runtime) is saved and reported, including failed and diverged runs.
 - Selection metric and tie rule are declared before the first run.
 - Readout-probe capacity and data are tuned separately with their own equal budget and reported separately.
+
+- **Budget policy.** If the budget must shrink, reduce in this order: redundant methods and capacity conditions first (for example the second quantiser grid, extra h_min values, the privileged variant B4-p), then tuning width, and only then seeds or units of the primary comparisons. Replication of the primary comparisons (uniform-weighting predictive model, B10, B11 over the same budgets and splits) is protected; B10 and B11 are never dropped.
 
 ## 5. Diagnostics separating representation failure from counterfactual-prediction failure
 
@@ -81,17 +83,52 @@ The M1 instrument allows an exact decomposition because the value of the best de
 
 **Leakage prevention.** (i) Encoder input is the egocentric 56x56 RGB frame only; mission, direction, coordinates, object IDs and `info` are excluded and asserted in tests (M1 gate 4 hardened per P3). (ii) The candidate bank and exploration scripts are independent of z (M1 verified: action-only posterior equals the prior). Action history reveals layout and script identity by design. (iii) Unit-disjoint splits by seeded hash; the test manifest is hashed and frozen before any run; test labels are produced only by a command that requires an explicit confirmatory flag and is not invoked in the pilot. (iv) Training data contain no candidate replays from validation or test units. (v) Readout-training data are drawn from training units only; auxiliary targets are listed per method with their overlap with outcome features. (vi) Tuning never sees test units.
 
-## 8. Encoder distinguishability checks (pre-pilot gate E0)
+## 8. Encoder distinguishability check E0 (executed, development units only)
 
-Needed because M1 showed only pixel distinctness. Using the M2 encoder architecture, small supervised classifiers (this is neural training, so it needs separate approval) must reach, on validation units, at least 0.99 balanced accuracy (provisional) for: carried key colour in the agent cell (4 classes), key colour in the front cell (4), floor tile colour in the front cell (2), distractor symbol per far-row cell (3), with sample-efficiency curves. If the agent cell fails, the instrument is not usable for the observation-measurable family at 56x56 and a documented fallback (symbolic observation, or a larger tile size) must be agreed before any pilot.
+**What was run.** Split manifest sealed first (`bf2ce87`; test units SHA-256 `544c45dc...3d4ab1`; test split never loaded: `test_units_loaded` is 0 in the results and `load_units` refuses it). Encoder: small CNN (464,886 parameters, 4 conv layers, 128-d embedding, one linear head per target) on 56x56 RGB frames that equal MiniGrid's agent-POV render (checked on 200 frames). Frames come from exploration and random candidate replays of the 44 training units (1,135 unique base frames) and the 8 validation units (373 base frames, 13.8% of the validation draws not present in training); distractor symbols are overlaid at random on the 3 far-row cells. Training sample sizes 128 to 4,096 frames, 3 seeds each, fixed recipe (AdamW, cosine schedule, 1,000 + N steps up to 4,000). Metric: validation balanced accuracy over the colour classes when the object is present; presence/absence is reported separately in `e0_results.json`. Results: `research/experiments/E01/m2/e0_results.json`, figure `e0_sample_efficiency.png`, ledger `ledger.jsonl`. A first attempt (`first_attempt/`) is kept; it used a cell-swap dependence test and an MPS bug in the profile.
 
-## 9. Bounded development-only pilot and hardware budget
+**Validation balanced accuracy (mean of 3 seeds).**
 
-- **Scope.** Development units only (training and validation; test sealed), hidden family, m = 1 distractor library, state-only readout. Methods: B4-u0 (uniform), B4 (balanced), observation-predictive GRU, self-predictive baseline with anti-collapse, B10, B11, and the privileged variant B4-p labelled as such. Budgets: B in {6, 8, 10, 12} bits (two inside B_bind, one at the edge, one in the non-binding region). Seeds: 3 in the pilot.
-- **Size.** About 7 methods x 4 budgets x 3 seeds = 84 runs plus tuning (N_cfg = 12 x 2 seeds per method family at one budget, about 168 runs). Run time per run is **unmeasured**; the estimate of 10 to 30 CPU-minutes per run (compact CNN, GRU, 1,280 x 30 frames per epoch) is uncalibrated, giving roughly 40 to 130 CPU-hours in the worst case, above anything I would commit to without profiling.
-- **Procedure.** (1) Profile one run on the target machine; (2) set a hard budget of at most 24 CPU-hours for the pilot (provisional) and a stop rule: if the projection exceeds it, reduce seeds, then budgets, then methods in that order, never the controls B10 and B11; (3) log every run; (4) stop and report after the pilot.
-- **Hardware.** Apple M1, 8 GB, local only; no paid compute. Memory is not the constraint (M1 peak 235 MB); throughput is. GPU/MPS use needs the round-9 hardware verification.
-- **Outputs.** Development variances of regret per unit, the decomposition of section 5, coverage-stratified prediction error, and an updated power calculation (section 10). No claim about H1 to H3 from the pilot.
+| Target | 128 | 512 | 1,024 | 2,048 | 4,096 |
+|---|---|---|---|---|---|
+| Carried key colour (agent cell) | 0.09 | 0.07 | 0.11 | 1.00 | 1.00 |
+| Key colour in front cell | 0.12 | 0.09 | 0.10 | 1.00 | 1.00 |
+| Floor tile colour in front cell | 0.85 | 0.97 | 0.99 | 0.97 | 0.995 |
+| Distractor symbol (3 far-row cells) | 0.92 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+Threshold 0.99 (provisional) reached at: keys 2,048 frames (the 128 to 1,024 values are below chance for 4 classes, so under this recipe the key targets were not learned at all below 2,048; I did not test whether more steps would change that, so the sample-efficiency threshold is recipe-dependent); floor at 1,024 and 4,096 but not at 2,048 (0.97, one seed 0.966), so the floor result is not monotone; distractors at 512.
+
+**Dependence on the target cell.**
+- *Masked-cell control* (a model trained and tested with the target cell blanked): chance for all targets (keys 0.25 against chance 0.25 and 0.26; floor 0.44 against 0.50; distractors 0.33). The target colour is not recoverable from the rest of the frame in distribution.
+- *Minimal colour edit* (change only the colour of the object in the target cell; 1,500 edits per target and seed): predictions follow the edited colour for keys (1.00, all seeds), floor (0.984, 0.989, 0.999), and never stay at the old colour.
+- *Cell-swap composites* (copy the target cell from another frame into this frame's context): the object targets do **not** follow (carried key 0.31, front key 0.71, floor 0.60 overall); distractors do (1.00). These composites are out of the training distribution, so this is not by itself evidence of a shortcut, but it means the model's behaviour on composites is not explained by the target cell alone, and I do not claim that it is.
+- *Off-target invariance* (edit a non-target cell, prediction must stay): **not obtained**. The selection condition found zero eligible frames in every run, so no number exists. This is a defect of the test, not a result.
+
+**Verdict on E0 under the declared criteria:** learnability, distractor dependence and the minimal-edit and masked-control checks pass; the off-target invariance check is missing and the swap test fails for the object targets, so `depends_on_target_cell` is False for those three targets in the machine-readable verdict. I do not substitute symbolic observations or raise the resolution. **Proposed controlled fallback if the owner wants the criterion met:** fix and rerun the off-target test with saved checkpoints (about 35 minutes of CPU), add a second in-distribution intervention (re-render a different real frame that differs only in the target cell, available in the unit data), and keep the observation interface unchanged. Larger sample sizes (at least 2,048 frames) are required for the key targets in any M2 encoder pretraining.
+
+**Hardware profile** (`profile_results.json`; Apple M1, 8 GB, 4 torch threads, float32; encoder plus GRU-cell core with finite scalar quantisation at every step; batch 32, T = 30; 6 timed iterations, so rough):
+
+| Budget (d x L) | Parameters | Train step (s) | Sequences/s | Frames/s |
+|---|---|---|---|---|
+| 6 bits (6 x 2) | 465,063 | 0.50 | 63.9 | 1,916 |
+| 8 bits (4 x 4) | 464,055 | 0.48 | 67.2 | 2,016 |
+| 10 bits (5 x 4) | 464,556 | 0.49 | 65.8 | 1,975 |
+| 12 bits (6 x 4) | 465,063 | 0.56 | 57.7 | 1,730 |
+
+Encoder alone: 303 training frames/s, 3,052 inference frames/s. Local Metal GPU (not a paid resource), 10-bit model: 405 sequences/s, about 6 times the CPU rate. Peak resident memory 557 MB for the profile and 651 MB for E0, against 8 GB. The profile reports distinct codes of an **untrained** network on random inputs (1 to 6 of 64 to 4,096): theoretical capacity is not empirical use, as expected before training; bin-perturbation invariance holds for the quantiser at every budget.
+
+**Resources actually spent in this E0 work** (ledger, user plus system CPU, both attempts, including the failed profile): wall 3,874 s (64.6 minutes), CPU 8,345 s (2.32 CPU-hours). No paid compute. Stopped as instructed.
+
+## 9. Staged feasibility plan (replaces the 252-run pilot)
+
+Measured throughput changes the earlier uncalibrated estimate: one 10-bit training step of a batch of 32 sequences takes 0.49 s on CPU and 0.08 s on the Metal GPU. Per-epoch time is not yet measured on real data (the frame count per epoch depends on the number of configurations per unit; the profile's 880-configuration figure is an assumption).
+
+- **Stage 0 (done, section 8; optional repair).** Encoder learnability plus the off-target and in-distribution re-render checks.
+- **Stage 1: neural feasibility, one seed, minimal budget.** B11 (privileged supervision at B_bind) and B10 (B_free) only, at one budget each, on development training units, one seed, state-only readout, hard cap 3 CPU-hours (or 1 GPU-hour). Go if B11 reaches validation decision-class accuracy clearly above the action-only baseline and the quantiser checks of section 7 pass; no-go if neither trains stably, in which case stop and report.
+- **Stage 2: single-method comparison.** Uniform-weighting predictive model against B10 and B11, 2 to 3 budgets (for example 6, 10, 12 bits), 3 seeds, validation units only, the diagnostics of section 5. Cap 12 CPU-hours (provisional); decision after Stage 1 timings.
+- **Stage 3 (conditional on Stage 2 and a separate approval):** balanced-weighting baseline (after the dominance audit of section 3), the full predictive-method comparison, the sensitivity sweeps and the equal tuning budget of section 4.
+- **Per-stage rules:** log every run in the ledger; stop if the projection exceeds the stage cap; the budget policy of section 4 applies; no held-out access; every stage ends with a report and a stop.
+- **Hardware.** Apple M1, 8 GB, local only, no paid compute. Memory is not binding (peak 651 MB); throughput is.
 
 ## 10. Statistical power (corrected)
 

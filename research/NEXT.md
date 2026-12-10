@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log round 17). Update this file with every amendment.
+Updated 2026-12-10 (decision log round 17, continued). Update this file with every amendment.
 
 ## Current state
 
@@ -10,9 +10,15 @@ Updated 2026-12-10 (decision log round 17). Update this file with every amendmen
 - The M2 readiness assessment and the minor documentation corrections are in the follow-up draft PR (branch `research/m2-readiness`, based on `research/m1-clean`): [m2_readiness.md](m2_readiness.md). Verdict: not ready to start M2.
 - Authoritative documents: [proposal](proposal.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md).
 
+## Round 17b status
+
+- M1 hardening done on `research/m1-clean`: code `751711d`, stale-test fix `c56954d`, artifacts `4eeee69` (cold run from clean `751711d`, 1,103 s; tests 55 passed at `c56954d`; scientific values identical to the verified `e5056b2` results). Tag `m1-verified-e5056b2` keeps the previously verified head. Independent verification of the amended head: **pending**.
+- E0 done (development units only): learnable, but off-target invariance missing and cell-swap fails; see `m2_readiness.md` section 8. Held-out manifest sealed at `bf2ce87`. Expenditure 3,874 s wall, 8,345 CPU-seconds (2.32 CPU-hours).
+- `m2_readiness.md` corrected (power MDE 0.33 for 56 units, 0.75 for about 11 held-out units; staged plan).
+
 ## Authorised
 
-- CPU-only M1 implementation and analysis under protocol v0.2.3, including the bounded fallback of protocol §10.
+- CPU-only M1 implementation and analysis under protocol v0.2.3; M1 audit hardening; the E0 encoder check and hardware profile (limited supervised training, development units only, local hardware) - all completed.
 
 ## Not authorised
 
@@ -20,8 +26,8 @@ Updated 2026-12-10 (decision log round 17). Update this file with every amendmen
 
 ## Next action
 
-Owner review of PR #3 (merge decision) and of `m2_readiness.md`. Decisions needed: (1) approve hardening of four weak M1 audit criteria and one product-audit extension (P3; changes the verified head, needs a new cold run and verification); (2) approve the encoder-distinguishability check E0 (small supervised training) and a hardware profiling run; (3) approve the provisional definitions and the bounded development-only pilot (at most 24 CPU-hours, to be re-estimated after profiling), or amend them. Do not start M2, neural training, generator changes or held-out access without separate approval.
+Owner decisions: (1) review the independent verification of the amended M1 head (pending) and the merge of PR #3; (2) whether to authorise the E0 repair (off-target and re-render checks, about 35 CPU-minutes) and Stage 1 neural feasibility (cap 3 CPU-hours); (3) review of `m2_readiness.md`.
 
 ## Open before M2
 
-The M2 requirements in protocol §8, including full-text review of LRC-JEPA and MEMAUDIT, plus hardware verification (decision log round 9), and an M2 check that a small encoder separates key colours in the agent cell of the 56x56 RGB frames.
+The M2 requirements in protocol §8, including full-text review of LRC-JEPA and MEMAUDIT, plus hardware verification (decision log round 9), and completion of the E0 dependence checks (the encoder separates all four target types; see readiness section 8).
