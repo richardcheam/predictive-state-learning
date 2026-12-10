@@ -33,13 +33,13 @@ def test_far_row_unseen_so_overlay_occludes_nothing(S_hidden, S_visible):
 def test_replay_gate(small_bank):
     for L in W.LAYOUTS.values():
         r = C.replay_audit(L, small_bank, list(L.paths), n=30, seed=1)
-        assert r["mismatches"] == 0
+        assert r["mismatches"] == 0 and r["source_state_violations"] == 0
 
 
 def test_leakage(S_hidden):
     r = C.leakage_audit(S_hidden)
     assert r["action_only_posterior_equals_prior"]
-    assert r["structural"]["image_independent_of_mission"]
+    assert all(r["structural"][k] for k in ("shape_ok", "alphabet_ok", "view_only_ok", "hidden_state_ok", "rotation_ok"))
 
 
 def test_oracle_ordering_and_controls(S_hidden, S_visible):
@@ -74,6 +74,8 @@ def test_product_audit_matches_brute_force(small_bank):
     assert r["sequential"]["equal"]
     assert r["witness"]["product"]["exact"] and r["witness"]["product"]["deterministic"]
     assert r["witness"]["relevant"]["exact"]
+    pm = r["predictive_product_machine"]
+    assert pm["deterministic"] and pm["exact"] and pm["within_bound"] and pm["terminal_equals_brute_force_classes"]
 
 
 def test_every_hidden_layout_is_reachable_and_informative():

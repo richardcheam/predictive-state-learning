@@ -137,6 +137,7 @@ def blind_bank_diagnostic(S):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="research/experiments/E01/m1")
+    ap.add_argument("--smoke", action="store_true", help="fast wiring check on a thinned bank; never used for reported results")
     args = ap.parse_args()
     out = args.out
     os.makedirs(os.path.join(out, "figures"), exist_ok=True)
@@ -159,6 +160,9 @@ def main():
 
     # ---- supports
     bank_s = W.structured_bank()
+    if args.smoke:
+        bank_s = bank_s[::9] + [b for b in bank_s if b[0] == W.LEFT and b[-1] == W.PICKUP][:20]
+        CONFIG.update(replay_n=10)
     bank_r = W.random_bank(**CONFIG["random_bank"])
     S_h = I.build_support(W.HIDDEN_LAYOUTS, bank_s)          # 4 layouts x 5 scripts x 64 hidden-factor combinations
     S_v = I.build_support(W.VISIBLE, bank_s)
@@ -191,13 +195,20 @@ def main():
                      for nm, L in W.LAYOUTS.items()}
     res["leakage"] = {nm: C.leakage_audit(S) for nm, S in (("hidden", S_h), ("visible", S_v))}
     res["rgb_layouts"] = [L.name for L in W.LAYOUTS.values()]
-    informative = [a for a in range(S_h.K) if S_h.Y[:, a, :4].any()]
-    others = [a for a in range(S_h.K) if a not in informative]
-    cols = sorted(informative[:14] + others[:: max(1, len(others) // 14)][:14])
-    tiny_lib = (("cyc", (0, 1), 2), ("end", (2, 2, 1), 1))
-    res["product_audit"] = C.product_audit(W.HIDDEN, bank_s, cols, tiny_lib, m=1)
-    res["product_audit"]["n_candidates_used"] = len(cols)
-    res["product_audit"]["library"] = A.lib_label(tiny_lib)
+    tiny_lib = (("cyc", (0, 1), 2), ("end", (2, 2, 1), 1))     # 3 states per distractor
+    small_lib = (("cyc", (0, 1), 1), ("end", (2, 1), 1))       # 2 states per distractor (keeps the m > 1 product small)
+    two = ("red", "blue")
+    cases = [("A", 1, tiny_lib, None), ("B", 2, small_lib, lambda c: c[1] in two + ("purple",) and c[2] in two + ("purple",)),
+             ("C", 3, small_lib, lambda c: c[1] in two and c[2] in two)]
+    res["product_audits"] = []
+    for ly, m_, lib_, keep_ in cases:
+        idx_l = [r for r in range(S_h.R) if S_h.configs[r][0].startswith(ly + "/")]
+        informative = [a for a in range(S_h.K) if S_h.Y[idx_l, a, :4].any()]
+        others = [a for a in range(S_h.K) if a not in informative]
+        cols = sorted(informative[:14] + others[:: max(1, len(others) // 14)][:14])
+        pa = C.product_audit(W.LAYOUTS[ly], bank_s, cols, lib_, m=m_, keep=keep_)
+        pa["n_candidates_used"], pa["library"], pa["layout"], pa["m"] = len(cols), A.lib_label(lib_), ly, m_
+        res["product_audits"].append(pa)
     res["rgb"] = C.rgb_check(list(W.LAYOUTS.values()), tiny_lib)
     tick("audits")
 
@@ -213,7 +224,7 @@ def main():
     stats = dict(R_pred0_rel=ana_h["terminal"]["R_pred0_rel"], R_pred_rel=ana_h["terminal"]["R_pred_rel"],
                  R_term0=ana_h["terminal"]["R_term0"], R_term=ana_h["terminal"]["R_term"],
                  witness_bits=ana_h["sequential"]["witness"]["bits"], pred_sizes=ana_h["sequential_predictive"]["greedy"],
-                 pred_L=ana_h["sequential_predictive"]["L"])
+                 pred_L=ana_h["sequential_predictive"]["L"], decision_L=ana_h["sequential"]["L"])
     # representative libraries: pick, among equal-demand pairs, the pair with the largest predictability ratio, plus a high-demand lib
     best = max(same_demand, key=lambda x: x[2]["predictability"] / max(x[1]["predictability"], 1e-9))
     hi_dem = max(rows, key=lambda r: r["classes"])
@@ -255,7 +266,7 @@ def main():
                        list(W.HIDDEN.paths), ana_h["diversity"])
     tick("figures")
 
-    res["resources"] = dict(wall_seconds=round(time.time() - t0, 1), phases_cumulative_seconds=phases,
+    res["resources"] = dict(wall_seconds=round(time.time() - t0, 1), cpu_seconds=round(time.process_time(), 1), phases_cumulative_seconds=phases,
                             peak_rss_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20, 1),
                             peak_rss_note="ru_maxrss of this process (the test suite is a separate process); no cache is used, every run is cold")
     with open(os.path.join(out, "results.json"), "w") as f:

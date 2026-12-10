@@ -1,0 +1,49 @@
+{
+ "note": "Development before the ledger existed was timed by wall clock only (single-threaded processes, so CPU time ~ wall time). Entries are taken from run logs in this project's history; the upper bound adds a 50% margin and 0.5 CPU-hours for unrecorded short commands. These are estimates, not measurements.",
+ "entries": [
+  {
+   "what": "first-pass cold/partly-cold/warm M1 runs",
+   "wall_seconds": [
+    223.5,
+    145.8,
+    22.2
+   ]
+  },
+  {
+   "what": "first-pass test runs",
+   "wall_seconds": [
+    35,
+    23,
+    42
+   ]
+  },
+  {
+   "what": "amendment development run (p1)",
+   "wall_seconds": [
+    221.3
+   ]
+  },
+  {
+   "what": "amendment test runs",
+   "wall_seconds": [
+    202.4,
+    203.6
+   ]
+  },
+  {
+   "what": "amendment cold run at 3f397be (verified results source)",
+   "wall_seconds": [
+    1061.0
+   ]
+  },
+  {
+   "what": "independent reviewer: tests and cold reproduction (reported by the reviewer)",
+   "wall_seconds": [
+    207,
+    1067.9
+   ]
+  }
+ ],
+ "sum_wall_seconds": 3454.7000000000003,
+ "upper_bound_cpu_seconds": 6982
+}

@@ -236,7 +236,9 @@ def stream_machine_sizes(lib, T, H):
     sb = I.sequential_bounds(P, labels)
     cl = I.greedy_machine(P, labels)
     w = I.build_witness(P, sb, labels, cl)
-    return [len(set(c.values())) for c in cl], bool(w["deterministic"] and w["exact"])
+    pref, _ = I._prefix_suffix_keys(P)
+    by_state = [[cl[t][pref[i][t]] for i in range(len(st))] for t in range(T + 1)]  # class of each state's prefix at t
+    return [len(set(c.values())) for c in cl], bool(w["deterministic"] and w["exact"]), by_state
 
 
 def capacity_row(S_stats, lib, m, T):
@@ -246,7 +248,7 @@ def capacity_row(S_stats, lib, m, T):
     d_dist_o = m * math.log2(n_cls_o)
     r_pred0 = S_stats["R_pred0_rel"] + d_dist
     r_pred = S_stats["R_pred_rel"] + d_dist_o
-    dsz, d_ok = stream_machine_sizes(lib, T, W.H)
+    dsz, d_ok, _ = stream_machine_sizes(lib, T, W.H)
     seq_pred_bits = max(math.log2(a) + m * math.log2(b) for a, b in zip(S_stats["pred_sizes"], dsz))
     seq_pred_lo = max(r_pred0, math.log2(max(S_stats["pred_L"])))
     hi = math.ceil(r_pred0) - 1
@@ -254,5 +256,6 @@ def capacity_row(S_stats, lib, m, T):
                 classes_per_distractor=n_cls, D_dist=d_dist, R_pred0=r_pred0, seq_pred_bits_upper=seq_pred_bits,
                 seq_pred_bits_lower=seq_pred_lo, distractor_machine_verified=d_ok, witness_bits=S_stats["witness_bits"],
                 R_term0=S_stats["R_term0"], B_bind_range=[S_stats["witness_bits"], hi] if hi >= S_stats["witness_bits"] else None,
-                B_free=math.ceil(max(r_pred0, seq_pred_bits)),
+                B_free=math.ceil(max(r_pred0, seq_pred_bits)), rel_sizes=list(S_stats["pred_sizes"]), dist_sizes=dsz,
+                decision_L_max=max(S_stats["decision_L"]),
                 secondary_oT_readout=dict(D_dist_oT=d_dist_o, R_pred_oT=r_pred, R_term=S_stats["R_term"]))

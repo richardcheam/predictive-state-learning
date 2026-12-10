@@ -24,28 +24,50 @@ def gate(criteria, fail_is_inconclusive=False):
                 criteria=[dict(criterion=c, met=bool(v)) for c, v in criteria])
 
 
-def evaluate(r):
-    h, v, pa, rg, res = r["hidden"], r["visible"], r["product_audit"], r["rgb"], r["resources"]
+def ceil_log2(n: int) -> int:
+    """Smallest integer number of bits that can index n states (exact integer arithmetic)."""
+    return (int(n) - 1).bit_length() if n > 1 else 0
+
+
+def evaluate(r, ledger=None):
+    """Every status is computed from explicit, fail-capable criteria. `ledger` = e01.account.totals(...) for gate 9."""
+    h, v, rg, res = r["hidden"], r["visible"], r["rgb"], r["resources"]
+    pas = r["product_audits"]
     g = {}
-    g[1] = gate([(f"clone replay == reset replay with zero mismatches in layout {n}", x["mismatches"] == 0 and x["checked"] > 0)
-                 for n, x in r["replay"].items()])
-    g[2] = gate([("brute-force posterior sets equal factorised posterior sets", pa["posterior_mismatches"] == 0),
-                 ("V(s), V(h), V(o) equal (obs and state utilities)", pa["obs"]["equal"] and pa["state"]["equal"]),
-                 ("predictive-class counts equal (state-only and with o_T)", pa["pred_classes"]["brute"] == pa["pred_classes"]["factorised"]
-                  and pa["pred_classes"]["brute_with_oT"] == pa["pred_classes"]["factorised_with_oT"]),
-                 ("decision classes unchanged by distractors", pa["decision_classes"]["product"] == pa["decision_classes"]["relevant_only"]),
-                 ("sequential equivalence bounds equal", pa["sequential"]["equal"]),
-                 ("decision witness rebuilt on the brute-force product is deterministic and exact",
-                  pa["witness"]["product"]["exact"] and pa["witness"]["product"]["deterministic"])])
+    g[1] = gate([(f"production candidate path ({x['production_path']}): source state unchanged in layout {n}", x["source_state_violations"] == 0 and x["checked"] > 0 and x["production_path"] == "run_candidate")
+                 for n, x in r["replay"].items()] +
+                [(f"production outputs (images, features, local keys) equal independent reset replay in layout {n}", x["mismatches"] == 0) for n, x in r["replay"].items()])
+    crit2 = []
+    for pa in pas:
+        tag = f"layout {pa['layout']}, m={pa['m']}"
+        pm = pa["predictive_product_machine"]
+        crit2 += [(f"[{tag}] brute-force posterior sets == factorised", pa["posterior_mismatches"] == 0),
+                  (f"[{tag}] V(s), V(h), V(o) equal", pa["obs"]["equal"] and pa["state"]["equal"]),
+                  (f"[{tag}] predictive-class counts equal (state-only and with o_T)", pa["pred_classes"]["brute"] == pa["pred_classes"]["factorised"] and pa["pred_classes"]["brute_with_oT"] == pa["pred_classes"]["factorised_with_oT"]),
+                  (f"[{tag}] decision classes unchanged by distractors; sequential equivalence bounds equal", pa["decision_classes"]["product"] == pa["decision_classes"]["relevant_only"] and pa["sequential"]["equal"]),
+                  (f"[{tag}] decision witness rebuilt on the brute-force product is deterministic and exact", pa["witness"]["product"]["exact"] and pa["witness"]["product"]["deterministic"]),
+                  (f"[{tag}] constructed predictive product machine deterministic, exact, within rel_t x dist_t^m, terminal states == brute-force classes",
+                   pm["deterministic"] and pm["exact"] and pm["within_bound"] and pm["terminal_equals_brute_force_classes"] and pm["distractor_machine_verified"])]
+    crit2 += [("audit covers at least two layouts", len({pa["layout"] for pa in pas}) >= 2), ("audit covers at least one case with m > 1", any(pa["m"] > 1 for pa in pas))]
+    g[2] = gate(crit2)
     order = [F(f[f"values_{k}"]["V_s"]) >= F(f[f"values_{k}"]["V_h"]) >= F(f[f"values_{k}"]["V_o"]) for f in (h, v) for k in ("obs", "state")]
     g[3] = gate([("V(s) >= V(h) >= V(o) exactly, both families, both utility sets", all(order)),
                  ("positive control: EVM > 0 in the hidden family", F(h["values_obs"]["EVM"]) > 0),
                  ("negative control: EVM == 0 in the visible family", F(v["values_obs"]["EVM"]) == 0),
                  ("V(pi) <= V(h) in every family", all(F(f[f"values_{k}"]["V_pi"]) <= F(f[f"values_{k}"]["V_h"]) for f in (h, v) for k in ("obs", "state")))])
     lk = r["leakage"]
-    g[4] = gate([("agent-facing observation is the 7x7x3 image only", all(x["structural"]["exposed_shape"] == [7, 7, 3] for x in lk.values())),
-                 ("mission is not exposed and the image does not depend on it", all((not x["structural"]["exposed_has_mission"]) and x["structural"]["image_independent_of_mission"] for x in lk.values())),
-                 ("action-only Bayes posterior over z equals the prior", all(x["action_only_posterior_equals_prior"] for x in lk.values()))])
+    crit4 = []
+    for fam, x in lk.items():
+        st = x["structural"]
+        crit4 += [(f"[{fam}] agent_observation returns a bare 7x7x3 uint8 array", st["shape_ok"]),
+                  (f"[{fam}] object alphabet restricted and state channel zero (no embedded identifiers)", st["alphabet_ok"]),
+                  (f"[{fam}] image unchanged by mutating mission and step count", st["view_only_ok"]),
+                  (f"[{fam}] query image independent of never-seen hidden factors", st["hidden_state_ok"]),
+                  (f"[{fam}] 180-degree rotated world gives identical images (no absolute direction or coordinates)", st["rotation_ok"]),
+                  (f"[{fam}] action-only Bayes posterior over z equals the prior", x["action_only_posterior_equals_prior"])]
+    crit4.append(("simulator offers privileged fields that are NOT exposed (direction, mission present in gen_obs, absent from the interface)",
+                  all({"direction", "mission"} <= set(x["structural"]["privileged_fields_in_simulator_obs"]) for x in lk.values())))
+    g[4] = gate(crit4)
     ao = h["attributes_obs"]
     g[5] = gate([("protocol §3 attribute counts reported for both families", all(k in ao and k in v["attributes_obs"] for k in ("ident_h", "ident_o", "dec_dep", "informative", "evalset", "ev_prev", "ev_ngram", "generated"))),
                  ("generated == configurations x objectives", ao["generated"] == h["R"] * 6),
@@ -56,14 +78,28 @@ def evaluate(r):
     pm = h["sequential_predictive"]
     wit = h["sequential"]["witness"]
     sep = any(p["high"]["predictability"] / max(p["low"]["predictability"], 1e-9) >= 2 for p in r["library_search"]["same_demand_pairs"])
+    # independent integer recomputation of every capacity level from the stored per-time state counts
+    def integer_checks(c):
+        n_t = [a * b ** c["m"] for a, b in zip(c["rel_sizes"], c["dist_sizes"])]          # states needed at each time (exact ints)
+        lower_terminal, upper_seq = ceil_log2(n_t[-1]), max(ceil_log2(n) for n in n_t)
+        hi = c["B_bind_range"][1] if c["B_bind_range"] else None
+        return dict(lower_terminal=lower_terminal, upper_seq=upper_seq,
+                    bind_ok=hi is not None and c["witness_bits"] <= hi < lower_terminal and hi == lower_terminal - 1,
+                    free_ok=c["B_free"] == max(lower_terminal, upper_seq) and c["B_free"] >= lower_terminal,
+                    nonbinding_above_binding=c["B_free"] > (hi if hi is not None else 10 ** 9))
+    ic = [integer_checks(c) for c in caps]
+    lmax = ceil_log2(max(h["sequential"]["L"]))
     g[6] = gate([("(a) at least two distinct distractor demand levels D_dist > 0", len(dd) >= 2),
-                 ("(a) decision classes and decision sequential bounds unchanged by distractors (product audit)", pa["decision_classes"]["product"] == pa["decision_classes"]["relevant_only"] and pa["sequential"]["equal"]),
+                 ("(a) decision classes and decision equivalence bounds unchanged by distractors in every product audit", all(pa["decision_classes"]["product"] == pa["decision_classes"]["relevant_only"] and pa["sequential"]["equal"] for pa in pas)),
                  ("(b) non-empty observation-measurable evaluation set", len(h["eval_pairs"]) > 0),
                  ("(c) decision witness deterministic and exact on the complete pooled relevant support", wit["deterministic"] and wit["exact"]),
-                 ("(c) a binding capacity range lo <= hi exists for every tested distractor load (witness bits <= B_bind <= R_pred0 - 1)", all(c["B_bind_range"] is not None and c["B_bind_range"][0] <= c["B_bind_range"][1] for c in caps)),
-                 ("(c) witness bits strictly below the state-only terminal predictive requirement R_pred0 for every load", all(c["witness_bits"] < c["R_pred0"] for c in caps)),
-                 ("(d) a non-binding level exists: B_free >= predictive-machine upper bound >= terminal R_pred0, with verified relevant and distractor machines",
-                  pm["witness"]["deterministic"] and pm["witness"]["exact"] and all(c["distractor_machine_verified"] and c["B_free"] >= c["seq_pred_bits_upper"] >= c["R_pred0"] - 1e-9 for c in caps)),
+                 (f"(c) decision witness cannot beat its own lower bound: witness bits {wit['bits']} >= ceil(log2 max L_t) = {lmax}", wit["bits"] >= lmax),
+                 ("(c) predictive machine states per time never below the predictive lower bound (L_t <= N_t for all t)", all(l <= n for l, n in zip(pm["L"], pm["greedy"]))),
+                 ("(c) predictive machine deterministic and exact on the complete pooled relevant support", pm["witness"]["deterministic"] and pm["witness"]["exact"]),
+                 ("(c) integer B_bind recomputed from per-time state counts: witness bits <= B_bind_hi = ceil(log2 N_T) - 1 for every load", all(x["bind_ok"] for x in ic)),
+                 ("(d) integer B_free recomputed from per-time state counts: B_free = max(ceil(log2 N_T), max_t ceil(log2 N_t)) and exceeds B_bind_hi", all(x["free_ok"] and x["nonbinding_above_binding"] for x in ic)),
+                 ("(d) distractor stream machines verified (deterministic, exact) for every tested library", all(c["distractor_machine_verified"] for c in caps)),
+                 ("(d) the constructed predictive PRODUCT machine is exact on every brute-force product audit (m = 1, 2, 3, two layouts)", all(pa["predictive_product_machine"]["exact"] and pa["predictive_product_machine"]["deterministic"] and pa["predictive_product_machine"]["within_bound"] for pa in pas)),
                  ("(e) predictability varies >= 2x at equal predictive demand", sep)])
     dv = h["diversity"]
     g[7] = gate([("evaluation set is non-empty and the splits are unit-disjoint", dv["pairs"] > 0 and dv["splits_disjoint"]),
@@ -72,10 +108,18 @@ def evaluate(r):
     g[8] = gate([("all 12 exact values of the Round 6 specification reproduced (256 and 65,536 encoders)", r["round6"]["passed"])])
     peak_gb = res["peak_rss_mb"] / 1024
     mem_gb = r["meta"]["hardware"]["memory_gb"] or 8
-    g[9] = gate([("CPU only, no neural training (no torch/jax in the installed packages)", not any(k.lower() in ("torch", "jax", "tensorflow") for k in r["meta"]["packages"])),
-                 (f"wall time {res['wall_seconds']} s <= {CPU_HOURS_CEILING} CPU-hours", res["wall_seconds"] <= CPU_HOURS_CEILING * 3600),
-                 (f"peak RSS {res['peak_rss_mb']} MB below the machine memory ({mem_gb} GB)", peak_gb < mem_gb),
-                 ("run from a clean source tree (provenance)", r["meta"]["tree_clean"])])
+    led = ledger or dict(entries=0, cpu_seconds=0, wall_seconds=0, by_category={}, prior_estimate_cpu_seconds=None, rows=[])
+    cats = led["by_category"]
+    prior = led["prior_estimate_cpu_seconds"]
+    total_cpu_h = (led["cpu_seconds"] + (prior or 0)) / 3600
+    prod = [x for x in led["rows"] if x["category"] == "production"]
+    g[9] = gate([("CPU only: no torch/jax/tensorflow in the M1 environment", not any(k.lower() in ("torch", "jax", "tensorflow") for k in r["meta"]["packages"])),
+                 ("ledger has a measured production (cold run) entry and a measured verification (tests) entry, all exit code 0", bool(prod) and "verification" in cats and all(x["exit_code"] == 0 for x in led["rows"])),
+                 ("wall time and CPU time recorded separately (user + system) for the cold run, within 25% of each other for this single-process job", bool(prod) and 0.75 <= (prod[-1]["user_cpu_seconds"] + prod[-1]["system_cpu_seconds"]) / max(prod[-1]["wall_seconds"], 1) <= 1.25),
+                 ("run_m1's internal CPU time agrees with the ledger's production entry (within 15%)", bool(prod) and abs(res["cpu_seconds"] - (prod[-1]["user_cpu_seconds"] + prod[-1]["system_cpu_seconds"])) <= 0.15 * max(res["cpu_seconds"], 1)),
+                 (f"total CPU-hours (ledger + documented prior development estimate) = {total_cpu_h:.2f} <= {CPU_HOURS_CEILING}", prior is not None and total_cpu_h <= CPU_HOURS_CEILING),
+                 (f"peak RSS {res['peak_rss_mb']} MB below machine memory ({mem_gb} GB)", peak_gb < mem_gb),
+                 ("cold run executed from the exact source commit with a clean tree", r["meta"]["tree_clean"] and bool(prod) and prod[-1]["commit"] == r["meta"]["commit"] and prod[-1]["tree_clean"])])
     return g
 
 
@@ -83,7 +127,7 @@ def pct(x):
     return f"{100 * x:.0f}%"
 
 
-def render(r, g, out, pytest_line):
+def render(r, g, out, pytest_line, led=None):
     h, v, m = r["hidden"], r["visible"], r["meta"]
     t, sq, sp = h["terminal"], h["sequential"], h["sequential_predictive"]
     ao, dv, cov = h["attributes_obs"], h["diversity"], h["coverage_bank"]["n_min=5"]
@@ -105,6 +149,8 @@ def render(r, g, out, pytest_line):
     A("The first M1 pass used one layout (144 configurations). The amendment (i) pools four hidden layouts and a fifth exploration script, (ii) adds a fourth key colour, "
       f"giving **{h['R']} relevant configurations** instead of 144, (iii) reports coverage across the whole bank, (iv) replaces the decision-oriented bound in B_free by a verified predictive machine, "
       "(v) validates the 56x56 RGB pipeline, and (vi) removes the support cache and records provenance from a clean tree. See the decision log (round 16) for the full list and the deviations.\n")
+    A("### Audit hardening (round 17)\n")
+    A("Four audit weaknesses found by the independent review were corrected without touching the generator, bank or population: (1) gate 1 now audits the production `run_candidate` path with a full source-state fingerprint (hash, step count, carried item, pose, grid encoding, RNG state); (2) gate 4 enforces the agent interface (one audited observation function, alphabet, mission/step invariance, hidden-factor independence, 180-degree rotation invariance); (3) gate 6 recomputes every integer capacity level from per-time state counts and requires the constructed predictive product machine to be exact on brute-force products; (4) gate 9 uses a measured ledger (wall and CPU separately, tests and development included). The brute-force product audit now covers three layout/m cases. `tests/test_hardened_gates.py` shows that each hardened gate fails on a deliberately introduced violation.\n")
     A("## 3. The instrument\n")
     A("![environment](figures/environment.png)\n")
     A(f"- **World.** 7x7 MiniGrid rooms. Hidden factors z = (za, zb, zq, zt): colours of the keys in two niches (4 colours each) and of two floor tiles (2 each): 64 combinations.")
@@ -183,8 +229,20 @@ def render(r, g, out, pytest_line):
     A("- **Single toy family.** Deterministic dynamics, binary utilities, one candidate grammar. No claim about learned models.\n")
     A("## 12. Resources and reproducibility\n")
     rs = r["resources"]
-    A(f"Cold run (no cache exists; every run rebuilds the supports): {rs['wall_seconds']} s wall, peak RSS {rs['peak_rss_mb']} MB, on {m['hardware']['cpu']} ({m['hardware']['memory_gb']} GB). Phase times (cumulative s): {rs['phases_cumulative_seconds']}. Tests: {pytest_line}.\n")
-    A("The earlier first-pass timings (223 s, 146 s, 22.2 s) are superseded: the 22.2 s run was fully warm, and the 146 s run was only partly cold because one cached support had been kept. They are not comparable with the figure above.\n")
+    A(f"Cold run (no cache exists): {rs['wall_seconds']} s wall and {rs['cpu_seconds']} s CPU (user + system of this process), peak RSS {rs['peak_rss_mb']} MB, on {m['hardware']['cpu']} ({m['hardware']['memory_gb']} GB). Phase times (cumulative s): {rs['phases_cumulative_seconds']}.\n")
+    if led and led["rows"]:
+        A("Measured resource ledger (`ledger.jsonl`; wall and CPU time separately, whole child process tree):\n")
+        A("| category | commands | wall s | CPU s | failed |\n|---|---|---|---|---|")
+        for k, d in led["by_category"].items():
+            A(f"| {k} | {d['n']} | {d['wall_seconds']:.0f} | {d['cpu_seconds']:.0f} | {d['failed']} |")
+        pr = led["prior_estimate_cpu_seconds"]
+        A(f"\nDevelopment before the ledger existed was timed by wall clock only; the documented estimate (`prior_resource_estimates.json`, upper bound {pr} CPU s, an estimate not a measurement) is added. Total including the estimate: {(led['cpu_seconds'] + (pr or 0)) / 3600:.2f} CPU-hours against the 12 CPU-hour ceiling.\n")
+    A("Product-audit budgets (bounded; CPU seconds, peak memory):\n")
+    A("| layout | m | relevant configs | product configs | candidates | CPU s | peak RSS MB |\n|---|---|---|---|---|---|---|")
+    for pa in r["product_audits"]:
+        b = pa["budget"]
+        A(f"| {b['layout']} | {b['m']} | {b['n_relevant_configs']} | {b['n_product_configs']} | {b['n_candidates']} | {b['cpu_seconds']} | {b['peak_rss_mb']} |")
+    A(f"\nTests: {pytest_line}. Earlier first-pass timings (223 s, 146 s, 22.2 s) are superseded: the 22.2 s run was fully warm and the 146 s run only partly cold.\n")
     A("```\npython3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt   # full pinned freeze\n.venv/bin/python -m pytest -q tests | tee research/experiments/E01/m1/pytest.txt\nPYTHONPATH=. .venv/bin/python -m e01.run_m1\nPYTHONPATH=. .venv/bin/python -m e01.report\n```\n")
     A("Seeds: random development bank 0, replay sample 0, library search 1, split hash seed string `e01-m1-split-v1`; every other computation is exact and deterministic. Configuration echoed in `results.json`.\n")
     with open(os.path.join(out, "report.md"), "w") as f:
@@ -221,15 +279,17 @@ def main():
     ap.add_argument("--out", default="research/experiments/E01/m1")
     ap.add_argument("--results-md", default="research/experiments/E01/results.md")
     args = ap.parse_args()
+    from .account import totals
     r = json.load(open(os.path.join(args.out, "results.json")))
-    g = evaluate(r)
+    led = totals(os.path.join(args.out, "ledger.jsonl"), os.path.join(os.path.dirname(os.path.abspath(args.out)), "prior_resource_estimates.json"))
+    g = evaluate(r, led)
     pt = os.path.join(args.out, "pytest.txt")
     pytest_line = "not recorded"
     if os.path.exists(pt):
         mm = re.findall(r"\d+ (?:passed|failed)[^\n]*", open(pt).read())
         pytest_line = mm[-1] if mm else pytest_line
     json.dump({str(k): v for k, v in g.items()}, open(os.path.join(args.out, "gates.json"), "w"), indent=1)
-    render(r, g, args.out, pytest_line)
+    render(r, g, args.out, pytest_line, led)
     write_results_md(r, g, args.results_md, pytest_line)
     print({k: v["status"] for k, v in g.items()})
 
