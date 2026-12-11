@@ -93,7 +93,7 @@ def train(a):
     rb = None
     if a.replay:  # replay buffer: fixed 5% of the first-task (A) windows
         spA = Split(files(a.data_dir, TRAIN["A"]), dev); rb = (spA, np.random.default_rng(1000 + a.seed).choice(len(spA.win), int(0.05 * len(spA.win)), replace=False))
-    t0 = time.time(); t_data = 0.0; losses = []; B = 64; stopped = False
+    t0 = time.time(); t_data = 0.0; losses = []; B = 64; stopped = False; start_step = step; t_steady = None; step_steady = None
     if dev == "cuda": torch.cuda.reset_peak_memory_stats()
     while step < a.steps:
         if a.max_seconds and time.time() - t0 > a.max_seconds: stopped = True; break
@@ -109,12 +109,17 @@ def train(a):
         if dev == "cuda": torch.cuda.synchronize()
         t_data += time.time() - td
         loss = loss_fn(net, x, pr, ac); opt.zero_grad(); loss.backward(); opt.step(); step += 1; losses.append(loss.detach())
+        if step == start_step + 50:
+            if dev == 'cuda': torch.cuda.synchronize()
+            t_steady, step_steady = time.time(), step  # steady-state rate excludes the first 50 steps of this session (warm-up)
         if step % 500 == 0:
             torch.save(dict(model=net.state_dict(), opt=opt.state_dict(), step=step, rng=rng), st_path)
-            print(f"{a.run} step {step} loss {float(torch.stack(losses[-100:]).mean()):.4f} {step / max(1e-9, time.time() - t0):.2f} it/s", flush=True)
+            print(f"{a.run} step {step} loss {float(torch.stack(losses[-100:]).mean()):.4f} {(step - start_step) / max(1e-9, time.time() - t0):.2f} it/s (this session)", flush=True)
     if dev == "cuda": torch.cuda.synchronize()
     el = time.time() - t0
-    info = dict(run=a.run, seed=a.seed, steps_done=step, seconds=round(el, 1), steps_per_s=round((step - (0)) / el, 2), data_batch_seconds=round(t_data, 1), data_load_seconds=round(t_load, 1),
+    ss = (step - step_steady) / (time.time() - t_steady) if t_steady and step > step_steady else None
+    info = dict(run=a.run, seed=a.seed, steps_done_total=step, steps_this_session=step - start_step, resumed_from=start_step, session_seconds=round(el, 1),
+                steps_per_s_session=round((step - start_step) / el, 2), steps_per_s_steady=round(ss, 2) if ss else None, data_batch_seconds=round(t_data, 1), data_load_seconds=round(t_load, 1),
                 peak_vram_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2) if dev == "cuda" else None, last_loss=float(torch.stack(losses[-50:]).mean()) if losses else None)
     print(json.dumps(info))
     if stopped:

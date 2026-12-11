@@ -57,3 +57,7 @@ All checkpoints are evaluated on C test, separately for drawer-moving, block-mov
 - **Few-shot.** The primary few-shot condition is 20 episodes from the C few-shot pool (10 expert plus 10 noisy, five random subsamples). The 100-episode condition is dropped because the pool holds 60 episodes.
 - **Routing.** Weights over modules are computed once per prediction origin from the pixel errors that each module made on the last 4 **observed** transitions before the origin, held fixed over the 3 open-loop steps, and never updated with predicted frames or any future observation. Phase routing is a labelled oracle control. Competing methods get the same number of modules (two) and the same routing opportunities, parameter count, training steps and data access; single-module methods use their one module.
 - G2 to G4 keep the thresholds in the Round 33 report and remain provisional; the C-based criteria will be revised before any C-based run because C has been inspected.
+
+## 6. Clarification added in Round 35 (no threshold or hyperparameter changed)
+
+The episode-bootstrap intervals in section 2 resample **episodes within the three trained seeds**. They are conditional on those three trained models and do not include variation from re-training (initialisation and batch order). They therefore describe evaluation-sample uncertainty only; they are not evidence about a population of training runs. Per-seed values are always reported and preserved, and G1 additionally requires every seed above 10%. Conclusions are limited to the three trained seeds.

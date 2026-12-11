@@ -433,3 +433,10 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Actions and findings.** Protocol locked at d3b4e6d with explicit statements that C test data were inspected (not blind), the few-shot primary condition is 20 episodes, the metric, mask, aggregation, stationary control and probes are defined, and routing is causal (not implemented). Baseline script written; fixed a ground-truth-proprio leak in the Round 33 timing code; smoke test passed end to end on a subset (discarded). Branch data regenerated with context frames. Thunder: documented flags and delete/scp commands; no auto-shutdown for instances, no native stop, credit not readable from the CLI, help command crashes; MCP not installed (install changes Claude configuration, not done). Estimated cost of the baselines: about $0.4 to $0.8 in the cloud if 10 to 40 steps per second (assumed), or about 8 hours locally.
 
 **Status.** Dry run awaits approval; nothing provisioned, bought or trained.
+
+
+## 2026-12-11 — Round 35: corrected accounting and supervised cloud dry run
+
+**Owner decision.** Accept the locked G0 and G1 thresholds; correct accounting to 162,000 steps; run G0 first (72,000 steps), FT only if G0 passes, other comparisons later; no change to thresholds or hyperparameters; intervals are conditional on the trained seeds; authorised a dry run of at most $0.25 and 10 minutes on one A6000 with six vCPUs, supervised, with deletion and verification; local fallback if unreliable.
+
+**Result.** Dry run executed once: A6000, 6 vCPUs, 3 min 36 s billable (about $0.02), 33 to 35 steps per second, 1.47 GB VRAM, checkpoint recovery verified, results downloaded, instance deleted and `tnr status` empty. Corrected the script (flags `--mode prototyping`, `--disk-size-gb`; instance identification; cleanup; steps accounted per session). Stopped stage 2 early after the measurement and recovery check were complete. Credit unverifiable from the CLI. No spending cap is guaranteed by any local mechanism; only supervised deletion. Stage 1 estimated about $0.70 (about 2 h) in the cloud versus about 18 h locally. G0 not started.
