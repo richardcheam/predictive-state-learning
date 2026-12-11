@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-11 (decision log Round 42). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-11 (decision log Round 43). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -44,11 +44,13 @@ Round 41: **PR #6 (OC01 archive) merged** at afee148 with two interpretation cor
 
 Round 42: LP01's negative classification accepted unchanged and archived ([ARCHIVE.md](experiments/LP01/ARCHIVE.md); counterexample B seed 2: variance fraction 0.84, I = -0.19). **LP02 executed once (about $0.14, instance deleted and verified; owner-approved cap $0.50): classification of the variance-normalised loss: no meaningful compatibility improvement** (C1 passed in 1 of 6 runs; target variance collapsed during training, so effective weighting was unstable). Offset domination is neither necessary nor sufficient for failure. **The latent-normalisation investigation is closed; no further normalisation variants.** Report: [round42_report.md](experiments/LP02/round42_report.md).
 
+Round 43: **strategy reset** ([strategy.md](strategy.md)). LP01 and LP02 are permanently closed (draft archival PR #7: neither objective reliably achieved functional interchangeability; latent similarity is insufficient evidence; offset domination neither necessary nor sufficient; LP02 changes effective weighting; causes unidentified). New foundation: released JEPA-WM planning checkpoints. **Selected baseline: Push-T** ([JW01 plan](experiments/JW01/plan.md)). Artifacts verified (checkpoints open, dataset gated on Hugging Face but public on the OSF mirror); the official evaluation is CUDA-only and the full pipeline runs on CPU up to the first planning call but completes no episode locally; no success rate measured; nothing trained, no spend. Proposed next: a roughly $0.10 timing-and-sanity run on one A6000, then a roughly $0.4 to $0.8 96-episode paired evaluation of JEPA-WM and DINO-WM with controls, each needing approval.
+
 ## Not authorised
 
-- Any further LP01/LP02 run, weight-10, latent-only or other normalisation variant (the investigation is closed); any paid compute without Richard's explicit approval.
+- Any further OC01, LP01, LP02, E01 or WM01-A experiment; any normalisation variant, repair run or latent-only model from the OC01 architecture; any model training or architecture development; any paid compute without Richard's explicit approval.
 - Any further WM01 or E01 experiment (repair or variant, probes, adaptation, PokeWorld, theory-note development, witness distillation), held-out E01 evaluation, generator expansion.
 
 ## Next step
 
-Owner decision on the direction of the broader programme; nothing is queued. Open input: the Round 30 hold condition (re-check LeMémoire releases) and the LP01/LP02 records (predictive latent consistency made latents similar without a reliable functional benefit).
+Owner decision on the JW01 plan: approve Stage A (timing and sanity on one A6000, about $0.10, hard cap proposed $0.25) and, after its measurement, Stage B. Merge decisions for PR #7 (draft, archival) are the owner's.
