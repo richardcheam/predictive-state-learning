@@ -66,11 +66,16 @@ class Net(nn.Module):
         return torch.stack(zs, 1), torch.stack(ps, 1), z
 
 
-def loss_fn(net, x, pr, a):
+def loss_fn(net, x, pr, a, lw=0.0, shuffle=False):
     zp, pp, zc = net.rollout(x, pr, a)
     recon = F.mse_loss(net.decode(zc.flatten(0, 1)), x[:, :CTX].flatten(0, 1))
     pix = sum(F.mse_loss(net.decode(zp[:, h]), x[:, CTX + h]) for h in range(HOR)) / HOR
-    return recon + pix + 0.1 * F.mse_loss(pp, pr[:, CTX:CTX + HOR])
+    loss = recon + pix + 0.1 * F.mse_loss(pp, pr[:, CTX:CTX + HOR]); net.last_terms = dict(recon=recon.detach(), pix=pix.detach())
+    if lw > 0:   # LP01 latent prediction loss (Round 41, locked): targets are the encodings of the true future frames under the SAME encoder, computed with no gradient
+        with torch.no_grad(): zt = net.enc(x[:, CTX:CTX + HOR].flatten(0, 1)).view(x.shape[0], HOR, -1)   # target branch only is stop-gradient; the context encoder and prediction path keep their gradients
+        if shuffle: zt = zt.roll(1, 0)                                                                    # control: targets belong to another window of the batch
+        lat = ((zp - zt) ** 2).sum() / (zt ** 2).sum().clamp(min=1e-8); loss = loss + lw * lat; net.last_terms['lat'] = lat.detach()   # relative error; the denominator comes from the detached targets, so it carries no gradient
+    return loss
 
 
 def files(dd, pats): return sorted(sum([glob.glob(f"{dd}/{p}") for p in pats], []))
@@ -93,7 +98,7 @@ def train(a):
     rb = None
     if a.replay:  # replay buffer: fixed 5% of the first-task (A) windows
         spA = Split(files(a.data_dir, TRAIN["A"]), dev); rb = (spA, np.random.default_rng(1000 + a.seed).choice(len(spA.win), int(0.05 * len(spA.win)), replace=False))
-    t0 = time.time(); t_data = 0.0; losses = []; B = 64; stopped = False; start_step = step; t_steady = None; step_steady = None
+    curve = []; t0 = time.time(); t_data = 0.0; losses = []; B = 64; stopped = False; start_step = step; t_steady = None; step_steady = None
     if dev == "cuda": torch.cuda.reset_peak_memory_stats()
     while step < a.steps:
         if a.max_seconds and time.time() - t0 > a.max_seconds: stopped = True; break
@@ -108,7 +113,8 @@ def train(a):
             x, pr, ac = [torch.cat([p[i] for p in parts]) for i in range(3)]
         if dev == "cuda": torch.cuda.synchronize()
         t_data += time.time() - td
-        loss = loss_fn(net, x, pr, ac); opt.zero_grad(); loss.backward(); opt.step(); step += 1; losses.append(loss.detach())
+        loss = loss_fn(net, x, pr, ac, a.latent_weight, a.latent_shuffle); opt.zero_grad(); loss.backward(); opt.step(); step += 1; losses.append(loss.detach())
+        if step % 100 == 0: curve.append([step, float(loss.detach())] + [float(v) for v in net.last_terms.values()])
         if step == start_step + 50:
             if dev == 'cuda': torch.cuda.synchronize()
             t_steady, step_steady = time.time(), step  # steady-state rate excludes the first 50 steps of this session (warm-up)
@@ -124,7 +130,7 @@ def train(a):
     print(json.dumps(info))
     if stopped:
         torch.save(dict(model=net.state_dict(), opt=opt.state_dict(), step=step, rng=rng), st_path); json.dump(info, open(f"{a.out}/{a.run}.partial.json", "w")); return 3
-    torch.save(dict(model=net.state_dict(), info=info), final); json.dump(info, open(f"{a.out}/{a.run}.train.json", "w"))
+    torch.save(dict(model=net.state_dict(), info=info), final); json.dump(dict(info, curve_columns=["step", "total"] + (["recon", "pix"] + (["lat"] if a.latent_weight > 0 else [])), curve=curve), open(f"{a.out}/{a.run}.train.json", "w"))
     if os.path.exists(st_path): os.remove(st_path)
     return 0
 
@@ -306,7 +312,7 @@ def do_examples(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("mode"); p.add_argument("--run"); p.add_argument("--seed", type=int, default=0); p.add_argument("--init"); p.add_argument("--steps", type=int, default=6000)
-    p.add_argument("--data", default="A"); p.add_argument("--blind", action="store_true"); p.add_argument("--freeze-enc", action="store_true"); p.add_argument("--replay", action="store_true")
+    p.add_argument("--data", default="A"); p.add_argument("--blind", action="store_true"); p.add_argument("--freeze-enc", action="store_true"); p.add_argument("--replay", action="store_true"); p.add_argument("--latent-weight", type=float, default=0.0); p.add_argument("--latent-shuffle", action="store_true")
     p.add_argument("--max-seconds", type=float, default=0); p.add_argument("--out", default="runs"); p.add_argument("--data-dir", default="data"); p.add_argument("--branch-dir", default="data_br")
     p.add_argument("--ckpt"); p.add_argument("--dir"); p.add_argument("--device", default="cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"))
     a = p.parse_args(); a.data = list(a.data.replace("AB", "A,B").split(",")) if a.data != "AB" else ["A", "B"]
