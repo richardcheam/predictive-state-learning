@@ -1,0 +1,25 @@
+native block colour (median RGB, calibration) [100.   0.   0.] spread [15.6 15.4 13.1]
+block_moving_windows|64|top|native {'n_moving_windows': 9, 'frac_noise_below_third_of_signal': 0.0, 'missing_in_moving': 0.6666666666666666, 'err_px_p50_p90': [0.5374838498865667, 1.598208754977171]}
+block_moving_windows|64|top|recol {'n_moving_windows': 9, 'frac_noise_below_third_of_signal': 0.1111111111111111, 'missing_in_moving': 0.5555555555555556, 'err_px_p50_p90': [0.41259433684735003, 0.5343525779290155]}
+block_moving_windows|64|top|seg {'n_moving_windows': 9, 'frac_noise_below_third_of_signal': 1.0, 'missing_in_moving': 0.0, 'err_px_p50_p90': [0.0, 0.0]}
+drawer_opening_signal|64|top {'max_centroid_shift_px_per_episode': [4.92, 4.67, 4.26, 4.58, 4.29]}
+block_moving_windows|64|front|native {'n_moving_windows': 109, 'frac_noise_below_third_of_signal': 0.045871559633027525, 'missing_in_moving': 0.8623853211009175, 'err_px_p50_p90': [0.8062257748298567, 2.1699932479880504]}
+block_moving_windows|64|front|recol {'n_moving_windows': 109, 'frac_noise_below_third_of_signal': 0.08256880733944955, 'missing_in_moving': 0.7798165137614679, 'err_px_p50_p90': [0.817220676246502, 2.1813925459766423]}
+block_moving_windows|64|front|seg {'n_moving_windows': 109, 'frac_noise_below_third_of_signal': 1.0, 'missing_in_moving': 0.0, 'err_px_p50_p90': [0.0, 0.0]}
+drawer_opening_signal|64|front {'max_centroid_shift_px_per_episode': [3.85, 3.82, 2.05, 2.74, 2.33]}
+block_moving_windows|128|top|native {'n_moving_windows': 17, 'frac_noise_below_third_of_signal': 0.058823529411764705, 'missing_in_moving': 0.7647058823529411, 'err_px_p50_p90': [1.1864151646728005, 3.664564889785127]}
+block_moving_windows|128|top|recol {'n_moving_windows': 17, 'frac_noise_below_third_of_signal': 0.29411764705882354, 'missing_in_moving': 0.5882352941176471, 'err_px_p50_p90': [0.3535533905932738, 0.9460372116209275]}
+block_moving_windows|128|top|seg {'n_moving_windows': 17, 'frac_noise_below_third_of_signal': 1.0, 'missing_in_moving': 0.0, 'err_px_p50_p90': [0.0, 0.0]}
+drawer_opening_signal|128|top {'max_centroid_shift_px_per_episode': [9.56, 9.65, 8.58, 9.12, 9.08]}
+block_moving_windows|128|front|native {'n_moving_windows': 108, 'frac_noise_below_third_of_signal': 0.5740740740740741, 'missing_in_moving': 0.06481481481481481, 'err_px_p50_p90': [0.8236122821801704, 3.8224533462800476]}
+block_moving_windows|128|front|recol {'n_moving_windows': 108, 'frac_noise_below_third_of_signal': 0.7222222222222222, 'missing_in_moving': 0.10185185185185185, 'err_px_p50_p90': [0.6265980373777188, 2.216081256727926]}
+block_moving_windows|128|front|seg {'n_moving_windows': 108, 'frac_noise_below_third_of_signal': 1.0, 'missing_in_moving': 0.0, 'err_px_p50_p90': [0.0, 0.0]}
+drawer_opening_signal|128|front {'max_centroid_shift_px_per_episode': [6.87, 7.18, 4.02, 6.28, 4.45]}
+block_moving_windows|256|top|native {'n_moving_windows': 33, 'frac_noise_below_third_of_signal': 0.21212121212121213, 'missing_in_moving': 0.6363636363636364, 'err_px_p50_p90': [1.003332234800505, 2.2097677831098617]}
+block_moving_windows|256|top|recol {'n_moving_windows': 33, 'frac_noise_below_third_of_signal': 0.30303030303030304, 'missing_in_moving': 0.6363636363636364, 'err_px_p50_p90': [0.6660342477690978, 1.0853422096992522]}
+block_moving_windows|256|top|seg {'n_moving_windows': 33, 'frac_noise_below_third_of_signal': 1.0, 'missing_in_moving': 0.0, 'err_px_p50_p90': [0.0, 0.0]}
+drawer_opening_signal|256|top {'max_centroid_shift_px_per_episode': [18.97, 19.4, 17.21, 18.16, 17.89]}
+block_moving_windows|256|front|native {'n_moving_windows': 109, 'frac_noise_below_third_of_signal': 0.8623853211009175, 'missing_in_moving': 0.0, 'err_px_p50_p90': [0.9368656368369296, 2.8638774877507114]}
+block_moving_windows|256|front|recol {'n_moving_windows': 109, 'frac_noise_below_third_of_signal': 0.9541284403669725, 'missing_in_moving': 0.0, 'err_px_p50_p90': [0.5569768215862716, 2.668743246042764]}
+block_moving_windows|256|front|seg {'n_moving_windows': 109, 'frac_noise_below_third_of_signal': 1.0, 'missing_in_moving': 0.0, 'err_px_p50_p90': [0.0, 0.0]}
+drawer_opening_signal|256|front {'max_centroid_shift_px_per_episode': [13.69, 14.45, 8.56, 11.88, 8.87]}

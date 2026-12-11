@@ -1,0 +1,4 @@
+A_val: fraction of frames with a defined block position = 0.000
+B_val: fraction of frames with a defined drawer position = 0.000
+C expert frames: 7281
+hand-written geometric rule (drawer opening amount + release position -> resting class): accuracy open-config 0.80, closed-config 0.87, n=240, vs majority-class baseline 0.55
