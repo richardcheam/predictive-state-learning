@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log Round 31). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-10 (decision log Round 32). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -21,6 +21,10 @@ Assessment: [experiments/WM01/memory_transfer_assessment.md](experiments/WM01/me
 ## Continual compositional predictive representations (Round 31)
 
 Assessment: [experiments/WM01/continual_compositional_assessment.md](experiments/WM01/continual_compositional_assessment.md). Recommendation: do not fund a method program now; one weak candidate (dynamics-anchored compatible encoder) is specified with thresholds. Strongest existing baseline (DreamerV3 + PackNet, BWT 1.0, FWT 23.9 on the benchmark averages) already nearly solves the published metrics at short curricula. Gate A (online RL baselines, about $200 to $850) was rejected by the owner in Round 32 as too expensive; the direction itself is not rejected (see the Round 32 decision log entry). The Zeva availability correction is recorded as an erratum in the Round 30 assessment. Archived in PR #5.
+
+## Offline compositional predictive learning (Round 32)
+
+Proposal: [experiments/OC01/offline_compositional_proposal.md](experiments/OC01/offline_compositional_proposal.md). Online-RL Gate A rejected; the direction is not. WM01 archived (PR #5 merged). Benchmark expert export smoke-tested locally; expert-only data confounds actions with state, so perturbed-expert data is required. ACWM-Phys not suitable as primary resource. Awaiting owner approval of local data generation and timing; Thunder Compute MCP was not reachable, rates unverified; no instance provisioned, no training run.
 
 ## Not authorised
 
