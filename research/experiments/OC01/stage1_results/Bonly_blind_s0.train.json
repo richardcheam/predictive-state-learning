@@ -1,0 +1,1 @@
+{"run": "Bonly_blind_s0", "seed": 0, "steps_done_total": 6000, "steps_this_session": 6000, "resumed_from": 0, "session_seconds": 276.7, "steps_per_s_session": 21.69, "steps_per_s_steady": 22.34, "data_batch_seconds": 76.1, "data_load_seconds": 10.3, "peak_vram_gb": 1.48, "last_loss": 0.2149045169353485}

@@ -240,15 +240,18 @@ def report(a):
         G0[f"vs_copylast_{task}"] = imp(cond, cond, task, "all") if False else rel_ci([(g(cond, s, task, "all", "num")[:, 2], g(cond, s, task, "all", "cnum")[:, 2]) for s in seeds])
         G0[f"vs_blind_contact_{task}"] = rel_ci([(g(cond, s, task, "contact", "num")[:, 2], g(blind, s, task, "contact", "num")[:, 2]) for s in seeds])
         G0[f"vs_blind_all_{task}"] = rel_ci([(g(cond, s, task, "all", "num")[:, 2], g(blind, s, task, "all", "num")[:, 2]) for s in seeds])
-    G1 = rel_ci([(g("Aonly", s, "A", "all", "num")[:, 2], g("FT", s, "A", "all", "num")[:, 2]) for s in seeds])  # 1 - A1/FT ; convert below
-    inc = [g("FT", s, "A", "all", "num")[:, 2].sum() / g("Aonly", s, "A", "all", "num")[:, 2].sum() - 1 for s in seeds]
-    rng = np.random.default_rng(0); boots = []
-    for _ in range(1000):
-        v = []
-        for s in seeds:
-            f_, a_ = g("FT", s, "A", "all", "num")[:, 2], g("Aonly", s, "A", "all", "num")[:, 2]; i = rng.integers(0, len(f_), len(f_)); v.append(f_[i].sum() / a_[i].sum() - 1)
-        boots.append(np.mean(v))
-    out["G0"] = G0; out["G1_increase_in_A_error_after_B"] = dict(per_seed=[float(x) for x in inc], mean=float(np.mean(inc)), ci95=[float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))])
+    has_ft = all(f"FT_s{s}" in R for s in seeds)
+    if has_ft:
+        G1 = rel_ci([(g("Aonly", s, "A", "all", "num")[:, 2], g("FT", s, "A", "all", "num")[:, 2]) for s in seeds])  # 1 - A1/FT ; convert below
+        inc = [g("FT", s, "A", "all", "num")[:, 2].sum() / g("Aonly", s, "A", "all", "num")[:, 2].sum() - 1 for s in seeds]
+        rng = np.random.default_rng(0); boots = []
+        for _ in range(1000):
+            v = []
+            for s in seeds:
+                f_, a_ = g("FT", s, "A", "all", "num")[:, 2], g("Aonly", s, "A", "all", "num")[:, 2]; i = rng.integers(0, len(f_), len(f_)); v.append(f_[i].sum() / a_[i].sum() - 1)
+            boots.append(np.mean(v))
+    out["G0"] = G0
+    if has_ft: out["G1_increase_in_A_error_after_B"] = dict(per_seed=[float(x) for x in inc], mean=float(np.mean(inc)), ci95=[float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))])
     # branches: within-group correlation of predicted vs true hand displacement
     for t in ("A", "B", "C"):
         key = "branch_" + t; rows = {}

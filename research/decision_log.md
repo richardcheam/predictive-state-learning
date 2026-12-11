@@ -440,3 +440,11 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Owner decision.** Accept the locked G0 and G1 thresholds; correct accounting to 162,000 steps; run G0 first (72,000 steps), FT only if G0 passes, other comparisons later; no change to thresholds or hyperparameters; intervals are conditional on the trained seeds; authorised a dry run of at most $0.25 and 10 minutes on one A6000 with six vCPUs, supervised, with deletion and verification; local fallback if unreliable.
 
 **Result.** Dry run executed once: A6000, 6 vCPUs, 3 min 36 s billable (about $0.02), 33 to 35 steps per second, 1.47 GB VRAM, checkpoint recovery verified, results downloaded, instance deleted and `tnr status` empty. Corrected the script (flags `--mode prototyping`, `--disk-size-gb`; instance identification; cleanup; steps accounted per session). Stopped stage 2 early after the measurement and recovery check were complete. Credit unverifiable from the CLI. No spending cap is guaranteed by any local mechanism; only supervised deletion. Stage 1 estimated about $0.70 (about 2 h) in the cloud versus about 18 h locally. G0 not started.
+
+## 2026-12-11 — Round 36: OC01 Stage 1 baselines executed (G0 and G1)
+
+**Owner decision.** Execute G0 and, if passed, G1 with the locked protocol on the verified A6000 configuration; target under $1; no FZ, RP, Joint or compatibility training; stop and report on failure; delete instances.
+
+**Results.** G0 passed on the locked seed-mean reading (copy-last improvement 52.5% on A and 63.9% on B; action benefit 11.5% on A contact and 27.6% on B contact; branch hand-displacement correlation 0.63 to 0.69 on A and 0.45 to 0.73 on B), with two seed-level shortfalls (A action benefit 3.7% in seed 2; B branch correlation 0.446 in seed 1). G1 passed: A error after fine-tuning on B rose 55% (48 to 60% per seed), concentrated in drawer-moving windows (benefit over copy-last 44 to 51% down to 2 to 10%). Object probes were unusable on predicted latents and the stationary control was empty; both disclosed. About $0.25 spent in two supervised sessions (computed), instances deleted and verified; 90,000 steps trained.
+
+**Status.** The compatibility question is motivated by observed object-specific forgetting. FZ, RP, Joint and the method remain unrun and need an owner decision.
