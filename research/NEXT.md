@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log Round 33). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-10 (decision log Round 34). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -25,6 +25,8 @@ Assessment: [experiments/WM01/continual_compositional_assessment.md](experiments
 ## Offline compositional predictive learning (Round 32)
 
 Proposal: [experiments/OC01/offline_compositional_proposal.md](experiments/OC01/offline_compositional_proposal.md). Online-RL Gate A rejected; the direction is not. WM01 archived (PR #5 merged). Benchmark expert export smoke-tested locally; expert-only data confounds actions with state, so perturbed-expert data is required. ACWM-Phys not suitable as primary resource. Round 33: curriculum fixed to drawerpnp (A drawer-open, B pick-place, C compo-draweropen-pickplace); data prepared locally (about 119k frames, 614 MB, deterministic after a seeding fix); timing test 2.44 steps/s on M1 MPS; Stage 2 protocol and thresholds proposed in [round33_report.md](experiments/OC01/round33_report.md); awaiting owner approval. `tnr` works (no instances); Thunder MCP tools still not visible; nothing provisioned or bought.
+
+Round 34: Stage 1 protocol (G0, G1) locked in [stage1_protocol_locked.md](experiments/OC01/stage1_protocol_locked.md); baseline code smoke-tested; cloud dry run prepared in [cloud_dryrun_plan.sh](experiments/OC01/cloud_dryrun_plan.sh) but not run; see [round34_report.md](experiments/OC01/round34_report.md). Awaiting owner approval of a dry run (at most $0.25). No scientific training run, no compatibility method.
 
 ## Not authorised
 
