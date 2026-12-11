@@ -94,7 +94,7 @@ if __name__ == "__main__":
             alts = [np.zeros((8, 4), np.float32)] + [np.repeat(np.concatenate([rng.uniform(-1, 1, 3), [rng.choice([-1, 1])]])[None].astype(np.float32), 8, 0) for _ in range(5)]
             alts.append(base["action"][t0:t0 + 8] if t0 + 8 <= T else np.zeros((8, 4), np.float32))
             for j, alt in enumerate(alts):
-                r = run(task, seed, "expert", actions=np.concatenate([pre, alt])); B.append(dict(seed=seed, t0=t0, alt=j, **{k: v[t0:] if k != "action" else v[t0:] for k, v in r.items() if k != "success"}))
+                r = run(task, seed, "expert", actions=np.concatenate([pre, alt])); B.append(dict(seed=seed, t0=t0, alt=j, **{k: v[t0 - 2:] for k, v in r.items() if k != "success"}))
         np.savez_compressed(out, img=np.stack([b["img"] for b in B]), priv=np.stack([b["priv"] for b in B]), proprio=np.stack([b["proprio"] for b in B]),
                             action=np.stack([b["action"] for b in B]), seed=np.array([b["seed"] for b in B]), t0=np.array([b["t0"] for b in B]), alt=np.array([b["alt"] for b in B]))
         print("branch saved", len(B))
