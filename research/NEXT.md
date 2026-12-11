@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log Round 37). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-11 (decision log Round 42). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -42,10 +42,13 @@ Round 40: **OC01 closed and archived** ([final_report.md](experiments/OC01/final
 
 Round 41: **PR #6 (OC01 archive) merged** at afee148 with two interpretation corrections (freezing shows encoder drift is not necessary, not that it contributes nothing; the readout analysis shows recoverability of the tested image-derived features, not preservation of all physical information). **LP01 executed on branch `research/latent-predictive-objective`** (protocol locked at 6d4935b, owner-approved $0.75; cost about $0.22, instance deleted and verified). **Locked classification of L1: no meaningful compatibility improvement** (C1 failed on A seed 1 and all B seeds). The latent loss made predicted latents nearly identical to encoded ones in every run (cosine 0.93 to 1.0), including the shuffled control, but functional interchangeability with preserved information and horizon-8 benefit appeared only in A seeds 0 and 2; post hoc, failing runs had offset-dominated latents (the uncentered scale-free loss was satisfiable without matching informative variance). See [round41_report.md](experiments/LP01/round41_report.md). Next decision belongs to the owner: stop, or amend the loss normalisation (a new protocol) and approve a new run.
 
+Round 42: LP01's negative classification is accepted unchanged and archived ([ARCHIVE.md](experiments/LP01/ARCHIVE.md); it preserves the counterexample B seed 2, variance fraction 0.84 but I = -0.19, so offset domination is not a complete explanation). **LP02 is drafted, smoke-tested locally, not yet approved and not run**: [protocol](experiments/LP02/protocol.md) (variance-normalised latent loss, V on A and B and a shuffled control on A, 3 seeds, 54,000 training steps, estimated cost about $0.18, cap $0.50). The smoke test shows the variance denominator can collapse with the encoder (a confound with effective loss weight).
+
 ## Not authorised
 
-- Any further WM01 experiment (repair or variant of WM01-A, probes, adaptation, PokeWorld, training) until the owner decides; any further E01 experiment, theory-note development, witness distillation, neural training or repair, paid compute, held-out evaluation, generator expansion.
+- Any LP02 cloud run or other paid compute until Richard explicitly approves the budget and checks available credit; any weight-10, latent-only or further normalisation variant; if LP02 fails, this latent-normalisation investigation is closed.
+- Any further WM01 or E01 experiment (repair or variant, probes, adaptation, PokeWorld, theory-note development, witness distillation), held-out E01 evaluation, generator expansion.
 
 ## Next step
 
-Owner decision on the direction of the broader programme. Open input: the Round 30 hold condition (re-check LeMémoire releases) and the dense prior art in WM01. The E01 record is the input to that decision; nothing is queued.
+Owner decision on the LP02 budget ($0.50 cap proposed; verify available credit first). If approved, execute LP02 once under the locked protocol; if declined, the LP01 result stands and the programme direction is the owner's.

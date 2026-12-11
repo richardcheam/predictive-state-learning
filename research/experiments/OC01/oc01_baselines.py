@@ -66,7 +66,11 @@ class Net(nn.Module):
         return torch.stack(zs, 1), torch.stack(ps, 1), z
 
 
-def loss_fn(net, x, pr, a, lw=0.0, shuffle=False):
+LAT_EPS = 1e-3   # LP02 numerical epsilon (about 1e-6 of the typical denominator, which is 700 to 2,000)
+LOW_DEN = 10.0   # LP02 low-variance event: denominator below 10 (about 1% of the initial value)
+
+
+def loss_fn(net, x, pr, a, lw=0.0, shuffle=False, norm="energy"):
     zp, pp, zc = net.rollout(x, pr, a)
     recon = F.mse_loss(net.decode(zc.flatten(0, 1)), x[:, :CTX].flatten(0, 1))
     pix = sum(F.mse_loss(net.decode(zp[:, h]), x[:, CTX + h]) for h in range(HOR)) / HOR
@@ -74,7 +78,11 @@ def loss_fn(net, x, pr, a, lw=0.0, shuffle=False):
     if lw > 0:   # LP01 latent prediction loss (Round 41, locked): targets are the encodings of the true future frames under the SAME encoder, computed with no gradient
         with torch.no_grad(): zt = net.enc(x[:, CTX:CTX + HOR].flatten(0, 1)).view(x.shape[0], HOR, -1)   # target branch only is stop-gradient; the context encoder and prediction path keep their gradients
         if shuffle: zt = zt.roll(1, 0)                                                                    # control: targets belong to another window of the batch
-        lat = ((zp - zt) ** 2).sum() / (zt ** 2).sum().clamp(min=1e-8); loss = loss + lw * lat; net.last_terms['lat'] = lat.detach()   # relative error; the denominator comes from the detached targets, so it carries no gradient
+        if norm == "energy": lat = ((zp - zt) ** 2).sum() / (zt ** 2).sum().clamp(min=1e-8)   # LP01: relative error; the denominator comes from the detached targets, so it carries no gradient
+        else:   # LP02 (Round 42, locked): denominator = target variance about the horizon-specific batch mean, plus a fixed epsilon; target, mean and denominator are all detached; numerator is NOT centred
+            mu = zt.mean(0, keepdim=True); den = ((zt - mu) ** 2).sum() + LAT_EPS; lat = ((zp - zt) ** 2).sum() / den
+            net.mon = dict(den=den.detach(), mean_energy=(mu ** 2).sum(-1).mean().detach(), var_energy=den.detach() / (zt.shape[0] * zt.shape[1]))
+        loss = loss + lw * lat; net.last_terms['lat'] = lat.detach(); net.lat_part = lat
     return loss
 
 
@@ -98,6 +106,7 @@ def train(a):
     rb = None
     if a.replay:  # replay buffer: fixed 5% of the first-task (A) windows
         spA = Split(files(a.data_dir, TRAIN["A"]), dev); rb = (spA, np.random.default_rng(1000 + a.seed).choice(len(spA.win), int(0.05 * len(spA.win)), replace=False))
+    mon_bad = torch.zeros((), device=dev); mon_low = torch.zeros((), device=dev); mon_min = torch.full((), 1e30, device=dev); mon_extra = [0, 0, 0, 0]
     curve = []; t0 = time.time(); t_data = 0.0; losses = []; B = 64; stopped = False; start_step = step; t_steady = None; step_steady = None
     if dev == "cuda": torch.cuda.reset_peak_memory_stats()
     while step < a.steps:
@@ -113,8 +122,23 @@ def train(a):
             x, pr, ac = [torch.cat([p[i] for p in parts]) for i in range(3)]
         if dev == "cuda": torch.cuda.synchronize()
         t_data += time.time() - td
-        loss = loss_fn(net, x, pr, ac, a.latent_weight, a.latent_shuffle); opt.zero_grad(); loss.backward(); opt.step(); step += 1; losses.append(loss.detach())
-        if step % 100 == 0: curve.append([step, float(loss.detach())] + [float(v) for v in net.last_terms.values()])
+        loss = loss_fn(net, x, pr, ac, a.latent_weight, a.latent_shuffle, a.latent_norm); opt.zero_grad()
+        mon = getattr(net, "mon", None)
+        if mon is not None:   # LP02 monitoring: counters every step (no host sync), gradient magnitudes of the two objectives every 100 steps (extra backward passes, same batch, no rng use)
+            mon_bad = mon_bad + (~torch.isfinite(loss)).float(); mon_low = mon_low + (mon["den"] < LOW_DEN).float(); mon_min = torch.minimum(mon_min, mon["den"])
+            if (step + 1) % 100 == 0:
+                ps = [p for p in net.parameters() if p.requires_grad]; encset = {id(p) for p in net.enc.parameters()}
+                g_lat = torch.autograd.grad(a.latent_weight * net.lat_part, ps, retain_graph=True, allow_unused=True); g_tot = torch.autograd.grad(loss, ps, retain_graph=True, allow_unused=True)
+                g_pix = [None if gt is None else (gt - (gl if gl is not None else 0)) for gt, gl in zip(g_tot, g_lat)]   # pixel+proprio objective = total minus latent part
+                gn = lambda gs, enc_only: float(torch.sqrt(sum((g ** 2).sum() for p, g in zip(ps, gs) if g is not None and (not enc_only or id(p) in encset))))
+                mon_extra = [gn(g_pix, False), gn(g_lat, False), gn(g_pix, True), gn(g_lat, True)]
+        loss.backward(); opt.step(); step += 1; losses.append(loss.detach())
+        if step % 100 == 0:
+            row = [step, float(loss.detach())] + [float(v) for v in net.last_terms.values()]
+            if mon is not None:
+                row += [float(mon["mean_energy"]), float(mon["var_energy"]), float(mon["den"]), float(mon_min), float(mon_low), float(mon_bad)] + mon_extra
+                if float(mon_bad) > 0: raise RuntimeError(f"non-finite loss at or before step {step} (LP02 rule: abort, no repair)")
+            curve.append(row)
         if step == start_step + 50:
             if dev == 'cuda': torch.cuda.synchronize()
             t_steady, step_steady = time.time(), step  # steady-state rate excludes the first 50 steps of this session (warm-up)
@@ -130,7 +154,7 @@ def train(a):
     print(json.dumps(info))
     if stopped:
         torch.save(dict(model=net.state_dict(), opt=opt.state_dict(), step=step, rng=rng), st_path); json.dump(info, open(f"{a.out}/{a.run}.partial.json", "w")); return 3
-    torch.save(dict(model=net.state_dict(), info=info), final); json.dump(dict(info, curve_columns=["step", "total"] + (["recon", "pix"] + (["lat"] if a.latent_weight > 0 else [])), curve=curve), open(f"{a.out}/{a.run}.train.json", "w"))
+    torch.save(dict(model=net.state_dict(), info=info), final); json.dump(dict(info, curve_columns=["step", "total"] + (["recon", "pix"] + (["lat"] if a.latent_weight > 0 else []) + (["mean_energy", "var_energy", "den", "den_min_so_far", "low_events_so_far", "nonfinite_so_far", "gnorm_pix", "gnorm_lat", "gnorm_pix_enc", "gnorm_lat_enc"] if a.latent_norm == "var" else [])), curve=curve), open(f"{a.out}/{a.run}.train.json", "w"))
     if os.path.exists(st_path): os.remove(st_path)
     return 0
 
@@ -312,7 +336,7 @@ def do_examples(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("mode"); p.add_argument("--run"); p.add_argument("--seed", type=int, default=0); p.add_argument("--init"); p.add_argument("--steps", type=int, default=6000)
-    p.add_argument("--data", default="A"); p.add_argument("--blind", action="store_true"); p.add_argument("--freeze-enc", action="store_true"); p.add_argument("--replay", action="store_true"); p.add_argument("--latent-weight", type=float, default=0.0); p.add_argument("--latent-shuffle", action="store_true")
+    p.add_argument("--data", default="A"); p.add_argument("--blind", action="store_true"); p.add_argument("--freeze-enc", action="store_true"); p.add_argument("--replay", action="store_true"); p.add_argument("--latent-weight", type=float, default=0.0); p.add_argument("--latent-shuffle", action="store_true"); p.add_argument("--latent-norm", default="energy", choices=["energy", "var"])
     p.add_argument("--max-seconds", type=float, default=0); p.add_argument("--out", default="runs"); p.add_argument("--data-dir", default="data"); p.add_argument("--branch-dir", default="data_br")
     p.add_argument("--ckpt"); p.add_argument("--dir"); p.add_argument("--device", default="cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"))
     a = p.parse_args(); a.data = list(a.data.replace("AB", "A,B").split(",")) if a.data != "AB" else ["A", "B"]
