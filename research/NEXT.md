@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log Round 27). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-10 (decision log Round 31). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -9,10 +9,23 @@ Updated 2026-12-10 (decision log Round 27). Historical decisions, round-by-round
 - Foundation (PR #1) and the M1 instrument (PR #3, merged `d0577f6`) are on `main`. The M2 readiness work, neural feasibility attempts (all failed), design audit, symbolic memory experiment (failed), Round 25 reassessment and the final report are archived in PR #4 ("E01 — Final research report and experimental archive").
 - Authoritative documents: [proposal](proposal.md), [charter](charter.md), [E01 protocol v0.2.3](experiments/E01/protocol.md), [M1 report](experiments/E01/m1/report.md), [gate record](experiments/E01/results.md), [final report](experiments/E01/final_report.md), [Round 25 assessment](m2_round25_assessment.md).
 
+## WM01 (pretrained world-model study)
+
+- Feasibility (Round 28): [feasibility_report.md](experiments/WM01/feasibility_report.md). Conditionally feasible locally for inference only.
+- **WM01-A executed once (Round 29) and closed: criterion not met.** Prospective model-side signals did not beat simple baselines (action magnitude, observable contact geometry), especially among contact interactions; a retrospective error signal ranked contacts better but below the declared margin. Report: [wm01a_report.md](experiments/WM01/wm01a_report.md). No repair, no follow-up, no transfer or property-identification claim. Archived in PR #5.
+
+## Memory-based knowledge transfer (Round 30)
+
+Assessment: [experiments/WM01/memory_transfer_assessment.md](experiments/WM01/memory_transfer_assessment.md). Recommendation: reject as a direction for now; one narrow evaluation-only candidate (memory-compatibility audit of a LeMémoire-style reader) on hold until code, checkpoints and a shifted-world suite are released. Cloud estimate about $10 to $50 on specialist GPUs (up to about $150), nothing purchased. WM01-A closed; scale 2 not selected retrospectively; no claim that LeWM lacks a damping representation.
+
+## Continual compositional predictive representations (Round 31)
+
+Assessment: [experiments/WM01/continual_compositional_assessment.md](experiments/WM01/continual_compositional_assessment.md). Recommendation: do not fund a method program now; one weak candidate (dynamics-anchored compatible encoder) is specified with thresholds. Strongest existing baseline (DreamerV3 + PackNet, BWT 1.0, FWT 23.9 on the benchmark averages) already nearly solves the published metrics at short curricula. Gate A (online RL baselines, about $200 to $850) was rejected by the owner in Round 32 as too expensive; the direction itself is not rejected (see the Round 32 decision log entry). The Zeva availability correction is recorded as an erratum in the Round 30 assessment. Archived in PR #5.
+
 ## Not authorised
 
-- Any further E01 experiment, theory-note development, witness distillation, neural training or repair, paid compute, held-out evaluation, generator expansion.
+- Any further WM01 experiment (repair or variant of WM01-A, probes, adaptation, PokeWorld, training) until the owner decides; any further E01 experiment, theory-note development, witness distillation, neural training or repair, paid compute, held-out evaluation, generator expansion.
 
 ## Next step
 
-Owner decision on the direction of the broader programme (for example, what a new question would need to establish beyond the E01 record). The E01 record is the input to that decision; nothing is queued.
+Owner decision on the direction of the broader programme. Open input: the Round 30 hold condition (re-check LeMémoire releases) and the dense prior art in WM01. The E01 record is the input to that decision; nothing is queued.

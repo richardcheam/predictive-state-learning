@@ -1,0 +1,4 @@
+{"label": "wm01a-pilot-collect", "wall_seconds": 92.6, "cpu_seconds": 175.8, "category": "inference", "gpu_seconds": 0}
+{"label": "wm01a-lock-analysis (two invocations; first crashed after writing the lock file)", "wall_seconds": null, "cpu_seconds": "not ledgered, estimated <= 120", "category": "inference", "gpu_seconds": 0}
+{"label": "wm01a-eval-collect", "wall_seconds": 410.8, "cpu_seconds": 765.9, "category": "inference", "gpu_seconds": 0}
+{"label": "wm01a-eval-analyze", "wall_seconds": null, "cpu_seconds": 179.9, "category": "inference", "gpu_seconds": 0}

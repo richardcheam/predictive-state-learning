@@ -1,0 +1,1 @@
+{"split": "eval", "n_model_steps": 3, "seeds_requested": 200, "seeds_kept": 173, "dropped": {"warmup": 27, "ctx_mismatch": 0}, "wall_s": 410.8, "user_cpu_s": 650.0, "sys_cpu_s": 115.9}

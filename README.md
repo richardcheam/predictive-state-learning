@@ -6,7 +6,7 @@ This is an exploratory research project in predictive representation learning, p
 
 ## Status
 
-**Experiment E01 is terminated** as a method-development programme (2026-12-10). It built and validated a controlled instrument, established some exact properties of it, and obtained only negative neural feasibility results; hypothesis H1 was not tested. The broader predictive-state-learning programme remains active; no successor experiment is defined. Start with the [E01 final report](research/experiments/E01/final_report.md).
+**Experiment E01 is terminated** as a method-development programme (2026-12-10). It built and validated a controlled instrument, established some exact properties of it, and obtained only negative neural feasibility results; hypothesis H1 was not tested. The broader predictive-state-learning programme remains active; no successor experiment is defined. Start with the [E01 final report](research/experiments/E01/final_report.md). Later pretrained-world-model feasibility work (WM01, a closed negative exploratory experiment and assessments) is archived under [research/experiments/WM01](research/experiments/WM01/feasibility_report.md).
 
 ## Research record
 

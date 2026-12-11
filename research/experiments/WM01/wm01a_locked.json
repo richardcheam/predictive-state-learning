@@ -1,0 +1,39 @@
+{
+ "n_model_steps": 3,
+ "path_coef": 0.3977602150726827,
+ "contact_fraction_pilot": 0.5372807017543861,
+ "strongest_baseline_P1": "B4",
+ "strongest_baseline_P2": "B1",
+ "pilot_baseline_values": {
+  "B1": {
+   "P1": 0.3340498723623285,
+   "P2": 0.5345821718569164
+  },
+  "B2": {
+   "P1": -0.004426242148846956,
+   "P2": -0.2629764044805226
+  },
+  "B3": {
+   "P1": 0.12492306476975182,
+   "P2": -0.06707942809458207
+  },
+  "B4": {
+   "P1": 0.3699562163838306,
+   "P2": 0.5302241387939105
+  }
+ },
+ "pilot_collect_info": {
+  "split": "pilot",
+  "n_model_steps": 3,
+  "seeds_requested": 40,
+  "seeds_kept": 38,
+  "dropped": {
+   "warmup": 2,
+   "ctx_mismatch": 0
+  },
+  "wall_s": 92.6,
+  "user_cpu_s": 148.4,
+  "sys_cpu_s": 27.4
+ },
+ "note": "selected on calibration seeds 3000-3039 only; model-signal definitions were fixed in the protocol before the pilot and not changed"
+}

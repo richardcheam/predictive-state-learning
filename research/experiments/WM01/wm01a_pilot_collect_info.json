@@ -1,0 +1,1 @@
+{"split": "pilot", "n_model_steps": 3, "seeds_requested": 40, "seeds_kept": 38, "dropped": {"warmup": 2, "ctx_mismatch": 0}, "wall_s": 92.6, "user_cpu_s": 148.4, "sys_cpu_s": 27.4}
