@@ -1,0 +1,285 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[INFO    ][2026-12-11 17:16:48][root                ][process_main             ] called-params /home/ubuntu/jw/configs/pt_jepa_stageA.yaml
+[INFO    ][2026-12-11 17:16:48][root                ][process_main             ] loaded params...
+{   'copy_code': False,
+    'cpus_per_task': 16,
+    'distributed': {   'distribute_multitask_eval': True,
+                       'local_rng_samplers': True,
+                       'seed_shift': 'horizon_1000'},
+    'eval_name': 'simu_env_planning',
+    'folder': '/home/ubuntu/jw/logs/jepa',
+    'logging': {   'exp_name': 'gc_zeroshot_dist',
+                   'optional_plots': True,
+                   'save_csv': True,
+                   'tqdm_silent': False},
+    'mem_per_gpu': '210G',
+    'meta': {'eval_episodes': 2, 'quick_debug': False, 'seed': 1},
+    'model_kwargs': {   'checkpoint': '/home/ubuntu/jw/dl/jepa_wm_pusht.pth.tar',
+                        'data': {   'custom': {   'action_skip': 1,
+                                                  'custom_teleop_dset': None,
+                                                  'filter_first_episodes': None,
+                                                  'filter_tasks': None,
+                                                  'frameskip': 5,
+                                                  'normalize_action': True,
+                                                  'num_hist': 3,
+                                                  'num_pred': 1,
+                                                  'split_ratio': 0.9,
+                                                  'state_skip': 1,
+                                                  'traj_subset': True,
+                                                  'with_reward': False},
+                                    'dataset_type': 'custom',
+                                    'datasets': ['PushT'],
+                                    'datasets_weights': None,
+                                    'droid': {   'camera_frame': False,
+                                                 'camera_views': [2],
+                                                 'dataset_fpcs': [8],
+                                                 'droid_to_rcasa_action_format': 1,
+                                                 'fps': 4,
+                                                 'mpk_manifest_patterns': [],
+                                                 'rcasa_to_droid_action_format': False},
+                                    'img_size': 224,
+                                    'loader': {   'batch_size': 8,
+                                                  'num_workers': 16,
+                                                  'persistent_workers': True,
+                                                  'pin_mem': True},
+                                    'seed': 234,
+                                    'validation': {   'num_frames_val': 8,
+                                                      'val_dataset_batch_size': 4,
+                                                      'val_dataset_camera_views': None,
+                                                      'val_dataset_drop_last': False,
+                                                      'val_dataset_fpcs': [8],
+                                                      'val_datasets': [],
+                                                      'val_datasets_1': None,
+                                                      'val_viz_rank0_loader': False}},
+                        'data_aug': {   'auto_augment': False,
+                                        'motion_shift': False,
+                                        'normalize': [   [0.485, 0.456, 0.406],
+                                                         [0.229, 0.224, 0.225]],
+                                        'random_horizontal_flip': False,
+                                        'random_resize_aspect_ratio': [   1.0,
+                                                                          1.0],
+                                        'random_resize_scale': [1.777, 1.777],
+                                        'reprob': 0.0},
+                        'module_name': 'app.vjepa_wm.modelcustom.simu_env_planning.vit_enc_preds',
+                        'pretrain_kwargs': {   'action_conditioning': 'token',
+                                               'action_encoder': {   'act_mlp': False,
+                                                                     'action_emb_dim': 0,
+                                                                     'action_encoder_inpred': True,
+                                                                     'action_tokens': 1},
+                                               'attn': {   'local_window_h': -1,
+                                                           'local_window_time': 3,
+                                                           'local_window_w': -1},
+                                               'grid_size': 16,
+                                               'heads_cfg': {   'architectures': {   }},
+                                               'num_frames_pred': 4,
+                                               'predictor': {   'act_pred_projector': False,
+                                                                'pred_depth': 6,
+                                                                'pred_embed_dim': 384,
+                                                                'pred_num_heads': 16,
+                                                                'pred_type': 'AdaLN',
+                                                                'pred_use_extrinsics': False,
+                                                                'tubelet_size': 1,
+                                                                'uniform_power': True,
+                                                                'use_SiLU': False,
+                                                                'use_rope': True},
+                                               'proprio_encoder': {   'prop_mlp': False,
+                                                                      'proprio_emb_dim': 16,
+                                                                      'proprio_encoder_inpred': False,
+                                                                      'proprio_tokens': 0},
+                                               'proprio_encoding': 'feature',
+                                               'rollout_cfg': {   'ctxt_window_train_rollout': 3,
+                                                                  'do_parallel_rollout': False,
+                                                                  'do_sequential_rollout': True,
+                                                                  'prepend_gt': False,
+                                                                  'rollout_steps': 2,
+                                                                  'rollout_stop_gradient': True,
+                                                                  'sampling_scheduler': {   'end': 0.0,
+                                                                                            'start': 0.0,
+                                                                                            'type': 'linear'},
+                                                                  'train_rollout_prefixes': 'random'},
+                                               'tubelet_size_enc': 1,
+                                               'use_activation_checkpointing': False,
+                                               'visual_encoder': {   'embed_dim': 384,
+                                                                     'enc_name': None,
+                                                                     'enc_type': 'dino',
+                                                                     'enc_use_rope': None,
+                                                                     'enc_version': 'dinov2_vits14',
+                                                                     'num_frames_enc': None,
+                                                                     'pretrain_enc_ckpt_key': 'target_encoder',
+                                                                     'pretrain_enc_path': None,
+                                                                     'use_sdpa_enc': None},
+                                               'wm_encoding': {   'batchify_video': True,
+                                                                  'dup_image': False,
+                                                                  'normalize_reps': False}},
+                        'wrapper_kwargs': {'ctxt_window': 2}},
+    'nodes': 1,
+    'planner': {   'decode_each_iteration': False,
+                   'distribute_planner': False,
+                   'horizon': 6,
+                   'iterations': 30,
+                   'num_act_stepped': 6,
+                   'num_elites': 10,
+                   'num_samples': 300,
+                   'planner_name': 'cem',
+                   'planning_objective': {   'alpha': 0.1,
+                                             'objective_type': 'L2',
+                                             'sum_all_diffs': False},
+                   'repeat_actskip': False,
+                   'var_scale': 1.0},
+    'tag': 'stageA_jepa',
+    'task_specification': {   'done_at_succ': False,
+                              'env': {   'freeze_rand_vec': False,
+                                         'with_target': True,
+                                         'with_velocity': True},
+                              'goal_H': 6,
+                              'goal_source': 'dset',
+                              'img_size': 224,
+                              'num_frames': 1,
+                              'num_proprios': 1,
+                              'obs': 'rgb_state',
+                              'obs_concat_channels': False,
+                              'succ_def': 'simu',
+                              'task': 'pusht-base'},
+    'tasks_per_node': 8,
+    'use_fsdp': False}
+[INFO    ][2026-12-11 17:16:48][root                ][process_main             ] Running... (rank: 0/1)
+[INFO    ][2026-12-11 17:16:48][Eval runner scaffold][main                     ] Running evaluation: simu_env_planning
+[INFO    ][2026-12-11 17:16:48][root                ][main                     ] 📁 Saved args_eval to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/args_eval.yaml
+[INFO    ][2026-12-11 17:16:49][root                ][main                     ] 🚀 Initialized (rank/world-size) 0/1
+[INFO    ][2026-12-11 17:16:49][evals.utils         ][make_datasets            ] inverse_transform.std=tensor([0.2290, 0.2240, 0.2250]), inverse_transform.mean=tensor([0.4850, 0.4560, 0.4060])
+[INFO    ][2026-12-11 17:16:49][Datasets utils      ][get_dataset_paths        ] Datapaths ['/home/ubuntu/jw/data/pusht_noise']
+[INFO    ][2026-12-11 17:16:49][root                ][init_data                ] 📂 Data paths: ['/home/ubuntu/jw/data/pusht_noise']
+[INFO    ][2026-12-11 17:16:49][app.plan_common.datasets.pusht_dset][__init__                 ] ✅ Loaded 18685 PushT rollouts
+[INFO    ][2026-12-11 17:16:49][app.plan_common.datasets.pusht_dset][__init__                 ] ✅ Loaded 21 PushT rollouts
+[INFO    ][2026-12-11 17:16:51][root                ][init_data                ] VideoDataset unsupervised data loader created
+Downloading: "https://github.com/facebookresearch/dinov2/zipball/main" to /home/ubuntu/.cache/torch/hub/main.zip
+[INFO    ][2026-12-11 17:16:55][dinov2              ][__init__                 ] using MLP layer as FFN
+Downloading: "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth" to /home/ubuntu/.cache/torch/hub/checkpoints/dinov2_vits14_pretrain.pth
+  0%|          | 0.00/84.2M [00:00<?, ?B/s]
+[INFO    ][2026-12-11 17:16:58][root                ][init_video_model         ] Encoder: DinoEncoder(
+  (base_model): DinoVisionTransformer(
+    (patch_embed): PatchEmbed(
+      (proj): Conv2d(3, 384, kernel_size=(14, 14), stride=(14, 14))
+      (norm): Identity()
+    )
+    (blocks): ModuleList(
+      (0-11): 12 x NestedTensorBlock(
+        (norm1): LayerNorm((384,), eps=1e-06, elementwise_affine=True, bias=True)
+        (attn): MemEffAttention(
+          (qkv): Linear(in_features=384, out_features=1152, bias=True)
+          (proj): Linear(in_features=384, out_features=384, bias=True)
+          (proj_drop): Dropout(p=0.0, inplace=False)
+        )
+        (ls1): LayerScale()
+        (drop_path1): Identity()
+        (norm2): LayerNorm((384,), eps=1e-06, elementwise_affine=True, bias=True)
+        (mlp): Mlp(
+          (fc1): Linear(in_features=384, out_features=1536, bias=True)
+          (act): GELU(approximate='none')
+          (fc2): Linear(in_features=1536, out_features=384, bias=True)
+          (drop): Dropout(p=0.0, inplace=False)
+        )
+        (ls2): LayerScale()
+        (drop_path2): Identity()
+      )
+    )
+    (norm): LayerNorm((384,), eps=1e-06, elementwise_affine=True, bias=True)
+    (head): Identity()
+  )
+)
+[INFO    ][2026-12-11 17:16:58][root                ][init_video_model         ] 🧠 Encoder: DinoEncoder (22,056,576 params, frozen=True)
+[INFO    ][2026-12-11 17:16:58][app.plan_common.models.AdaLN_vit][__init__                 ] 🔧 Initialized 6 AdaLN blocks (scale_factor=10)
+[INFO    ][2026-12-11 17:16:58][root                ][init_video_model         ] Predictor: VisionTransformerAdaLN(
+  (predictor_embed): Linear(in_features=384, out_features=384, bias=True)
+  (action_encoder): Linear(in_features=10, out_features=400, bias=True)
+  (predictor_blocks): ModuleList(
+    (0-5): 6 x FWAdaLNBlock(
+      (norm1): LayerNorm((400,), eps=1e-06, elementwise_affine=True, bias=True)
+      (attn): RoPEAttention(
+        (qkv): Linear(in_features=400, out_features=1200, bias=True)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=400, out_features=400, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (drop_path): Identity()
+      (norm2): LayerNorm((400,), eps=1e-06, elementwise_affine=True, bias=True)
+      (mlp): MLP(
+        (fc1): Linear(in_features=400, out_features=1600, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=1600, out_features=400, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+      (adaLN_modulation): Sequential(
+        (0): SiLU()
+        (1): Linear(in_features=400, out_features=2400, bias=True)
+      )
+    )
+  )
+  (predictor_norm): LayerNorm((400,), eps=1e-06, elementwise_affine=True, bias=True)
+  (predictor_proj): Linear(in_features=384, out_features=384, bias=True)
+)
+[INFO    ][2026-12-11 17:16:58][root                ][init_video_model         ] 🔮 Predictor: VisionTransformerAdaLN (17,626,480 params)
+[INFO    ][2026-12-11 17:16:58][root                ][fetch_checkpoint         ] Loading checkpoint from local path: /home/ubuntu/jw/dl/jepa_wm_pusht.pth.tar
+[INFO    ][2026-12-11 17:16:59][root                ][load_checkpoint_state_dict] loaded pretrained predictor from epoch 50 with msg: <All keys matched successfully>
+[INFO    ][2026-12-11 17:16:59][root                ][load_checkpoint_state_dict] loaded pretrained proprio encoder from epoch 50 with msg: <All keys matched successfully>
+[INFO    ][2026-12-11 17:16:59][root                ][__init__                 ] 📉 Loss weights: L2=1.0
+[INFO    ][2026-12-11 17:16:59][root                ][main                     ] ✅ Loaded encoder and predictor
+[INFO    ][2026-12-11 17:16:59][root                ][main_distributed_episodes_eval] cfg.active_ranks=[0]
+[INFO    ][2026-12-11 17:16:59][root                ][main_distributed_episodes_eval] 📂 Work dir: /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa
+[INFO    ][2026-12-11 17:16:59][root                ][main_distributed_episodes_eval] First env creation just to define cfg.action_dim
+[INFO    ][2026-12-11 17:16:59][root                ][main_distributed_episodes_eval] Initialized local rng with seed 1 for rank 0
+----------------------------------------------
+  Observations:   [4], [1, 3, 224, 224]
+  Actions:        2
+  Experiment:     gc_zeroshot_dist
+----------------------------------------------
+[INFO    ][2026-12-11 17:16:59][evals.simu_env_planning.planning.gc_agent][__init__                 ] 🏗️  Initializing GC_Agent with WorldModel
+[INFO    ][2026-12-11 17:16:59][evals.simu_env_planning.planning.utils][compute_task_distribution] 📊 Rank 0: episodes [0→2] (2 total)
+[INFO    ][2026-12-11 17:16:59][root                ][main_distributed_episodes_eval] Rank 0: 
+ cfg.task_indices=[0] 
+ cfg.episodes_per_task=[[0, 1]]
+[INFO    ][2026-12-11 17:16:59][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (1/2)
+[INFO    ][2026-12-11 17:16:59][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 17:16:59][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 7  Offset: 47
+[INFO    ][2026-12-11 17:16:59][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.29 seconds
+[INFO    ][2026-12-11 17:17:03][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_0/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 17:17:03][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_0/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [03:03<00:00,  6.11s/it]
+executing agent: 100%|██████████| 30/30 [03:03<00:00,  6.11s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [03:03<00:00,  6.11s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+[INFO    ][2026-12-11 17:20:08][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_0/visualisation/video_agent_goal_fail.mp4
+[INFO    ][2026-12-11 17:20:09][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_0/visualisation/video_agent_goal_fail.gif
+[INFO    ][2026-12-11 17:20:09][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_0/visualisation/video_agent_goal_fail.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /home/ubuntu/.cache/torch/hub/checkpoints/vgg16-397923af.pth
+  0%|          | 0.00/528M [00:00<?, ?B/s]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 17:20:17][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (2/2)
+[INFO    ][2026-12-11 17:20:17][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 17:20:17][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 18  Offset: 48
+[INFO    ][2026-12-11 17:20:18][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.72 seconds
+[INFO    ][2026-12-11 17:20:18][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_1/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 17:20:18][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_1/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [02:49<00:00,  5.64s/it]
+executing agent: 100%|██████████| 30/30 [02:49<00:00,  5.64s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [02:49<00:00,  5.64s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 17:23:10][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_1/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 17:23:10][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_1/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 17:23:11][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/jepa/simu_env_planning/stageA_jepa/pusht-base/ep_1/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 17:23:17][root                ][main_distributed_episodes_eval] rank=0: results={'episode_reward+pusht-base': (24.262833, 2), 'episode_success+pusht-base': (1, 2), 'ep_expert_succ+pusht-base': (2, 2), 'ep_succ_dist+pusht-base': (0.0, 2), 'ep_end_dist+pusht-base': (77.101135, 2), 'ep_end_dist_xyz+pusht-base': (-2.0, 2), 'ep_end_dist_orientation+pusht-base': (-2.0, 2), 'ep_end_
+[INFO    ][2026-12-11 17:23:17][root                ][main_distributed_episodes_eval] combined_results={'episode_reward+pusht-base': 12.131416320800781, 'episode_success+pusht-base': 0.5, 'ep_expert_succ+pusht-base': 1.0, 'ep_succ_dist+pusht-base': 0.0, 'ep_end_dist+pusht-base': 38.550567626953125, 'ep_end_dist_xyz+pusht-base': -1.0, 'ep_end_dist_orientation+pusht-base': -1.0, 'ep_end_dist_closure
+Evaluated agent on 1 tasks:
+  pusht-base            	S: 0.50
+ eval             R: 12.13                 S: 0.50                  T: 0:06:18            

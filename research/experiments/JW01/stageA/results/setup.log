@@ -1,0 +1,28 @@
+nohup: ignoring input
++ cd /home/ubuntu
++ mkdir -p jw/dl jw/data jw/logs
++ cd jw
++ COMMIT=13cf1d9c7e476f53c17714d2e0f1dc239a883ce0
++ '[' -d repo ']'
++ git clone -q https://github.com/facebookresearch/jepa-wms repo
++ git -C repo checkout -q 13cf1d9c7e476f53c17714d2e0f1dc239a883ce0
++ git -C repo rev-parse HEAD
++ pip install -q uv
++ tail -1
++ export PATH=/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/ubuntu/.local/bin
++ PATH=/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/ubuntu/.local/bin
++ uv venv --python 3.10 venv
+Using CPython 3.10.12 interpreter at: /usr/bin/python3.10
+Creating virtual environment at: venv
+Activate with: source venv/bin/activate
++ uv pip install --python venv/bin/python -q torch torchvision timm einops 'numpy<2' pandas h5py scipy scikit-image opencv-python-headless pillow tqdm omegaconf hydra-core ruamel.yaml submitit nevergrad gym==0.23.1 pymunk==6.8.0 shapely pygame matplotlib termcolor lpips datasets imageio tensordict torchrl wandb clusterscope mediapy moviepy seaborn decord pyyaml
++ tail -3
++ venv/bin/python -c 'import torch;print('\''torch'\'',torch.__version__,torch.cuda.is_available())'
+torch 2.14.1+cu130 True
++ venv/bin/pip freeze
++ uv pip freeze --python venv/bin/python
+Using Python 3.10.12 environment at: venv
++ wait
++ sha256sum dl/dino_wm_pusht.pth.tar dl/jepa_wm_pusht.pth.tar
++ echo SETUP_DONE
+SETUP_DONE

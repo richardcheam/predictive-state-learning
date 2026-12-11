@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-11 (decision log Round 43). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-11 (decision log Round 44). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -46,6 +46,8 @@ Round 42: LP01's negative classification accepted unchanged and archived ([ARCHI
 
 Round 43: **strategy reset** ([strategy.md](strategy.md)). LP01 and LP02 are permanently closed (draft archival PR #7: neither objective reliably achieved functional interchangeability; latent similarity is insufficient evidence; offset domination neither necessary nor sufficient; LP02 changes effective weighting; causes unidentified). New foundation: released JEPA-WM planning checkpoints. **Selected baseline: Push-T** ([JW01 plan](experiments/JW01/plan.md)). Artifacts verified (checkpoints open, dataset gated on Hugging Face but public on the OSF mirror); the official evaluation is CUDA-only and the full pipeline runs on CPU up to the first planning call but completes no episode locally; no success rate measured; nothing trained, no spend. Proposed next: a roughly $0.10 timing-and-sanity run on one A6000, then a roughly $0.4 to $0.8 96-episode paired evaluation of JEPA-WM and DINO-WM with controls, each needing approval.
 
+Round 44: **PR #7 (LP01 and LP02 archive) marked ready and merged** (96c7086; links and file hygiene checked); JW01 branch merged with main. **JW01 Stage A executed** (about $0.14, instance deleted and verified): the official Push-T planner (CEM, 30 iterations, 300 samples, horizon 6, alpha 0.1) runs end to end on an A6000 for JEPA-WM and DINO-WM on two matched start-goal pairs (validation trajectory 7 offset 47, trajectory 18 offset 48); simulator-state success evaluated for all four episodes (1 of 4; no rate or comparison inferred). Planner objective improved in all four; actions executed correctly; dataset content identity established (HF LFS hash equals local OSF hash; tree hash equals on instance). **Measured cost: about 170 s per episode**, so Stage B (96 + 96 episodes with controls) is about **$3.4**, 48 + 48 about **$1.8**, JEPA-WM-only 96 about **$1.8**. Report: [stageA/report.md](experiments/JW01/stageA/report.md). Stage B is not authorised.
+
 ## Not authorised
 
 - Any further OC01, LP01, LP02, E01 or WM01-A experiment; any normalisation variant, repair run or latent-only model from the OC01 architecture; any model training or architecture development; any paid compute without Richard's explicit approval.
@@ -53,4 +55,4 @@ Round 43: **strategy reset** ([strategy.md](strategy.md)). LP01 and LP02 are per
 
 ## Next step
 
-Owner decision on the JW01 plan: approve Stage A (timing and sanity on one A6000, about $0.10, hard cap proposed $0.25) and, after its measurement, Stage B. Merge decisions for PR #7 (draft, archival) are the owner's.
+Owner decision on Stage B (see the options and costs in the Stage A report): full 96 + 96 (about $3.4), 48 + 48 (about $1.8), JEPA-WM only at 96 (about $1.8), or stop. The JEPA-WM versus DINO-WM gap on Push-T is within the paper's own noise, so a comparison is not the aim; the aim is a verified planning baseline for later reuse and adaptation studies. Credit must be checked by the owner (the CLI cannot read it).
