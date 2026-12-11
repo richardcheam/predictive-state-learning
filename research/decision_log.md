@@ -417,3 +417,11 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Findings.** Released CPU code installed and exported trajectories on the M1 (reach and one pick-place task; remaining tasks unchecked). Expert actions are low-diversity and state-determined, so action-conditioned dynamics need perturbed-expert data. ACWM-Phys: pixel-only, no compositional or sequential protocol, models too large; not primary. Thunder Compute MCP tools not visible in the session; prices (RTX A6000 about $0.35/h) from search only.
 
 **Proposal.** OC01 (reach, then pick-place, held-out composite), eight conditions, observable-space evaluation, declared rejection criteria; novelty risk weak. Pending owner approval; nothing provisioned or trained.
+
+## 2026-12-11 — Round 33: OC01 data preparation and feasibility
+
+**Owner decision.** Accept the Round 32 proposal conditionally; authorise local data preparation and a throughput smoke test capped at 10 minutes; amendments on task structure, action coverage, evaluation interface, zero-shot versus few-shot, module routing and controls. No compatibility mechanism or full experiment yet; no paid compute.
+
+**Findings.** Curriculum selected on structure: drawerpnp (drawer-open, pick-place, composite); pnpblock rejected as colour only, reach and pnpboxclose rejected as overlapping. B and C use the identical object; C start layouts lie inside A and B ranges; C-expert has a novel placing-in-drawer regime (about 14% of transitions), C-noisy almost none (0.5%). Bug found: upstream `reset(seed)` is ignored, so layouts were unreproducible; first data set and branches discarded; regenerated with a seeded generator and verified bit-identical replay. Data: about 119k frames, 614 MB, perturbed-expert, expert-only, random and matched-start branches (half in contact). Timing: 2.44 steps/s (MPS), 0.50 (CPU), 2.5 GB; full grid about 25 to 40 h local; cloud 2 to 5 h and under $5 is an unmeasured estimate. Primary evaluation is pixel and proprio prediction with evaluation-only probes. Protocol with gates G0 to G4 proposed, not locked.
+
+**Status.** Awaiting owner approval of the protocol and the choice of local pilot versus a 10-minute paid dry run. No instance, no purchase, no training beyond the timing test.

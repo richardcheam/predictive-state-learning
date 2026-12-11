@@ -1,0 +1,31 @@
+{
+ "mps": {
+  "device": "mps",
+  "steps": 434,
+  "secs": 180.4,
+  "steps_per_s_overall": 2.41,
+  "steps_per_s_steady": 2.44,
+  "batch": 64,
+  "samples_per_s_steady": 156,
+  "loss_first": 0.0549,
+  "loss_last": 0.0074,
+  "mps_gb": 2.53,
+  "rss_gb": 0.75,
+  "params": 2979654
+ },
+ "cpu": {
+  "device": "cpu",
+  "steps": 60,
+  "secs": 121.2,
+  "steps_per_s_overall": 0.5,
+  "steps_per_s_steady": 0.5,
+  "batch": 64,
+  "samples_per_s_steady": 32,
+  "loss_first": 0.0549,
+  "loss_last": 0.0203,
+  "mps_gb": 0,
+  "rss_gb": 0.83,
+  "params": 2979654
+ },
+ "note": "Engineering smoke test only; model not used for any scientific selection. Data: A and B training files (57,745 windows). Measured on an M1 8 GB, MPS/CPU, torch 2.14.1. Run 1 (20 s, with data generation running) was discarded."
+}

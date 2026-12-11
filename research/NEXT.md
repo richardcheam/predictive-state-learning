@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log Round 32). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-10 (decision log Round 33). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -24,7 +24,7 @@ Assessment: [experiments/WM01/continual_compositional_assessment.md](experiments
 
 ## Offline compositional predictive learning (Round 32)
 
-Proposal: [experiments/OC01/offline_compositional_proposal.md](experiments/OC01/offline_compositional_proposal.md). Online-RL Gate A rejected; the direction is not. WM01 archived (PR #5 merged). Benchmark expert export smoke-tested locally; expert-only data confounds actions with state, so perturbed-expert data is required. ACWM-Phys not suitable as primary resource. Awaiting owner approval of local data generation and timing; Thunder Compute MCP was not reachable, rates unverified; no instance provisioned, no training run.
+Proposal: [experiments/OC01/offline_compositional_proposal.md](experiments/OC01/offline_compositional_proposal.md). Online-RL Gate A rejected; the direction is not. WM01 archived (PR #5 merged). Benchmark expert export smoke-tested locally; expert-only data confounds actions with state, so perturbed-expert data is required. ACWM-Phys not suitable as primary resource. Round 33: curriculum fixed to drawerpnp (A drawer-open, B pick-place, C compo-draweropen-pickplace); data prepared locally (about 119k frames, 614 MB, deterministic after a seeding fix); timing test 2.44 steps/s on M1 MPS; Stage 2 protocol and thresholds proposed in [round33_report.md](experiments/OC01/round33_report.md); awaiting owner approval. `tnr` works (no instances); Thunder MCP tools still not visible; nothing provisioned or bought.
 
 ## Not authorised
 
