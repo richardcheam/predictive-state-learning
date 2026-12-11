@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log Round 36). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-10 (decision log Round 37). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -31,6 +31,8 @@ Round 34: Stage 1 protocol (G0, G1) locked in [stage1_protocol_locked.md](experi
 Round 35: accounting corrected (162,000 steps; G0 72,000; FT 18,000); supervised A6000 dry run done, instance deleted and verified, about $0.02 spent; measured 33 to 35 steps per second, 1.47 GB VRAM; Stage 1 cloud estimate about $0.70 in total; see [round35_report.md](experiments/OC01/round35_report.md). Credit not readable from the CLI. G0 not started; awaiting review and approval.
 
 Round 36: Stage 1 executed on a cloud A6000 (about $0.25, instances deleted, none remain): **G0 passed and G1 passed** (fine-tuning on B raises A error by 55%, seeds 48 to 60%; the loss is concentrated in drawer motion). Report: [round36_report.md](experiments/OC01/round36_report.md); results in `experiments/OC01/stage1_results/`; checkpoints in `~/oc01_stage1_artifacts/`. Caveats: two seed-level shortfalls in G0, object probes unusable on predicted latents, no step-matched control. FZ, RP, Joint and any compatibility method not run; next decision belongs to the owner.
+
+Round 37: remaining baselines and the A-continuation control run (about $0.25; instance deleted and verified). **5% replay almost fully prevents forgetting while learning B; encoder freezing does not help (forgetting is in decoder and dynamics, not encoder drift); the forgetting is caused by training on B, not by extra training; joint training learns both.** The drawer region collapses in FT and FZ even when static (appearance) and more when moving (dynamics); probe failure explained by predicted latents living far off the encoder's latent manifold. No evidence yet justifies a new mechanism; open questions are where replay breaks and an object-level composition test on C. See [round37_report.md](experiments/OC01/round37_report.md). Next decision belongs to the owner.
 
 ## Not authorised
 

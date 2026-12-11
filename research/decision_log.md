@@ -448,3 +448,11 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Results.** G0 passed on the locked seed-mean reading (copy-last improvement 52.5% on A and 63.9% on B; action benefit 11.5% on A contact and 27.6% on B contact; branch hand-displacement correlation 0.63 to 0.69 on A and 0.45 to 0.73 on B), with two seed-level shortfalls (A action benefit 3.7% in seed 2; B branch correlation 0.446 in seed 1). G1 passed: A error after fine-tuning on B rose 55% (48 to 60% per seed), concentrated in drawer-moving windows (benefit over copy-last 44 to 51% down to 2 to 10%). Object probes were unusable on predicted latents and the stationary control was empty; both disclosed. About $0.25 spent in two supervised sessions (computed), instances deleted and verified; 90,000 steps trained.
 
 **Status.** The compatibility question is motivated by observed object-specific forgetting. FZ, RP, Joint and the method remain unrun and need an owner decision.
+
+## 2026-12-11 — Round 37: selective forgetting and established methods
+
+**Owner decision.** Accept G0 and G1 as passed (seed-mean G0.3, seed shortfalls preserved); run FZ, RP, Joint and the declared A-continuation control (90,000 steps); analyse retention, acquisition, regimes and object-region errors; investigate the probe failure without new probe training; budget up to $0.75; no new mechanism.
+
+**Results.** RP preserved A (error 0.96 times Aonly) and learned B (0.96 times Bonly); FZ forgot more than FT (1.67 versus 1.55 times), so the loss is in decoder and dynamics, not encoder drift; Acont improved A slightly (0.93), so forgetting is caused by training on B; Joint learned both (1.02 and 1.13). The drawer region collapses under FT and FZ even when static (about 0.6 worse than copy-last) and more when moving (0.9), implicating both appearance and dynamics without separating them. Probe failure: predicted latents have 4 to 5 times the norm of real latents and cosine about 0.2, yet decode well. Spend about $0.25 (computed), instance deleted and verified, cumulative about $0.52. Stale 54,000-step total corrected to 162,000.
+
+**Status.** Established replay solves retention in this setting; no mechanism is justified yet. Candidate next questions: replay breaking point and an object-level composition test on C. Needs owner decision.

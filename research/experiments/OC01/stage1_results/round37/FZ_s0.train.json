@@ -1,0 +1,1 @@
+{"run": "FZ_s0", "seed": 0, "steps_done_total": 6000, "steps_this_session": 6000, "resumed_from": 0, "session_seconds": 269.9, "steps_per_s_session": 22.23, "steps_per_s_steady": 23.03, "data_batch_seconds": 29.5, "data_load_seconds": 11.5, "peak_vram_gb": 1.33, "last_loss": 0.024655256420373917}

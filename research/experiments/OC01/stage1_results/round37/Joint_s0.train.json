@@ -1,0 +1,1 @@
+{"run": "Joint_s0", "seed": 0, "steps_done_total": 12000, "steps_this_session": 12000, "resumed_from": 0, "session_seconds": 593.7, "steps_per_s_session": 20.21, "steps_per_s_steady": 20.47, "data_batch_seconds": 97.3, "data_load_seconds": 18.8, "peak_vram_gb": 2.22, "last_loss": 0.06177006661891937}
