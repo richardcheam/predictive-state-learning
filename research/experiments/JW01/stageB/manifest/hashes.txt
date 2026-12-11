@@ -1,0 +1,3 @@
+3fc4bd96ad7db126b5feded8b3ffcb53067af9bf54c8ff6d4bf29883e07fff9e  manifest/gen_states.pt
+49eb1e1886b865a1cf2d7690b9d73f3972b50ca2de78fce846f1d21694857a6f  manifest/manifest.json
+b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9  /Users/macbookpro/.cache/torch/hub/checkpoints/dinov2_vits14_pretrain.pth
