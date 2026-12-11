@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-11 (decision log Round 45). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-11 (decision log Round 46). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -50,6 +50,8 @@ Round 44: **PR #7 (LP01 and LP02 archive) marked ready and merged** (96c7086; li
 
 Round 45: **JW01 Stage B executed** (about $1.46, instance deleted and verified): JEPA-WM, original Push-T planner settings, frozen 96-episode manifest (21 source trajectories). **Success 61/96 = 63.5%** (Wilson 53.6 to 72.5; cluster bootstrap over source trajectories 49.2 to 77.7; published 70.2 lies inside, no exact reproduction claimed). Controls on the same pairs: initial state, zero action and random actions 0/96 each; recorded-action replay 96/96 (reachability, not a learned baseline). The final planner objective tracks simulator success closely (AUC 0.96; 60 of 62 episodes below 0.15 succeed). **Assessment: JEPA-WM is a sufficient foundation with constraints** (noisy, about $1.5 per 96-episode condition, only 21 source trajectories, paired evaluation on the frozen manifest). Report: [stageB/report.md](experiments/JW01/stageB/report.md). No intervention chosen; nothing trained.
 
+Round 46: **local experience-reuse test (exploratory, no cloud, about 29 min of M1 wall time).** Stored Stage B action sequences retrieved by initial-state similarity plus intended goal, plus achieved outcome, or initial state only, from banks (K=25) of other source trajectories (successful-only, unsuccessful-only, mixed), executed open loop in the simulator for 96 queries: success 0 to 2 of 96 for every non-oracle rule (random retrieval 0/96); hindsight-best of the bank (oracle) only 4 to 5/96; CEM reference 61/96. Goal- or outcome-keyed retrieval reduced agent-position error versus random (by 43 to 85 px) but not block error. Prior art (LeMémoire, Metro-WM, RS-JEPA, memory-augmented planning, HER) covers the broad idea; no novelty claim. **Decision: no further investment in action-level retrieval; no follow-up intervention justified** (a matched-budget warm-started CEM arm would cost about $1.5 and is not recommended). Report: [reuse/report.md](experiments/JW01/reuse/report.md), frozen protocol at `9822740`.
+
 ## Not authorised
 
 - Any further OC01, LP01, LP02, E01 or WM01-A experiment; any normalisation variant, repair run or latent-only model from the OC01 architecture; any model training or architecture development; any paid compute without Richard's explicit approval.
@@ -57,4 +59,4 @@ Round 45: **JW01 Stage B executed** (about $1.46, instance deleted and verified)
 
 ## Next step
 
-Owner decision on the investigation of predictive-knowledge reuse and adaptation on top of this baseline. No design is proposed here; any step needing training, new data or paid compute needs an explicit protocol and approval. The owner must check the credit balance.
+Owner decision. No experiment is queued. Options that would need a new protocol and explicit approval: a different JW01 question (for example the 23 agent-position-dominated failures as a planner-optimisation question), or stopping the JW01 line. Nothing is proposed as required.
