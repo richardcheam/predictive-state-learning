@@ -1,0 +1,58 @@
+=== task A (pixel baseline checkpoints, val windows, 3 seeds)
+norm ratio pred/enc h1,h3,h8 (mean of seeds): [4.22, 4.15, 6.64]  cosine h1,h3,h8: [0.26, 0.25, 0.14]
+  pixel_mse_pred_decode h1,h3,h8: [0.0028, 0.0033, 0.0066]
+  pixel_mse_enc_decode h1,h3,h8: [0.0025, 0.0025, 0.0025]
+  pixel_mse_copy_last h1,h3,h8: [0.0017, 0.0043, 0.0077]
+h1
+   top_arm_x       ceiling    0.94 | E->P   -8.82 | E->P(moment-matched)    0.22 [-0.30  0.41  0.53] | P->P control    0.93  n_test 943
+   top_arm_y       ceiling    0.75 | E->P  -21.61 | E->P(moment-matched)   -0.58 [-1.24  0.02 -0.51] | P->P control    0.75  n_test 943
+   top_drawer_x    ceiling    0.89 | E->P   -9.51 | E->P(moment-matched)    0.00 [-0.23 -0.24  0.48] | P->P control    0.87  n_test 943
+   top_drawer_y    ceiling    0.54 | E->P  -96.62 | E->P(moment-matched)   -4.13 [-2.41 -4.98 -5.01] | P->P control    0.56  n_test 943
+   front_arm_x     ceiling    0.87 | E->P  -11.67 | E->P(moment-matched)   -0.24 [-0.86 -0.02  0.16] | P->P control    0.83  n_test 943
+   front_arm_y     ceiling    0.28 | E->P -235.61 | E->P(moment-matched)   -9.96 [-6.68 -9.30 -13.90] | P->P control    0.45  n_test 943
+   front_drawer_x  ceiling    0.90 | E->P  -11.54 | E->P(moment-matched)   -0.09 [-0.29 -0.45  0.47] | P->P control    0.88  n_test 943
+   front_drawer_y  ceiling    0.13 | E->P -208.30 | E->P(moment-matched)   -8.31 [-7.18 -6.59 -11.16] | P->P control    0.13  n_test 943
+h3
+   top_arm_x       ceiling    0.94 | E->P  -11.70 | E->P(moment-matched)    0.28 [-0.14  0.51  0.47] | P->P control    0.91  n_test 943
+   top_arm_y       ceiling    0.75 | E->P  -33.48 | E->P(moment-matched)   -0.67 [-1.38 -0.33 -0.31] | P->P control    0.71  n_test 943
+   top_drawer_x    ceiling    0.88 | E->P  -12.55 | E->P(moment-matched)    0.05 [-0.13 -0.02  0.30] | P->P control    0.87  n_test 943
+   top_drawer_y    ceiling    0.53 | E->P  -97.59 | E->P(moment-matched)   -4.19 [-3.12 -4.77 -4.68] | P->P control    0.54  n_test 943
+   front_arm_x     ceiling    0.88 | E->P  -16.33 | E->P(moment-matched)   -0.05 [-0.27  0.22 -0.09] | P->P control    0.82  n_test 943
+   front_arm_y     ceiling    0.33 | E->P -206.79 | E->P(moment-matched)   -7.62 [-5.14 -8.85 -8.88] | P->P control    0.46  n_test 943
+   front_drawer_x  ceiling    0.90 | E->P  -14.13 | E->P(moment-matched)   -0.07 [-0.25 -0.29  0.33] | P->P control    0.88  n_test 943
+   front_drawer_y  ceiling    0.13 | E->P -245.99 | E->P(moment-matched)   -8.57 [-7.01 -8.62 -10.08] | P->P control    0.11  n_test 943
+h8
+   top_arm_x       ceiling    0.94 | E->P  -40.68 | E->P(moment-matched)   -0.10 [-0.48  0.05  0.13] | P->P control    0.85  n_test 943
+   top_arm_y       ceiling    0.76 | E->P -163.69 | E->P(moment-matched)   -0.63 [-0.60 -0.92 -0.38] | P->P control    0.55  n_test 943
+   top_drawer_x    ceiling    0.88 | E->P  -42.05 | E->P(moment-matched)    0.03 [-0.21  0.26  0.03] | P->P control    0.84  n_test 943
+   top_drawer_y    ceiling    0.55 | E->P -299.65 | E->P(moment-matched)   -4.19 [-3.75 -4.82 -4.01] | P->P control    0.46  n_test 943
+   front_arm_x     ceiling    0.89 | E->P  -66.81 | E->P(moment-matched)   -0.54 [-0.27 -0.46 -0.89] | P->P control    0.83  n_test 943
+   front_arm_y     ceiling    0.31 | E->P -518.27 | E->P(moment-matched)   -7.50 [-5.31 -6.95 -10.23] | P->P control    0.34  n_test 943
+   front_drawer_x  ceiling    0.90 | E->P  -53.26 | E->P(moment-matched)   -0.04 [-0.25  0.09  0.05] | P->P control    0.86  n_test 943
+   front_drawer_y  ceiling    0.05 | E->P -659.04 | E->P(moment-matched)   -9.72 [-12.30 -8.56 -8.31] | P->P control    0.03  n_test 943
+=== task B (pixel baseline checkpoints, val windows, 3 seeds)
+norm ratio pred/enc h1,h3,h8 (mean of seeds): [5.06, 5.13, 8.48]  cosine h1,h3,h8: [0.18, 0.19, 0.1]
+  pixel_mse_pred_decode h1,h3,h8: [0.002, 0.0023, 0.0048]
+  pixel_mse_enc_decode h1,h3,h8: [0.0017, 0.0017, 0.0018]
+  pixel_mse_copy_last h1,h3,h8: [0.0016, 0.0041, 0.0071]
+h1
+   top_arm_x       ceiling    0.96 | E->P  -10.32 | E->P(moment-matched)    0.18 [ 0.26 -0.04  0.33] | P->P control    0.94  n_test 1024
+   top_arm_y       ceiling    0.84 | E->P  -59.85 | E->P(moment-matched)   -0.51 [-0.51 -0.63 -0.39] | P->P control    0.89  n_test 1024
+   front_arm_x     ceiling    0.97 | E->P  -11.30 | E->P(moment-matched)    0.42 [ 0.33  0.51  0.42] | P->P control    0.96  n_test 1024
+   front_arm_y     ceiling    0.90 | E->P  -95.36 | E->P(moment-matched)   -0.53 [-0.32 -0.24 -1.03] | P->P control    0.87  n_test 1024
+   front_drawer_x  ceiling    0.94 | E->P  -24.26 | E->P(moment-matched)    0.05 [ 0.27  0.04 -0.16] | P->P control    0.97  n_test 604
+   front_drawer_y  ceiling    0.75 | E->P -180.27 | E->P(moment-matched)   -2.76 [-3.26 -0.94 -4.09] | P->P control    0.78  n_test 604
+h3
+   top_arm_x       ceiling    0.96 | E->P  -17.85 | E->P(moment-matched)    0.08 [ 0.09  0.12  0.05] | P->P control    0.92  n_test 1024
+   top_arm_y       ceiling    0.84 | E->P  -82.28 | E->P(moment-matched)   -0.74 [-0.37 -0.92 -0.92] | P->P control    0.88  n_test 1024
+   front_arm_x     ceiling    0.97 | E->P  -16.23 | E->P(moment-matched)    0.27 [ 0.14  0.44  0.24] | P->P control    0.94  n_test 1024
+   front_arm_y     ceiling    0.89 | E->P -119.70 | E->P(moment-matched)   -0.66 [-1.11 -0.00 -0.87] | P->P control    0.84  n_test 1024
+   front_drawer_x  ceiling    0.96 | E->P  -32.08 | E->P(moment-matched)    0.21 [ 0.22  0.15  0.26] | P->P control    0.96  n_test 599
+   front_drawer_y  ceiling    0.75 | E->P -277.66 | E->P(moment-matched)   -3.35 [-4.18 -0.65 -5.21] | P->P control    0.74  n_test 599
+h8
+   top_arm_x       ceiling    0.96 | E->P -116.38 | E->P(moment-matched)   -0.20 [-0.12 -0.39 -0.10] | P->P control    0.85  n_test 1024
+   top_arm_y       ceiling    0.83 | E->P -215.01 | E->P(moment-matched)   -1.36 [-0.03 -1.13 -2.91] | P->P control    0.79  n_test 1024
+   front_arm_x     ceiling    0.97 | E->P  -75.63 | E->P(moment-matched)    0.06 [ 0.05 -0.05  0.17] | P->P control    0.89  n_test 1024
+   front_arm_y     ceiling    0.90 | E->P -252.46 | E->P(moment-matched)   -0.83 [-0.61 -0.45 -1.43] | P->P control    0.74  n_test 1024
+   front_drawer_x  ceiling    0.95 | E->P  -59.83 | E->P(moment-matched)   -0.54 [-0.04 -1.24 -0.34] | P->P control    0.90  n_test 565
+   front_drawer_y  ceiling    0.72 | E->P -519.18 | E->P(moment-matched)   -2.74 [-1.09 -1.82 -5.30] | P->P control    0.60  n_test 565
