@@ -1,5 +1,7 @@
 # Continual compositional predictive representations — opportunity assessment (Round 31)
 
+**Owner disposition (Round 32):** the online-RL Gate A below was rejected as too expensive; continual compositional predictive learning is **not** rejected as a direction and is being reassessed offline (see the decision log, Round 32). The assessment is otherwise unchanged.
+
 Status: assessment only; no training, implementation or paid compute. Date 2026-12-11. Predecessors (WM01-A, memory-transfer assessment) are closed; their negative outcomes are not treated as evidence against knowledge transfer in general.
 
 ## 1. Recommendation

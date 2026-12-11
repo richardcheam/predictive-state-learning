@@ -12,7 +12,7 @@ Updated 2026-12-10 (decision log Round 31). Historical decisions, round-by-round
 ## WM01 (pretrained world-model study)
 
 - Feasibility (Round 28): [feasibility_report.md](experiments/WM01/feasibility_report.md). Conditionally feasible locally for inference only.
-- **WM01-A executed once (Round 29) and closed: criterion not met.** Prospective model-side signals did not beat simple baselines (action magnitude, observable contact geometry), especially among contact interactions; a retrospective error signal ranked contacts better but below the declared margin. Report: [wm01a_report.md](experiments/WM01/wm01a_report.md). No repair, no follow-up, no transfer or property-identification claim. Branch `research/round5-world-model-feasibility`; no PR opened.
+- **WM01-A executed once (Round 29) and closed: criterion not met.** Prospective model-side signals did not beat simple baselines (action magnitude, observable contact geometry), especially among contact interactions; a retrospective error signal ranked contacts better but below the declared margin. Report: [wm01a_report.md](experiments/WM01/wm01a_report.md). No repair, no follow-up, no transfer or property-identification claim. Archived in PR #5.
 
 ## Memory-based knowledge transfer (Round 30)
 
@@ -20,7 +20,7 @@ Assessment: [experiments/WM01/memory_transfer_assessment.md](experiments/WM01/me
 
 ## Continual compositional predictive representations (Round 31)
 
-Assessment: [experiments/WM01/continual_compositional_assessment.md](experiments/WM01/continual_compositional_assessment.md). Recommendation: do not fund a method program now; one weak candidate (dynamics-anchored compatible encoder) is specified with thresholds. Strongest existing baseline (DreamerV3 + PackNet, BWT 1.0, FWT 23.9 on the benchmark averages) already nearly solves the published metrics at short curricula. Gate A (baselines only, one perception suite) would cost about $200 to $850 of cloud GPU time and needs owner approval; nothing purchased or run. The Zeva availability correction is recorded as an erratum in the Round 30 assessment. Branch `research/round5-world-model-feasibility`; draft PR opened, not merged.
+Assessment: [experiments/WM01/continual_compositional_assessment.md](experiments/WM01/continual_compositional_assessment.md). Recommendation: do not fund a method program now; one weak candidate (dynamics-anchored compatible encoder) is specified with thresholds. Strongest existing baseline (DreamerV3 + PackNet, BWT 1.0, FWT 23.9 on the benchmark averages) already nearly solves the published metrics at short curricula. Gate A (online RL baselines, about $200 to $850) was rejected by the owner in Round 32 as too expensive; the direction itself is not rejected (see the Round 32 decision log entry). The Zeva availability correction is recorded as an erratum in the Round 30 assessment. Archived in PR #5.
 
 ## Not authorised
 
