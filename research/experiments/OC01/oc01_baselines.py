@@ -268,6 +268,19 @@ def report(a):
     json.dump(out, open(a.dir + "/report.json", "w"), indent=1); print(json.dumps(out, indent=1))
 
 
+@torch.no_grad()
+def do_examples(a):
+    """qualitative examples: best and worst horizon-3 windows (by model/copy-last masked-error ratio) among contact windows with >=100 moving pixels."""
+    dev = a.device; ck = torch.load(a.ckpt, map_location=dev, weights_only=True); net = Net(blind=a.blind).to(dev); net.load_state_dict(ck["model"]); net.eval(); out = {}
+    for k in ("A", "B"):
+        sp = Split(files(a.data_dir, EVAL[k]), dev); r = evaluate(net, sp); fl = contact_flags(sp)
+        ratio = r["num"][:, 2] / np.maximum(r["cnum"][:, 2], 1e-9); ok = fl["contact"] & (r["mfrac"][:, 2] * 4096 >= 100); idx = np.where(ok)[0]
+        order = idx[np.argsort(ratio[idx])]; pick = np.concatenate([order[:4], order[-4:]]); x, pr, ac, _ = sp.batch(pick); zp, pp, zc = net.rollout(x, pr, ac)
+        out[k + "_last"] = (x[:, CTX - 1] * 255).byte().cpu().numpy(); out[k + "_gt"] = (x[:, CTX + HOR - 1] * 255).byte().cpu().numpy()
+        out[k + "_pred"] = (net.decode(zp[:, -1]) * 255).byte().cpu().numpy(); out[k + "_ratio"] = ratio[pick]; out[k + "_idx"] = pick
+    np.savez_compressed(a.out, **out); print("saved", a.out)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("mode"); p.add_argument("--run"); p.add_argument("--seed", type=int, default=0); p.add_argument("--init"); p.add_argument("--steps", type=int, default=6000)
     p.add_argument("--data", default="A"); p.add_argument("--blind", action="store_true"); p.add_argument("--freeze-enc", action="store_true"); p.add_argument("--replay", action="store_true")
@@ -278,3 +291,4 @@ if __name__ == "__main__":
     if a.mode == "train": sys.exit(train(a))
     elif a.mode == "eval": do_eval(a)
     elif a.mode == "report": report(a)
+    elif a.mode == "examples": do_examples(a)
