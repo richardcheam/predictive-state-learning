@@ -1,6 +1,6 @@
 # LP02 — variance-normalised latent consistency (Round 42) — LOCKED on owner approval
 
-**Status:** drafted and smoke-tested locally; becomes locked at the commit that records Richard's approval of the budget. Exploratory mechanistic follow-up to LP01 (classification unchanged: no meaningful compatibility improvement). The validation data have informed both protocols; LP02 is **not independent confirmation**.
+**Status:** LOCKED at the commit that records Richard's explicit approval of a $0.50 cap (2026-12-11, credit confirmed sufficient by the owner). Exploratory mechanistic follow-up to LP01 (classification unchanged: no meaningful compatibility improvement). The validation data have informed both protocols; LP02 is **not independent confirmation**.
 
 ## Question
 Does replacing the uncentered target-energy denominator with a target-variance denominator improve functional interchangeability of predicted and encoded latents?
