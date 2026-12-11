@@ -141,17 +141,37 @@ def contact_flags(sp):
     return dict(contact=nb | nh | dmove | bmove, drawer_moves=dmove, block_moves=bmove, placement=near_drw & (bmove | nb), free=~(nb | nh | dmove | bmove))
 
 
+# evaluation-only object-region masks (never used in training): drawer = green pixels of the ground-truth/last frame; block = disc of radius 4 px around the
+# camera projection of the privileged block position. Camera parameters are fixed in all three scenes (read once from the simulator).
+CAMS = [(np.array([0, 0.6, 1.2]), np.eye(3), 50.0), (np.array([0, 1.3, 0.4]), np.array([[-1, 0, 0], [0, -0.3162, 0.9487], [0, 0.9487, 0.3162]]), 65.0)]
+
+
+def object_region(x_last, x_gt, p_last, p_gt, dev):
+    """x_* (B,6,64,64) in [0,1]; p_* (B,3) privileged block positions (NaN if absent). Returns bool (B,64,64)."""
+    B = x_last.shape[0]; yy, xx = torch.meshgrid(torch.arange(64, device=dev).float(), torch.arange(64, device=dev).float(), indexing="ij"); reg = torch.zeros(B, 64, 64, dtype=torch.bool, device=dev)
+    for ci, (pos, R, fov) in enumerate(CAMS):
+        f = 32 / np.tan(np.deg2rad(fov) / 2)
+        for xi, pp in ((x_last, p_last), (x_gt, p_gt)):
+            c = xi[:, 3 * ci:3 * ci + 3]; reg |= (c[:, 1] - c[:, 0] > 25 / 255) & (c[:, 1] - c[:, 2] > 10 / 255)
+            pc = (torch.from_numpy(pp.astype(np.float32)).to(dev) - torch.from_numpy(pos.astype(np.float32)).to(dev)) @ torch.from_numpy(R.astype(np.float32)).to(dev)
+            u = 32 + f * pc[:, 0] / (-pc[:, 2]); v = 32 - f * pc[:, 1] / (-pc[:, 2]); u = torch.nan_to_num(u, nan=-99.); v = torch.nan_to_num(v, nan=-99.)
+            reg |= ((xx[None] - u[:, None, None]) ** 2 + (yy[None] - v[:, None, None]) ** 2) <= 16
+    return reg
+
+
 @torch.no_grad()
 def evaluate(net, sp, bs=256):
-    net.eval(); dev = sp.dev; N = len(sp.win); out = {k: [] for k in ("num", "cnum", "full", "cfull", "mfrac", "pmse", "zp", "zr", "zl")}
+    net.eval(); dev = sp.dev; N = len(sp.win); out = {k: [] for k in ("num", "cnum", "full", "cfull", "mfrac", "pmse", "zp", "zr", "zl", "onum", "ocnum")}
     for s in range(0, N, bs):
         x, pr, ac, _ = sp.batch(np.arange(s, min(N, s + bs))); zp, pp, zc = net.rollout(x, pr, ac); last = x[:, CTX - 1]
-        num, cnum, full, cfull, mf = [], [], [], [], []
+        num, cnum, full, cfull, mf, onum, ocnum = [], [], [], [], [], [], []; b_ = sp.win[np.arange(s, min(N, s + bs))]
         for h in range(HOR):
             gt = x[:, CTX + h]; pred = net.decode(zp[:, h]); m = ((gt - last).abs().amax(1) > 0.05).float()
             num.append((((pred - gt) ** 2).mean(1) * m).sum((1, 2))); cnum.append((((last - gt) ** 2).mean(1) * m).sum((1, 2)))
             full.append(((pred - gt) ** 2).mean((1, 2, 3))); cfull.append(((last - gt) ** 2).mean((1, 2, 3))); mf.append(m.mean((1, 2)))
-        for k, v in (("num", num), ("cnum", cnum), ("full", full), ("cfull", cfull), ("mfrac", mf)): out[k].append(torch.stack(v, 1).cpu())
+            reg = object_region(last, gt, sp.priv[b_[:, 0] + CTX - 1, 4:7], sp.priv[b_[:, 0] + CTX + h, 4:7], dev).float()
+            onum.append((((pred - gt) ** 2).mean(1) * m * reg).sum((1, 2))); ocnum.append((((last - gt) ** 2).mean(1) * m * reg).sum((1, 2)))
+        for k, v in (("num", num), ("cnum", cnum), ("full", full), ("cfull", cfull), ("mfrac", mf), ("onum", onum), ("ocnum", ocnum)): out[k].append(torch.stack(v, 1).cpu())
         out["pmse"].append(((pp - pr[:, CTX:CTX + HOR]) ** 2).mean(2).cpu()); out["zp"].append(zp[:, -1].cpu()); out["zl"].append(zc[:, -1].cpu())
         zr = net.enc(x[:, CTX + HOR - 1]); out["zr"].append(zr.cpu())
     return {k: torch.cat(v).numpy() for k, v in out.items()}
@@ -185,7 +205,7 @@ def do_eval(a):
         regimes = {"all": np.ones(len(sp.win), bool), **{n: v for n, v in fl.items()}}
         for rn, m in regimes.items():
             d = dict(n_windows=int(m.sum()))
-            for key in ("num", "cnum", "full", "cfull", "pmse"): d[key] = episode_sums(sp, r[key], m).tolist()
+            for key in ("num", "cnum", "full", "cfull", "pmse", "onum", "ocnum"): d[key] = episode_sums(sp, r[key], m).tolist()
             d["static_windows"] = episode_sums(sp, (r["mfrac"][:, -1] < 0.001).astype(float), m).tolist()
             d["static_full"] = episode_sums(sp, (r["full"] * (r["mfrac"] < 0.001)), m).tolist(); d["static_cfull"] = episode_sums(sp, (r["cfull"] * (r["mfrac"] < 0.001)), m).tolist()
             sums[rn] = d

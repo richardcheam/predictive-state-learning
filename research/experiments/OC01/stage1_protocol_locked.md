@@ -22,7 +22,7 @@ One architecture for every condition (about 3.0 M parameters; conv encoder, MLP 
 | RP | S | B (48 per batch) plus A replay (16 per batch) | Aonly | replay buffer is a fixed random 5% of A windows |
 | Joint | 2S | A and B, 32 plus 32 per batch | scratch | matched total exposure to the sequential runs |
 
-Shared checkpoints: Aonly is trained once per seed and reused by FT, FZ, RP. Total training: 9 S per seed (Aonly, Bonly, 2 blind, FT, FZ, RP, Joint 2S), 54,000 steps for 3 seeds. Joint and FZ and RP are not required by G0 or G1; they are included because the owner listed them as initial conditions and cost little relative to the total (they are 4 of 9 S per seed).
+Shared checkpoints: Aonly is trained once per seed and reused by FT, FZ, RP. Total training: 9 S per seed (Aonly, Bonly, 2 blind, FT, FZ, RP, Joint 2S), 162,000 steps for 3 seeds (54,000 per seed; corrected in Round 37 from an arithmetic error that omitted the seeds; no scientific content changed). Joint and FZ and RP are not required by G0 or G1; they are included because the owner listed them as initial conditions and cost little relative to the total (they are 4 of 9 S per seed).
 
 Capacity: every condition uses the same module and the same parameter count. Routing is not used in Stage 1 (single module per model). Replay sees only the 5% A buffer; no condition has access to C.
 
@@ -61,3 +61,15 @@ All checkpoints are evaluated on C test, separately for drawer-moving, block-mov
 ## 6. Clarification added in Round 35 (no threshold or hyperparameter changed)
 
 The episode-bootstrap intervals in section 2 resample **episodes within the three trained seeds**. They are conditional on those three trained models and do not include variation from re-training (initialisation and batch order). They therefore describe evaluation-sample uncertainty only; they are not evidence about a population of training runs. Per-seed values are always reported and preserved, and G1 additionally requires every seed above 10%. Conclusions are limited to the three trained seeds.
+
+## 7. Round 37 addendum (locked before execution; no earlier threshold or result is changed or reinterpreted)
+
+**Remaining conditions (as listed in section 1, unchanged):** FZ (Aonly, encoder frozen, B), RP (Aonly, B plus 16 of 64 per batch from a fixed 5% A buffer), Joint (scratch, A and B, 12,000 steps). 3 seeds, 6,000 steps per phase. **Supplementary control Acont:** initialise from each Aonly checkpoint and train a further 6,000 steps on A with a freshly reset optimiser (same procedure as FT). It separates forgetting caused by training on B from change caused by more training or the optimiser restart. Additional training: FZ 18,000, RP 18,000, Joint 36,000, Acont 18,000 = 90,000 steps.
+
+**Comparisons (descriptive; no new gates):** retention of A (A_val horizon-3 masked error after the second phase), acquisition of B (B_val), free hand-motion windows, drawer-moving windows (A_val), block-moving windows (B_val), C windows (drawer-moving, block-moving, placement, free; descriptive, not blind). Paired comparison FT versus Acont on A error is reported, with per-seed values; no threshold is attached to it.
+
+**Evaluation-only object-region analysis.** Within moving pixels (same mask as section 2), the error is split into an object region and the remainder (arm and background). Object region: drawer = pixels whose colour is green in the ground-truth frame or in the last context frame (G minus R above 25/255 and G minus B above 10/255, either camera); block = a disc of radius 4 pixels around the camera projection of the privileged block position at the last context frame and at the evaluated frame (fixed camera parameters read from the simulator, verified visually on one frame). The two cameras share one 64 by 64 grid in the error map, so a region pixel is an object pixel in either camera. Masks are never used in training. Object-region error is reported as improvement over copy-last inside the region and outside it; **regime and region pixel errors alone are not treated as proof of learned object dynamics**. The existing Aonly, Bonly and FT checkpoints are re-evaluated with this analysis (no retraining).
+
+**Probe failure.** Investigated only through saved checkpoints and predictions (latent statistics, decoding of real versus predicted latents), with no new probe training and no architecture change; the report records whether the evidence supports any explanation.
+
+**Interpretation guidance (not thresholds):** if replay preserves A while learning B, that is reported as a strength; if freezing preserves A at a cost to B, the trade-off is quantified; if Joint cannot learn both, capacity and objective design are examined before any mechanism is proposed.
