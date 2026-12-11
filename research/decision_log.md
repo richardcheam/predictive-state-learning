@@ -409,3 +409,74 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Findings.** Benchmark read in full (paper, project page, repository). The privileged encoder is an autoencoder pretrained on demonstrations of all benchmark tasks and frozen; PWM's advantage disappears without it (BWT/FWT 79.2/2.4 scratch versus 3.9/36.2 privileged), but DreamerV3 with PackNet already scores 1.0/23.9 on the averages, so the published open problem is narrower than stated and short curricula do not stress capacity. Only the encoder checkpoint (36.7 MB) is released; no trained models or demonstrations; Linux CUDA required. Prior art (backward-compatible training, CaSSLe-style predictor distillation, continual world-action-model forgetting studies, progressive extension) covers the ingredients of the one candidate (dynamics-anchored compatible encoder), whose novelty would be the functional compatibility criterion and the four-way decomposition (stability, new perceptual information, preserved mechanisms, functional reuse). Gate A (baselines only, one perception suite) estimated at 450 to 550 GPU-hours, about $200 to $850; full evaluation about $2,000 to $10,000 (estimates from README speeds and search prices).
 
 **Recommendation.** Reject as a funded program now; hold the candidate, to be reconsidered only if Gate A shows an unclosed gap on perception suites and the owner approves thresholds and budget. Not done: any training, implementation or purchase.
+
+## 2026-12-11 — Round 32: offline compositional predictive learning
+
+**Owner decision.** Reject the online-RL Gate A as too expensive; do not reject the research direction. Archive WM01 (PR #5 marked ready and merged after consistency fixes: stale PR notes in NEXT.md, README pointer, recorded Gate A disposition). Work continues on `research/offline-compositional-predictive`. Investigate offline prediction from recorded trajectories (benchmark expert export; ACWM-Phys as alternative), with an independent observable evaluation interface; no training or paid compute yet; $6.34 Thunder Compute credit, target at most $5, never add credit.
+
+**Findings.** Released CPU code installed and exported trajectories on the M1 (reach and one pick-place task; remaining tasks unchecked). Expert actions are low-diversity and state-determined, so action-conditioned dynamics need perturbed-expert data. ACWM-Phys: pixel-only, no compositional or sequential protocol, models too large; not primary. Thunder Compute MCP tools not visible in the session; prices (RTX A6000 about $0.35/h) from search only.
+
+**Proposal.** OC01 (reach, then pick-place, held-out composite), eight conditions, observable-space evaluation, declared rejection criteria; novelty risk weak. Pending owner approval; nothing provisioned or trained.
+
+## 2026-12-11 — Round 33: OC01 data preparation and feasibility
+
+**Owner decision.** Accept the Round 32 proposal conditionally; authorise local data preparation and a throughput smoke test capped at 10 minutes; amendments on task structure, action coverage, evaluation interface, zero-shot versus few-shot, module routing and controls. No compatibility mechanism or full experiment yet; no paid compute.
+
+**Findings.** Curriculum selected on structure: drawerpnp (drawer-open, pick-place, composite); pnpblock rejected as colour only, reach and pnpboxclose rejected as overlapping. B and C use the identical object; C start layouts lie inside A and B ranges; C-expert has a novel placing-in-drawer regime (about 14% of transitions), C-noisy almost none (0.5%). Bug found: upstream `reset(seed)` is ignored, so layouts were unreproducible; first data set and branches discarded; regenerated with a seeded generator and verified bit-identical replay. Data: about 119k frames, 614 MB, perturbed-expert, expert-only, random and matched-start branches (half in contact). Timing: 2.44 steps/s (MPS), 0.50 (CPU), 2.5 GB; full grid about 25 to 40 h local; cloud 2 to 5 h and under $5 is an unmeasured estimate. Primary evaluation is pixel and proprio prediction with evaluation-only probes. Protocol with gates G0 to G4 proposed, not locked.
+
+**Status.** Awaiting owner approval of the protocol and the choice of local pilot versus a 10-minute paid dry run. No instance, no purchase, no training beyond the timing test.
+
+## 2026-12-11 — Round 34: OC01 Stage 1 baselines, protocol lock and cloud preparation
+
+**Owner decision.** Approve the drawerpnp curriculum for the preliminary investigation; lock G0 and G1 before scientific training; no compatibility mechanism, no full grid; prepare Thunder Compute and propose at most $0.25 for a dry run subject to explicit approval; recommend local baselines if cloud is unreliable.
+
+**Actions and findings.** Protocol locked at d3b4e6d with explicit statements that C test data were inspected (not blind), the few-shot primary condition is 20 episodes, the metric, mask, aggregation, stationary control and probes are defined, and routing is causal (not implemented). Baseline script written; fixed a ground-truth-proprio leak in the Round 33 timing code; smoke test passed end to end on a subset (discarded). Branch data regenerated with context frames. Thunder: documented flags and delete/scp commands; no auto-shutdown for instances, no native stop, credit not readable from the CLI, help command crashes; MCP not installed (install changes Claude configuration, not done). Estimated cost of the baselines: about $0.4 to $0.8 in the cloud if 10 to 40 steps per second (assumed), or about 8 hours locally.
+
+**Status.** Dry run awaits approval; nothing provisioned, bought or trained.
+
+
+## 2026-12-11 — Round 35: corrected accounting and supervised cloud dry run
+
+**Owner decision.** Accept the locked G0 and G1 thresholds; correct accounting to 162,000 steps; run G0 first (72,000 steps), FT only if G0 passes, other comparisons later; no change to thresholds or hyperparameters; intervals are conditional on the trained seeds; authorised a dry run of at most $0.25 and 10 minutes on one A6000 with six vCPUs, supervised, with deletion and verification; local fallback if unreliable.
+
+**Result.** Dry run executed once: A6000, 6 vCPUs, 3 min 36 s billable (about $0.02), 33 to 35 steps per second, 1.47 GB VRAM, checkpoint recovery verified, results downloaded, instance deleted and `tnr status` empty. Corrected the script (flags `--mode prototyping`, `--disk-size-gb`; instance identification; cleanup; steps accounted per session). Stopped stage 2 early after the measurement and recovery check were complete. Credit unverifiable from the CLI. No spending cap is guaranteed by any local mechanism; only supervised deletion. Stage 1 estimated about $0.70 (about 2 h) in the cloud versus about 18 h locally. G0 not started.
+
+## 2026-12-11 — Round 36: OC01 Stage 1 baselines executed (G0 and G1)
+
+**Owner decision.** Execute G0 and, if passed, G1 with the locked protocol on the verified A6000 configuration; target under $1; no FZ, RP, Joint or compatibility training; stop and report on failure; delete instances.
+
+**Results.** G0 passed on the locked seed-mean reading (copy-last improvement 52.5% on A and 63.9% on B; action benefit 11.5% on A contact and 27.6% on B contact; branch hand-displacement correlation 0.63 to 0.69 on A and 0.45 to 0.73 on B), with two seed-level shortfalls (A action benefit 3.7% in seed 2; B branch correlation 0.446 in seed 1). G1 passed: A error after fine-tuning on B rose 55% (48 to 60% per seed), concentrated in drawer-moving windows (benefit over copy-last 44 to 51% down to 2 to 10%). Object probes were unusable on predicted latents and the stationary control was empty; both disclosed. About $0.25 spent in two supervised sessions (computed), instances deleted and verified; 90,000 steps trained.
+
+**Status.** The compatibility question is motivated by observed object-specific forgetting. FZ, RP, Joint and the method remain unrun and need an owner decision.
+
+## 2026-12-11 — Round 37: selective forgetting and established methods
+
+**Owner decision.** Accept G0 and G1 as passed (seed-mean G0.3, seed shortfalls preserved); run FZ, RP, Joint and the declared A-continuation control (90,000 steps); analyse retention, acquisition, regimes and object-region errors; investigate the probe failure without new probe training; budget up to $0.75; no new mechanism.
+
+**Results.** RP preserved A (error 0.96 times Aonly) and learned B (0.96 times Bonly); FZ forgot more than FT (1.67 versus 1.55 times), so encoder drift is not necessary for forgetting (freezing cannot show that drift contributes nothing during fine-tuning; the localisation of forgetting remains untested); Acont improved A slightly (0.93), so forgetting is caused by training on B; Joint learned both (1.02 and 1.13). The drawer region collapses under FT and FZ even when static (about 0.6 worse than copy-last) and more when moving (0.9), implicating both appearance and dynamics without separating them. Probe failure: predicted latents have 4 to 5 times the norm of real latents and cosine about 0.2, yet decode well (later shown to be a coordinate mismatch for the tested image-derived features). Spend about $0.25 (computed), instance deleted and verified, cumulative about $0.52. Stale 54,000-step total corrected to 162,000.
+
+**Status.** Established replay solves retention in this setting; no mechanism is justified yet. Candidate next questions: replay breaking point and an object-level composition test on C. Needs owner decision.
+
+## 2026-12-11 — Round 38: object-level composition (local, no training)
+
+**Owner decision.** Accept Round 37; no replay-buffer reduction, no compatibility mechanism; build the smallest reliable object-level evaluation, test composition on C with existing checkpoints, keep C exploratory, record the latent discrepancy separately.
+
+**Results.** Drawer tracker validated on real frames: no missing objects, displacement correlation 0.99/0.83 (top), but noise floor 0.6 px against mean signal 0.9 px; block not trackable by colour. On predictions no model, including Aonly, beats copy-last on drawer displacement; FT, FZ and Bonly render no drawer in the top view (appearance forgotten). Containment depends on the drawer having been opened (sequence dependency); whether drawer state changes block-action consequences is untestable with the C branches (1 of 20 groups near the drawer). The curriculum cannot separate composition from sequential reuse.
+
+**Status.** Object-level evaluation unreliable for motion, reliable for presence. No composition shown. Proposed data-only precondition study awaits owner decision; latent versus pixel objective comparison logged as a hypothesis.
+
+## 2026-12-11 — Round 39: physical composition precondition study (local, data-only)
+
+**Owner decision.** Accept Round 38; one bounded local study: P1 physical dependency of block outcomes on drawer configuration with matched starts, P2 measurement feasibility across resolution, colour and segmentation, P3 relevance to learned composition; no checkpoint evaluation at changed resolution or colour; stop if the benchmark is unsuitable.
+
+**Results.** P1: 1,200 matched pairs (10 seeds, 6 hold points, 5 drawer openings, 5 releases) with identical hand trajectories and no penetration; zero divergence before first block contact at substep resolution; 63% of full-open versus closed pairs change resting-height class; median final difference 8.5 cm. P2: block measurable in free-fall windows from the front camera at 128 px or more (64 px recoloured also passes); missing from most carry windows at 64 px; resting block invisible from the front camera when the drawer is closed; drawer motion noise scales with signal at every resolution; drawer configuration measurable. P3: A has no block and B no drawer; neither contains block–drawer contact; a hand-written three-number rule reaches 80 to 87% resting-class accuracy. Round 38 statement about colour tracking of the block corrected.
+
+**Status.** Composition investigation on the A/B curriculum stopped; existing models unsuitable; benchmark retained for continual-learning results only. Options for the owner: close the thread, commission a new curriculum as a new project, or take up the pixel-versus-latent objective comparison.
+
+## 2026-12-11 — Round 40: close OC01, propose LP01
+
+**Owner decision.** Accept Round 39; close the physical composition investigation; write a concise final report with corrections, negative results and accounting; prepare a draft archival PR; propose one focused latent-objective protocol with a disproving test, prior-art check, measured-throughput cost within $1; no training or paid compute until approval.
+
+**Results.** OC01 final report written, separating failed hypotheses (encoder drift as necessary, extra training as the cause, and replay-cannot-help explanations) from untestable ones (object dynamics, composition) and never-tested ones (compatibility mechanism). Data (490 MB) copied to durable storage with hashes. Baseline-only evaluation (no training): readouts trained on encoded latents fail on predicted latents even after unsupervised moment matching (index −0.08 in A, −0.27 in B at horizon 3), while predicted-trained readouts reach about the encoded ceiling. LP01 protocol: P (existing) against L1 (latent loss, stop-gradient target, λ = 1) and L10, a shuffled-target control, pre-registered criteria for interchangeability and function; latent-only deferred to a separate stage with collapse diagnostics and a post-hoc decoder interface. Cost estimate about $0.30 (about 90,000 steps), cap request $0.75.
+
+**Status.** LP01 awaits owner approval. Prior-art check was short (snippets); latent objectives are established, the interchangeability measurement is the open piece, no novelty claimed.

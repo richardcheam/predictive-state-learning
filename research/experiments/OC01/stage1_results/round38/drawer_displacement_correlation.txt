@@ -1,0 +1,32 @@
+== A drawer-moving windows, top: n=789, median |true disp| 0.72px, mean 0.90px
+   Aonly  corr(pred disp, true disp) per seed [0.42 0.38 0.01]  missing 0.00
+   Acont  corr(pred disp, true disp) per seed [0.4  0.36 0.27]  missing 0.00
+   RP     corr(pred disp, true disp) per seed [0.32 0.3  0.27]  missing 0.00
+   Joint  corr(pred disp, true disp) per seed [ 0.26  0.21 -0.11]  missing 0.00
+   FT     corr(pred disp, true disp) per seed [-0.02   nan   nan]  missing 1.00
+   FZ     corr(pred disp, true disp) per seed [ nan  nan 0.01]  missing 1.00
+   Bonly  corr(pred disp, true disp) per seed [nan nan nan]  missing 1.00
+== A drawer-moving windows, front: n=789, median |true disp| 0.05px, mean 0.25px
+   Aonly  corr(pred disp, true disp) per seed [ 0.03  0.05 -0.11]  missing 0.00
+   Acont  corr(pred disp, true disp) per seed [0.06 0.04 0.01]  missing 0.00
+   RP     corr(pred disp, true disp) per seed [0.01 0.14 0.03]  missing 0.00
+   Joint  corr(pred disp, true disp) per seed [0.   0.04 0.07]  missing 0.00
+   FT     corr(pred disp, true disp) per seed [0.31 0.3  0.29]  missing 0.32
+   FZ     corr(pred disp, true disp) per seed [0.26 0.31 0.15]  missing 0.36
+   Bonly  corr(pred disp, true disp) per seed [0.33 0.45 0.29]  missing 0.27
+== C drawer-moving windows, top: n=4956, median |true disp| 0.30px, mean 0.51px
+   Aonly  corr(pred disp, true disp) per seed [0.16 0.32 0.11]  missing 0.00
+   Acont  corr(pred disp, true disp) per seed [0.12 0.17 0.09]  missing 0.00
+   RP     corr(pred disp, true disp) per seed [0.22 0.24 0.27]  missing 0.03
+   Joint  corr(pred disp, true disp) per seed [0.11 0.1  0.17]  missing 0.04
+   FT     corr(pred disp, true disp) per seed [ 0. nan nan]  missing 1.00
+   FZ     corr(pred disp, true disp) per seed [-0.01 -0.02   nan]  missing 1.00
+   Bonly  corr(pred disp, true disp) per seed [nan -0. nan]  missing 1.00
+== C drawer-moving windows, front: n=4956, median |true disp| 0.08px, mean 0.23px
+   Aonly  corr(pred disp, true disp) per seed [0.04 0.13 0.06]  missing 0.00
+   Acont  corr(pred disp, true disp) per seed [-0.    0.02  0.02]  missing 0.00
+   RP     corr(pred disp, true disp) per seed [ 0.03 -0.01  0.01]  missing 0.04
+   Joint  corr(pred disp, true disp) per seed [0.01 0.   0.06]  missing 0.02
+   FT     corr(pred disp, true disp) per seed [ 0.04  0.02 -0.02]  missing 0.54
+   FZ     corr(pred disp, true disp) per seed [-0.03  0.01 -0.05]  missing 0.56
+   Bonly  corr(pred disp, true disp) per seed [0.04 0.09 0.  ]  missing 0.43

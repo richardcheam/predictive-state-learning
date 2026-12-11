@@ -1,0 +1,62 @@
+{
+ "drawer_top": {
+  "dx": {
+   "corr": 0.9894721515871338,
+   "slope": 1.0374612988271867,
+   "resid_rms_px": 0.5589026433808647
+  },
+  "dy": {
+   "corr": 0.8322142743500167,
+   "slope": 0.4693742972138301,
+   "resid_rms_px": 0.6527987876436531
+  },
+  "static_frames_noise_rms_px": 0.5903850334929899,
+  "missing_rate": 0.0,
+  "moving_pairs": 761,
+  "mean_green_px": 216.78468208092485
+ },
+ "drawer_front": {
+  "dx": {
+   "corr": 0.9764538635185943,
+   "slope": 0.8787931947829164,
+   "resid_rms_px": 1.0376054333735552
+  },
+  "dy": {
+   "corr": 0.7459309808547511,
+   "slope": 0.17429677866998147,
+   "resid_rms_px": 0.2255406544172225
+  },
+  "static_frames_noise_rms_px": 0.11177774185097705,
+  "missing_rate": 0.0,
+  "moving_pairs": 754,
+  "mean_green_px": 346.61368015414257
+ },
+ "block_top": {
+  "frac_frames_block_inside_image": 0.9986666666666667,
+  "red_frac_in_disc": 0.8885120611416288,
+  "mean_rgb_near_block": [
+   141.0,
+   37.0,
+   36.0
+  ],
+  "mean_rgb_other_red": [
+   140.0,
+   36.0,
+   35.0
+  ]
+ },
+ "block_front": {
+  "frac_frames_block_inside_image": 0.992,
+  "red_frac_in_disc": 0.6231718355485685,
+  "mean_rgb_near_block": [
+   104.0,
+   9.0,
+   8.0
+  ],
+  "mean_rgb_other_red": [
+   119.0,
+   31.0,
+   31.0
+  ]
+ }
+}

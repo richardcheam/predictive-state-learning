@@ -1,0 +1,22 @@
+pairs 1200 valid (no block-drawer penetration >1mm at t0, identical hand trajectory <1mm): 1200  hand diff max over all pairs 5.40e-12 m
+first-contact partner (coarse) (config closed / config open): [(('drawer', 'drawer'), 595), (('geom3', 'drawer'), 436), (('geom3', 'geom3'), 168), (('drawer', 'geom3'), 1)]
+q=-0.04: n=300 final block position diff vs closed: p10 0.0 median 5.4 p90 16.4 cm; >1cm 0.72; >3cm 0.63
+q=-0.08: n=300 final block position diff vs closed: p10 0.0 median 6.9 p90 16.8 cm; >1cm 0.69; >3cm 0.67
+q=-0.12: n=300 final block position diff vs closed: p10 0.0 median 9.3 p90 26.6 cm; >1cm 0.80; >3cm 0.79
+q=-0.16: n=300 final block position diff vs closed: p10 0.0 median 8.5 p90 26.0 cm; >1cm 0.86; >3cm 0.84
+  full open vs closed, open_still   : n=60 final diff median 11.0 cm (p10 4.3); frac >1cm 1.00
+  full open vs closed, open_out(-y) : n=60 final diff median 7.2 cm (p10 0.0); frac >1cm 0.77
+  full open vs closed, open_in(+y)  : n=60 final diff median 2.4 cm (p10 0.0); frac >1cm 0.52
+  full open vs closed, open_+x      : n=60 final diff median 10.6 cm (p10 4.5); frac >1cm 1.00
+  full open vs closed, drop_low     : n=60 final diff median 14.4 cm (p10 4.2); frac >1cm 1.00
+  full open vs closed, hold y offset -0.2: median 6.2 cm, frac>1cm 0.86
+  full open vs closed, hold y offset -0.15: median 9.7 cm, frac>1cm 0.88
+  full open vs closed, hold y offset -0.11: median 17.5 cm, frac>1cm 0.80
+final-height class, closed config: Counter({'floor(z<0.035)': 242, 'lid/high(>=0.12)': 30, 'tray/low(0.035-0.12)': 28})
+final-height class, full-open config: Counter({'tray/low(0.035-0.12)': 210, 'floor(z<0.035)': 60, 'lid/high(>=0.12)': 30})
+pairs whose class differs (full open vs closed): 0.63
+max divergence before the block touches anything non-gripper: median 0.0e+00, max 0.0e+00 m; pairs >1mm: 0/1200
+actions after release command until divergence >1 cm: p10 8 median 9 p90 12 (n=929, 1 action = 0.025 s)
+actions from first block contact to >1cm divergence: median 0 p90 4
+open_still actions after release to >1cm: p10 8 median 9 p90 10
+drop_low actions after release to >1cm: p10 8 median 9 p90 10

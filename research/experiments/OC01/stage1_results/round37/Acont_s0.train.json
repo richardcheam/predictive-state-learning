@@ -1,0 +1,1 @@
+{"run": "Acont_s0", "seed": 0, "steps_done_total": 6000, "steps_this_session": 6000, "resumed_from": 0, "session_seconds": 284.0, "steps_per_s_session": 21.12, "steps_per_s_steady": 21.63, "data_batch_seconds": 41.5, "data_load_seconds": 9.4, "peak_vram_gb": 1.47, "last_loss": 0.05886475741863251}

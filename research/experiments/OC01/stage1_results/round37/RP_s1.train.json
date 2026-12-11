@@ -1,0 +1,1 @@
+{"run": "RP_s1", "seed": 1, "steps_done_total": 6000, "steps_this_session": 6000, "resumed_from": 0, "session_seconds": 289.1, "steps_per_s_session": 20.76, "steps_per_s_steady": 21.29, "data_batch_seconds": 55.2, "data_load_seconds": 11.6, "peak_vram_gb": 2.19, "last_loss": 0.02203407697379589}

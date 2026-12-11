@@ -1,0 +1,1 @@
+{"run": "Aonly_s2", "seed": 2, "steps_done_total": 6000, "steps_this_session": 6000, "resumed_from": 0, "session_seconds": 279.1, "steps_per_s_session": 21.5, "steps_per_s_steady": 22.32, "data_batch_seconds": 79.1, "data_load_seconds": 8.7, "peak_vram_gb": 1.47, "last_loss": 0.09474782645702362}

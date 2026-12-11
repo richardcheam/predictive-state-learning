@@ -1,0 +1,13 @@
+hand retreats up then away (+x) after release; block resting visibility from simulator segmentation, last 8 of 30 actions
+res 64 top   drawer closed: visible 1.00, median pixels when visible 6.0
+res 64 top   drawer open  : visible 0.47, median pixels when visible 4.0
+res 64 front drawer closed: visible 0.00, median pixels when visible 0
+res 64 front drawer open  : visible 0.25, median pixels when visible 7.0
+res 128 top   drawer closed: visible 1.00, median pixels when visible 16.5
+res 128 top   drawer open  : visible 0.69, median pixels when visible 11.0
+res 128 front drawer closed: visible 0.00, median pixels when visible 0
+res 128 front drawer open  : visible 0.25, median pixels when visible 25.5
+res 256 top   drawer closed: visible 1.00, median pixels when visible 72.5
+res 256 top   drawer open  : visible 0.75, median pixels when visible 29.5
+res 256 front drawer closed: visible 0.00, median pixels when visible 0
+res 256 front drawer open  : visible 0.25, median pixels when visible 104.5

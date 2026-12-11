@@ -1,0 +1,8 @@
+res 64 top   drawer closed: block visible in 0.24 of post-release frames, 0.19 of the last 8 frames (resting)
+res 64 top   drawer open  : block visible in 0.20 of post-release frames, 0.08 of the last 8 frames (resting)
+res 64 front drawer closed: block visible in 0.28 of post-release frames, 0.00 of the last 8 frames (resting)
+res 64 front drawer open  : block visible in 0.27 of post-release frames, 0.00 of the last 8 frames (resting)
+res 256 top   drawer closed: block visible in 0.56 of post-release frames, 0.58 of the last 8 frames (resting)
+res 256 top   drawer open  : block visible in 0.46 of post-release frames, 0.31 of the last 8 frames (resting)
+res 256 front drawer closed: block visible in 0.30 of post-release frames, 0.00 of the last 8 frames (resting)
+res 256 front drawer open  : block visible in 0.27 of post-release frames, 0.00 of the last 8 frames (resting)

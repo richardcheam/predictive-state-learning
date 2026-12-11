@@ -1,0 +1,1 @@
+{"run": "dry_Aonly_s99", "seed": 99, "steps_done_total": 1838, "steps_this_session": 1838, "resumed_from": 0, "session_seconds": 60.0, "steps_per_s_session": 30.62, "steps_per_s_steady": 35.06, "data_batch_seconds": 4.2, "data_load_seconds": 8.5, "peak_vram_gb": 1.47, "last_loss": 0.14584000408649445}
