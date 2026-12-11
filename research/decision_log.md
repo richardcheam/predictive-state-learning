@@ -456,3 +456,11 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Results.** RP preserved A (error 0.96 times Aonly) and learned B (0.96 times Bonly); FZ forgot more than FT (1.67 versus 1.55 times), so the loss is in decoder and dynamics, not encoder drift; Acont improved A slightly (0.93), so forgetting is caused by training on B; Joint learned both (1.02 and 1.13). The drawer region collapses under FT and FZ even when static (about 0.6 worse than copy-last) and more when moving (0.9), implicating both appearance and dynamics without separating them. Probe failure: predicted latents have 4 to 5 times the norm of real latents and cosine about 0.2, yet decode well. Spend about $0.25 (computed), instance deleted and verified, cumulative about $0.52. Stale 54,000-step total corrected to 162,000.
 
 **Status.** Established replay solves retention in this setting; no mechanism is justified yet. Candidate next questions: replay breaking point and an object-level composition test on C. Needs owner decision.
+
+## 2026-12-11 — Round 38: object-level composition (local, no training)
+
+**Owner decision.** Accept Round 37; no replay-buffer reduction, no compatibility mechanism; build the smallest reliable object-level evaluation, test composition on C with existing checkpoints, keep C exploratory, record the latent discrepancy separately.
+
+**Results.** Drawer tracker validated on real frames: no missing objects, displacement correlation 0.99/0.83 (top), but noise floor 0.6 px against mean signal 0.9 px; block not trackable by colour. On predictions no model, including Aonly, beats copy-last on drawer displacement; FT, FZ and Bonly render no drawer in the top view (appearance forgotten). Containment depends on the drawer having been opened (sequence dependency); whether drawer state changes block-action consequences is untestable with the C branches (1 of 20 groups near the drawer). The curriculum cannot separate composition from sequential reuse.
+
+**Status.** Object-level evaluation unreliable for motion, reliable for presence. No composition shown. Proposed data-only precondition study awaits owner decision; latent versus pixel objective comparison logged as a hypothesis.

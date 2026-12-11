@@ -1,0 +1,96 @@
+== A drawer_moves top  (copy-last err px 0.90, n=789)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -0.574 [-0.25 -0.39 -1.07]  miss 0.000  spur 1.26
+   Acont  -0.316 [-0.24 -0.27 -0.43]  miss 0.000  spur 1.23
+   FT     -0.008 [-0.02  0.00  0.00]  miss 1.000  spur 0.01
+   FZ     -0.011 [ 0.00  0.00 -0.03]  miss 1.000  spur 0.01
+   RP     -0.448 [-0.42 -0.50 -0.43]  miss 0.001  spur 1.19
+   Joint  -0.806 [-0.58 -0.71 -1.13]  miss 0.000  spur 1.35
+   Bonly   0.000 [ 0.00  0.00  0.00]  miss 1.000  spur 0.00
+== A drawer_moves front  (copy-last err px 0.25, n=789)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -3.264 [-3.02 -2.95 -3.82]  miss 0.000  spur 0.98
+   Acont  -2.808 [-2.65 -2.59 -3.18]  miss 0.000  spur 0.88
+   FT     -20.781 [-21.39 -21.25 -19.70]  miss 0.319  spur 5.39
+   FZ     -19.590 [-17.79 -25.37 -15.61]  miss 0.361  spur 5.06
+   RP     -3.465 [-3.46 -3.08 -3.86]  miss 0.001  spur 1.05
+   Joint  -3.915 [-3.40 -4.70 -3.65]  miss 0.000  spur 1.14
+   Bonly  -23.626 [-27.27 -23.98 -19.63]  miss 0.267  spur 6.14
+== A free top  (copy-last err px 0.45, n=2690)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -2.595 [-2.03 -1.91 -3.85]  miss 0.008  spur 1.60
+   Acont  -1.993 [-1.84 -1.89 -2.25]  miss 0.004  spur 1.37
+   FT     -0.025 [-0.08  0.00  0.00]  miss 1.000  spur 0.01
+   FZ     -0.012 [-0.03  0.00  0.00]  miss 1.000  spur 0.01
+   RP     -1.915 [-1.97 -1.90 -1.87]  miss 0.023  spur 1.27
+   Joint  -2.375 [-2.52 -2.38 -2.22]  miss 0.026  spur 1.49
+   Bonly   0.000 [ 0.00  0.00  0.00]  miss 1.000  spur 0.00
+== A free front  (copy-last err px 0.01, n=2690)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -117.594 [-103.99 -90.77 -158.03]  miss 0.001  spur 1.44
+   Acont  -100.653 [-83.64 -106.41 -111.91]  miss 0.000  spur 1.23
+   FT     -172.766 [-149.61 -162.43 -206.26]  miss 0.770  spur 2.10
+   FZ     -220.948 [-157.77 -254.78 -250.29]  miss 0.716  spur 2.69
+   RP     -115.697 [-112.20 -126.43 -108.46]  miss 0.013  spur 1.42
+   Joint  -118.056 [-122.32 -128.96 -102.89]  miss 0.018  spur 1.44
+   Bonly  -172.359 [-202.23 -150.12 -164.73]  miss 0.778  spur 2.10
+== C drawer_moves top  (copy-last err px 0.51, n=4956)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -4.558 [-4.30 -3.38 -5.99]  miss 0.002  spur 2.86
+   Acont  -5.032 [-5.36 -3.72 -6.02]  miss 0.002  spur 3.16
+   FT     -0.007 [-0.02  0.00  0.00]  miss 1.000  spur 0.00
+   FZ     -0.113 [-0.12 -0.22  0.00]  miss 0.998  spur 0.06
+   RP     -3.732 [-3.58 -3.61 -4.01]  miss 0.030  spur 2.43
+   Joint  -4.723 [-3.96 -4.66 -5.55]  miss 0.039  spur 2.88
+   Bonly  -0.006 [ 0.00 -0.02  0.00]  miss 1.000  spur 0.00
+== C drawer_moves front  (copy-last err px 0.23, n=4956)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -8.276 [-9.82 -4.44 -10.57]  miss 0.001  spur 2.09
+   Acont  -11.277 [-12.55 -7.53 -13.75]  miss 0.001  spur 2.76
+   FT     -31.736 [-32.16 -34.60 -28.45]  miss 0.538  spur 7.36
+   FZ     -35.280 [-36.67 -48.48 -20.69]  miss 0.565  spur 8.14
+   RP     -10.860 [-6.68 -16.31 -9.59]  miss 0.035  spur 2.67
+   Joint  -11.164 [-10.65 -14.20 -8.64]  miss 0.017  spur 2.73
+   Bonly  -39.060 [-42.69 -42.07 -32.41]  miss 0.435  spur 9.09
+== C block_moves top  (copy-last err px 0.22, n=3914)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -17.815 [-17.53 -13.28 -22.64]  miss 0.003  spur 4.33
+   Acont  -20.324 [-19.40 -18.47 -23.10]  miss 0.004  spur 4.87
+   FT      0.000 [ 0.00  0.00  0.00]  miss 1.000  spur 0.00
+   FZ     -0.067 [ 0.00 -0.06 -0.15]  miss 1.000  spur 0.02
+   RP     -10.567 [-11.32 -10.48 -9.90]  miss 0.108  spur 2.70
+   Joint  -12.243 [-9.28 -11.91 -15.54]  miss 0.188  spur 3.06
+   Bonly   0.000 [ 0.00  0.00  0.00]  miss 1.000  spur 0.00
+== C block_moves front  (copy-last err px 0.09, n=3914)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -41.387 [-50.18 -29.03 -44.95]  miss 0.007  spur 3.77
+   Acont  -40.244 [-46.38 -47.73 -26.63]  miss 0.003  spur 3.66
+   FT     -136.586 [-123.62 -142.10 -144.03]  miss 0.494  spur 12.17
+   FZ     -159.566 [-133.04 -189.66 -156.00]  miss 0.442  spur 14.21
+   RP     -54.536 [-45.77 -61.55 -56.29]  miss 0.088  spur 4.92
+   Joint  -90.236 [-96.89 -103.45 -70.37]  miss 0.107  spur 8.09
+   Bonly  -176.660 [-187.30 -159.48 -183.20]  miss 0.425  spur 15.73
+== C placement top  (copy-last err px 0.55, n=1144)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -5.508 [-5.14 -5.30 -6.09]  miss 0.003  spur 3.87
+   Acont  -4.399 [-3.60 -5.26 -4.34]  miss 0.005  spur 3.21
+   FT      0.000 [ 0.00  0.00  0.00]  miss 1.000  spur 0.00
+   FZ      0.000 [ 0.00  0.00  0.00]  miss 1.000  spur 0.00
+   RP     -4.712 [-5.24 -4.86 -4.04]  miss 0.037  spur 3.42
+   Joint  -7.481 [-4.23 -5.09 -13.12]  miss 0.057  spur 4.89
+   Bonly   0.000 [ 0.00  0.00  0.00]  miss 1.000  spur 0.00
+== C placement front  (copy-last err px 0.06, n=1144)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -23.606 [-23.24 -17.80 -29.78]  miss 0.000  spur 1.46
+   Acont  -23.194 [-22.16 -25.09 -22.33]  miss 0.000  spur 1.43
+   FT     -87.384 [-68.87 -75.35 -117.94]  miss 0.353  spur 5.16
+   FZ     -73.587 [-80.62 -70.72 -69.42]  miss 0.420  spur 4.35
+   RP     -28.388 [-29.69 -33.35 -22.12]  miss 0.002  spur 1.73
+   Joint  -42.224 [-37.20 -31.48 -57.99]  miss 0.007  spur 2.54
+   Bonly  -69.011 [-62.63 -84.97 -59.43]  miss 0.381  spur 4.08
+== C free top  (copy-last err px 0.30, n=6309)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -5.601 [-4.63 -4.09 -8.08]  miss 0.007  spur 1.94
+   Acont  -4.753 [-4.75 -4.23 -5.28]  miss 0.003  spur 1.71
+   FT     -0.010 [-0.03  0.00  0.00]  miss 1.000  spur 0.00
+   FZ     -0.197 [-0.57  0.00 -0.02]  miss 0.998  spur 0.06
+   RP     -4.408 [-4.15 -4.46 -4.62]  miss 0.023  spur 1.56
+   Joint  -5.223 [-5.35 -4.75 -5.57]  miss 0.040  spur 1.81
+   Bonly   0.000 [ 0.00  0.00  0.00]  miss 1.000  spur 0.00
+== C free front  (copy-last err px 0.03, n=6309)   improvement over copy-last in drawer displacement [per seed]  |  missing rate  | spurious px
+   Aonly  -48.608 [-48.77 -32.64 -64.41]  miss 0.002  spur 1.55
+   Acont  -40.703 [-38.76 -43.82 -39.53]  miss 0.000  spur 1.30
+   FT     -144.866 [-146.16 -143.80 -144.63]  miss 0.703  spur 4.55
+   FZ     -142.900 [-137.86 -169.17 -121.68]  miss 0.713  spur 4.48
+   RP     -59.742 [-50.99 -68.69 -59.54]  miss 0.014  spur 1.90
+   Joint  -79.923 [-92.20 -81.45 -66.12]  miss 0.013  spur 2.53
+   Bonly  -160.686 [-174.22 -164.31 -143.52]  miss 0.692  spur 5.04
