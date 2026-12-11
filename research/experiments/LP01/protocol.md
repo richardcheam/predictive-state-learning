@@ -1,6 +1,6 @@
 # LP01 — does a latent prediction objective make predicted latents functionally interchangeable with observed ones?
 
-Round 40 proposal; **amended in Round 41** (amendments marked *[R41]*). Status: amended protocol awaiting the owner's explicit approval of the $0.75 budget; it is **locked at the commit that records that approval**, before any training. Existing data, architecture and checkpoints are reused; no new dataset.
+Round 40 proposal; **amended in Round 41** (amendments marked *[R41]*). Status: **LOCKED** at the commit that introduces this line, after the owner's explicit approval of the $0.75 budget (Round 41), before any training. Reported credit before the run: between $1 and $5.8 (the CLI cannot show it). Existing data, architecture and checkpoints are reused; no new dataset.
 
 ## 1. Motivation and a fact established before proposing anything
 
