@@ -1,0 +1,182 @@
+{
+ "n": 96,
+ "successes": 61,
+ "rate": 0.6354166666666666,
+ "wilson95": [
+  0.5356504026503102,
+  0.7247620907392187
+ ],
+ "cluster_bootstrap95_by_source_trajectory": [
+  0.49152177089421395,
+  0.7766990291262136
+ ],
+ "n_source_trajectories": 21,
+ "published_reference": "JEPA-WM Push-T 70.2 (std 2.8 over seeds, paper Table 2); not a confidence interval of the same kind",
+ "per_trajectory_success": {
+  "0": [
+   0.5,
+   2
+  ],
+  "1": [
+   1.0,
+   2
+  ],
+  "2": [
+   1.0,
+   1
+  ],
+  "3": [
+   0.5,
+   6
+  ],
+  "4": [
+   0.5,
+   4
+  ],
+  "5": [
+   0.6,
+   5
+  ],
+  "6": [
+   0.5,
+   2
+  ],
+  "7": [
+   0.0,
+   3
+  ],
+  "8": [
+   1.0,
+   5
+  ],
+  "9": [
+   0.6666666666666666,
+   9
+  ],
+  "10": [
+   0.14285714285714285,
+   7
+  ],
+  "11": [
+   1.0,
+   7
+  ],
+  "12": [
+   0.6666666666666666,
+   3
+  ],
+  "13": [
+   1.0,
+   1
+  ],
+  "14": [
+   0.3333333333333333,
+   3
+  ],
+  "15": [
+   1.0,
+   5
+  ],
+  "16": [
+   0.375,
+   8
+  ],
+  "17": [
+   1.0,
+   5
+  ],
+  "18": [
+   1.0,
+   7
+  ],
+  "19": [
+   0.5714285714285714,
+   7
+  ],
+  "20": [
+   0.25,
+   4
+  ]
+ },
+ "agent_pos_err": {
+  "mean": 37.018593744685255,
+  "median": 5.605307340621948,
+  "p25": 2.8889390230178833,
+  "p75": 73.61972045898438
+ },
+ "block_pos_err": {
+  "mean": 12.282320607608805,
+  "median": 4.417521953582764,
+  "p25": 2.2898749113082886,
+  "p75": 8.360672950744629
+ },
+ "block_angle_err": {
+  "mean": 0.17255649118569774,
+  "median": 0.03197243809700012,
+  "p25": 0.017661750316619873,
+  "p75": 0.07561153173446655
+ },
+ "pos_err_4d": {
+  "mean": 41.93310180027038,
+  "median": 7.679985284805298,
+  "p25": 5.28072726726532,
+  "p75": 88.5411148071289
+ },
+ "unroll_seconds": {
+  "mean": 280.07235068331164,
+  "median": 282.3186699151993,
+  "max": 333.6419599056244
+ },
+ "peak_gpu_gb_max": 15.649689197540283,
+ "latent_cost": {
+  "first_iter_best_mean": 0.4198118634521961,
+  "final_best_mean": 0.146101649152115,
+  "improved_in": 96,
+  "n": 96
+ },
+ "cost_vs_success": {
+  "auc_final_best_cost_lower_for_success": 0.9634660421545668,
+  "auc_cost_reduction_higher_for_success": 0.818735362997658,
+  "mean_final_cost_success": 0.07680797265445599,
+  "mean_final_cost_failure": 0.2668706281908921,
+  "auc_final_observed_latent_distance_lower_for_success": 0.9868852459016394
+ },
+ "controls": {
+  "initial": {
+   "successes": 0,
+   "n": 96,
+   "agent_pos_err_mean": 140.42653115590414,
+   "block_pos_err_mean": 40.61324631050229,
+   "block_angle_err_mean": 0.6117483861634886
+  },
+  "zero": {
+   "successes": 0,
+   "n": 96,
+   "agent_pos_err_mean": 140.07431283593178,
+   "block_pos_err_mean": 40.17360750601316,
+   "block_angle_err_mean": 0.6028380837802844
+  },
+  "random": {
+   "successes": 0,
+   "n": 96,
+   "agent_pos_err_mean": 154.87177109718323,
+   "block_pos_err_mean": 39.393546708238624,
+   "block_angle_err_mean": 0.5908509821831938
+  },
+  "replay_recorded_actions": {
+   "successes": 96,
+   "n": 96
+  }
+ },
+ "stageA_pairs_in_manifest": {
+  "episode0": [
+   7,
+   47
+  ],
+  "episode1": [
+   18,
+   48
+  ],
+  "note": "episodes 0 and 1 reproduce the Stage A pairs (trajectory 7 offset 47; trajectory 18 offset 48) by construction of the upstream sequential sampler; Stage A outcomes are reported separately"
+ }
+}

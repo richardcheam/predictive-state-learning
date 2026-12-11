@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-11 (decision log Round 44). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-11 (decision log Round 45). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -48,6 +48,8 @@ Round 43: **strategy reset** ([strategy.md](strategy.md)). LP01 and LP02 are per
 
 Round 44: **PR #7 (LP01 and LP02 archive) marked ready and merged** (96c7086; links and file hygiene checked); JW01 branch merged with main. **JW01 Stage A executed** (about $0.14, instance deleted and verified): the official Push-T planner (CEM, 30 iterations, 300 samples, horizon 6, alpha 0.1) runs end to end on an A6000 for JEPA-WM and DINO-WM on two matched start-goal pairs (validation trajectory 7 offset 47, trajectory 18 offset 48); simulator-state success evaluated for all four episodes (1 of 4; no rate or comparison inferred). Planner objective improved in all four; actions executed correctly; dataset content identity established (HF LFS hash equals local OSF hash; tree hash equals on instance). **Measured cost: about 170 s per episode**, so Stage B (96 + 96 episodes with controls) is about **$3.4**, 48 + 48 about **$1.8**, JEPA-WM-only 96 about **$1.8**. Report: [stageA/report.md](experiments/JW01/stageA/report.md). Stage B is not authorised.
 
+Round 45: **JW01 Stage B executed** (about $1.46, instance deleted and verified; cumulative cloud spend about $2.49): JEPA-WM, original Push-T planner settings, frozen 96-episode manifest (21 source trajectories). **Success 61/96 = 63.5%** (Wilson 53.6 to 72.5; cluster bootstrap over source trajectories 49.2 to 77.7; published 70.2 lies inside, no exact reproduction claimed). Controls on the same pairs: initial state, zero action and random actions 0/96 each; recorded-action replay 96/96 (reachability, not a learned baseline). The final planner objective tracks simulator success closely (AUC 0.96; 60 of 62 episodes below 0.15 succeed). **Assessment: JEPA-WM is a sufficient foundation with constraints** (noisy, about $1.5 per 96-episode condition, only 21 source trajectories, paired evaluation on the frozen manifest). Report: [stageB/report.md](experiments/JW01/stageB/report.md). No intervention chosen; nothing trained.
+
 ## Not authorised
 
 - Any further OC01, LP01, LP02, E01 or WM01-A experiment; any normalisation variant, repair run or latent-only model from the OC01 architecture; any model training or architecture development; any paid compute without Richard's explicit approval.
@@ -55,4 +57,4 @@ Round 44: **PR #7 (LP01 and LP02 archive) marked ready and merged** (96c7086; li
 
 ## Next step
 
-Owner decision on Stage B (see the options and costs in the Stage A report): full 96 + 96 (about $3.4), 48 + 48 (about $1.8), JEPA-WM only at 96 (about $1.8), or stop. The JEPA-WM versus DINO-WM gap on Push-T is within the paper's own noise, so a comparison is not the aim; the aim is a verified planning baseline for later reuse and adaptation studies. Credit must be checked by the owner (the CLI cannot read it).
+Owner decision on the investigation of predictive-knowledge reuse and adaptation on top of this baseline. No design is proposed here; any step needing training, new data or paid compute needs an explicit protocol and approval. Cumulative cloud spend is about $2.49; the owner must check the credit balance.
