@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-10 (decision log Round 30). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-10 (decision log Round 31). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -17,6 +17,10 @@ Updated 2026-12-10 (decision log Round 30). Historical decisions, round-by-round
 ## Memory-based knowledge transfer (Round 30)
 
 Assessment: [experiments/WM01/memory_transfer_assessment.md](experiments/WM01/memory_transfer_assessment.md). Recommendation: reject as a direction for now; one narrow evaluation-only candidate (memory-compatibility audit of a LeMémoire-style reader) on hold until code, checkpoints and a shifted-world suite are released. Cloud estimate about $10 to $50 on specialist GPUs (up to about $150), nothing purchased. WM01-A closed; scale 2 not selected retrospectively; no claim that LeWM lacks a damping representation.
+
+## Continual compositional predictive representations (Round 31)
+
+Assessment: [experiments/WM01/continual_compositional_assessment.md](experiments/WM01/continual_compositional_assessment.md). Recommendation: do not fund a method program now; one weak candidate (dynamics-anchored compatible encoder) is specified with thresholds. Strongest existing baseline (DreamerV3 + PackNet, BWT 1.0, FWT 23.9 on the benchmark averages) already nearly solves the published metrics at short curricula. Gate A (baselines only, one perception suite) would cost about $200 to $850 of cloud GPU time and needs owner approval; nothing purchased or run. The Zeva availability correction is recorded as an erratum in the Round 30 assessment. Branch `research/round5-world-model-feasibility`; draft PR opened, not merged.
 
 ## Not authorised
 
