@@ -1,6 +1,10 @@
 # Next action
 
-Updated 2026-12-11 (decision log Round 48). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-12 (decision log Round 49). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+
+## Programme status (Round 49)
+
+**Active experimentation is paused.** The scientific ambition remains active; no successor experiment is queued. Programme-level summary: [retrospective](retrospective.md). JW01 archived (PR #8 merged, `7ba0bf5`). Waiting for the owner's next scientific direction. Not to be done without a new owner decision: benchmark searches, environment proposals, training, reopening closed experiments, cloud provisioning, a manuscript claiming an original contribution.
 
 ## Current state
 
@@ -63,4 +67,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-Paused. Pending owner actions: approve (or not) marking PR #8 ready and merging it. No experiment is queued; reopening the physical-knowledge direction needs an owner decision on environment development and a training budget.
+None queued. Await the owner's next scientific direction.
