@@ -639,3 +639,17 @@ The owner accepted the S07 assessment. ChatGPT's final review (at f4f2c41) agree
 
 The S01–S07 study cycle is archived via PR #10 (squash merge after explicit approval). Experimentation remains paused and nothing is queued. The broader scientific ambition and all previous research assets are preserved.
 
+## Documented world-model failures — evidence collection (2026-12-12)
+
+The owner selected a problem-first direction: documented failures of existing world models. Sources read: V-JEPA 2 (arXiv 2506.09985v1) and JEPA-WMs (arXiv 2512.24497v4). Load-bearing quotes and table cells were confirmed in a second, verbatim pass through a fetch subagent. Figures were read from captions only.
+
+Recorded in [assessment](assessments/documented_wm_failures_2026-12-12.md):
+- O1: prediction quality does not reliably track planning success. Spearman correlations are 0.86 and 0.81 on Push-T and Wall, but 0.57 and 0.47 on Maze and Metaworld. Equal rollout loss gives different planning behaviour. ViT-L scores 19.4 against 29.7 on Metaworld. Competing explanation: planner settings were not retuned per model.
+- O2: gradient planners collapse where CEM succeeds, for example Wall 1.1 against 78.8. Metaworld is the exception.
+- O3: a systematic, viewpoint-dependent error in the inferred action frame, and a constant shift under transfer. The effect on task success is not measured.
+- O4 (weak): contact and grasping failures.
+
+Engineering limitations, missing evaluations, future work and reporting caveats are listed separately and not treated as failures.
+
+No architecture, benchmark, download, training or spend. Archives stay closed. This is not Round 50. Next: independent assessment by Richard and ChatGPT.
+
