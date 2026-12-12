@@ -629,3 +629,13 @@ Recommendation: do not advance the candidate as formulated; pause unless the own
 ## S07 final assessment — 2026-12-12 (ChatGPT, reviewed a71dcc2)
 
 Verified Claude's committed bounded critique. Recommend not advancing S07. Objection 1 accepted for the example; objection 2 is a confound of the proposed end-to-end restriction, not a proof of impossibility for narrower tests with joint-predictor training; objection 3 qualified after checking original PEARL Eq. 2 and CNP p.2 (including visual inspection): mergeability/order invariance is not a guarantee of inference sufficiency. Details in [S07](study/07_scientific_synthesis.md). No new evidence of an important existing-model shortfall, no natural task/design selected, no justification for narrowing into dependent evidence. Stop rule applies. Recommend squash merge of study archive after explicit owner approval, with the candidate not advanced. Owner decision pending; broader ambition remains, experimentation paused. No new experiments, implementation, broader literature/benchmark search or cloud spend.
+
+## Study cycle closed — 2026-12-12 (owner disposition)
+
+The owner accepted the S07 assessment. ChatGPT's final review (at f4f2c41) agreed with Claude's recommendation and qualified objections 2 and 3; Claude agrees with those qualifications. Disposition:
+- The S07 candidate is not advanced.
+- The dependent-evidence variant is not investigated.
+- No further literature search, architecture proposal or Round 50.
+
+The S01–S07 study cycle is archived via PR #10 (squash merge after explicit approval). Experimentation remains paused and nothing is queued. The broader scientific ambition and all previous research assets are preserved.
+

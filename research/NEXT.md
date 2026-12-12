@@ -4,7 +4,7 @@ Updated 2026-12-12 (Round 49 archive; study checkpoint S07). Historical decision
 
 ## Current study checkpoint (S07 — review complete)
 
-Read [study roadmap and handoff](study/README.md) and [S07 synthesis and final review](study/07_scientific_synthesis.md); S01–S06 notes are linked in the roadmap. The bounded critique is complete. ChatGPT recommends not advancing the composition-of-evidence candidate; no successor question is queued. Await owner decision on disposition and squash merge of PR #10. Fetch the latest remote PR head before editing. Experimentation remains paused; no training, new benchmark search or cloud use is authorised.
+Read [study roadmap and handoff](study/README.md) and [S07 synthesis and final review](study/07_scientific_synthesis.md); S01–S06 notes are linked in the roadmap. The bounded critique is complete. ChatGPT recommends not advancing the composition-of-evidence candidate; no successor question is queued. Owner disposition (2026-12-12): candidate not advanced; dependent-evidence variant not investigated; study cycle archived via PR #10. Fetch the latest remote PR head before editing. Experimentation remains paused; no training, new benchmark search or cloud use is authorised.
 
 ## Programme status (Round 49; experiments remain paused)
 
@@ -71,4 +71,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-No experiment queued. Await owner decision on the S07 pause recommendation and study archive; no successor experiment queued; see [study handoff](study/README.md).
+No experiment or study queued. Await the owner's next scientific direction; see [study handoff](study/README.md).
