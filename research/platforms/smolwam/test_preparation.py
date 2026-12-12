@@ -1,0 +1,71 @@
+"""Standard-library mocked checks; no CUDA, weights or simulator required."""
+
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+import unittest
+
+from driver import Observer, write_json
+from session import CASES, execute, stage
+
+
+class PreparationTests(unittest.TestCase):
+    def test_observer_preserves_actions_and_transitions(self):
+        class Policy:
+            last_timing = {"total": 0.1}
+
+            def predict_action(self, observation, instruction, return_future=False):
+                self.inputs = observation, instruction
+                actions = [[0.1], [0.2]]
+                return (actions, "forecast") if return_future else actions
+
+        class Environment:
+            def step(self, action):
+                self.transition = (tuple(action), 0, action == [0.2], {})
+                return self.transition
+
+        policy, env = Policy(), Environment()
+        observer = Observer(policy, env, 2, {1})
+        expected = policy.predict_action("obs", "task")
+        self.assertEqual(observer.predict_action("obs", "task"), expected)
+        self.assertEqual(policy.inputs, ("obs", "task"))
+        for action in expected:
+            self.assertIs(observer.step(action), env.transition)
+        self.assertEqual(observer.aligned, [(1, 2, "obs", "forecast", (0.2,))])
+        self.assertTrue(observer.done)
+
+    def test_fallback_and_policy_failure_are_preserved(self):
+        calls = []
+
+        def run_case(model, key, location, timeout, forecast):
+            calls.append((key, forecast))
+            write_json(location / "episode.json", {
+                "success": key == CASES[-1], "forecast_status": "aligned" if key == CASES[3] else "endpoint_unavailable"
+            })
+
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            target = path / "durable"
+            target.mkdir()
+            execute("mock", path / "run", str(target), time.time() + 1800, run_case, stage)
+            self.assertEqual([key for key, forecast in calls if forecast], [CASES[0], CASES[3]])
+            self.assertEqual(len(calls), 12)
+            self.assertEqual(len(list(target.glob("*.tar.gz"))), 26)
+
+    def test_timeout_preserves_interrupted_and_unattempted(self):
+        def run_case(model, key, location, timeout, forecast):
+            raise subprocess.TimeoutExpired("mock", timeout)
+
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "run"
+            with self.assertRaises(subprocess.TimeoutExpired):
+                execute("mock", out, "unused", time.time() + 1800, run_case, lambda *args: None)
+            cases = json.loads((out / "metadata" / "cases.json").read_text())
+            self.assertEqual(cases[0]["status"], "interrupted")
+            self.assertTrue(all(case["status"] == "unattempted" for case in cases[1:]))
+
+
+if __name__ == "__main__":
+    unittest.main()
