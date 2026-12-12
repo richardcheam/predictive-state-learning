@@ -556,3 +556,12 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Done.** PR #8 head verified as 79dbb6a; Richard approved explicitly in this session; marked ready and merged (merge commit `7ba0bf5`). Retrospective written (`research/retrospective.md`): objectives, investigations and findings, failed, untested and unresolved hypotheses, reasons for each rejection, reusable assets, methodological lessons, and resource accounting. Cloud spend is computed from billable time and was not read from billing: about $2.49 over about 7 h 06 min of A6000 time (OC01 $0.53, LP01 $0.22, LP02 $0.14, JW01 Stage A $0.14, Stage B $1.46). Estimates that were never spent are listed separately. The remaining credit, about $3.85, is computed only and must be read in the console. Round 49 documents are on branch `research/programme-retrospective`.
 
 **Status.** Paused; awaiting the owner's next scientific direction.
+
+**Round 49 review corrections (2026-12-12).** The owner accepted the Round 49 review with five minor wording corrections to `research/retrospective.md`:
+- LP01/LP02 interchangeability (C1) passes are now distinguished from meeting the full locked rule.
+- The failed-experience comparison is described as absence of supporting evidence, not proof of equivalence.
+- The roughly 10-point resolution limit is qualified as approximate.
+- An engineered effect is stated not to establish a general finding on its own.
+- The E01 local-compute figure is scoped to the M2 neural line, with M1 and the E0 work excluded.
+
+No findings changed. Experimentation remains paused.

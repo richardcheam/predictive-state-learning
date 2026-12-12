@@ -13,7 +13,7 @@
 | **E01** (9–27) | Does a compact predictive state lose decision-relevant information that a full-history reference keeps? | Instrument validated (M1: eight gates passed, gate 7 inconclusive). Exact analyses showed prediction-optimal compact codes can carry zero decision value. Neural attempts failed; **H1 not tested**. Terminated for insufficient expected novelty and feasibility. | [E01 final report](experiments/E01/final_report.md) |
 | **WM01 / WM01-A** (28–31) | Can a frozen LeWM's own signals choose informative interactions (hidden damping in PushT)? | Prospective model signal below simple baselines (selection 0.29 against 0.38; contact ranking 0.24 against 0.53 for action magnitude). Memory-transfer and continual-compositional directions assessed and not funded. | [WM01-A report](experiments/WM01/wm01a_report.md), [feasibility](experiments/WM01/feasibility_report.md), [memory transfer](experiments/WM01/memory_transfer_assessment.md), [continual compositional](experiments/WM01/continual_compositional_assessment.md) |
 | **OC01** (32–40) | Offline continual predictive learning; physical composition on the drawerpnp curriculum. | Predictive learning beats copy-last; sequential training causes **selective** forgetting (+55% A error), which 5% replay almost entirely prevents. Physical-composition question **not answerable** on this curriculum. Predicted and encoded latents are mismatched (norm 4–8×, cosine 0.2–0.3). | [OC01 final report](experiments/OC01/final_report.md) |
-| **LP01 / LP02** (40–42) | Can a latent consistency loss make predicted latents functionally interchangeable with encoded ones? | Similarity achieved, function not. LP01 passed in 2/6 runs and LP02 in 1/6; both classed "no meaningful compatibility improvement". Investigation closed. | [LP01](experiments/LP01/round41_report.md), [LP02](experiments/LP02/round42_report.md) |
+| **LP01 / LP02** (40–42) | Can a latent consistency loss make predicted latents functionally interchangeable with encoded ones? | Similarity achieved, function not. The interchangeability criterion (C1) alone passed in 2/6 primary runs for LP01 and 1/6 for LP02. No run met the full locked rule (interchangeability, information preservation, functional benefit and non-regression on every seed and both tasks), so both were classed "no meaningful compatibility improvement". Investigation closed. | [LP01](experiments/LP01/round41_report.md), [LP02](experiments/LP02/round42_report.md) |
 | **JW01** (43–47) | Establish a planning baseline from a released world model; then test experience reuse. | JEPA-WM Push-T **61/96 (63.5%)**, controls 0/96, frozen reproducible manifest; planner cost tracks success (AUC 0.96). Open-loop action retrieval **0–2/96**. Kept as a validated planning reference. | [JW01 final report](experiments/JW01/final_report.md) |
 | **ContactWorld** (47) | Foundation for retaining contact-revealed knowledge? | Rejected: goal-image evaluation, Markov models, no hidden physical properties. | [assessment](assessments/contactworld_round47.md) |
 | **OpenViTac** (48) | Same question, with property tasks. | Rejected: every property decision is made in contact. Shortcuts in the code (label in the instruction, gripper width, fixed probe order). Direction paused. | [assessment](assessments/openvitac_round48.md) |
@@ -24,7 +24,7 @@
   - OC01: encoder drift is necessary for the forgetting (freezing did not prevent it).
   - LP01/LP02: latent consistency or normalisation does not yield functional interchangeability.
   - JW01: open-loop action retrieval does not transfer to new goals.
-  - Failed experiences are not more informative than successful ones in the retrieval test.
+  - Failed experiences were not shown to be more informative than successful ones in the retrieval test (0 against 2 of 96). This is absence of supporting evidence at very low success rates, not evidence that the two kinds of experience are equally informative.
 - **Untested:**
   - E01 H1, the compact-state regret gap: never decided.
   - Whether LeWM represents damping.
@@ -59,9 +59,9 @@
 1. **Freezing protocols and decision rules before execution worked.** Every negative result above is interpretable, and none was rescued after the fact.
 2. **Check the information dependency and shortcuts in the task implementation first.** Several directions failed at that precondition (OC01 composition, ContactWorld, OpenViTac). Reading the task code was cheap and decisive.
 3. **Build a working behavioural baseline before asking how to improve it.** The Round 43 reset produced the programme's only dependable positive baseline.
-4. **An instrument built to exhibit an effect cannot make that effect a finding** (E01).
+4. **An effect engineered into an instrument does not independently establish a general scientific finding** (E01). It can validate the instrument or illustrate a known mechanism, but evidence that the effect occurs beyond the construction must come from elsewhere.
 5. **Similarity metrics are not function** (LP01/LP02). Simple baselines repeatedly matched or beat model-side signals: action magnitude in WM01-A, replay in OC01, random retrieval in JW01.
-6. **Evaluation resolution is bounded by source clustering.** JW01 drew 96 episodes from 21 trajectories, so differences under about 10 points cannot be resolved. Budget for paired designs and independent evaluation data.
+6. **Evaluation resolution is bounded by source clustering.** JW01 drew 96 episodes from 21 trajectories. Differences of less than roughly 10 percentage points are unlikely to be resolvable. This is an approximate figure: it comes from the binomial standard error near 64% success (about 5 points) and the wider interval when resampling source trajectories. It is not a formal power calculation; paired comparisons on the same manifest would resolve somewhat smaller differences. Budget for paired designs and independent evaluation data.
 7. **Broad ideas were consistently occupied by prior art.** The narrow residual questions were of low expected value. Novelty was never claimed.
 8. **Literature read through subagents must be flagged** where it rests on automated summaries. Costs must be labelled as computed, not billed.
 
@@ -79,7 +79,7 @@
 
 - All instances were deleted, and an empty status was verified each time.
 - Local, measured where ledgered:
-  - E01: about 0.79 host CPU-hours and 0.49 GPU-hours (cumulative, Round 25).
+  - E01: about 0.79 host CPU-hours and 0.49 local GPU-hours for the M2 neural line and its analyses only (Stages 1 to 1c, the design audit, the symbolic memory experiment and the Round 25 frontier). The GPU figure is reconstructed and partly estimated, not ledgered. M1 (1,350 s CPU) and the E0 encoder work (7,890 s CPU) are ledgered separately, so they are not included. All E01 work was local, with no paid compute ([E01 final report](experiments/E01/final_report.md), section on resource scope).
   - WM01-A: about 0.34 CPU-hours.
   - JW01 Round 46: about 29 min wall on the M1.
 - Other local work (OC01 data preparation, JW01 manifest and controls, about 4 min wall) was not consolidated into a single ledger.
