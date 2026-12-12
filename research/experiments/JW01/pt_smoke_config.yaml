@@ -3,7 +3,7 @@ tasks_per_node: 8
 cpus_per_task: 16
 mem_per_gpu: 210G
 copy_code: false
-folder: /private/tmp/claude-501/s/004538793312/scratchpad/jw/logs/pt_smoke
+folder: <LOCAL_SCRATCH>/jw/logs/pt_smoke
 tag: smoke
 eval_name: simu_env_planning
 meta:
@@ -21,7 +21,7 @@ logging:
   optional_plots: false
 model_kwargs:
   module_name: app.vjepa_wm.modelcustom.simu_env_planning.vit_enc_preds
-  checkpoint: /private/tmp/claude-501/s/004538793312/scratchpad/jw/dl/jepa_wm_pusht.pth.tar
+  checkpoint: <LOCAL_SCRATCH>/jw/dl/jepa_wm_pusht.pth.tar
   pretrain_kwargs:
     grid_size: 16
     tubelet_size_enc: 1

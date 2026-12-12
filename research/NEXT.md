@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-11 (decision log Round 47). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-11 (decision log Round 48). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -54,6 +54,8 @@ Round 46: **local experience-reuse test (exploratory, no cloud, about 29 min of 
 
 Round 47: **JW01 closed as a validated planning reference** ([final report](experiments/JW01/final_report.md); draft archival PR opened). The warm-started CEM experiment was not run; agent-position failures are not a primary direction. **ContactWorld (arXiv 2606.13877 v3) assessed and rejected** for retaining contact-revealed physical knowledge: checkpoints and data are released (CC-BY-NC-4.0, 1.4 to 1.5 GB checkpoints and 3.6 to 22.8 GB data per task, Isaac Gym, Linux NVIDIA GPU only), but evaluation is goal-observation matching with Markov models (history size 1), no hidden physical properties are randomised, and no task has a contact-revealed fact needed by a later contact-free decision ([assessment](assessments/contactworld_round47.md)). No download, no training, no cloud.
 
+Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; local paths removed; the regenerable 8.1 MB `requests.json` dropped after a byte-identical regeneration check; `transfer_summary.json` compacted with the analysis reproduced exactly). The PR stays draft until the owner approves. **OpenViTac assessed** ([assessment](assessments/openvitac_round48.md)): no property task needs tactile information after contact ends. Decisions are taken in-hand, later steps are scripted or visible, and the code has label-in-instruction and gripper-width shortcuts. Contact-WAM and ToaSt keep at most about 1 s or one grasp of memory. **Decision: pause the physical-knowledge direction**; one extension (probe two identical blocks, then a property-free stacking goal) is recorded but not recommended (needs environment development; an explicit memory baseline likely solves it; cost not estimable). No download, training or spend.
+
 ## Not authorised
 
 - Any further OC01, LP01, LP02, E01 or WM01-A experiment; any normalisation variant, repair run or latent-only model from the OC01 architecture; any model training or architecture development; any paid compute without Richard's explicit approval.
@@ -61,4 +63,4 @@ Round 47: **JW01 closed as a validated planning reference** ([final report](expe
 
 ## Next step
 
-Owner decision. No experiment is queued. The retained-tactile-knowledge question is open but has no verified resource with a natural dependency; pursuing it needs either an owner-identified existing task or approval for environment construction and training.
+Paused. Pending owner actions: approve (or not) marking PR #8 ready and merging it. No experiment is queued; reopening the physical-knowledge direction needs an owner decision on environment development and a training budget.
