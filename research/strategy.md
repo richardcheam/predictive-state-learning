@@ -1,4 +1,4 @@
-**Round 49: active experimentation paused; see [retrospective](retrospective.md). The strategy below is kept for reference.**
+**Round 49: active experimentation paused; see [retrospective](retrospective.md). Scientific study resumed at [S01](study/README.md), without authorising new experiments. The strategy below is kept for reference.**
 
 # Research strategy (current; the historical hypotheses are preserved in the decision log and the closed experiment reports)
 
