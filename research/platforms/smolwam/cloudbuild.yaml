@@ -23,6 +23,5 @@ steps:
     args: [image, inspect, '--format={{.Os}}/{{.Architecture}} {{.Size}} bytes', '${_IMAGE}']
 images: ['${_IMAGE}']
 options:
-  machineType: E2_STANDARD_2
   logging: CLOUD_LOGGING_ONLY
 timeout: 1800s
