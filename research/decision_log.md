@@ -611,3 +611,6 @@ Claude reviewed the S05 and S06 notes written by ChatGPT, checking the mathemati
 
 One caution for S07: the point-forecast and terminal-distance limitations shown in S06 are standard and do not by themselves motivate a contribution. Experimentation remains paused.
 
+## Study checkpoint S07 — 2026-12-12
+
+Owner requested continuation and supplied Claude's S05–S06 mathematical review at 92b98b4; accepted, no new source-verification claim. [S07 synthesis](study/07_scientific_synthesis.md) records targeted primary-paper/abstract checks with reading scope for PhysiCalWorld, LeMémoire, ContextWorld, controlled-WM identifiability, PokeWorld v4, PEARL, ComPhy and in-context environment recognition/learning. One provisional question: composition of compact summaries from complementary interaction regimes under unseen evidence mixtures, with matched evidence/storage, explicit probabilistic/ID baselines, ordinary context models and held-out decision utility. No empirical shortfall or novelty established; candidate only, not a locked protocol. Next suggested step: one bounded independent critique against named work; pause if no substantial limitation emerges. Foundational lessons introduced, owner mastery not inferred. No Round 50, training, environment development, reopening, or expenditure. PR #10 remains draft.
