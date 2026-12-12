@@ -1,10 +1,10 @@
 # Next action
 
-Updated 2026-12-12 (Round 49 archive; study checkpoint S03). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-12 (Round 49 archive; study checkpoint S04). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
-## Current study checkpoint (S03)
+## Current study checkpoint (S04)
 
-The owner has resumed scientific study, not experimental execution. Read [study roadmap and handoff](study/README.md) and [S01 — predictive states](study/01_predictive_states.md). Read [S02 — value equivalence](study/02_value_equivalence.md), including the S01 exercise explanation. Read [S03 — successor features](study/03_successor_features.md). Next: S04, observability and identifiability under changing physical dynamics. Claude's S01 review was based on an older checkout; fetch the latest study PR head before continuing. No experiment, training or cloud use is authorised.
+The owner has resumed scientific study, not experimental execution. Read [study roadmap and handoff](study/README.md) and [S01 — predictive states](study/01_predictive_states.md). Read [S02 — value equivalence](study/02_value_equivalence.md), including the S01 exercise explanation. Read [S03 — successor features](study/03_successor_features.md). Read [S04 — physical dynamics and identifiability](study/04_physical_dynamics.md), including the S03 exercise explanation. Next: S05 multimodal acquisition and persistence. Claude's S01 review was based on an older checkout; fetch the latest study PR head before continuing. No experiment, training or cloud use is authorised.
 
 ## Programme status (Round 49; experiments remain paused)
 
@@ -71,4 +71,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-No experiment queued. Continue with S04 physical dynamics and identifiability, following the study roadmap; see [study handoff](study/README.md).
+No experiment queued. Continue with S05 multimodal acquisition and persistence, following the study roadmap; see [study handoff](study/README.md).
