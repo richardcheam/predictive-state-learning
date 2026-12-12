@@ -1,10 +1,14 @@
 # Next action
 
-Updated 2026-12-12 (decision log Round 49). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-12 (Round 49 archive; study checkpoint S01). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
-## Programme status (Round 49)
+## Current study checkpoint (S01)
 
-**Active experimentation is paused.** The scientific ambition remains active; no successor experiment is queued. Programme-level summary: [retrospective](retrospective.md). JW01 archived (PR #8 merged, `7ba0bf5`). Waiting for the owner's next scientific direction. Not to be done without a new owner decision: benchmark searches, environment proposals, training, reopening closed experiments, cloud provisioning, a manuscript claiming an original contribution.
+The owner has resumed scientific study, not experimental execution. Read [study roadmap and handoff](study/README.md) and [S01 — predictive states](study/01_predictive_states.md). Next: discuss the predictive-equivalence exercise, then study value equivalence. No experiment, training or cloud use is authorised.
+
+## Programme status (Round 49; experiments remain paused)
+
+**Active experimentation is paused.** The scientific ambition remains active; no successor experiment is queued. Programme-level summary: [retrospective](retrospective.md). JW01 archived (PR #8 merged, `7ba0bf5`). The study direction is documented above; experiments await a separately approved scientific proposal. Not to be done without a new owner decision: benchmark searches, environment proposals, training, reopening closed experiments, cloud provisioning, a manuscript claiming an original contribution.
 
 ## Current state
 
@@ -67,4 +71,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-None queued. Await the owner's next scientific direction.
+No experiment queued. Continue the S01 discussion and then the study roadmap; see [study handoff](study/README.md).
