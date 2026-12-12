@@ -28,7 +28,7 @@ Three observations are well supported. A fourth is weaker and is kept separate.
 
 1. **Attempted.** Goal-conditioned planning with a frozen-encoder latent predictor and a CEM planner, using latent distance to a goal image as the cost. Environments: Point Maze, Wall, Push-T, Metaworld reach and reach-wall, Robocasa, and offline DROID [JEPA-WMs §5].
 2. **What failed.**
-   - **Validation loss is a weak guide to success on some tasks.** The Spearman correlation between the validation metric "Vis emb L1 H=1" and smoothed success rate, averaged over models, is:
+   - **Lower validation loss is less strongly associated with success on some tasks.** The negative Spearman correlation between the validation metric "Vis emb L1 H=1" and smoothed success rate across training checkpoints, averaged over per-model correlations, is:
 
      | Environment | Mean correlation | Table |
      |---|---|---|
@@ -57,7 +57,7 @@ Three observations are well supported. A fourth is weaker and is kept separate.
    - The explanations are suggested. The only supporting measurement is the shrunken goal-distance contrast in ViT-L (Fig. 18), which is not linked to success by any intervention.
 6. **Competing explanation the paper itself supplies.**
    - Planning hyperparameters are tuned once while the world model changes. App. F: "The success rate is very sensitive to these parameters, keeping the world model fixed". A different NG parameterisation means "success rate can drop by 20% on Wall, Maze and Push-T".
-   - A model-dependent mismatch between the planner's settings and the scale of its cost could therefore produce the scaling and conditioning effects with no deficiency in the model. A tenfold smaller distance contrast is exactly what would change CEM's elite selection.
+   - A model-dependent mismatch between the planner's settings and the scale of its cost could therefore produce the scaling and conditioning effects with no deficiency in the model. Uniform positive rescaling of the complete cost preserves the candidate ranking and therefore elite selection in rank-based CEM (Algorithm 1). A change in relative cost geometry, ties/precision, or weighting between cost components could affect selection; the reported distance contrast alone does not establish such a mechanism.
    - The paper does not retune the planner per model, so this alternative is not excluded.
 7. **Why it matters beyond the benchmark.** Prediction loss is the training signal and the usual model-selection criterion for latent world models. If it does not rank models by downstream control, model development optimises a quantity only loosely tied to the goal.
 8. **Unexplained.** Which property of a latent model and cost, beyond one-step prediction error, determines whether it can be planned with? And is the observed mismatch a property of the model, or of the interaction between the model and fixed planner settings?
@@ -72,7 +72,7 @@ Three observations are well supported. A fourth is weaker and is kept separate.
    | Wall | 78.8 | 1.1 | 1.1 |
    | Push-T | 70.2 | 9.0 | 9.1 |
    | Maze | 83.9 | 17.7 | 17.7 |
-   | DROID | 48.2 | 0.0 | 0.0 |
+   | DROID (offline Action Score, not success %) | 48.2 | 0.0 | 0.0 |
    | Robocasa reach | 25.4 | 0.0 | 0.0 |
    | Metaworld reach | 58.2 | 55.3 | 55.3 |
 
@@ -86,7 +86,7 @@ Three observations are well supported. A fourth is weaker and is kept separate.
 6. **Reporting caveat.** The Adam and GD rows for "Ours" are identical in seven of eight columns. This may be coincidence or a reporting error, and is unverified.
 7. **Why it matters.** A latent cost the planner cannot descend limits planning speed and horizon, because gradient planning is the scalable alternative to sampling. It also means a representation can predict well and still define a cost surface that is hard to optimise.
 8. **Unexplained.**
-   - Why Metaworld reaching is an exception.
+   - Whether the authors' explanation of greedily reachable goals and smoother costs accounts for the Metaworld exception, as opposed to optimizer settings or other factors.
    - Whether the obstruction comes from the encoder geometry, from the predictor, from the L2 goal-distance cost, or from the task's true cost structure.
 
    I did not check how far this is already analysed in other work.
@@ -106,12 +106,12 @@ Three observations are well supported. A fourth is weaker and is kept separate.
    - Transfer from real to simulated data in the Robocasa case.
 4. **Authors' explanation** [V-JEPA 2 §4.3]. "the robot base is not visible in the camera frame, and thus the problem of inferring the action coordinate axis is not well defined, leading to errors in the world model."
    - The authors mitigated this by hand: "we manually tried different camera positions before settling on one that worked well".
-   - A least-squares calibration is described but not applied.
+   - A least-squares calibration is proposed but not applied to control in these experiments.
    - No explanation is given for the Robocasa shift.
 5. **Established or suggested.**
    - The systematic, angle-dependent error is measured.
    - The cause (an ill-posed coordinate frame when the base is not visible) is argued, not tested. No condition with the base visible is compared.
-   - The effect on task success is only asserted ("can degrade success rate on downstream tasks"). This is a missing evaluation.
+   - A success-rate versus camera-angle comparison or calibrated/un-calibrated intervention is missing. Appendix B.4 reports suboptimal reaching actions despite monotonic progress and reaching within 4 cm in the illustrated trials; do not infer a quantified task-failure effect.
 6. **Why it matters.** Planning needs the model to know what an action does, in coordinates the controller shares. If action meaning is learned only relative to the viewpoint, it becomes partly unidentifiable from the image when the viewpoint changes. The error is then systematic, not noise, and averaging over trials will not remove it.
 7. **Unexplained.**
    - What the angle-dependent error does to task success.
@@ -125,7 +125,7 @@ Three observations are well supported. A fourth is weaker and is kept separate.
   - Grasp Box: 3/10 and 2/10, pooled 5/20 = 25%, Wilson 95% interval 11–47%.
   - Grasp Cup: 7/10 and 6/10, pooled 13/20 = 65%, interval 43–82%.
   - The authors explain the cup failures as missing the rim when "control actions … are not accurate enough", and the box failures as needing "more precise gripper control". These explanations are untested.
-  - Cross-lab drops of up to 30 points (for example 9/10 to 6/10) are within sampling noise at n = 10.
+  - Cross-lab differences have substantial sampling uncertainty at n = 10; this does not establish that they are due only to noise.
   - Pick-and-place uses supplied image sub-goals, so it is not comparable to grasping.
 - **JEPA-WMs.**
   - DROID, Fig. 14 caption: "The model sometimes does not grasp well interaction with objects, which is the most frequent failure case."
@@ -170,7 +170,7 @@ Three observations are well supported. A fourth is weaker and is kept separate.
 **Out of scope.** Weaker image-classification, video question-answering and action-anticipation results in V-JEPA 2 concern the video encoder, not planning with a world model.
 
 **Reporting caveats (unverified, not failures).**
-- Table 12 reports 29.2 for "Ours" on Metaworld reach-wall with CEM L2, while Table 2 reports 41.6. The text does not explain the difference, though the tables may use different averaging.
+- Table 12 reports 29.2 for "Ours" on Metaworld reach-wall with CEM L2, while Table 2 reports 41.6. Appendix G.1 explicitly distinguishes final-checkpoint per-seed statistics (Table 12) from training-stability averages (Table 11); this is not by itself a reporting inconsistency.
 - The standard-deviation definition is described inconsistently between the changelog and App. G.2.
 - Table 14's caption promises a success-rate row that is absent.
 - The Adam and GD rows are near-identical (O2).
@@ -180,6 +180,16 @@ Three observations are well supported. A fourth is weaker and is kept separate.
 
 - These are the documented problems as reported. Their importance and novelty have not been assessed against wider literature, and no investigation is proposed.
 - O1 has an untested competing explanation (planner settings) that a reader can examine from the paper alone. O3's effect on task success is undocumented.
-- One neutral point of comparison: our archived JW01 baseline found planner cost strongly predictive of success on Push-T. This is consistent with Push-T being a high-correlation environment in O1. It is not a reason to reopen JW01.
+- One neutral point of comparison: our archived JW01 baseline found planner cost strongly predictive of success on Push-T. These concern different quantities (within-episode final planning cost versus across-checkpoint validation prediction loss); no direct statistical corroboration is inferred. It is not a reason to reopen JW01.
 
 Richard and ChatGPT will assess independently whether any observation deserves deeper investigation. Experimentation remains paused.
+
+## Independent review (2026-12-12, at 5004902)
+Direct inspection of original [JEPA-WMs v4 HTML](https://arxiv.org/html/2512.24497v4) (§5.1–5.2, C reproduction, F Algorithm 1/hyperparameters, G.1–G.3 and Tables 11, 13–16) and [V-JEPA 2 v1 HTML](https://arxiv.org/html/2506.09985v1) (§4.1–4.3, Table 2, Fig. 9 caption, B.4). JEPA-WMs v4 PDF rendered pages 42, 51, 53 inspected (Table 11, Fig. 16, Fig. 18); V-JEPA 2 PDF inaccessible on this pass, so no independent visual check of Figs. 9/16. Numbers 1.6 cm and 5 cm are unambiguous in retrieved HTML. No code or implementation audit; no wider novelty search.
+
+- O1: coefficients and Metaworld aggregate scores verified. The correlation is across training, not a cross-architecture model-selection test. Fig. 18 illustrates one setup/trajectory comparison, not a distribution of cost margins. The Wall equal-loss comparison is an observed difference in action magnitudes, not proof of equal physical forecasts or a quantified success gap for those matched models. Corrected CEM scaling argument above. Appendix F establishes sensitivity to optimizer settings; the cited drop concerns NG parameterization, not a demonstrated per-model CEM fix. Appendix C also reports a rollout-loss implementation bug in the authors' reproduction of V-JEPA 2-AC; fixing/retraining improved offline Action Score despite similar decoded predictions. This is paper-reported, not independently verified code, and must not be conflated with an intrinsic representation failure.
+- O2: Table 11 verified visually. DROID is a clipped rescaling of offline action error, not success. Section 5.2 already offers a qualitative explanation for Metaworld (greedily reachable goals, smoother costs). Table 12 is final-checkpoint statistics, explicitly different from training stability averages. Seven of eight identical Adam/GD L2 entries verified in the PDF, cause unknown; no accusation of error. A real task can have local optima even under a perfect model; this comparison does not locate the cause in latent geometry. No matched-budget optimizer experiment or convergence proof.
+- O3: distinguish inverse action inference (minimizing latent goal cost for adjacent observed frames) from forward prediction of commanded action effects. B.4 fits a linear map to inferred/actual planar actions; the reported MAE is in that analysis, not a directly measured forward-position error. No verified held-out calibration residual. Condition number 1.5 alone does not establish a pure rotation, nor determinant sign. The base-visibility explanation is plausible but untested. Fig. 9 gives a mismatch in one energy landscape; §4.1 reports action constraints in deployment, so the exact feasible action range in the landscape sweep and inferred-action protocol must be established before interpreting the half-magnitude optimum as a learned gain error. The paper reports all reaching tasks in Fig. 8 reaching within 4 cm; no angle-vs-success intervention. Robocasa shift is shown in decoded predictions and attributed to calibration by the authors, not independently established as the same mechanism or localized to the predictor rather than decoder/representation. Keep distinct phenomena.
+- O4: grasp counts verified. Wilson intervals approximate, pooled across two labs; overlap is not a significance test and pooling assumes a suitable sampling model. Fig. 16 visually confirms the example of a decoded plan suggesting object pickup while simulator execution does not; this is a specific observed discrepancy, stronger motivation than generic low grasp success but unquantified, and does not localize failure to the latent predictor independently of decoder. Keep as secondary observation.
+
+Recommendation: accept evidence collection after the corrections, not a research proposal. Prioritize O3 for one bounded **read-only** causal/prior-art assessment if owner approves: is there documented decision-relevant action-frame/action-effect error that remains after ordinary calibration or is not explainable by an unobservable coordinate frame, optimizer, action bounds or decoding? The paper already proposes least-squares calibration and uses visual feedback; if standard calibration suffices or no evidence of residual task failure exists, do not advance. This is a gate, not a hypothesis of residual error or a request to test/train a model. O1 remains broad and O2 optimizer/task-confounded; O4's decoded grasp discrepancy is retained but no new branch of study queued. No novelty, resource or experiment established. No training, downloads to local experiment storage, cloud spend, Round 50 or reopening. Owner decision and merge approval pending.
