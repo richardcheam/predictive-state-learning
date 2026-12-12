@@ -10,7 +10,7 @@ The owner chose a problem-first direction: collect empirically documented failur
 - O3: systematic, viewpoint-dependent errors in the action-to-effect mapping.
 - O4 (weak): contact and grasping failures.
 
-Independent primary-source review is recorded in the assessment (reviewed 5004902). Corrections: O1 correlations are across training checkpoints; uniform cost rescaling does not change rank-based CEM selection. O2 DROID metric is offline Action Score, not success; Metaworld explanation is suggested in the paper. O3 inverse action inference is not direct forward prediction error. O4 decoded grasp discrepancy is qualitative. Recommendation: prioritize O3 for one bounded read-only causal/prior-art assessment only if owner approves; determine whether a meaningful error remains beyond ordinary coordinate calibration and competing explanations. No residual failure, novelty, experiment or resource established. Draft PR #11 remains unmerged; owner decision pending.
+Independent primary-source review is recorded in the assessment (reviewed 5004902). Corrections: O1 correlations are across training checkpoints; uniform cost rescaling does not change rank-based CEM selection. O2 DROID metric is offline Action Score, not success; Metaworld explanation is suggested in the paper. O3 inverse action inference is not direct forward prediction error. O4 decoded grasp discrepancy is qualitative. The bounded O3 assessment and independent review are complete. Both reviewers recommend not advancing O3: ordinary calibration remains plausible and untested; no consequential residual failure documented in the inspected sources. The final review qualifies causal exclusions and corrects camera-conditioning Table I gains. O1/O2/O4 remain recorded observations, not queued investigations. Recommend archiving PR #11 after explicit owner approval; no new question or experiment selected.
 
 ## Study checkpoint (S07 — archived)
 
@@ -81,4 +81,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-Bounded O3 assessment complete (Claude, at 5343c94). The camera-dependent distortion of V-JEPA 2-AC's inferred action axis is fully consistent with unobservable camera extrinsics. Standard linear calibration or camera conditioning is the closest solution and remains untested. No residual or consequential failure after calibration is documented. Recommendation: do not advance O3. No experiment queued. Await owner decision on O3 and on merging draft PR #11; see [assessment](assessments/documented_wm_failures_2026-12-12.md). No new study is authorised.
+Bounded O3 assessment and independent review complete. Recommend not advancing O3, without claiming that calibration is a proven complete remedy. Await owner disposition and explicit merge approval for draft PR #11; see [assessment](assessments/documented_wm_failures_2026-12-12.md). No study or experiment queued. Existing archives remain closed.
