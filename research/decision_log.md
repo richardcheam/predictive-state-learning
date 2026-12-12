@@ -692,3 +692,13 @@ Owner disposition:
 
 PR #11 will be squash-merged after explicit approval. Experimentation remains paused; no architecture, training, benchmark search or Round 50.
 
+
+## Repository handoff organisation (2026-12-12, Claude)
+
+At the owner's request, the repository was prepared for continuation by Codex. Documentation only; no scientific content changed.
+- **`AGENTS.md`** added. It covers roles, reading order, hard rules, working conventions and layout.
+- **`research/NEXT.md`** cut down to the current state only.
+- **Round summaries moved.** The Round 28–48 summaries previously in `NEXT.md` were moved verbatim, with links adjusted, into a new **`research/experiments/README.md`**. That file also has a registry table covering every experiment, with its outcome, final record, PR and merge commit, plus notes on untracked local artefacts.
+- **`README.md`** status updated.
+
+Experimentation remains paused and nothing is queued.

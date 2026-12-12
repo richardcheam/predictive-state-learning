@@ -6,13 +6,15 @@ This is an exploratory research project in predictive representation learning, p
 
 ## Status
 
-**Experiment E01 is terminated** as a method-development programme (2026-12-10). It built and validated a controlled instrument, established some exact properties of it, and obtained only negative neural feasibility results; hypothesis H1 was not tested. The broader predictive-state-learning programme remains active; no successor experiment is defined. Start with the [E01 final report](research/experiments/E01/final_report.md). Later pretrained-world-model feasibility work (WM01, a closed negative exploratory experiment and assessments) is archived under [research/experiments/WM01](research/experiments/WM01/feasibility_report.md).
+**Experimentation is paused** (since Round 49, 2026-12-12), and nothing is queued. The most recent work was a foundations study (S01–S07) and a problem-first collection of documented world-model failures. For the current state, see [research/NEXT.md](research/NEXT.md). For the programme summary, see the [retrospective](research/retrospective.md). AI collaborators should start with [AGENTS.md](AGENTS.md).
 
 ## Research record
 
 - [Next action](research/NEXT.md): current state and what is authorised.
+- [Programme retrospective](research/retrospective.md) and [experiment registry](research/experiments/README.md): every experiment, its outcome, final report and PR.
+- [Study notes S01–S07](research/study/README.md) and [assessments](research/assessments/): the latest is [documented world-model failures](research/assessments/documented_wm_failures_2026-12-12.md).
 - [E01 final report](research/experiments/E01/final_report.md): established findings, failed feasibility attempts, unresolved questions, lessons, preserved artefacts and limitations.
-- [Decision log](research/decision_log.md): cumulative decisions, rounds 1–27.
+- [Decision log](research/decision_log.md): cumulative decisions from Round 1 to the present (append-only).
 - [Research charter](research/charter.md) and [proposal](research/proposal.md).
 - [Literature register](research/literature_review.md).
 - [E01 protocol v0.2.3](research/experiments/E01/protocol.md); [Round 6 diagnostic specification](research/experiments/E01/round6_diagnostic_spec.md); [M1 gate record](research/experiments/E01/results.md) and [M1 report](research/experiments/E01/m1/report.md).
