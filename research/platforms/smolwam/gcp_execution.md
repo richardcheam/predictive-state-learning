@@ -1,8 +1,8 @@
 # P1 GCP command sheet · pending approval
 
-The authenticated project is active and linked to an open billing account with project billing enabled. This flag also applies to a linked trial account. The linked grant's expiry, eligible SKUs and account upgrade state are unavailable from the project billing API. Confirm them in the linked account's **Billing → Overview → Free credit** and **Billing → Credits**. Richard previously reported Free Trial, €273.17 and 90 days remaining. If exact SKU eligibility is absent from the grant view, confirm it with Cloud Billing Support. GCE and Cloud Quotas APIs are disabled, so project quota could not be read. Cloud Build and Artifact Registry are also absent from the enabled services list. The public catalog lists G2 in Iowa zones a/b/c. Live placement remains subject to quota and availability. [Free Program](https://docs.cloud.google.com/free/docs/free-cloud-features) · [GPU locations](https://docs.cloud.google.com/compute/docs/regions-zones/gpu-regions-zones)
+The authenticated project is active and linked to My Billing Account. Richard authorized preparation at zero promotional offset. The [GCP readiness record](gcp_readiness_2026-12-12.md) contains account and quota evidence. The owner-approved run remains one on-demand L4 with the existing lifetime and cost ceilings.
 
-Run only the blocks Richard approves. Select the existing billing account and approve an upgrade separately in Billing → Overview if still Free Trial. Keep all resources in Iowa for this estimate. In particular, keep the only billable build native x86 in Cloud Build.
+Run only the blocks Richard approves. Use the existing upgraded billing account and project. Keep all resources in Iowa for this estimate. In particular, keep the only billable build native x86 in Cloud Build.
 
 ## Enable and check capacity
 
@@ -38,14 +38,18 @@ gcloud artifacts repositories add-iam-policy-binding "$P1_REPO" --location="$P1_
 for identity in "$P1_BUILD_SA" "$P1_VM_SA"; do
   gcloud projects add-iam-policy-binding "$P1_PROJECT" --member="serviceAccount:$identity" --role=roles/logging.logWriter
 done
-gcloud storage buckets add-iam-policy-binding "$P1_BUCKET" --member="serviceAccount:$P1_BUILD_SA" --role=roles/storage.objectViewer
-gcloud storage buckets add-iam-policy-binding "$P1_BUCKET" --member="serviceAccount:$P1_VM_SA" --role=roles/storage.objectCreator
-gcloud storage buckets add-iam-policy-binding "$P1_BUCKET" --member="serviceAccount:$P1_VM_SA" --role=roles/storage.objectViewer
+export P1_OBJECTS="projects/_/buckets/${P1_BUCKET#gs://}/objects"
+gcloud storage buckets add-iam-policy-binding "$P1_BUCKET" --member="serviceAccount:$P1_BUILD_SA" --role=roles/storage.objectViewer \
+  --condition="expression=resource.name.startsWith('$P1_OBJECTS/build/'),title=psl-build-source-only"
+gcloud storage buckets add-iam-policy-binding "$P1_BUCKET" --member="serviceAccount:$P1_VM_SA" --role=roles/storage.objectCreator \
+  --condition="expression=resource.name.startsWith('$P1_OBJECTS/runs/'),title=psl-worker-run-outputs"
+gcloud storage buckets add-iam-policy-binding "$P1_BUCKET" --member="serviceAccount:$P1_VM_SA" --role=roles/storage.objectViewer \
+  --condition="expression=resource.name.startsWith('$P1_OBJECTS/inputs/') || resource.name.startsWith('$P1_OBJECTS/runs/'),title=psl-worker-inputs-and-recovery"
 git archive --format=tar.gz --output=/private/tmp/psl-p1-source.tar.gz HEAD:research/platforms/smolwam
 gcloud storage cp --if-generation-match=0 /private/tmp/psl-p1-source.tar.gz "$P1_BUCKET/build/$(git rev-parse HEAD).tar.gz"
-gcloud builds submit "$P1_BUCKET/build/$(git rev-parse HEAD).tar.gz" --project="$P1_PROJECT" --region="$P1_REGION" \
-  --config=research/platforms/smolwam/cloudbuild.yaml \
-  --service-account="projects/$P1_PROJECT/serviceAccounts/$P1_BUILD_SA" --substitutions="_IMAGE=$P1_IMAGE"
+# Submit via Cloud Build REST builds.create with source.storageSource set to the
+# exact bucket, build object name and generation. Use the archived build-request.json.
+# gcloud SDK 527 re-stages an unrecognized source suffix into the default build bucket.
 gcloud artifacts docker images describe "$P1_IMAGE" --project="$P1_PROJECT" --format='value(image_summary.digest)'
 ```
 
@@ -85,7 +89,7 @@ gcloud compute instances describe "$P1_RUN" --project="$P1_PROJECT" --zone="$P1_
   --format='json(id,scheduling,disks,deletionProtection,networkInterfaces)'
 ```
 
-Compare the returned timestamp, DELETE, no restart, no deletion protection and boot-disk auto-delete before using the VM. On the host, authenticate Docker to the registry and pull by digest. Verify `nvidia-smi`, `docker image inspect`, `python -m pip check`, library imports, approved input SHA-256 files, directory roots, and CUDA/EGL through the preflight. Use the VM identity to upload a small known file with `gcloud storage cp --if-generation-match=0`. Use the separate operator identity to download the generation-qualified URI and compare SHA-256 before launching the supervisor. Send a labelled host log with `gcloud logging write psl-p1 "preflight run=$P1_RUN" --project="$P1_PROJECT"` and verify it independently with `gcloud logging read`. Redirect the supervisor stdout/stderr to its run log and preserve it with the outputs. Run the exact supervisor command in the [handoff](README.md) with the matching Unix deadline.
+Compare the returned timestamp, DELETE, no restart, no deletion protection and boot-disk auto-delete before using the VM. On the host, authenticate Docker to the registry and pull by digest. Verify `nvidia-smi`, `docker image inspect`, `python -m pip check`, library imports, approved input SHA-256 files, directory roots, and CUDA/EGL through the preflight. Use the VM identity to upload a small known file with `gcloud storage cp --if-generation-match=0`. Use the separate operator identity to download the generation-qualified URI and compare SHA-256 before launching the supervisor. Send a labelled host log with `gcloud logging write psl-p1 "preflight run=$P1_RUN" --project="$P1_PROJECT"` and verify it independently with `gcloud logging read`. Redirect the supervisor stdout/stderr to its run log and preserve it with the outputs. Run the exact supervisor command in the [handoff](README.md) with the matching Unix deadline and a target under gs://predictive-state-learning-p1-artifacts/runs/.
 
 After storage restore and manual video checks, the separately authorized operator runs `gcloud compute instances delete "$P1_RUN" --project="$P1_PROJECT" --zone="$P1_ZONE"` if the deadline has not already deleted it. Verify the recorded VM and boot-disk IDs individually with `gcloud compute instances describe` and `gcloud compute disks describe` in the same project/zone. A confirmed resource-not-found result is expected. Check project inventories for trailing disks, snapshots and reserved addresses. Preserve the final inventory and any partial-run status. Only the approved bucket/image retention remains billable.
 
