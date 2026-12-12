@@ -565,3 +565,7 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 - The E01 local-compute figure is scoped to the M2 neural line, with M1 and the E0 work excluded.
 
 No findings changed. Experimentation remains paused.
+
+## Study checkpoint S01 — 2026-12-12 (after Round 49)
+
+Owner requested continuation through foundational scientific study and persistent repository context. This is not Round 50 or an experimental reopening. Read the original Littman, Sutton and Singh (2001) proceedings paper; prepared [S01 notes](study/01_predictive_states.md) and [study roadmap/handoff](study/README.md). Covered test probabilities, recursive PSR update, finite-POMDP span theorem, a pedagogical hidden-type example and limits of transfer claims. Next: predictive-equivalence exercise, then value equivalence. No experimental work or spend. Historical archives and owner approval gates unchanged.
