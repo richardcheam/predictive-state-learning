@@ -23,3 +23,4 @@ When resuming, fetch the remote PR head before reading or editing local notes. C
 
 Review synchronisation: Claude reviewed S01–S04 at f617293; the corrections are listed in the decision log (study review entry).
 Claude also reviewed S05–S06 at 547f1c0 (mathematics only, no corrections).
+Claude's independent critique of the S07 candidate (at a8b7a73) is recorded in S07. Recommendation: do not advance as formulated; owner decision pending.

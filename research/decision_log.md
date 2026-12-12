@@ -614,3 +614,15 @@ One caution for S07: the point-forecast and terminal-distance limitations shown 
 ## Study checkpoint S07 — 2026-12-12
 
 Owner requested continuation and supplied Claude's S05–S06 mathematical review at 92b98b4; accepted, no new source-verification claim. [S07 synthesis](study/07_scientific_synthesis.md) records targeted primary-paper/abstract checks with reading scope for PhysiCalWorld, LeMémoire, ContextWorld, controlled-WM identifiability, PokeWorld v4, PEARL, ComPhy and in-context environment recognition/learning. One provisional question: composition of compact summaries from complementary interaction regimes under unseen evidence mixtures, with matched evidence/storage, explicit probabilistic/ID baselines, ordinary context models and held-out decision utility. No empirical shortfall or novelty established; candidate only, not a locked protocol. Next suggested step: one bounded independent critique against named work; pause if no substantial limitation emerges. Foundational lessons introduced, owner mastery not inferred. No Round 50, training, environment development, reopening, or expenditure. PR #10 remains draft.
+
+## Study review — 2026-12-12 (Claude, at a8b7a73)
+
+Claude performed the bounded independent critique that S07 suggests (recorded in S07). The mathematics is correct. Three objections to the candidate:
+1. The motivating example does not need composition: a single sustained calibrated push identifies both parameters.
+2. A held-out-mixture failure is confounded with ordinary predictor extrapolation, and the listed controls cannot remove this.
+3. Structured aggregators (PEARL factor products, neural processes) are compositional by construction under conditional independence, so the comparison's outcome is largely predictable.
+
+Only a narrower version survives: composition when evidence blocks are not conditionally independent (shared state or nuisance). Its prior art is unchecked.
+
+Recommendation: do not advance the candidate as formulated; pause unless the owner supplies a natural setting and a design that meet objections 1 and 2. Owner decision pending. Experimentation remains paused.
+
