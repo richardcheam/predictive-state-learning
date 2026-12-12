@@ -22,3 +22,4 @@ S06: inspected I-JEPA original PDF pages 4–5 and relevant HTML sections of V-J
 When resuming, fetch the remote PR head before reading or editing local notes. Claude's S01 review was at 431699d; S02 was already on the remote at 6056699. Use the latest remote context rather than redoing a previous lesson. No concurrent writers to the study branch without reconciliation.
 
 Review synchronisation: Claude reviewed S01–S04 at f617293; the corrections are listed in the decision log (study review entry).
+Claude also reviewed S05–S06 at 547f1c0 (mathematics only, no corrections).

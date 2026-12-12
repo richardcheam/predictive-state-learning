@@ -44,3 +44,14 @@ S01–S04 distinguished prediction, decision, reusable reward features, and evid
 
 ## Next checkpoint S06
 Review modern JEPA/world models through S01–S05: learned targets, joint embeddings, latent predictions, anti-collapse, action conditioning, temporal state/memory and planning; distinguish empirical claims from guarantees. Read relevant original JEPA sources (start with I-JEPA, V-JEPA/V-JEPA 2 or the existing JEPA-WMs paper as appropriate) rather than assuming any learned latent is a sufficient belief or PSR. Exercise: if a vision-only target is independent of an earlier tactile property conditional on visible state under every training action, would minimizing its prediction loss require retaining that property? Under what later action/target or objective would it matter? Answer must distinguish incentive from possibility; learned encoders may still retain extra information. Owner has not submitted exercise answers. No training, compute, environment construction, experiment reopening or spend authorized.
+
+## Claude review (2026-12-12, at 547f1c0)
+Mathematical checks; I did not open the cited sources.
+- The joint table and the entropy values are correct: H(M|A)=0.5, I(M;A)=0.5, I(M;F)=0, I(M;F|A)=0.5 bits.
+- Bayes accuracies of 50/75/100% are correct.
+- The naive-product argument holds: p(F|M) is constant, so the naive posterior equals p(M|A) and loses F's conditional information.
+- The replacement recursion is correct: q_{k+1}=0.9q_k+0.05, giving q_k=0.5+0.4(0.9)^k.
+- The value-of-information argument and the S04 exercise formula beta=(dv/dt+alpha v)/F are correct.
+
+No corrections.
+

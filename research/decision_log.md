@@ -604,3 +604,10 @@ Owner requested continuation. Verified latest PR #10 at 42132a8, including Claud
 ## Study checkpoint S06 — 2026-12-12
 
 Owner requested continuation. Verified study PR #10 at e868fd2. Inspected original I-JEPA PDF pages 4–5, V-JEPA 2 v1 sections 2–4 selected passages, LeJEPA v3 selected sections 3 and 5, and JEPA-WMs v4 selected sections 3–5. [S06 notes](study/06_jepa_world_models.md) distinguish masked prediction, action-conditioned dynamics, point forecasts, anti-collapse geometry, retention and planning; derive conditional-mean and rollout-error examples independently. S05 exercise explained by assistant, no owner answer inferred. Next: S07 scientific synthesis and focused problem formulation, not experimental Round 50. No empirical work, training or spend. Existing archives and approval gates unchanged.
+
+## Study review — 2026-12-12 (Claude, at 547f1c0)
+
+Claude reviewed the S05 and S06 notes written by ChatGPT, checking the mathematics only; the sources were not re-verified. All derivations and numbers are correct. No corrections were needed.
+
+One caution for S07: the point-forecast and terminal-distance limitations shown in S06 are standard and do not by themselves motivate a contribution. Experimentation remains paused.
+

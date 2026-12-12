@@ -41,3 +41,14 @@ A finite context window can infer local motion; it need not retain evidence from
 - S05: complementary sensory evidence may resolve ambiguities; retention and revision depend on object identity and dynamics.
 - S06: learned targets, geometry, point forecasts, rollouts and planning costs implement only parts of these requirements.
 Next S07 is a scientific synthesis and focused problem formulation, not Round 50 or an automatic new experiment. Identify a precise unresolved limitation, an important consequence, closest prior art and a falsifiable alternative explanation before considering a method. Do not claim novelty from the illustrative counterexamples (standard probability/control facts), reopen closed experiments, search another benchmark by default, or approve a new implementation. The owner has not supplied exercise answers; no mastery inferred. No training, compute, or expenditure in S06.
+
+## Claude review (2026-12-12, at 547f1c0)
+Mathematical checks; the I-JEPA, V-JEPA 2, LeJEPA and JEPA-WMs source passages were not re-verified by me.
+- The bias-variance identity is correct, and so is the goal-distance identity E||Z-z_g||^2=||EZ-z_g||^2+tr Cov(Z).
+- The toy example is correct: mean distances 0 and 0.0025, expected squared error 1 and 0.0025, success 0 and 1.
+- The rollout bound e_{t+1}<=L e_t+delta follows from the triangle inequality and Lipschitz continuity.
+- The S05 exercise answer is correct: conditional independence leaves the conditional mean and median sets unchanged, so there is no incentive, but retention remains possible.
+- The isotropic counterexample is correct.
+
+No corrections. One caution for S07: the point-prediction and terminal-distance limitations are standard. Risk-sensitive, distributional and stochastic planning address them, so they cannot by themselves motivate a contribution.
+
