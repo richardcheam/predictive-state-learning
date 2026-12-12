@@ -1,0 +1,400 @@
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 20:19:29][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (30/96)
+[INFO    ][2026-12-11 20:19:29][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 20:19:29][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 15  Offset: 80
+[INFO    ][2026-12-11 20:19:30][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.27 seconds
+[INFO    ][2026-12-11 20:19:30][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_29/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 20:19:31][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_29/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.39s/it]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.39s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.39s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 20:24:15][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_29/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 20:24:15][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_29/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 20:24:15][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_29/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 20:24:22][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (31/96)
+[INFO    ][2026-12-11 20:24:22][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 20:24:22][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 10  Offset: 37
+[INFO    ][2026-12-11 20:24:23][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.26 seconds
+[INFO    ][2026-12-11 20:24:23][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_30/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 20:24:23][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_30/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:44<00:00,  9.47s/it]
+executing agent: 100%|██████████| 30/30 [04:44<00:00,  9.47s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:44<00:00,  9.47s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+[INFO    ][2026-12-11 20:29:10][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_30/visualisation/video_agent_goal_fail.mp4
+[INFO    ][2026-12-11 20:29:11][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_30/visualisation/video_agent_goal_fail.gif
+[INFO    ][2026-12-11 20:29:11][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_30/visualisation/video_agent_goal_fail.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 20:29:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (32/96)
+[INFO    ][2026-12-11 20:29:18][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 20:29:18][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 0  Offset: 52
+[INFO    ][2026-12-11 20:29:18][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.39 seconds
+[INFO    ][2026-12-11 20:29:19][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_31/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 20:29:19][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_31/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.43s/it]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.43s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.43s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 20:34:04][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_31/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 20:34:04][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_31/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 20:34:04][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_31/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 20:34:11][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (33/96)
+[INFO    ][2026-12-11 20:34:11][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 20:34:11][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 9  Offset: 81
+[INFO    ][2026-12-11 20:34:11][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.32 seconds
+[INFO    ][2026-12-11 20:34:12][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_32/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 20:34:12][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_32/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:40<00:00,  9.36s/it]
+executing agent: 100%|██████████| 30/30 [04:40<00:00,  9.36s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:40<00:00,  9.36s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+[INFO    ][2026-12-11 20:38:56][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_32/visualisation/video_agent_goal_fail.mp4
+[INFO    ][2026-12-11 20:38:56][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_32/visualisation/video_agent_goal_fail.gif
+[INFO    ][2026-12-11 20:38:56][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_32/visualisation/video_agent_goal_fail.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 20:39:02][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (34/96)
+[INFO    ][2026-12-11 20:39:02][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 20:39:02][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 16  Offset: 3
+[INFO    ][2026-12-11 20:39:02][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.26 seconds
+[INFO    ][2026-12-11 20:39:03][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_33/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 20:39:03][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_33/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.39s/it]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.39s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.39s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+[INFO    ][2026-12-11 20:43:46][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_33/visualisation/video_agent_goal_fail.mp4
+[INFO    ][2026-12-11 20:43:47][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_33/visualisation/video_agent_goal_fail.gif
+[INFO    ][2026-12-11 20:43:47][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_33/visualisation/video_agent_goal_fail.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 20:43:54][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (35/96)
+[INFO    ][2026-12-11 20:43:54][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 20:43:54][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 7  Offset: 0
+[INFO    ][2026-12-11 20:43:54][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.27 seconds
+[INFO    ][2026-12-11 20:43:55][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_34/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 20:43:55][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_34/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.39s/it]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.39s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.39s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+[INFO    ][2026-12-11 20:48:39][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_34/visualisation/video_agent_goal_fail.mp4
+[INFO    ][2026-12-11 20:48:39][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_34/visualisation/video_agent_goal_fail.gif
+[INFO    ][2026-12-11 20:48:39][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_34/visualisation/video_agent_goal_fail.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 20:48:47][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (36/96)
+[INFO    ][2026-12-11 20:48:47][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 20:48:47][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 1  Offset: 65
+[INFO    ][2026-12-11 20:48:47][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.27 seconds
+[INFO    ][2026-12-11 20:48:47][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_35/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 20:48:48][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_35/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:43<00:00,  9.44s/it]
+executing agent: 100%|██████████| 30/30 [04:43<00:00,  9.44s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:43<00:00,  9.44s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 20:53:33][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_35/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 20:53:33][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_35/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 20:53:33][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_35/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 20:53:41][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (37/96)
+[INFO    ][2026-12-11 20:53:41][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 20:53:41][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 5  Offset: 26
+[INFO    ][2026-12-11 20:53:41][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.28 seconds
+[INFO    ][2026-12-11 20:53:42][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_36/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 20:53:42][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_36/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.40s/it]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.40s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.40s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+[INFO    ][2026-12-11 20:58:25][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_36/visualisation/video_agent_goal_fail.mp4
+[INFO    ][2026-12-11 20:58:26][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_36/visualisation/video_agent_goal_fail.gif
+[INFO    ][2026-12-11 20:58:26][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_36/visualisation/video_agent_goal_fail.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 20:58:31][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (38/96)
+[INFO    ][2026-12-11 20:58:31][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 20:58:31][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 10  Offset: 14
+[INFO    ][2026-12-11 20:58:31][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.35 seconds
+[INFO    ][2026-12-11 20:58:32][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_37/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 20:58:32][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_37/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.37s/it]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.37s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.37s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 21:03:16][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_37/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 21:03:16][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_37/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 21:03:16][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_37/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:03:24][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (39/96)
+[INFO    ][2026-12-11 21:03:24][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:03:24][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 5  Offset: 51
+[INFO    ][2026-12-11 21:03:24][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.46 seconds
+[INFO    ][2026-12-11 21:03:25][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_38/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:03:25][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_38/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.38s/it]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.38s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:41<00:00,  9.38s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+[INFO    ][2026-12-11 21:08:09][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_38/visualisation/video_agent_goal_fail.mp4
+[INFO    ][2026-12-11 21:08:09][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_38/visualisation/video_agent_goal_fail.gif
+[INFO    ][2026-12-11 21:08:09][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_38/visualisation/video_agent_goal_fail.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:08:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (40/96)
+[INFO    ][2026-12-11 21:08:18][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:08:18][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 5  Offset: 18
+[INFO    ][2026-12-11 21:08:18][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.26 seconds
+[INFO    ][2026-12-11 21:08:19][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_39/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:08:19][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_39/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.42s/it]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.42s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.42s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 21:13:04][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_39/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 21:13:04][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_39/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 21:13:04][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_39/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:13:12][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (41/96)
+[INFO    ][2026-12-11 21:13:12][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:13:12][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 15  Offset: 24
+[INFO    ][2026-12-11 21:13:12][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.28 seconds
+[INFO    ][2026-12-11 21:13:13][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_40/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:13:13][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_40/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.40s/it]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.40s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.40s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 21:17:57][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_40/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 21:17:57][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_40/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 21:17:57][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_40/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:18:05][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (42/96)
+[INFO    ][2026-12-11 21:18:05][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:18:05][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 8  Offset: 39
+[INFO    ][2026-12-11 21:18:05][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.37 seconds
+[INFO    ][2026-12-11 21:18:06][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_41/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:18:06][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_41/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.41s/it]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.41s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.41s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 21:22:50][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_41/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 21:22:50][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_41/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 21:22:51][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_41/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:22:58][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (43/96)
+[INFO    ][2026-12-11 21:22:58][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:22:58][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 19  Offset: 18
+[INFO    ][2026-12-11 21:22:58][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.32 seconds
+[INFO    ][2026-12-11 21:22:59][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_42/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:22:59][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_42/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.41s/it]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.41s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.41s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+[INFO    ][2026-12-11 21:27:43][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_42/visualisation/video_agent_goal_fail.mp4
+[INFO    ][2026-12-11 21:27:44][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_42/visualisation/video_agent_goal_fail.gif
+[INFO    ][2026-12-11 21:27:44][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_42/visualisation/video_agent_goal_fail.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:27:51][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (44/96)
+[INFO    ][2026-12-11 21:27:51][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:27:51][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 13  Offset: 79
+[INFO    ][2026-12-11 21:27:51][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.28 seconds
+[INFO    ][2026-12-11 21:27:52][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_43/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:27:52][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_43/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.42s/it]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.42s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.42s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 21:32:38][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_43/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 21:32:38][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_43/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 21:32:38][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_43/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:32:45][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (45/96)
+[INFO    ][2026-12-11 21:32:45][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:32:45][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 10  Offset: 41
+[INFO    ][2026-12-11 21:32:46][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.35 seconds
+[INFO    ][2026-12-11 21:32:46][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_44/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:32:47][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_44/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.43s/it]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.43s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.43s/it, near_object=0, obj_goal_dist=-1, success=False, obj_lift=-1]
+[INFO    ][2026-12-11 21:37:32][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_44/visualisation/video_agent_goal_fail.mp4
+[INFO    ][2026-12-11 21:37:32][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_44/visualisation/video_agent_goal_fail.gif
+[INFO    ][2026-12-11 21:37:32][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_44/visualisation/video_agent_goal_fail.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:37:40][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (46/96)
+[INFO    ][2026-12-11 21:37:40][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:37:40][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 8  Offset: 54
+[INFO    ][2026-12-11 21:37:40][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.39 seconds
+[INFO    ][2026-12-11 21:37:41][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_45/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:37:41][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_45/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:39<00:00,  9.33s/it]
+executing agent: 100%|██████████| 30/30 [04:39<00:00,  9.33s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:39<00:00,  9.33s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 21:42:23][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_45/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 21:42:24][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_45/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 21:42:24][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_45/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:42:31][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (47/96)
+[INFO    ][2026-12-11 21:42:31][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:42:31][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 19  Offset: 63
+[INFO    ][2026-12-11 21:42:31][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.34 seconds
+[INFO    ][2026-12-11 21:42:32][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_46/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:42:33][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_46/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:40<00:00,  9.36s/it]
+executing agent: 100%|██████████| 30/30 [04:40<00:00,  9.36s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:40<00:00,  9.36s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 21:47:15][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_46/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 21:47:15][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_46/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 21:47:15][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_46/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:47:22][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (48/96)
+[INFO    ][2026-12-11 21:47:22][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampling trajectory segment of length 31 from dataset
+[INFO    ][2026-12-11 21:47:22][evals.simu_env_planning.planning.plan_evaluator][sample_traj_segment_from_dset] Sampled traj: traj id: 18  Offset: 26
+[INFO    ][2026-12-11 21:47:23][evals.simu_env_planning.planning.plan_evaluator][set_episode              ] Env rollout took 0.41 seconds
+[INFO    ][2026-12-11 21:47:23][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_47/visualisation/expert_video.mp4
+[INFO    ][2026-12-11 21:47:24][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_47/visualisation/expert_video.gif
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.41s/it]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.41s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+executing agent: 100%|██████████| 30/30 [04:42<00:00,  9.41s/it, near_object=0, obj_goal_dist=-1, success=True, obj_lift=-1]
+[INFO    ][2026-12-11 21:52:10][evals.simu_env_planning.planning.utils][make_video_mp4           ] 🎬 Video saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_47/visualisation/video_agent_goal_succ.mp4
+[INFO    ][2026-12-11 21:52:10][evals.simu_env_planning.planning.utils][make_video_gif           ] 🎞️  GIF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_47/visualisation/video_agent_goal_succ.gif
+[INFO    ][2026-12-11 21:52:10][evals.simu_env_planning.planning.utils][make_video_pdf           ] 📄 PDF saved to /home/ubuntu/jw/logs/stageB/simu_env_planning/stageB_jepa/pusht-base/ep_47/visualisation/video_agent_goal_succ.pdf
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/ubuntu/jw/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`.
+  warnings.warn(msg)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /home/ubuntu/jw/venv/lib/python3.10/site-packages/lpips/weights/v0.1/vgg.pth
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (49/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (50/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (51/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (52/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (53/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (54/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (55/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (56/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (57/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (58/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (59/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (60/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (61/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (62/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (63/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (64/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (65/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (66/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (67/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (68/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (69/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (70/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (71/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (72/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (73/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (74/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (75/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (76/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (77/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (78/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (79/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (80/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (81/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (82/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (83/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (84/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (85/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (86/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (87/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (88/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (89/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (90/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (91/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (92/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (93/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (94/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (95/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] 🎯 Evaluating task pusht-base, episode (96/96)
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] rank=0: results={'episode_reward+pusht-base': (429.7939403913915, 96), 'episode_success+pusht-base': (32, 96), 'ep_expert_succ+pusht-base': (96, 96), 'ep_succ_dist+pusht-base': (0.0, 96), 'ep_end_dist+pusht-base': 
+[INFO    ][2026-12-11 21:52:18][root                ][main_distributed_episodes_eval] combined_results={'episode_reward+pusht-base': 4.477020212410328, 'episode_success+pusht-base': 0.3333333333333333, 'ep_expert_succ+pusht-base': 1.0, 'ep_succ_dist+pusht-base': 0.0, 'ep_end_dist+pusht-base': 27.462
+Evaluated agent on 1 tasks:
+  pusht-base            	S: 0.33
+ eval             R: 4.48                  S: 0.33                  T: 3:53:10            

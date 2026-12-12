@@ -1,0 +1,45 @@
+# Round 48 — OpenViTac and closest recent work: assessment of physical-knowledge acquisition, persistence and reuse
+
+**Decision: pause this research direction.** OpenViTac is open and well built, but none of its property tasks, as implemented, requires tactile information after the relevant contact has ended: every property-dependent decision is taken while the object is still held, and every later step is fixed by the script or visible in the scene. Several tasks also carry shortcuts (label in the instruction, gripper width). A task that would test retention and reuse has to be built, its sharp baselines would probably solve it with an explicit memory, and its training cost cannot yet be estimated reliably. The one candidate extension is recorded below for the owner, not recommended for execution.
+
+## What was checked (bounded)
+- **OpenViTac paper:** arXiv 2610.10384 v1 (7 Oct 2026, the only version). The method and evaluation sections were read through a fetch subagent, and the appendices partly from its automated summary. The paper does not give step-by-step protocols, trial counts or the decision timing for the property tasks.
+- **Code:** `FVL-Repo/OpenViTac` at commit `1bf4d29a` (11 Dec 2026), read but not run. The repository has no LICENSE file.
+- **Task implementations read:** `roughness_guided_regrasp.py` in full, then `weight_classification.py`, `hardness_classification.py`, `empty_can_selection.py` and `roughness_classification.py`.
+- **Dataset:** the Hugging Face `FVL-Lab/OpenViTac` listing via the public API only (Apache-2.0, 26.4 GB, Simulation and Real_world, three sensors). No download.
+- **Contact-WAM** (2612.01086 v2) and **ToaSt** (2612.10533 v2): method and evaluation sections read through the fetch subagent; later sections partly from its summary.
+
+## Task implementations (current code: 9 UIPC tasks on Isaac Sim 6.1 / Lab 3.0; the paper used 11 tasks on Isaac Sim 5.1 with TacEx)
+| Task | What happens (scripted expert) | When the property matters | Shortcuts found in the code |
+|---|---|---|---|
+| **Roughness-guided regrasp (RR)** | Two black blocks at fixed positions (left/right). The seed draws the rough block's side and the side grasped first. Grasp, lift; if smooth, park it at a fixed spot and grasp the other; place the rough block on the yellow plate. | The rough/smooth decision is made **while the first block is held**. After parking, the target is simply the remaining block: the scene already shows which one was parked. | **Gripper width:** rough block span 15.88 mm versus 15.00 mm smooth; the pads close to the block's span, so the finger positions reveal the block. **Procedure:** the second grasp is always "the other block". **Visual:** distinct meshes (rough and smooth USDs); visibility in the 480×270 head camera not checked. |
+| **Weight classification (WC)** | The selected block always starts at (0.38, 0). Grasp, lift, carry to the plate for its label. Same mesh; only the density differs. | During the hold (lift and carry). | **Language:** the per-episode instruction names the label ("place the light block on the blue plate"), and by default training conversion uses each episode's instruction (`--task-prompt` overrides it); the paper does not say which was used. **Proprioception:** arm effort under load may reveal weight (not checked). |
+| **Hardness classification (HC)** | Same layout as WC; rigid versus Neo-Hookean soft block, same mesh. | During the grasp and hold. | Same language leak. Closure under the same command likely differs for the soft block, which is a gripper-width cue (inferred). |
+| **Roughness classification (RC)** | Same layout as WC; rough or smooth block. | During the hold. | Same language leak (`"Place the {label} block on ..."`); span difference 0.88 mm. |
+| **Empty-can selection (ECS)** | Two cans of different brands at noisy positions; one, chosen at random, is empty. The expert always probes the cans in a fixed brand order: grasp, test lift; if heavy, return it and go to the other; lift the empty can into the basket. | During the test lift (in contact). After a return, the only remaining action is the other can, set by the fixed order and the robot's own previous action. | **Procedure:** a fixed probe order. Brand labels are visible but not informative. |
+
+**Answer to the precondition.** In none of the five tasks does a later action depend on tactile evidence that is no longer available. The property is used while contact is ongoing, or the later step follows from the script, the robot's own preceding action, or the visible layout. OpenViTac's history ablation (repeated current frame lowers hardness and weight accuracy) shows that the **temporal evolution of a contact** matters, not retention across contacts. ToaSt also reports that weight is "not distinguishable in the tactile images" for two weight tasks it excluded. That conflicts with OpenVTLA's 89% on weight classification and would fit a non-tactile or language cue, though I did not resolve it.
+
+## Closest recent work
+- **OpenVTLA (OpenViTac):** π0.5 plus frozen AnyTouch2 tokens from 4 tactile frames ([-6, -4, -2, 0] at 60 Hz, about 0.1 s). This is temporal contact encoding, not persistence. One policy per task, trained by behaviour cloning on 100 demonstrations; no policy checkpoints are released.
+- **Contact-WAM:** a 10.5B world-action model predicting RGB, pointmap, DINO features, touch and actions. Its memory is 4 touch steps over 16 control ticks and RGB up to 1 s, which it calls "a short memory". It is fine-tuned per benchmark and does not test reuse for a different goal. On OpenViTac it averages 77.1%, but scores below OpenVTLA on WC, RR and ECS; baselines are copied from the source papers, not run in pairs.
+- **ToaSt:** a tactile interpreter (frozen encoder plus MLP heads giving contact, slip, stiffness and roughness) read as text by a VLM agent. It stores within-grasp references only; there is no belief over properties beyond the current contact and no different-goal reuse. Simulation only.
+- **Round 47 record:** belief-state tactile policies (Keleştemur, Padır and Platt; Sung, Salisbury and Saxena; active tactile perception 2312.00215) and memory-conditioned JEPA prediction (LeMémoire 2611.38780).
+- **Assessment:** acquiring properties by touch is addressed: classification, and stiffness or roughness read-outs. Retention across contact loss and reuse under a different goal are **not addressed by these works as read**, but they are also not demanded by any available benchmark task. No novelty is claimed.
+
+## The one candidate extension (proposal only; not recommended now)
+- **Physical capability:** probe two visually identical objects (OpenViTac's same-mesh weight or hardness blocks), put both back where they were (visible, randomised), then act on a **different, property-free goal** whose outcome depends on the felt property. Example: "build the most stable two-block stack", where the heavy or rigid block must go at the bottom. The answer cannot be read from the image, the instruction, the action history (both blocks are probed identically, in random order) or the gripper width (same span).
+- **Why existing tasks cannot answer it:** all current property tasks decide during contact (see the table).
+- **Strong conventional baseline:** an explicit memory — store the probe's force or depth reading per block position and apply a scripted rule — would very likely solve it almost perfectly. Learned baselines: OpenVTLA or π0.5 with a long history, a history-1 model, and an oracle given the property label.
+- **What would be new:** only evidence that a learned predictive model retains the property implicitly and uses it zero-shot for the new goal, at a level close to the explicit-memory baseline. Beating the explicit baseline is unlikely, so the contribution would be narrow.
+- **What it would need:** task scripting in OpenViTac (environment development); scripted-demonstration collection in Isaac Sim with UIPC on an RTX-class Linux GPU, at a throughput nobody publishes; and π0.5-scale fine-tuning for each arm (100+ demonstrations, 20k steps at batch 64). The OpenPI documentation, recalled but not re-checked this round, puts full fine-tuning at about 70 GB of GPU memory, and LoRA at about 22.5 GB. I cannot give a defensible dollar estimate. It is plausibly tens to hundreds of dollars plus weeks of engineering, far above this programme's recent rounds.
+
+## Decision against the round's conditions
+- **Meaningful physical capability:** yes, for the extension.
+- **Defensible unresolved question:** yes but narrow, because explicit memory likely solves it.
+- **Practically accessible foundation:** no; it needs environment development.
+- **Strong baselines:** yes.
+- **Direct behavioural evaluation:** yes, through simulator-state success.
+- **Realistic resource estimate:** no; demonstration throughput is unknown and training costs are large.
+
+Not all conditions are met, so I recommend **pausing the direction** and do not start a benchmark search or repair cycle.
