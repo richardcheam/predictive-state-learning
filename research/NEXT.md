@@ -10,7 +10,7 @@ The owner chose a problem-first direction: collect empirically documented failur
 - O3: systematic, viewpoint-dependent errors in the action-to-effect mapping.
 - O4 (weak): contact and grasping failures.
 
-Next: Richard and ChatGPT assess independently whether any observation deserves deeper investigation. Draft PR open; merge only after the owner's explicit approval.
+Independent primary-source review is recorded in the assessment (reviewed 5004902). Corrections: O1 correlations are across training checkpoints; uniform cost rescaling does not change rank-based CEM selection. O2 DROID metric is offline Action Score, not success; Metaworld explanation is suggested in the paper. O3 inverse action inference is not direct forward prediction error. O4 decoded grasp discrepancy is qualitative. Recommendation: prioritize O3 for one bounded read-only causal/prior-art assessment only if owner approves; determine whether a meaningful error remains beyond ordinary coordinate calibration and competing explanations. No residual failure, novelty, experiment or resource established. Draft PR #11 remains unmerged; owner decision pending.
 
 ## Study checkpoint (S07 — archived)
 
@@ -81,4 +81,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-No experiment queued. Await the owner's and ChatGPT's assessment of the documented failures; see [assessment](assessments/documented_wm_failures_2026-12-12.md).
+No experiment queued. Await owner decision on the independent review and proposed bounded O3 assessment; see [assessment](assessments/documented_wm_failures_2026-12-12.md). No new study is authorised.
