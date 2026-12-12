@@ -573,3 +573,7 @@ Owner requested continuation through foundational scientific study and persisten
 ## Study checkpoint S02 — 2026-12-12
 
 Owner requested continuation. Read Grimm et al. (2020), arXiv:2011.03506v1 HTML, main definitions, theory, learning objective and experiments; appendices not audited. Recorded [S02 notes](study/02_value_equivalence.md) with the S01 exercise explanation, Bellman-update equivalence, null-space derivation, example of changing objectives and limitations. No mastery inferred. Next: S03 successor features. Updated existing study PR #10; no merge inferred from continuation request. Experimental pause, archives and approval gates unchanged.
+
+## Study checkpoint S03 — 2026-12-12
+
+Owner requested continuation and supplied Claude's S01 review (based on 431699d, before remote S02 at 6056699). Accepted its LP01/LP02 wording correction and explicitly clarified the S01 exercises, including the null-space condition and closed-loop continuation-policy caveat; assistant explanation only, no owner answer inferred. Inspected Barreto et al., arXiv:1606.05312v2 main sections and key Appendix A proof passages. [S03 notes](study/03_successor_features.md) cover reward factorization, SF, GPI, transfer bound, paper evidence and limits. Next: S04 physical dynamics and identifiability. Updated study PR #10; experiment pause and owner approval rules unchanged. No spend or empirical work.
