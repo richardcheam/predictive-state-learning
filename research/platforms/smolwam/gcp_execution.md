@@ -51,6 +51,24 @@ gcloud artifacts docker images describe "$P1_IMAGE" --project="$P1_PROJECT" --fo
 
 The submitter needs actAs on the two service accounts and rights to the selected services. Keep the bucket dedicated to P1. Validate build results and run the dependency checks in Cloud Build against the resulting image before provisioning. Record the digest and use the fully qualified repository plus `@sha256:…`. Build failure stops the sequence. No rebuild or chargeable retries without authorization.
 
+## Prepare restricted SSH
+
+After credit confirmation, use a dedicated custom network with no inherited public SSH or RDP rules. Use an ephemeral external IPv4 for outbound downloads while restricting inbound SSH to IAP. This keeps the original IP cost allowance and avoids a new NAT dependency. Grant the named operator IAP tunnel access restricted to port 22 and OS Login access appropriate to the bootstrap tasks. Keep OS Login and exclude project SSH keys on the VM. [IAP TCP forwarding](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding) · [OS Login](https://docs.cloud.google.com/compute/docs/oslogin/set-up-oslogin)
+
+```bash
+export P1_NETWORK=psl-p1-vpc P1_SUBNET=psl-p1-iowa
+gcloud services enable iap.googleapis.com --project="$P1_PROJECT"
+gcloud compute networks create "$P1_NETWORK" --subnet-mode=custom --project="$P1_PROJECT"
+gcloud compute networks subnets create "$P1_SUBNET" --network="$P1_NETWORK" \
+  --region="$P1_REGION" --range=10.60.0.0/28 --project="$P1_PROJECT"
+gcloud compute firewall-rules create psl-p1-iap-ssh --network="$P1_NETWORK" \
+  --allow=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=psl-iap-ssh --project="$P1_PROJECT"
+gcloud compute firewall-rules list --project="$P1_PROJECT" \
+  --filter="network~/$P1_NETWORK$" --format='table(name,direction,sourceRanges,allowed,targetTags,disabled)'
+```
+
+Record IAM and rule metadata before any VM starts. For the later VM, test with `gcloud compute ssh "$P1_RUN" --tunnel-through-iap --zone="$P1_ZONE" --project="$P1_PROJECT"`. Confirm the actual instance uses the dedicated subnet and IAP tag. Do not change the default network's rules.
+
 ## Provision and verify before rollout
 
 Choose and record an exact public Linux image URI (not a mutable family) that provides a compatible NVIDIA driver, Docker GPU runtime, gcloud, and the logging path; verify its pricing. Set `P1_BASE_IMAGE` to that exact URI, `P1_RUN` to a unique run ID, `P1_DEADLINE` to an approved UTC RFC3339 timestamp within two hours of creation, and `P1_DIGEST_IMAGE` to the verified registry reference. Use the approved subnet for remote access (for example via IAP, with no inbound internet SSH rule). Inputs are staged only after approval and verified from the pinned manifest on the VM.
@@ -58,6 +76,7 @@ Choose and record an exact public Linux image URI (not a mutable family) that pr
 ```bash
 gcloud compute instances create "$P1_RUN" --project="$P1_PROJECT" --zone="$P1_ZONE" \
   --machine-type=g2-standard-4 --provisioning-model=STANDARD --image="$P1_BASE_IMAGE" \
+  --subnet="$P1_SUBNET" --tags=psl-iap-ssh --metadata=enable-oslogin=TRUE,block-project-ssh-keys=TRUE \
   --boot-disk-size=100GB --boot-disk-type=pd-balanced --service-account="$P1_VM_SA" \
   --scopes=cloud-platform --maintenance-policy=TERMINATE --no-restart-on-failure \
   --termination-time="$P1_DEADLINE" --instance-termination-action=DELETE \
