@@ -1,10 +1,10 @@
 # Next action
 
-Updated 2026-12-12 (Round 49 archive; study checkpoint S01). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-12 (Round 49 archive; study checkpoint S02). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
-## Current study checkpoint (S01)
+## Current study checkpoint (S02)
 
-The owner has resumed scientific study, not experimental execution. Read [study roadmap and handoff](study/README.md) and [S01 — predictive states](study/01_predictive_states.md). Next: discuss the predictive-equivalence exercise, then study value equivalence. No experiment, training or cloud use is authorised.
+The owner has resumed scientific study, not experimental execution. Read [study roadmap and handoff](study/README.md) and [S01 — predictive states](study/01_predictive_states.md). Read [S02 — value equivalence](study/02_value_equivalence.md), including the S01 exercise explanation. Next: successor features for transfer under changing objectives and fixed dynamics. No experiment, training or cloud use is authorised.
 
 ## Programme status (Round 49; experiments remain paused)
 
@@ -71,4 +71,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-No experiment queued. Continue the S01 discussion and then the study roadmap; see [study handoff](study/README.md).
+No experiment queued. Continue with S03 successor features and the study roadmap; see [study handoff](study/README.md).
