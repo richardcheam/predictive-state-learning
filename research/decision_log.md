@@ -569,3 +569,7 @@ No findings changed. Experimentation remains paused.
 ## Study checkpoint S01 — 2026-12-12 (after Round 49)
 
 Owner requested continuation through foundational scientific study and persistent repository context. This is not Round 50 or an experimental reopening. Read the original Littman, Sutton and Singh (2001) proceedings paper; prepared [S01 notes](study/01_predictive_states.md) and [study roadmap/handoff](study/README.md). Covered test probabilities, recursive PSR update, finite-POMDP span theorem, a pedagogical hidden-type example and limits of transfer claims. Next: predictive-equivalence exercise, then value equivalence. No experimental work or spend. Historical archives and owner approval gates unchanged.
+
+## Study checkpoint S02 — 2026-12-12
+
+Owner requested continuation. Read Grimm et al. (2020), arXiv:2011.03506v1 HTML, main definitions, theory, learning objective and experiments; appendices not audited. Recorded [S02 notes](study/02_value_equivalence.md) with the S01 exercise explanation, Bellman-update equivalence, null-space derivation, example of changing objectives and limitations. No mastery inferred. Next: S03 successor features. Updated existing study PR #10; no merge inferred from continuation request. Experimental pause, archives and approval gates unchanged.
