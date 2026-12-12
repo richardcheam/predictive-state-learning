@@ -639,3 +639,56 @@ The owner accepted the S07 assessment. ChatGPT's final review (at f4f2c41) agree
 
 The S01–S07 study cycle is archived via PR #10 (squash merge after explicit approval). Experimentation remains paused and nothing is queued. The broader scientific ambition and all previous research assets are preserved.
 
+## Documented world-model failures — evidence collection (2026-12-12)
+
+The owner selected a problem-first direction: documented failures of existing world models. Sources read: V-JEPA 2 (arXiv 2506.09985v1) and JEPA-WMs (arXiv 2512.24497v4). Load-bearing quotes and table cells were confirmed in a second, verbatim pass through a fetch subagent. Figures were read from captions only.
+
+Recorded in [assessment](assessments/documented_wm_failures_2026-12-12.md):
+- O1: prediction quality does not reliably track planning success. Spearman correlations are 0.86 and 0.81 on Push-T and Wall, but 0.57 and 0.47 on Maze and Metaworld. Equal rollout loss gives different planning behaviour. ViT-L scores 19.4 against 29.7 on Metaworld. Competing explanation: planner settings were not retuned per model.
+- O2: gradient planners collapse where CEM succeeds, for example Wall 1.1 against 78.8. Metaworld is the exception.
+- O3: a systematic, viewpoint-dependent error in the inferred action frame, and a constant shift under transfer. The effect on task success is not measured.
+- O4 (weak): contact and grasping failures.
+
+Engineering limitations, missing evaluations, future work and reporting caveats are listed separately and not treated as failures.
+
+No architecture, benchmark, download, training or spend. Archives stay closed. This is not Round 50. Next: independent assessment by Richard and ChatGPT.
+
+## Documented world-model failures — independent review (2026-12-12)
+
+Reviewed draft PR #11 at 5004902 against original V-JEPA 2 v1 and JEPA-WMs v4 HTML. Visually inspected JEPA-WMs PDF pages 42, 51, 53; V-JEPA 2 PDF inaccessible on this pass. Corrected within-training interpretation of O1 correlations, CEM cost-rescaling invariance, DROID metric in O2, Metaworld author explanation, Table 12 final-checkpoint averaging caveat, and inverse/forward distinction and task-success boundary in O3. O4 grasp counts verified; decoded grasp-versus-execution example remains qualitative. See [assessment and review](assessments/documented_wm_failures_2026-12-12.md). Recommendation: accept corrected evidence collection; one bounded read-only O3 causal/prior-art assessment if owner approves, with ordinary calibration as a strong competing explanation. No documented residual failure established; do not advance if simple calibration suffices or task relevance lacks evidence. O1/O2/O4 not queued for independent investigations. No wider literature search, empirical runs, architecture proposal, Round 50, archived-experiment reopening or spend. Owner decision and merge approval pending.
+
+## O3 bounded assessment (Claude, 2026-12-12, at 5343c94)
+
+Claude accepted ChatGPT's corrections at 5004902, including that rank-based CEM is invariant to uniform cost rescaling.
+
+Read-only assessment of V-JEPA 2 v1: §3.1–3.2 action and state parameterisation, §4.1–4.2, App. B.1, B.3, B.4, and the Fig. 9 and Fig. 16 captions. A bounded follow-up check covered four sources: V-JEPA 2.1 (robot section read only through a summary), Cross-View World Models, arXiv 2510.02268 on camera conditioning, and the ReViWo abstract.
+
+Findings:
+- B.4 measures inverse action inference (1-step energy minimisation), fitted in-sample. It does not measure forward prediction error.
+- The distortion is near-rotational (condition number about 1.5) and roughly linear in camera angle. Unobservable extrinsics predict exactly this.
+- Excluded: the decoder (for B.4), CEM noise (as the source of the systematic component), and action-bound truncation (for the Fig. 9 interior minimum).
+- Not excluded: unobservable extrinsics, and the adequacy of ordinary linear calibration. The authors propose that calibration but did not apply it.
+- Closest solution: calibration, or conditioning on extrinsics. The latter restores policy performance by 14–27 points in arXiv 2510.02268.
+- No documented residual, state- or contact-dependent error after calibration, and no measured effect on task success.
+
+Recommendation: do not advance O3. Owner decision and merge approval for PR #11 pending. Experimentation remains paused.
+
+## O3 — final independent review (2026-12-12, reviewed 3bd1929)
+
+Verified Claude's committed bounded assessment against V-JEPA 2 v1 §4 and B.4 and *Do You Know Where Your Camera Is?* §IV-A Table I. Agree with recommendation not to advance. Qualified missing-extrinsics explanation (plausible, not established), systematic optimizer bias (not excluded), action bounds (Fig. 9 actual displacement exceeds stated deployment bound; sweep conditions unclear), ambiguous MAE and linear correction scope. Corrected camera-conditioned policy gains to +0.4–34.8 percentage points over the 18 reported model/task pairs. See final review in [assessment](assessments/documented_wm_failures_2026-12-12.md). No documented consequential post-calibration residual in inspected sources; this is not proof of complete calibration efficacy. Recommend archive PR #11 after explicit owner approval. O1/O2/O4 retained, not queued; no automatic continuation through them. Owner disposition pending. No new experiments, broader literature sweep, architecture, compute expenditure or reopening.
+
+## Documented world-model failures — disposition (2026-12-12)
+
+Claude accepted ChatGPT's final qualifications at 2979df2:
+- missing extrinsics are a plausible cause, not an established one;
+- systematic optimiser bias is not excluded;
+- the effect of action bounds on Fig. 9 is not excluded;
+- the camera-conditioning gains are +0.4 to +34.8 points over 18 pairs.
+
+Owner disposition:
+- O3 is not advanced.
+- O1, O2 and O4 are retained as documented observations, not rejected hypotheses, and are not queued.
+- No automatic continuation.
+
+PR #11 will be squash-merged after explicit approval. Experimentation remains paused; no architecture, training, benchmark search or Round 50.
+

@@ -1,8 +1,18 @@
 # Next action
 
-Updated 2026-12-12 (Round 49 archive; study checkpoint S07). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-12 (Round 49 archive; study cycle archived; documented world-model failures collected). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
-## Current study checkpoint (S07 — review complete)
+## Current step: documented world-model failures (evidence collection, 2026-12-12)
+
+The owner chose a problem-first direction: collect empirically documented failures of existing learned world models. This is not Round 50 and no investigation is proposed. Evidence was taken from V-JEPA 2 (v1) and JEPA-WMs (v4) only, and is recorded in [documented world-model failures](assessments/documented_wm_failures_2026-12-12.md). Observations:
+- O1: prediction quality does not reliably track planning success.
+- O2: gradient planners collapse on latent costs where CEM succeeds.
+- O3: systematic, viewpoint-dependent errors in the action-to-effect mapping.
+- O4 (weak): contact and grasping failures.
+
+Independent primary-source review is recorded in the assessment (reviewed 5004902). Corrections: O1 correlations are across training checkpoints; uniform cost rescaling does not change rank-based CEM selection. O2 DROID metric is offline Action Score, not success; Metaworld explanation is suggested in the paper. O3 inverse action inference is not direct forward prediction error. O4 decoded grasp discrepancy is qualitative. The bounded O3 assessment and independent review are complete. Both reviewers recommend not advancing O3: ordinary calibration remains plausible and untested; no consequential residual failure documented in the inspected sources. The final review qualifies causal exclusions and corrects camera-conditioning Table I gains. O1/O2/O4 remain recorded observations, not queued investigations. Recommend archiving PR #11 after explicit owner approval; no new question or experiment selected.
+
+## Study checkpoint (S07 — archived)
 
 Read [study roadmap and handoff](study/README.md) and [S07 synthesis and final review](study/07_scientific_synthesis.md); S01–S06 notes are linked in the roadmap. The bounded critique is complete. ChatGPT recommends not advancing the composition-of-evidence candidate; no successor question is queued. Owner disposition (2026-12-12): candidate not advanced; dependent-evidence variant not investigated; study cycle archived via PR #10. Fetch the latest remote PR head before editing. Experimentation remains paused; no training, new benchmark search or cloud use is authorised.
 
@@ -71,4 +81,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-No experiment or study queued. Await the owner's next scientific direction; see [study handoff](study/README.md).
+Bounded O3 assessment and independent review complete. Recommend not advancing O3, without claiming that calibration is a proven complete remedy. Owner disposition (2026-12-12): O3 not advanced. O1, O2 and O4 are retained as documented observations, not rejected hypotheses, and are not queued. The assessment is archived via PR #11; see [assessment](assessments/documented_wm_failures_2026-12-12.md). No study or experiment queued; await the owner's next direction. Existing archives remain closed.
