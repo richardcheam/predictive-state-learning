@@ -596,3 +596,7 @@ Corrections:
 - S04: all numbers verified; reset-assumption caution added.
 
 No changes to the conclusions. No new topic started. Experimentation remains paused.
+
+## Study checkpoint S05 — 2026-12-12
+
+Owner requested continuation. Verified latest PR #10 at 42132a8, including Claude's S01–S04 review corrections. Inspected HTML teaching sources on conditional MI (Shalizi), recursive Bayesian filtering (Introduction to Robotics and Perception) and information/decision value (QuantEcon Blackwell exposition). [S05 notes](study/05_multimodal_knowledge.md) include an exact discrete mass/force/acceleration example, conditional information, joint likelihoods, persistence and an explicit value-of-information inequality; distinguish teaching derivations from source results. S04 exercise explained by assistant, no owner answer inferred. Next: S06 modern JEPA and world models. No experiments, training or spend; archived experiments and approval gates unchanged.
