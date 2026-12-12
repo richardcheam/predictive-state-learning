@@ -724,3 +724,7 @@ Richard reported upgrading the existing account and authorized staged preparatio
 ## 2026-12-12 — Global GPU quota verified; promotional credit gate pending (Codex)
 
 Richard reported approval and authorized the staged preparation with an explicit stop on unclear credit eligibility. The authenticated project and Iowa reads show 1 global GPU and 1 regional L4, both unused. Evidence was saved to LaCie and the dedicated IAP/OS Login sequence is in the GCP command sheet. Current linked-account grant status, remaining balance, scope and end date are unavailable through the CLI; requested the corresponding Credits view fields. Infrastructure creation and the sole build remain paused at that gate. No VM was provisioned and no build or image measurements were produced.
+
+## 2026-12-12 — Replacement Welcome credit and linked account verified
+
+Richard supplied the Credits console record for the available €273.17 replacement Welcome credit through March 13, 2027. Authenticated gcloud reads matched the linked account ID to My Billing Account and distinguished it from My Billing Account 1. The grant's scope remains “Certain usage,” and the official terms do not establish application to the exact G2/L4 SKU. The native x86 build itself uses no GPU, and its maximum list compute cost remains $0.18 within the $3.13 pre-credit estimate and US$5-equivalent total envelope. Preserved evidence on LaCie. No resource changes or build in this verification. Await SKU confirmation or explicit zero-credit authorization for the relevant stage. P1 provisioning remains separate.
