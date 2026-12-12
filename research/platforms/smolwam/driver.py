@@ -8,10 +8,35 @@ from pathlib import Path
 import time
 
 
+def validate_observation(obs):
+    import numpy as np
+
+    for camera in ("primary_image", "wrist_image"):
+        frame = np.asarray(obs[camera])
+        if frame.shape != (256, 256, 3) or frame.dtype != np.uint8 or frame.min() == frame.max():
+            raise ValueError(f"Invalid frame: {camera}")
+    state = np.asarray(obs["proprio"])
+    if state.shape != (9,) or not np.isfinite(state).all():
+        raise ValueError("Invalid proprioception")
+
+
+def validate_prediction(actions, forecast=None):
+    import numpy as np
+
+    actions = np.asarray(actions)
+    if (actions.shape != (16, 7) or not np.isfinite(actions).all()
+            or not np.isin(actions[:, -1], (-1, 1)).all()):
+        raise ValueError("Invalid action chunk")
+    if forecast is not None and (tuple(forecast.shape) != (2, 16, 28, 28)
+                                 or not bool(forecast.isfinite().all())):
+        raise ValueError("Invalid forecast latents")
+
+
 class Observer:
     """Observe exactly one policy call and one environment step per upstream call."""
 
-    def __init__(self, policy, environment, horizon, forecast_queries):
+    def __init__(self, policy, environment, horizon, forecast_queries, *, validate=False):
+        self.validate = validate
         self.policy = policy
         self.environment = environment
         self.horizon = horizon
@@ -31,9 +56,17 @@ class Observer:
 
     def predict_action(self, observation, instruction):
         self.calls += 1
+        if self.validate:
+            validate_observation(observation)
         if self.calls not in self.forecast_queries:
-            return self.policy.predict_action(observation, instruction)
+            actions = self.policy.predict_action(observation, instruction)
+            if self.validate:
+                validate_prediction(actions)
+            return actions
         actions, forecast = self.policy.predict_action(observation, instruction, return_future=True)
+        if self.validate:
+            validate_prediction(actions, forecast)
+            observation = {key: value.copy() for key, value in observation.items()}
         self.pending.append((self.calls, len(self.actions) + self.horizon, observation, forecast))
         return actions
 
@@ -43,7 +76,13 @@ class Observer:
         observation, _, self.done, _ = transition
         for item in self.pending[:]:
             if item[1] == len(self.actions):
-                self.aligned.append((*item, observation))
+                if self.validate:
+                    from smolwam.envs.libero import policy_observation
+                    endpoint = {key: value.copy() for key, value in policy_observation(observation).items()}
+                    validate_observation(endpoint)
+                else:
+                    endpoint = observation
+                self.aligned.append((*item, endpoint))
                 self.pending.remove(item)
         return transition
 
@@ -92,7 +131,7 @@ def run(args):
     policy = SmolWAM.from_pretrained(args.model, device="cuda", dtype="bf16")
     load_seconds = time.monotonic() - load_start
     env, instruction = make_env(task)
-    observed = Observer(policy, env, CHUNK, {1} if args.forecast else set())
+    observed = Observer(policy, env, CHUNK, {1} if args.forecast else set(), validate=True)
     try:
         start = time.monotonic()
         success, steps, latencies, frames = run_episode(
@@ -103,10 +142,15 @@ def run(args):
         if not np.isfinite(observed.actions).all() or bool(env.check_success()) != success:
             raise RuntimeError("Action or terminal integrity failure")
         imageio.mimsave(args.out / "rollout.mp4", frames, fps=20)
+        reader = imageio.get_reader(args.out / "rollout.mp4")
+        try:
+            if reader.get_data(0).shape != frames[0].shape or reader.get_data(len(frames) - 1).shape != frames[-1].shape:
+                raise ValueError("Recorded video endpoints failed decode validation")
+        finally:
+            reader.close()
         forecast_query = None
         if observed.aligned:
             forecast_query, _, current, forecast, actual = observed.aligned[0]
-            actual = policy_observation(actual)
             decoded = policy.decode_future(forecast)
             grid = np.concatenate([
                 np.concatenate([
@@ -116,6 +160,11 @@ def run(args):
                 ], axis=1)
                 for camera in CAMERAS
             ], axis=0)
+            if grid.shape != (448, 672, 3) or grid.dtype != np.uint8:
+                raise ValueError("Invalid forecast panel dimensions or dtype")
+            for row in np.split(grid, 2):
+                if any(tile.min() == tile.max() for tile in np.split(row, 3, axis=1)):
+                    raise ValueError("Blank forecast panel")
             imageio.imwrite(args.out / "forecast-current_predicted_actual.png", grid)
         write_json(args.out / "episode.json", {
             "suite": args.suite, "task": args.task, "trial": 0, "seed": SEED,

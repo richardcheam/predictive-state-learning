@@ -8,7 +8,7 @@ import time
 import unittest
 
 from driver import Observer, write_json
-from session import CASES, execute, stage
+from session import CASES, execute, stage, time_budget
 
 
 class PreparationTests(unittest.TestCase):
@@ -41,7 +41,9 @@ class PreparationTests(unittest.TestCase):
 
         def run_case(model, key, location, timeout, forecast):
             calls.append((key, forecast))
+            (location / "rollout.mp4").touch()
             write_json(location / "episode.json", {
+                "suite": key[0], "task": key[1], "trial": 0,
                 "success": key == CASES[-1], "forecast_status": "aligned" if key == CASES[3] else "endpoint_unavailable"
             })
 
@@ -53,6 +55,35 @@ class PreparationTests(unittest.TestCase):
             self.assertEqual([key for key, forecast in calls if forecast], [CASES[0], CASES[3]])
             self.assertEqual(len(calls), 12)
             self.assertEqual(len(list(target.glob("*.tar.gz"))), 26)
+            self.assertEqual(len(list(target.glob("*.receipt.json"))), 26)
+            receipts = json.loads((path / "run/metadata/receipts.json").read_text())
+            self.assertEqual(len(receipts), 25)
+            self.assertTrue(all(receipt["bytes"] > 0 for receipt in receipts))
+
+    def test_expired_deadline_rejects_work(self):
+        with self.assertRaises(TimeoutError):
+            time_budget(time.time() - 1, 90)
+
+    def test_publication_failure_is_separate_from_policy_failure(self):
+        def run_case(model, key, location, timeout, forecast):
+            (location / "rollout.mp4").touch()
+            write_json(location / "episode.json", {
+                "suite": key[0], "task": key[1], "trial": 0, "success": False,
+                "forecast_status": "endpoint_unavailable",
+            })
+
+        def preserve(location, target, scratch, name, deadline):
+            if name == "libero_spatial-0-0":
+                raise RuntimeError("mock transfer failure")
+
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "run"
+            with self.assertRaisesRegex(RuntimeError, "mock transfer failure"):
+                execute("mock", out, "unused", time.time() + 1800, run_case, preserve)
+            cases = json.loads((out / "metadata" / "cases.json").read_text())
+            self.assertEqual(cases[0]["status"], "completed")
+            self.assertEqual(cases[0]["artifact_status"], "publication_failed")
+            self.assertEqual(cases[1]["status"], "unattempted")
 
     def test_timeout_preserves_interrupted_and_unattempted(self):
         def run_case(model, key, location, timeout, forecast):

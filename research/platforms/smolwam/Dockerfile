@@ -11,5 +11,5 @@ RUN python -m pip install --no-cache-dir --require-hashes -r requirements.lock \
 RUN git clone https://github.com/iitimii/SmolWAM /opt/smolwam \
     && git -C /opt/smolwam checkout --detach dde1e5bfe35c439499343c6d70e9cd32c96d0b36 \
     && python -m pip install --no-cache-dir --no-deps --no-build-isolation /opt/smolwam
-COPY driver.py ./
+COPY driver.py preflight.py check_dependencies.py ./
 ENV MUJOCO_GL=egl PYOPENGL_PLATFORM=egl PYTHONHASHSEED=195 HF_HUB_OFFLINE=1 NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics

@@ -4,6 +4,7 @@ import argparse
 from functools import partial
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -26,26 +27,56 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def stage(directory, target, scratch, name):
-    """Upload a complete bundle and verify a separately downloaded copy."""
-    bundle = Path(shutil.make_archive(str(scratch / name), "gztar", directory))
+def time_budget(deadline, ceiling):
+    remaining = int(deadline - time.time())
+    if remaining < 1:
+        raise TimeoutError("Artifact or execution deadline reached")
+    return min(ceiling, remaining)
+
+
+def stage(directory, target, scratch, name, deadline):
+    """Preserve a bundle, restore it, then publish its immutable receipt."""
+    bundle = scratch / f"{name}.tar.gz"
+    subprocess.run(["tar", "-czf", str(bundle), "-C", str(directory), "."],
+                   check=True, timeout=time_budget(deadline, 60), env={**os.environ, "LC_ALL": "C"})
     uri = f"{target.rstrip('/')}/{bundle.name}"
     recovered = scratch / f"recovered-{bundle.name}"
-    if target.startswith("gs://"):
-        subprocess.run(["gcloud", "storage", "cp", "--if-generation-match=0",
-                        str(bundle), uri], check=True, timeout=90)
-        subprocess.run(["gcloud", "storage", "cp", uri, str(recovered)], check=True, timeout=90)
-    else:
-        destination = Path(uri)
-        with destination.open("xb") as sink, bundle.open("rb") as source:
-            shutil.copyfileobj(source, sink)
-        shutil.copyfile(destination, recovered)
-    if digest(bundle) != digest(recovered):
-        raise RuntimeError(f"Recovery hash mismatch: {uri}")
-    print(json.dumps({"artifact": uri, "sha256": digest(bundle)}), flush=True)
+    receipt_path = scratch / f"{name}.receipt.json"
+
+    def cloud(*args):
+        return subprocess.check_output(["gcloud", "storage", *args], text=True,
+                                       timeout=time_budget(deadline, 90))
+
+    try:
+        if target.startswith("gs://"):
+            cloud("cp", "--if-generation-match=0", str(bundle), uri)
+            generation = cloud("objects", "describe", uri, "--format=value(generation)").strip()
+            if not generation.isdecimal():
+                raise RuntimeError(f"No object generation returned: {uri}")
+            cloud("cp", f"{uri}#{generation}", str(recovered))
+        else:
+            generation = None
+            with Path(uri).open("xb") as sink, bundle.open("rb") as source:
+                shutil.copyfileobj(source, sink)
+            shutil.copyfile(uri, recovered)
+        checksum = digest(bundle)
+        if checksum != digest(recovered):
+            raise RuntimeError(f"Recovery hash mismatch: {uri}")
+        receipt = {"artifact": uri, "sha256": checksum, "bytes": bundle.stat().st_size,
+                   "generation": generation}
+        write_json(receipt_path, receipt)
+        receipt_uri = f"{target.rstrip('/')}/{receipt_path.name}"
+        if generation:
+            cloud("cp", "--if-generation-match=0", str(receipt_path), receipt_uri)
+        else:
+            with Path(receipt_uri).open("xb") as sink, receipt_path.open("rb") as source:
+                shutil.copyfileobj(source, sink)
+        return receipt
+    except Exception as error:
+        raise RuntimeError(f"Artifact publication or recovery failed: {uri}") from error
 
 
-def execute(model, out, target, deadline, run_case, preserve, manifest=None):
+def execute(model, out, target, deadline, run_case, preserve, manifest=None, preflight=None):
     out.mkdir(parents=True)
     metadata = out / "metadata"
     metadata.mkdir()
@@ -56,38 +87,63 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None):
     cases = [{"suite": suite, "task": task, "trial": 0, "status": "unattempted"}
              for suite, task in CASES]
     write_json(metadata / "cases.json", cases)
-    preserve(metadata, target, scratch, "planned")
+    receipts = []
+
+    def publish(path, name, limit):
+        receipt = preserve(path, target, scratch, name, limit)
+        if receipt is not None:
+            receipts.append(receipt)
+
+    publish(metadata, "planned", min(deadline - 900, time.time() + 240))
     successful = False
+    aligned = False
     try:
-        # Query 1 of spatial:0, then query 1 of object:0 if its endpoint is unavailable.
-        aligned = False
+        if preflight is not None:
+            location = out / "preflight"
+            location.mkdir()
+            try:
+                preflight(location, time_budget(deadline - 1140, 300))
+            finally:
+                publish(location, "preflight", min(deadline - 900, time.time() + 240))
         for case in cases:
-            if deadline - time.time() <= 900:
+            if deadline - time.time() < 1440:
                 break
             key = (case["suite"], case["task"])
             name = f"{key[0]}-{key[1]}-0"
             location = out / name
             location.mkdir()
             forecast = key == CASES[0] or (key == ("libero_object", 0) and not aligned)
+            write_json(location / "status.json", {**case, "status": "starting"})
+            publish(location, name + "-started", min(deadline - 1140, time.time() + 120))
+            if deadline - time.time() <= 1140:
+                break
             case["status"] = "interrupted"
-            write_json(location / "status.json", case)
-            preserve(location, target, scratch, name + "-started")
             try:
-                timeout = max(1, min(300, int(deadline - time.time()) - 900))
-                run_case(model, key, location, timeout, forecast)
+                run_case(model, key, location, time_budget(deadline - 1140, 300), forecast)
                 result = json.loads((location / "episode.json").read_text())
+                if (result["suite"], result["task"], result["trial"]) != (*key, 0):
+                    raise ValueError("Unexpected episode identity")
+                if not isinstance(result["success"], bool) or not (location / "rollout.mp4").is_file():
+                    raise ValueError("Incomplete episode output")
                 aligned |= result["forecast_status"] == "aligned"
                 successful |= result["success"]
                 case["status"] = "completed"
-            except subprocess.CalledProcessError:
+            except (subprocess.CalledProcessError, ValueError, OSError, KeyError):
                 case["status"] = "error"
                 raise
             finally:
                 write_json(location / "status.json", case)
-                preserve(location, target, scratch, name)
+                try:
+                    publish(location, name, min(deadline - 420, time.time() + 240))
+                except Exception:
+                    case["artifact_status"] = "publication_failed"
+                    raise
+                case["artifact_status"] = "verified"
     finally:
         write_json(metadata / "cases.json", cases)
-        preserve(metadata, target, scratch, "final")
+        write_json(metadata / "receipts.json", receipts)
+        publish(metadata, "final", min(deadline - 120, time.time() + 240))
+
     if any(case["status"] != "completed" for case in cases) or not aligned or not successful:
         raise RuntimeError("Incomplete smoke deliverables")
 
@@ -110,7 +166,11 @@ def run_case(model, key, location, timeout, forecast, *, image, vae, assets):
                 "--suite", key[0], "--task", str(key[1]), "--out", "/out"]
     if forecast:
         command.append("--forecast")
-    with (location / "evaluation.log").open("w") as log:
+    run_container(command, name, location / "evaluation.log", timeout)
+
+
+def run_container(command, name, log_file, timeout):
+    with log_file.open("w") as log:
         try:
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=timeout)
         except subprocess.TimeoutExpired:
@@ -133,7 +193,15 @@ def main():
     if "@sha256:" not in args.image:
         parser.error("--image must be an immutable image reference")
     worker = partial(run_case, image=args.image, vae=args.vae.resolve(), assets=args.assets.resolve())
-    execute(str(Path(args.model).resolve()), args.out, args.target, args.deadline, worker, stage, manifest=args.manifest)
+    model = str(Path(args.model).resolve())
+
+    def preflight(location, timeout):
+        name = f"psl-{uuid.uuid4().hex}"
+        command = container_command(args.image, model, args.vae.resolve(), args.assets.resolve(),
+                                    location.resolve(), name)
+        run_container([*command, "python", "/app/preflight.py"], name, location / "preflight.log", timeout)
+
+    execute(model, args.out, args.target, args.deadline, worker, stage, manifest=args.manifest, preflight=preflight)
 
 
 if __name__ == "__main__":
