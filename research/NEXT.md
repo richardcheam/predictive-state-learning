@@ -2,9 +2,9 @@
 
 Updated 2026-12-12 (Round 49 archive; study checkpoint S07). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
-## Current study checkpoint (S07)
+## Current study checkpoint (S07 — review complete)
 
-The owner has resumed scientific study, not experimental execution. Read [study roadmap and handoff](study/README.md) and [S01 — predictive states](study/01_predictive_states.md). Read [S02 — value equivalence](study/02_value_equivalence.md), including the S01 exercise explanation. Read [S03 — successor features](study/03_successor_features.md). Read [S04 — physical dynamics and identifiability](study/04_physical_dynamics.md), including the S03 exercise explanation. Read [S05 — multimodal acquisition and persistence](study/05_multimodal_knowledge.md), including the S04 exercise explanation. Read [S06 — JEPA and world models](study/06_jepa_world_models.md), including the S05 exercise explanation. Read [S07 — scientific synthesis](study/07_scientific_synthesis.md). One provisional question about composing complementary evidence summaries; novelty, a practical model limitation, resource and cost not established. Next: bounded independent critique of the identified prior art, then owner decision. No experiment is authorised. Claude's S01 review was based on an older checkout; fetch the latest study PR head before continuing. No experiment, training or cloud use is authorised.
+Read [study roadmap and handoff](study/README.md) and [S07 synthesis and final review](study/07_scientific_synthesis.md); S01–S06 notes are linked in the roadmap. The bounded critique is complete. ChatGPT recommends not advancing the composition-of-evidence candidate; no successor question is queued. Await owner decision on disposition and squash merge of PR #10. Fetch the latest remote PR head before editing. Experimentation remains paused; no training, new benchmark search or cloud use is authorised.
 
 ## Programme status (Round 49; experiments remain paused)
 
@@ -71,4 +71,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-No experiment queued. Review the S07 candidate once against the identified prior art and decide whether to advance or pause; see [study handoff](study/README.md).
+No experiment queued. Await owner decision on the S07 pause recommendation and study archive; no successor experiment queued; see [study handoff](study/README.md).
