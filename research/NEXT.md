@@ -1,37 +1,15 @@
 # Next action
 
-Updated 2026-12-12, after PR #11 was merged (`8a1f65a`). This file states only the current state. History lives in the [decision log](decision_log.md) and the [experiment registry](experiments/README.md).
+Updated 2026-12-12 from main `8208e62` (PR #12 repository handoff, following PR #11 at `8a1f65a`). The [decision log](decision_log.md) and [experiment registry](experiments/README.md) hold historical records.
 
 ## Current state
 
-- **Experimentation is paused** (since Round 49). Nothing is queued: no experiment, study, investigation or Round 50.
-- **The scientific ambition remains active.** Richard's interests are predictive representation learning, world models, multimodal learning, physical intelligence and autonomous decision-making.
-- **The next step is the owner's next scientific direction.** Do not choose one yourself.
+Richard authorized P0 readiness and planning for the revised manipulation programme. SmolWAM in LIBERO is the sole provisional baseline. The [P0 assessment](assessments/smolwam_p0_readiness.md) finds conditional readiness for policy-driven manipulation with a separately decoded forecast. The [P1 protocol](assessments/smolwam_p1_protocol.md) proposes the twelve-episode official smoke selection using a recoverable serial run.
 
-## Most recent work (all merged to `main`)
+The [cloud and data plan](assessments/smolwam_cloud_and_data.md) records project `predictive-state-learning`, Free Trial, €273.17 credit, 90 days remaining as displayed and €0.00 estimated charges, as confirmed by Richard. Free Trial blocks GPU execution. Live quota, expiry, SKU credit treatment, deployment compatibility and GPU availability are unresolved. Thunder is an alternative if region, graphics, independent termination and artifact staging are verified.
 
-1. **Study cycle S01–S07** ([study README](study/README.md), PR #10). The S07 candidate (composing evidence summaries) was not advanced. Its dependent-evidence variant was not investigated.
-2. **Documented world-model failures** ([assessment](assessments/documented_wm_failures_2026-12-12.md), PR #11). This was a problem-first evidence collection from V-JEPA 2 v1 and JEPA-WMs v4. Observations:
-   - **O1:** prediction quality does not reliably track planning success.
-   - **O2:** gradient planners collapse on latent costs where CEM succeeds.
-   - **O3:** a viewpoint-dependent error in V-JEPA 2-AC's inferred action axis.
-   - **O4 (weak):** contact and grasping failures.
+## Next decision
 
-   **Owner disposition.**
-   - O3 was assessed and **not advanced**. Unobservable camera extrinsics and ordinary calibration remain plausible, untested explanations, and no residual failure after calibration is documented.
-   - O1, O2 and O4 are **retained as documented observations, not rejected hypotheses**. They are not queued, so do not continue through them automatically.
+Independent review of the P0 draft and proposed P1 protocol, then Richard's decision on provider, spend and deadline, external-drive inspection or approved durable destination, and explicit P1 execution. GCP upgrading and quota requests require explicit approval. The image, environment, rendering, model loading and recovery path await approved preflight. There is no P1 run queued.
 
-## How to resume
-
-Read [AGENTS.md](../AGENTS.md), then this file, the [retrospective](retrospective.md), the [experiment registry](experiments/README.md), the [study README](study/README.md) and the latest assessment. Then wait for, or ask, the owner's direction.
-
-## Not authorised without Richard's explicit approval
-
-- Any experiment, training, model or architecture development, environment or simulator construction, dataset download, or paid or cloud compute.
-- Benchmark searches, broad literature sweeps, or a manuscript claiming an original contribution.
-- Reopening or extending any archived investigation: E01, WM01/WM01-A, OC01, LP01, LP02, JW01, or the S07 candidate. In particular:
-  - no OC01 normalisation variant, repair run or latent-only model;
-  - no E01 held-out evaluation, which stays sealed;
-  - no E01 generator expansion;
-  - no WM01 probes, adaptation or PokeWorld work.
-- Merging any PR or marking it ready.
+Experimentation, training, large downloads, environment construction, provisioning and billing changes remain paused pending explicit authorization. Round 50 is not active. E01, WM01, OC01, LP01, LP02, JW01 and the S07 candidate stay closed. E01 held-out material remains sealed. O3 was not advanced; O1/O2/O4 remain recorded observations in the [archived assessment](assessments/documented_wm_failures_2026-12-12.md). GAWM remains a conditional fallback. The P0 draft awaits review and owner approval before any merge or ready-for-review status change.

@@ -702,3 +702,9 @@ At the owner's request, the repository was prepared for continuation by Codex. D
 - **`README.md`** status updated.
 
 Experimentation remains paused and nothing is queued.
+
+## 2026-12-12 — Practical manipulation programme and SmolWAM P0 (Codex, reviewed main 8208e62)
+
+Richard authorized P0 only and set the objective of building a functioning autonomous manipulation baseline before selecting an observed limitation to improve. Publication remains an ambition. SmolWAM on LIBERO is provisional and GAWM is a fallback. Static review of SmolWAM `dde1e5b`, arXiv v2, model release `c269c6e` and LIBERO 0.1.1 supports a policy-driven baseline with visual forecasts, conditional on execution readiness. The public policy has no candidate-action prediction input. The [P0 report](assessments/smolwam_p0_readiness.md), [P1 protocol](assessments/smolwam_p1_protocol.md) and [cloud and data plan](assessments/smolwam_cloud_and_data.md) record evidence, gaps and proposed controls.
+
+Richard confirmed project `predictive-state-learning`, Free Trial, €273.17 displayed credit, 90 days remaining and €0.00 estimated charges. GCP GPU work depends on a separately approved billing upgrade and verification of quota, capacity and credit coverage. Thunder remains an option pending graphics, deadline and durable transfer checks. P0 did not run the model or simulator, provision resources, upgrade billing, spend money or reopen any archive. P1 and any merge await independent review and Richard's explicit approval.
