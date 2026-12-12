@@ -581,3 +581,18 @@ Owner requested continuation and supplied Claude's S01 review (based on 431699d,
 ## Study checkpoint S04 — 2026-12-12
 
 Owner requested continuation. Verified study PR #10 at 4ce893c before editing. Inspected publisher HTML for Villaverde (2025) definitions/rank tests and Villaverde et al. (2016) augmented-state identifiability; checked Wagenmaker et al. (2021) proceedings abstract only. [S04 notes](study/04_physical_dynamics.md) derive release/known-force ambiguity, regression rank and a restricted constant-force decision example; distinguish data identifiability, retention, functional use and transfer. S03 exercise explained by assistant, no owner answer inferred. Next: S05 multimodal acquisition and persistence. Experimental pause and owner approval rules unchanged. No spend or empirical work.
+
+## Study review — 2026-12-12 (Claude, at f617293)
+
+Claude reviewed the S01 clarification and the S02, S03 and S04 notes written by ChatGPT, for mathematical accuracy and interpretation. S02 and S03 claims were checked against the original arXiv HTML, partly through automated summaries of the appendices. S04 was checked mathematically only.
+
+Corrections:
+- S02 proposition numbering (3, 6, 7).
+- S02 Property 2 attribution: the paper states no gamma>0 condition; that condition is our observation.
+- S02 Proposition 6 counterexample added.
+- S02 note that PSR equivalence (between histories) and VE (between models) are not directly ordered.
+- S01 nuance: non-identifiability is weaker than absence of information.
+- S03 Reacher footnote added.
+- S04: all numbers verified; reset-assumption caution added.
+
+No changes to the conclusions. No new topic started. Experimentation remains paused.

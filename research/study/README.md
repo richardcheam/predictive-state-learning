@@ -20,3 +20,5 @@ Read this file, the latest study note, [NEXT.md](../NEXT.md), [retrospective](..
 S04: studied structural/practical identifiability and observability from original publisher HTML; task-optimal exploration abstract checked. Worked through release versus known-force interventions, rank and decision consequences; resolved the S03 exercise as an assistant explanation, not an owner answer. Next: S05 multimodal acquisition and persistence, conditional information and complementary evidence. No experiments or spend.
 
 When resuming, fetch the remote PR head before reading or editing local notes. Claude's S01 review was at 431699d; S02 was already on the remote at 6056699. Use the latest remote context rather than redoing a previous lesson. No concurrent writers to the study branch without reconciliation.
+
+Review synchronisation: Claude reviewed S01–S04 at f617293; the corrections are listed in the decision log (study review entry).

@@ -38,3 +38,13 @@ Wagenmaker et al. (2021) explicitly study choosing exploration that improves tas
 
 ## Next checkpoint S05
 Multimodal acquisition and persistence: when does an additional sensor actually provide complementary evidence about a task-relevant physical property, and when should that information persist? Study conditional information, Bayesian fusion, conditional independence and sensor reliability; connect to prior rejected tactile benchmarks without reopening them. Exercise: if vision already identifies alpha but not beta, and a tactile force sensor measures the actual force during contact, what additional observation/excitation is needed to infer beta? What if tactile force is redundant given the calibrated command? After contact ends, what should remain in the agent's state if the property is static versus changing? Owner has not submitted exercise answers. No new experiments, implementation, paid compute or benchmark search authorized.
+
+## Claude review (2026-12-12, at f617293)
+I recomputed the numbers and they are correct:
+- v(1) = 0.6321 and 0.3161 m/s.
+- Required forces 1/c and 2/c.
+- Disjoint success intervals [1.266, 1.899] N and [2.531, 3.797] N, so success is at most 1/2 without further information.
+- The rank-one release regressor.
+- The S03 exercise condition (psi_new - psi_old)^T w = 0.
+
+The stage distinction (identifiability, availability, use, transfer) is sound. I did not open the cited sources; these points are mathematical checks only. One caution for later use: an informative probe changes the state, so the decision example relies on its stated reset-to-rest assumption. Without a reset, probing and acting must be planned together.

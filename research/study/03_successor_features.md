@@ -20,10 +20,19 @@ Q_w^*(s,a)-Q_w^GPI(s,a) <= 2/(1-gamma) [phi_max min_j ||w-w_j|| + epsilon]
 (use Euclidean norm here). Appendix A uses a bound on expected reward differences (Lemma 1) and Cauchy-Schwarz, then applies Theorem 1. This captures reward similarity and approximation quality; can be loose. It does not apply to a changed transition kernel. Feature scaling/basis affects the interpretation of weight distances.
 
 ## Paper-reported empirical evidence
-Four-room navigation: changing object rewards over 250 tasks, 20,000 transitions each; provided or learned reward features, SFQL compared to Q-learning and probabilistic policy reuse. Authors report higher returns. Reacher: 12 target locations, train on 4, test on remaining 8, DQN comparison; feature vector includes negative distances to all 12 target regions, so unseen goals are within a supplied feature family. Authors report improved transfer; not arbitrary unseen reward features or dynamics. No independent rerun or exhaustive statistical audit.
+Four-room navigation: changing object rewards over 250 tasks, 20,000 transitions each; provided or learned reward features, SFQL compared to Q-learning and probabilistic policy reuse. Authors report higher returns. Reacher: 12 target locations, train on 4, test on remaining 8, DQN comparison; feature vector includes negative distances to all 12 target regions, so unseen goals are within a supplied feature family. Authors report improved transfer; not arbitrary unseen reward features or dynamics. An automated summary of Appendix B.2.2 (not verbatim) says rewards and features use 1-delta rather than -delta, so rewards stay positive. No independent rerun or exhaustive statistical audit.
 
 ## Connection to the programme (interpretation)
 S01: preserve predictive distinctions over covered futures; S02: preserve selected Bellman updates; S03: separate fixed-policy expected future feature accumulation from reward weights, and reuse the evaluations in policy improvement. PSRs describe future tests across actions; SFs summarize a particular continuation policy. Neither arbitrary latent features nor action retrieval from JW01 automatically provide successor features. The reward span and policy library delimit transfer even with perfect prediction. Our long-term interest includes acquiring information about a physical object or altered dynamics, which is not solved by this fixed-dynamics guarantee.
 
 ## Next checkpoint S04
 Study observability and identifiability when the transition kernel changes (not another benchmark search). Start with a simple analytical physical example: m dv/dt = -b v after release, observable v(t)=v0 exp[-(b/m)t]. Different (m,b) with equal b/m have identical release trajectories, but a known applied force gives different acceleration. Distinguish parameter identifiability from prediction equivalence under a particular interaction repertoire, and from transfer of the previously learned reward features. This is a pedagogical example, not a novelty claim or proposed experiment. Before choosing papers, verify the specific question and primary sources. Open exercise: can exact SFs for one environment be reweighted to predict the same features after friction changes? Under what invariance would that remain valid? Owner has not submitted exercise answers. No training, experiment, paid compute or reopening authorized.
+
+## Claude review (2026-12-12, at f617293)
+I checked the following against arXiv 1606.05312v2:
+- Theorem 1, eq. 8, with uniform error assumption eq. 6: confirmed.
+- Theorem 2, eq. 10, with phi_max = max_{s,a} ||phi(s,a)|| in the adopted inner-product norm: confirmed.
+- The four-room setup (250 tasks, reward change every 20,000 transitions): confirmed.
+- The Reacher setup (12 tasks, 4 for training; features are negated distances to the 12 target centres): confirmed.
+
+The exact-case GPI proof sketch and the revaluation arithmetic are correct. No changes to the interpretation.
