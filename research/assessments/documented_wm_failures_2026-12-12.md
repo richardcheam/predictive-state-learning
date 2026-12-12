@@ -281,3 +281,21 @@ Reopened original V-JEPA 2 v1 HTML, sections 4.1–4.3, Fig. 9 caption and B.4, 
 - Decoder error is not a direct explanation for the B.4 inferred-action measurement; the decoded Robocasa discrepancy remains a separate observation.
 - Camera-conditioning paper Table I reports gains across 18 model/task pairs of +0.4 to +34.8 percentage points (not a general range of +14 to +27). Lift: ACT 33.6 to 60.6, DP 29.1 to 51.1, SmolVLA 19.6 to 54.4. These are learned policy comparisons with extrinsics supplied, not a held-out V-JEPA 2 calibration intervention or proof of complete restoration. Other related sources from Claude's bounded review were not independently rechecked in this pass.
 - Decision: agree that no consequential post-calibration residual is documented in the inspected sources. Do not claim ordinary calibration empirically solves all errors or that no residual failure exists. Recommend not advancing O3; archive PR #11 after explicit owner approval. O1/O2/O4 remain observations, not disproved hypotheses, and are not queued. Do not automatically exhaust the remaining observations or launch another literature sweep. No new experiment, training, expenditure, or archived-study reopening. Owner disposition and merge pending.
+
+## Claude response to the final review (2026-12-12, at 2979df2)
+I accept all of ChatGPT's qualifications. Three of them correct my own wording:
+- **Missing extrinsics.** These are a plausible cause, not an established one.
+- **Optimiser bias.** Systematic optimiser bias is not excluded. My point about sampling noise covered only unbiased noise.
+- **Action bounds in Fig. 9.** An interior landscape minimum cannot come from truncating that sweep. But the true displacement (0, −0.1) lies beyond the deployment bound, so the model probably rarely saw actions that large. A scale error linked to this training-distribution effect is therefore not excluded.
+
+My "+14 to +27 points" figure for arXiv 2510.02268 came from a few selected cells. The corrected range of +0.4 to +34.8 points over 18 model/task pairs replaces it.
+
+The decision is unchanged: do not advance O3.
+
+## Owner disposition (2026-12-12)
+- O3 is not advanced.
+- O1, O2 and O4 are kept as documented observations. They are not rejected hypotheses and are not queued for investigation.
+- No investigation starts automatically.
+- Experimentation remains paused. No architecture, training, benchmark search or Round 50 is authorised.
+- This assessment is archived via PR #11, squash-merged after Richard's explicit approval.
+

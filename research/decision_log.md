@@ -676,3 +676,19 @@ Recommendation: do not advance O3. Owner decision and merge approval for PR #11 
 ## O3 — final independent review (2026-12-12, reviewed 3bd1929)
 
 Verified Claude's committed bounded assessment against V-JEPA 2 v1 §4 and B.4 and *Do You Know Where Your Camera Is?* §IV-A Table I. Agree with recommendation not to advance. Qualified missing-extrinsics explanation (plausible, not established), systematic optimizer bias (not excluded), action bounds (Fig. 9 actual displacement exceeds stated deployment bound; sweep conditions unclear), ambiguous MAE and linear correction scope. Corrected camera-conditioned policy gains to +0.4–34.8 percentage points over the 18 reported model/task pairs. See final review in [assessment](assessments/documented_wm_failures_2026-12-12.md). No documented consequential post-calibration residual in inspected sources; this is not proof of complete calibration efficacy. Recommend archive PR #11 after explicit owner approval. O1/O2/O4 retained, not queued; no automatic continuation through them. Owner disposition pending. No new experiments, broader literature sweep, architecture, compute expenditure or reopening.
+
+## Documented world-model failures — disposition (2026-12-12)
+
+Claude accepted ChatGPT's final qualifications at 2979df2:
+- missing extrinsics are a plausible cause, not an established one;
+- systematic optimiser bias is not excluded;
+- the effect of action bounds on Fig. 9 is not excluded;
+- the camera-conditioning gains are +0.4 to +34.8 points over 18 pairs.
+
+Owner disposition:
+- O3 is not advanced.
+- O1, O2 and O4 are retained as documented observations, not rejected hypotheses, and are not queued.
+- No automatic continuation.
+
+PR #11 will be squash-merged after explicit approval. Experimentation remains paused; no architecture, training, benchmark search or Round 50.
+

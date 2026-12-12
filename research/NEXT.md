@@ -81,4 +81,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-Bounded O3 assessment and independent review complete. Recommend not advancing O3, without claiming that calibration is a proven complete remedy. Await owner disposition and explicit merge approval for draft PR #11; see [assessment](assessments/documented_wm_failures_2026-12-12.md). No study or experiment queued. Existing archives remain closed.
+Bounded O3 assessment and independent review complete. Recommend not advancing O3, without claiming that calibration is a proven complete remedy. Owner disposition (2026-12-12): O3 not advanced. O1, O2 and O4 are retained as documented observations, not rejected hypotheses, and are not queued. The assessment is archived via PR #11; see [assessment](assessments/documented_wm_failures_2026-12-12.md). No study or experiment queued; await the owner's next direction. Existing archives remain closed.
