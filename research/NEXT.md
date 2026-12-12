@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-11 (decision log Round 46). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-11 (decision log Round 47). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
 ## Current state
 
@@ -52,6 +52,8 @@ Round 45: **JW01 Stage B executed** (about $1.46, instance deleted and verified)
 
 Round 46: **local experience-reuse test (exploratory, no cloud, about 29 min of M1 wall time).** Stored Stage B action sequences retrieved by initial-state similarity plus intended goal, plus achieved outcome, or initial state only, from banks (K=25) of other source trajectories (successful-only, unsuccessful-only, mixed), executed open loop in the simulator for 96 queries: success 0 to 2 of 96 for every non-oracle rule (random retrieval 0/96); hindsight-best of the bank (oracle) only 4 to 5/96; CEM reference 61/96. Goal- or outcome-keyed retrieval reduced agent-position error versus random (by 43 to 85 px) but not block error. Prior art (LeMémoire, Metro-WM, RS-JEPA, memory-augmented planning, HER) covers the broad idea; no novelty claim. **Decision: no further investment in action-level retrieval; no follow-up intervention justified** (a matched-budget warm-started CEM arm would cost about $1.5 and is not recommended). Report: [reuse/report.md](experiments/JW01/reuse/report.md), frozen protocol at `9822740`.
 
+Round 47: **JW01 closed as a validated planning reference** ([final report](experiments/JW01/final_report.md); draft archival PR opened). The warm-started CEM experiment was not run; agent-position failures are not a primary direction. **ContactWorld (arXiv 2606.13877 v3) assessed and rejected** for retaining contact-revealed physical knowledge: checkpoints and data are released (CC-BY-NC-4.0, 1.4 to 1.5 GB checkpoints and 3.6 to 22.8 GB data per task, Isaac Gym, Linux NVIDIA GPU only), but evaluation is goal-observation matching with Markov models (history size 1), no hidden physical properties are randomised, and no task has a contact-revealed fact needed by a later contact-free decision ([assessment](assessments/contactworld_round47.md)). No download, no training, no cloud.
+
 ## Not authorised
 
 - Any further OC01, LP01, LP02, E01 or WM01-A experiment; any normalisation variant, repair run or latent-only model from the OC01 architecture; any model training or architecture development; any paid compute without Richard's explicit approval.
@@ -59,4 +61,4 @@ Round 46: **local experience-reuse test (exploratory, no cloud, about 29 min of 
 
 ## Next step
 
-Owner decision. No experiment is queued. Options that would need a new protocol and explicit approval: a different JW01 question (for example the 23 agent-position-dominated failures as a planner-optimisation question), or stopping the JW01 line. Nothing is proposed as required.
+Owner decision. No experiment is queued. The retained-tactile-knowledge question is open but has no verified resource with a natural dependency; pursuing it needs either an owner-identified existing task or approval for environment construction and training.

@@ -528,3 +528,13 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 **Results.** Success 0 to 2 of 96 for all non-oracle rules, random retrieval 0/96, hindsight-best oracle 4 to 5/96, CEM reference 61/96 (not matched). No difference between successful-only and unsuccessful-only banks, none between outcome-keyed and goal-keyed retrieval. Goal- or outcome-keyed retrieval lowered agent-position error (by 43 to 85 px against random) but not block error. Decision rule (above 10% success and paired difference from random excluding 0) not met.
 
 **Decision.** No further investment in action-level experience retrieval for Push-T; no follow-up intervention justified (a warm-started CEM arm would cost about $1.5 per 96-episode arm from measured throughput and is not recommended). Broad idea is covered by existing work; no novelty claim. Exploratory on the same 96 validation episodes; any confirmatory claim needs independent data. No cloud spend this round.
+
+## 2026-12-12 — Round 47: close JW01 action retrieval; assess ContactWorld
+
+**Owner decision.** Accept the Round 46 negative result at 5e15a11; do not run the warm-started CEM experiment; write a JW01 final report and a draft archival PR, keeping JW01 as a validated planning reference; do not pursue the agent-position failures as a primary direction. Assess ContactWorld as a foundation for retaining and reusing physical knowledge acquired through one modality when it is no longer observable; no training, simulator development, paid compute or large downloads.
+
+**Done.** JW01 final report written. ContactWorld paper v3, project page, code (commit 8d0d0edf, inspected not run) and dataset listing (API only) checked; brief prior-art search on visuo-tactile world models and tactile belief states.
+
+**Findings.** Checkpoints for all 12 tasks and datasets (133.8 GB total, CC-BY-NC-4.0) are released; Isaac Gym with TacSL requires a Linux NVIDIA GPU. Success is matching a goal state from a held-out demonstration (1 cm, 15 degrees for object and end-effector); released planners use history size 1. No hidden physical properties are randomised; only Object Search hides a binary item position, which is then grasped (still in contact and view), with best success 8 to 9%. No task satisfies the precondition (contact-revealed information, absent from the current image, needed by a later action, valued by success, not solvable by current observation).
+
+**Decision.** Reject ContactWorld for this question. The opportunity (carrying a touch-revealed property into a later contact-free decision in a latent planner; closest existing work: tactile belief-state policies and memory-conditioned JEPA prediction) is recorded without a resource; no novelty claimed. No spend this round.
