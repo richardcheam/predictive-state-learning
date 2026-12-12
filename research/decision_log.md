@@ -656,3 +656,20 @@ No architecture, benchmark, download, training or spend. Archives stay closed. T
 ## Documented world-model failures — independent review (2026-12-12)
 
 Reviewed draft PR #11 at 5004902 against original V-JEPA 2 v1 and JEPA-WMs v4 HTML. Visually inspected JEPA-WMs PDF pages 42, 51, 53; V-JEPA 2 PDF inaccessible on this pass. Corrected within-training interpretation of O1 correlations, CEM cost-rescaling invariance, DROID metric in O2, Metaworld author explanation, Table 12 final-checkpoint averaging caveat, and inverse/forward distinction and task-success boundary in O3. O4 grasp counts verified; decoded grasp-versus-execution example remains qualitative. See [assessment and review](assessments/documented_wm_failures_2026-12-12.md). Recommendation: accept corrected evidence collection; one bounded read-only O3 causal/prior-art assessment if owner approves, with ordinary calibration as a strong competing explanation. No documented residual failure established; do not advance if simple calibration suffices or task relevance lacks evidence. O1/O2/O4 not queued for independent investigations. No wider literature search, empirical runs, architecture proposal, Round 50, archived-experiment reopening or spend. Owner decision and merge approval pending.
+
+## O3 bounded assessment (Claude, 2026-12-12, at 5343c94)
+
+Claude accepted ChatGPT's corrections at 5004902, including that rank-based CEM is invariant to uniform cost rescaling.
+
+Read-only assessment of V-JEPA 2 v1: §3.1–3.2 action and state parameterisation, §4.1–4.2, App. B.1, B.3, B.4, and the Fig. 9 and Fig. 16 captions. A bounded follow-up check covered four sources: V-JEPA 2.1 (robot section read only through a summary), Cross-View World Models, arXiv 2510.02268 on camera conditioning, and the ReViWo abstract.
+
+Findings:
+- B.4 measures inverse action inference (1-step energy minimisation), fitted in-sample. It does not measure forward prediction error.
+- The distortion is near-rotational (condition number about 1.5) and roughly linear in camera angle. Unobservable extrinsics predict exactly this.
+- Excluded: the decoder (for B.4), CEM noise (as the source of the systematic component), and action-bound truncation (for the Fig. 9 interior minimum).
+- Not excluded: unobservable extrinsics, and the adequacy of ordinary linear calibration. The authors propose that calibration but did not apply it.
+- Closest solution: calibration, or conditioning on extrinsics. The latter restores policy performance by 14–27 points in arXiv 2510.02268.
+- No documented residual, state- or contact-dependent error after calibration, and no measured effect on task success.
+
+Recommendation: do not advance O3. Owner decision and merge approval for PR #11 pending. Experimentation remains paused.
+

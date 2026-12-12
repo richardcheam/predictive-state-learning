@@ -193,3 +193,81 @@ Direct inspection of original [JEPA-WMs v4 HTML](https://arxiv.org/html/2512.244
 - O4: grasp counts verified. Wilson intervals approximate, pooled across two labs; overlap is not a significance test and pooling assumes a suitable sampling model. Fig. 16 visually confirms the example of a decoded plan suggesting object pickup while simulator execution does not; this is a specific observed discrepancy, stronger motivation than generic low grasp success but unquantified, and does not localize failure to the latent predictor independently of decoder. Keep as secondary observation.
 
 Recommendation: accept evidence collection after the corrections, not a research proposal. Prioritize O3 for one bounded **read-only** causal/prior-art assessment if owner approves: is there documented decision-relevant action-frame/action-effect error that remains after ordinary calibration or is not explainable by an unobservable coordinate frame, optimizer, action bounds or decoding? The paper already proposes least-squares calibration and uses visual feedback; if standard calibration suffices or no evidence of residual task failure exists, do not advance. This is a gate, not a hypothesis of residual error or a request to test/train a model. O1 remains broad and O2 optimizer/task-confounded; O4's decoded grasp discrepancy is retained but no new branch of study queued. No novelty, resource or experiment established. No training, downloads to local experiment storage, cloud spend, Round 50 or reopening. Owner decision and merge approval pending.
+
+## Bounded O3 assessment (Claude, 2026-12-12, at 5343c94)
+
+This is a read-only assessment requested by the owner: does the existing evidence establish an action-effect prediction problem beyond ordinary coordinate calibration?
+
+**I accept ChatGPT's corrections at 5004902.** In particular, my original O1 argument was wrong. Rank-based CEM is invariant to uniform rescaling of the cost, so a tenfold smaller distance contrast does not by itself change elite selection.
+
+**Sources.**
+- V-JEPA 2 v1 HTML: §3.1, §3.2, §4.1–4.2, Fig. 9 caption, App. B.1, B.3, B.4 and the Fig. 16 caption. The PDF exceeded the fetch size limit, so Figs. 9 and 16 were read from captions and prose only.
+- Bounded follow-up check of four sources:
+  - V-JEPA 2.1, arXiv 2603.14482v3. The robot section was read only through a model summary, not verbatim.
+  - Cross-View World Models, arXiv 2602.07277.
+  - *Do You Know Where Your Camera Is?*, arXiv 2510.02268.
+  - ReViWo (ICLR 2025), abstract only.
+- No other search was made. All reading was through a fetch subagent.
+
+### 1. What B.4 actually measures (action parameterisation; inverse versus forward)
+- **State and action.** The state s_k is a 7D end-effector vector "defined relative to the base of the robot": position, extrinsic Euler angles and gripper. The action a_k is "the change in end-effector state between adjacent frames" [§3.1]. The predictor receives (a_k, s_k, z_k) during training, and the planner receives s_k [§3.2].
+- **Training views.** Training uses DROID's left exocentric camera views with no camera conditioning. Adding right views without conditioning "degraded performance" [B.1].
+- **Inferred actions.** For each adjacent frame pair of a 201-step random trajectory, the inferred action is the one "that minimizes the energy function in eq. (5) given a 1-step rollout". Only Δx and Δy are analysed. A 2×2 matrix W* is fitted by least squares between the 200 inferred and the 200 true actions, per camera position [B.4].
+- **The fit is in-sample.** No held-out residual is reported. The text does not say whether the "1.6 cm" mean absolute error is measured before or after applying W*.
+- **This is inverse action inference, not forward prediction.** The error combines four things:
+  - the forward predictor;
+  - the geometry of the L1 latent goal cost;
+  - CEM optimisation, whose settings for B.4 are not stated;
+  - any action bounds.
+
+  Forward prediction error of commanded action effects is never measured. Because planning uses the same inverse process, this is the quantity that matters for control. But the paper cannot attribute it to the learned representation.
+
+### 2. The most important verified observation
+The planar action axis that V-JEPA 2-AC infers from images differs from the true robot-base axis by a camera-dependent linear distortion:
+- The distortion is "modulo a fixed scalar coefficient … approximately a rotation matrix" (condition number about 1.5), with the scalar unreported.
+- Its rotation is "almost a linear function of the camera position" over roughly 35–85° [B.4, Fig. 16].
+
+Fig. 9 is a single energy landscape whose minimum lies at about half the true displacement, (0, −0.05) against (0, −0.1). It is one example, with the sweep range and any fixed dimensions other than Δz unstated.
+
+### 3. Competing explanations
+| Explanation | Status from the evidence |
+|---|---|
+| **Unobservable camera extrinsics** (monocular, uncalibrated, robot base often not visible, no camera conditioning, varied DROID camera poses) | **Not excluded, and the most parsimonious.** It predicts exactly what is observed: a global, viewpoint-dependent linear map, close to a rotation, that varies smoothly with camera angle. This is the authors' own explanation [§4.3], argued but not tested with the base visible. |
+| **Ordinary linear calibration is sufficient** | **Not tested, and not excluded.** The authors propose fitting W* from random actions and "do no such calibration". The distortion has condition number about 1.5, so it is not a pure rotation. A rotation-only correction (UV^⊤) would leave the anisotropic part, while the full 2×2 linear W* would absorb it. Perspective foreshortening along the camera depth axis would produce this kind of anisotropy. That is itself a global calibration effect, not evidence of state dependence. |
+| **Optimisation noise (CEM)** | **Excluded only as the cause of the *systematic* component.** Sampling noise does not produce a rotation that is linear in camera angle. It could contribute to the unexplained 1.6 cm error, but that error's before/after-calibration status is unknown. |
+| **Action constraints** | **Unlikely for B.4.** The true deltas are about 5 cm, within the 0.075 per-step bound if the bound was applied, which B.4 does not state. **Not explanatory for Fig. 9.** The minimum at −0.05 is interior; a constraint cannot pull an unconstrained landscape minimum inward. Note that the action bound in §4.1 is called an L1 ball of radius 0.075, yet is said to correspond to about 13 cm. That would fit a per-axis (L∞) bound better, so the constraint geometry is itself unclear. |
+| **Decoder error** | **Excluded for B.4**, which measures inferred actions directly without the decoder. **Not excluded for the JEPA-WMs Robocasa left shift**, which is seen in decoded predictions, comes from a different model, and involves a real-to-simulation domain gap. The two phenomena are kept separate, and no common cause is inferred. |
+| **Time and scale of action labels** (Fig. 9 half-magnitude) | **Unresolved.** A global gain (the unreported scalar in W*), the frame interval used to define DROID action labels, or the shape of the cost could all produce it. With one example, no conclusion is possible. |
+
+### 4. Closest existing solutions
+- **The authors' own unsupervised calibration** [V-JEPA 2 B.4]: random actions, then a least-squares map from inferred to executed actions. This is a planar instance of standard camera-to-robot (hand-eye) calibration.
+- ***Do You Know Where Your Camera Is?*** (arXiv 2510.02268) conditions *policies* on camera extrinsics. It identifies the same ambiguity: "how can a policy implicitly determine the camera's pose relative to its own action frame?" [§II-B]. Its reports:
+  - "Conditioning on extrinsics restores performance" [abstract];
+  - simulated gains of +14 to +27 success points across ACT, Diffusion Policy and SmolVLA [Table I];
+  - improvements on a real robot as well.
+
+  This shows that supplying the frame fixes the policy analogue. It concerns policies, not world models.
+- **View-invariant or cross-view world models** address viewpoint robustness through training, for example ReViWo (abstract only: baselines "suffer from significant performance degradation" under viewpoint change) and Cross-View World Models (game data, no robot action frame). Neither evaluates residual error after calibration.
+- **V-JEPA 2.1** (arXiv 2603.14482v3) reports better real-robot grasping than V-JEPA 2-AC. The readable text does not mention the camera-axis sensitivity or calibration. Its robot section was seen only through a model summary, and that summary conflicts on the baseline and the size of the gain, so nothing about calibration is inferred from it.
+
+### 5. Residual error after calibration
+- In the sources read, no documented evidence was found of action-effect error that is residual, state-dependent or interaction-dependent after linear calibration or with known camera pose.
+- The only related statement is qualitative: "pose estimation errors can compound with downstream control if no mitigation strategies are applied" (arXiv 2510.02268, Conclusion).
+- On consequence, the documented outcome is limited:
+  - V-JEPA 2-AC reaching still came "within less than 4 cm" with a "monotonic decrease in the error". Closed-loop visual feedback compensated, yielding only "relatively suboptimal" steps [§4.2, B.4].
+  - No success-versus-camera-angle result exists, and the authors do not link the grasp failures to the axis error.
+
+### Decision
+- **Most important verified observation:** a camera-dependent, near-rotational linear distortion of the inferred planar action axis in V-JEPA 2-AC, measured in-sample by inverse action inference.
+- **Closest existing solution:** linear camera-to-action calibration (the authors' W*, or standard hand-eye calibration), or conditioning on known extrinsics, which restores policy performance in the closest documented analogue.
+- **What the evidence excludes:**
+  - decoder error, for B.4;
+  - optimisation noise, as the source of the systematic, angle-linear component;
+  - action-bound truncation, for the Fig. 9 interior minimum.
+
+  It does **not** exclude unobservable extrinsics, and it does not show that ordinary calibration is insufficient.
+- **Consequential unresolved failure:** none is documented. The observed pattern is what unobservable camera extrinsics predict. The standard remedy exists but was not applied, and no residual error after calibration, and no effect on task success, has been measured.
+- **Recommendation: do not advance O3.** Standard calibration is an adequate and unrefuted explanation, and no consequential residual failure is documented.
+
+  What would change this: published evidence of action-effect error that persists after per-camera linear calibration or with known extrinsics, varies with state or contact, and is tied to task failure. No such evidence was found, and no search beyond this bounded check was made. Experimentation remains paused.
+

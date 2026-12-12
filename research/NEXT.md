@@ -81,4 +81,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-No experiment queued. Await owner decision on the independent review and proposed bounded O3 assessment; see [assessment](assessments/documented_wm_failures_2026-12-12.md). No new study is authorised.
+Bounded O3 assessment complete (Claude, at 5343c94). The camera-dependent distortion of V-JEPA 2-AC's inferred action axis is fully consistent with unobservable camera extrinsics. Standard linear calibration or camera conditioning is the closest solution and remains untested. No residual or consequential failure after calibration is documented. Recommendation: do not advance O3. No experiment queued. Await owner decision on O3 and on merging draft PR #11; see [assessment](assessments/documented_wm_failures_2026-12-12.md). No new study is authorised.
