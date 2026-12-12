@@ -1,10 +1,14 @@
 # Next action
 
-Updated 2026-12-12 (decision log Round 49). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
+Updated 2026-12-12 (Round 49 archive; study checkpoint S07). Historical decisions, round-by-round status and reasoning are in the [decision log](decision_log.md); this file states only the current state.
 
-## Programme status (Round 49)
+## Current study checkpoint (S07 — review complete)
 
-**Active experimentation is paused.** The scientific ambition remains active; no successor experiment is queued. Programme-level summary: [retrospective](retrospective.md). JW01 archived (PR #8 merged, `7ba0bf5`). Waiting for the owner's next scientific direction. Not to be done without a new owner decision: benchmark searches, environment proposals, training, reopening closed experiments, cloud provisioning, a manuscript claiming an original contribution.
+Read [study roadmap and handoff](study/README.md) and [S07 synthesis and final review](study/07_scientific_synthesis.md); S01–S06 notes are linked in the roadmap. The bounded critique is complete. ChatGPT recommends not advancing the composition-of-evidence candidate; no successor question is queued. Owner disposition (2026-12-12): candidate not advanced; dependent-evidence variant not investigated; study cycle archived via PR #10. Fetch the latest remote PR head before editing. Experimentation remains paused; no training, new benchmark search or cloud use is authorised.
+
+## Programme status (Round 49; experiments remain paused)
+
+**Active experimentation is paused.** The scientific ambition remains active; no successor experiment is queued. Programme-level summary: [retrospective](retrospective.md). JW01 archived (PR #8 merged, `7ba0bf5`). The study direction is documented above; experiments await a separately approved scientific proposal. Not to be done without a new owner decision: benchmark searches, environment proposals, training, reopening closed experiments, cloud provisioning, a manuscript claiming an original contribution.
 
 ## Current state
 
@@ -67,4 +71,4 @@ Round 48: **PR #8 archive audited and cleaned** (no secrets; no broken links; lo
 
 ## Next step
 
-None queued. Await the owner's next scientific direction.
+No experiment or study queued. Await the owner's next scientific direction; see [study handoff](study/README.md).

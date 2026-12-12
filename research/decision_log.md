@@ -565,3 +565,77 @@ Reviewer did not check: a bit-for-bit cold regeneration, figures, the oracle mat
 - The E01 local-compute figure is scoped to the M2 neural line, with M1 and the E0 work excluded.
 
 No findings changed. Experimentation remains paused.
+
+## Study checkpoint S01 — 2026-12-12 (after Round 49)
+
+Owner requested continuation through foundational scientific study and persistent repository context. This is not Round 50 or an experimental reopening. Read the original Littman, Sutton and Singh (2001) proceedings paper; prepared [S01 notes](study/01_predictive_states.md) and [study roadmap/handoff](study/README.md). Covered test probabilities, recursive PSR update, finite-POMDP span theorem, a pedagogical hidden-type example and limits of transfer claims. Next: predictive-equivalence exercise, then value equivalence. No experimental work or spend. Historical archives and owner approval gates unchanged.
+
+## Study checkpoint S02 — 2026-12-12
+
+Owner requested continuation. Read Grimm et al. (2020), arXiv:2011.03506v1 HTML, main definitions, theory, learning objective and experiments; appendices not audited. Recorded [S02 notes](study/02_value_equivalence.md) with the S01 exercise explanation, Bellman-update equivalence, null-space derivation, example of changing objectives and limitations. No mastery inferred. Next: S03 successor features. Updated existing study PR #10; no merge inferred from continuation request. Experimental pause, archives and approval gates unchanged.
+
+## Study checkpoint S03 — 2026-12-12
+
+Owner requested continuation and supplied Claude's S01 review (based on 431699d, before remote S02 at 6056699). Accepted its LP01/LP02 wording correction and explicitly clarified the S01 exercises, including the null-space condition and closed-loop continuation-policy caveat; assistant explanation only, no owner answer inferred. Inspected Barreto et al., arXiv:1606.05312v2 main sections and key Appendix A proof passages. [S03 notes](study/03_successor_features.md) cover reward factorization, SF, GPI, transfer bound, paper evidence and limits. Next: S04 physical dynamics and identifiability. Updated study PR #10; experiment pause and owner approval rules unchanged. No spend or empirical work.
+
+## Study checkpoint S04 — 2026-12-12
+
+Owner requested continuation. Verified study PR #10 at 4ce893c before editing. Inspected publisher HTML for Villaverde (2025) definitions/rank tests and Villaverde et al. (2016) augmented-state identifiability; checked Wagenmaker et al. (2021) proceedings abstract only. [S04 notes](study/04_physical_dynamics.md) derive release/known-force ambiguity, regression rank and a restricted constant-force decision example; distinguish data identifiability, retention, functional use and transfer. S03 exercise explained by assistant, no owner answer inferred. Next: S05 multimodal acquisition and persistence. Experimental pause and owner approval rules unchanged. No spend or empirical work.
+
+## Study review — 2026-12-12 (Claude, at f617293)
+
+Claude reviewed the S01 clarification and the S02, S03 and S04 notes written by ChatGPT, for mathematical accuracy and interpretation. S02 and S03 claims were checked against the original arXiv HTML, partly through automated summaries of the appendices. S04 was checked mathematically only.
+
+Corrections:
+- S02 proposition numbering (3, 6, 7).
+- S02 Property 2 attribution: the paper states no gamma>0 condition; that condition is our observation.
+- S02 Proposition 6 counterexample added.
+- S02 note that PSR equivalence (between histories) and VE (between models) are not directly ordered.
+- S01 nuance: non-identifiability is weaker than absence of information.
+- S03 Reacher footnote added.
+- S04: all numbers verified; reset-assumption caution added.
+
+No changes to the conclusions. No new topic started. Experimentation remains paused.
+
+## Study checkpoint S05 — 2026-12-12
+
+Owner requested continuation. Verified latest PR #10 at 42132a8, including Claude's S01–S04 review corrections. Inspected HTML teaching sources on conditional MI (Shalizi), recursive Bayesian filtering (Introduction to Robotics and Perception) and information/decision value (QuantEcon Blackwell exposition). [S05 notes](study/05_multimodal_knowledge.md) include an exact discrete mass/force/acceleration example, conditional information, joint likelihoods, persistence and an explicit value-of-information inequality; distinguish teaching derivations from source results. S04 exercise explained by assistant, no owner answer inferred. Next: S06 modern JEPA and world models. No experiments, training or spend; archived experiments and approval gates unchanged.
+
+## Study checkpoint S06 — 2026-12-12
+
+Owner requested continuation. Verified study PR #10 at e868fd2. Inspected original I-JEPA PDF pages 4–5, V-JEPA 2 v1 sections 2–4 selected passages, LeJEPA v3 selected sections 3 and 5, and JEPA-WMs v4 selected sections 3–5. [S06 notes](study/06_jepa_world_models.md) distinguish masked prediction, action-conditioned dynamics, point forecasts, anti-collapse geometry, retention and planning; derive conditional-mean and rollout-error examples independently. S05 exercise explained by assistant, no owner answer inferred. Next: S07 scientific synthesis and focused problem formulation, not experimental Round 50. No empirical work, training or spend. Existing archives and approval gates unchanged.
+
+## Study review — 2026-12-12 (Claude, at 547f1c0)
+
+Claude reviewed the S05 and S06 notes written by ChatGPT, checking the mathematics only; the sources were not re-verified. All derivations and numbers are correct. No corrections were needed.
+
+One caution for S07: the point-forecast and terminal-distance limitations shown in S06 are standard and do not by themselves motivate a contribution. Experimentation remains paused.
+
+## Study checkpoint S07 — 2026-12-12
+
+Owner requested continuation and supplied Claude's S05–S06 mathematical review at 92b98b4; accepted, no new source-verification claim. [S07 synthesis](study/07_scientific_synthesis.md) records targeted primary-paper/abstract checks with reading scope for PhysiCalWorld, LeMémoire, ContextWorld, controlled-WM identifiability, PokeWorld v4, PEARL, ComPhy and in-context environment recognition/learning. One provisional question: composition of compact summaries from complementary interaction regimes under unseen evidence mixtures, with matched evidence/storage, explicit probabilistic/ID baselines, ordinary context models and held-out decision utility. No empirical shortfall or novelty established; candidate only, not a locked protocol. Next suggested step: one bounded independent critique against named work; pause if no substantial limitation emerges. Foundational lessons introduced, owner mastery not inferred. No Round 50, training, environment development, reopening, or expenditure. PR #10 remains draft.
+
+## Study review — 2026-12-12 (Claude, at a8b7a73)
+
+Claude performed the bounded independent critique that S07 suggests (recorded in S07). The mathematics is correct. Three objections to the candidate:
+1. The motivating example does not need composition: a single sustained calibrated push identifies both parameters.
+2. A held-out-mixture failure is confounded with ordinary predictor extrapolation, and the listed controls cannot remove this.
+3. Structured aggregators (PEARL factor products, neural processes) are compositional by construction under conditional independence, so the comparison's outcome is largely predictable.
+
+Only a narrower version survives: composition when evidence blocks are not conditionally independent (shared state or nuisance). Its prior art is unchecked.
+
+Recommendation: do not advance the candidate as formulated; pause unless the owner supplies a natural setting and a design that meet objections 1 and 2. Owner decision pending. Experimentation remains paused.
+
+## S07 final assessment — 2026-12-12 (ChatGPT, reviewed a71dcc2)
+
+Verified Claude's committed bounded critique. Recommend not advancing S07. Objection 1 accepted for the example; objection 2 is a confound of the proposed end-to-end restriction, not a proof of impossibility for narrower tests with joint-predictor training; objection 3 qualified after checking original PEARL Eq. 2 and CNP p.2 (including visual inspection): mergeability/order invariance is not a guarantee of inference sufficiency. Details in [S07](study/07_scientific_synthesis.md). No new evidence of an important existing-model shortfall, no natural task/design selected, no justification for narrowing into dependent evidence. Stop rule applies. Recommend squash merge of study archive after explicit owner approval, with the candidate not advanced. Owner decision pending; broader ambition remains, experimentation paused. No new experiments, implementation, broader literature/benchmark search or cloud spend.
+
+## Study cycle closed — 2026-12-12 (owner disposition)
+
+The owner accepted the S07 assessment. ChatGPT's final review (at f4f2c41) agreed with Claude's recommendation and qualified objections 2 and 3; Claude agrees with those qualifications. Disposition:
+- The S07 candidate is not advanced.
+- The dependent-evidence variant is not investigated.
+- No further literature search, architecture proposal or Round 50.
+
+The S01–S07 study cycle is archived via PR #10 (squash merge after explicit approval). Experimentation remains paused and nothing is queued. The broader scientific ambition and all previous research assets are preserved.
+
