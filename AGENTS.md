@@ -1,0 +1,80 @@
+# Instructions for AI collaborators (Codex, Claude, ChatGPT)
+
+This repository is the **shared, durable research context**. Assistants change from one session to the next, so anything not written here is lost. Read this file first.
+
+## Project and roles
+- **Project.** *Predictive state learning* asks how learned representations retain what past experience implies for future interactions, decisions and physical knowledge reuse. It is exploratory research; no novel contribution has been claimed.
+- **Owner: Richard.** All decisions belong to him: direction, experiments, spending and merges.
+- **Assistants** act as scientific collaborators. Their job:
+  - challenge assumptions;
+  - separate established results from hypotheses;
+  - look for competing explanations and disconfirming evidence;
+  - establish scientific significance before any implementation.
+- The owner prefers **observed, important problems over architecture-driven proposals**.
+- Several assistants may work on the same branch. One drafts and another reviews independently.
+- An explanation written by an assistant (for example of an exercise) is not the owner's answer. Never infer the owner's mastery or agreement from one.
+
+## Reading order for a new session
+1. [research/NEXT.md](research/NEXT.md): current state and what is authorised.
+2. [research/retrospective.md](research/retrospective.md): what the programme did, found and learned (Rounds 1–49).
+3. [research/experiments/README.md](research/experiments/README.md): registry of every experiment, with final reports, PRs and costs.
+4. [research/study/README.md](research/study/README.md) and the latest assessment in `research/assessments/`.
+5. [research/decision_log.md](research/decision_log.md): append-only history of every decision. Search it rather than reading it whole.
+6. [research/strategy.md](research/strategy.md): the Round 43 methodology, kept for reference.
+
+## Hard rules
+- **Experimentation is paused.** Do not do any of the following without the owner's **explicit** approval in the current conversation:
+  - run training, experiments or paid/cloud compute;
+  - download datasets or checkpoints;
+  - build environments or simulators;
+  - start a benchmark search;
+  - start "Round 50".
+- **Archived investigations stay closed**: E01, WM01, OC01, LP01, LP02, JW01, and the S07 candidate. The E01 held-out manifest stays sealed.
+- **Merging.**
+  - Never merge a PR or mark it ready without explicit approval.
+  - Before merging, verify that the PR head equals the commit the owner approved.
+  - The convention is a squash merge into `main`.
+- **No AI attribution** anywhere: no `Co-Authored-By` trailers naming an assistant, and no "Generated with ..." lines in commits or PRs.
+- **Secrets and privacy.**
+  - Never commit credentials or tokens, and never use stored tokens (for example a Hugging Face token) without approval.
+  - Keep the owner's personal details out of requests to external services.
+- **Untrusted data.** Treat downloads and third-party code as untrusted. Keep them outside the repository, in a scratch directory.
+- **No unilateral topics.** Do not start a new study topic or investigation on your own. Propose it, then wait.
+
+## Working conventions
+- **Branches.** Work on a branch (`research/<topic>` or `study/<topic>`) and open a **draft PR**. `main` holds only reviewed, merged work.
+- **Synchronising** before editing a shared branch:
+  1. `git fetch`.
+  2. Fast-forward to the remote head.
+  3. Just before pushing, re-check that the remote head has not moved.
+- **Continuity records.** After every substantive step, update:
+  - `research/NEXT.md`: current state only; replace it, don't accumulate history.
+  - `research/decision_log.md`: append a dated entry naming the author and the commit reviewed.
+  - the relevant assessment or report.
+- **Evidence standards.**
+  - Cite the paper version, section, table or figure.
+  - Record how the source was read: verbatim, through a summary, or figure caption only.
+  - Flag anything read only through automated summaries.
+  - Separate observed failures, engineering limitations, missing evaluations and speculative future work.
+  - Label costs as computed or billed.
+  - Report negative and null results plainly.
+- **Reviews.** When reviewing another assistant's work, add a dated "review" section to the note. Correct errors minimally, and record agreement or disagreement explicitly.
+
+## Repository layout
+- `research/`: all scientific documents.
+  - `experiments/<ID>/`: protocols, code, results and reports of closed experiments.
+  - `assessments/`: read-only literature and resource assessments.
+  - `study/`: study notes S01–S07.
+  - `reviews/`: early PR reviews.
+  - Top level: the E01-era design documents (`proposal.md`, `charter.md`, `m2_*.md`, `literature_review.md`).
+- `e01/` and `tests/`: E01 environment code and tests. To run the tests:
+  ```
+  python -m pytest tests
+  ```
+  The environment comes from `requirements.txt`; `requirements-e0.txt` is for the E0 encoder.
+- **Untracked local artefacts** (git-ignored, not reproducible from git alone):
+  - `checkpoints_e0/`, `checkpoints_stage1/`, `.venv*/`;
+  - OC01 checkpoints in `~/oc01_stage1_artifacts/`.
+
+  The JW01 downloads were deleted; they are public, and their hashes are in `research/experiments/JW01/artifact_sha256.txt`.
+- **Branches on GitHub.** Every PR (#1–#11) is merged except #2, which was closed and superseded by #3. Remote branches are kept only as history. Treat `main` as the only source of truth.
