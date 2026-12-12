@@ -577,3 +577,7 @@ Owner requested continuation. Read Grimm et al. (2020), arXiv:2011.03506v1 HTML,
 ## Study checkpoint S03 — 2026-12-12
 
 Owner requested continuation and supplied Claude's S01 review (based on 431699d, before remote S02 at 6056699). Accepted its LP01/LP02 wording correction and explicitly clarified the S01 exercises, including the null-space condition and closed-loop continuation-policy caveat; assistant explanation only, no owner answer inferred. Inspected Barreto et al., arXiv:1606.05312v2 main sections and key Appendix A proof passages. [S03 notes](study/03_successor_features.md) cover reward factorization, SF, GPI, transfer bound, paper evidence and limits. Next: S04 physical dynamics and identifiability. Updated study PR #10; experiment pause and owner approval rules unchanged. No spend or empirical work.
+
+## Study checkpoint S04 — 2026-12-12
+
+Owner requested continuation. Verified study PR #10 at 4ce893c before editing. Inspected publisher HTML for Villaverde (2025) definitions/rank tests and Villaverde et al. (2016) augmented-state identifiability; checked Wagenmaker et al. (2021) proceedings abstract only. [S04 notes](study/04_physical_dynamics.md) derive release/known-force ambiguity, regression rank and a restricted constant-force decision example; distinguish data identifiability, retention, functional use and transfer. S03 exercise explained by assistant, no owner answer inferred. Next: S05 multimodal acquisition and persistence. Experimental pause and owner approval rules unchanged. No spend or empirical work.
