@@ -1,0 +1,111 @@
+"""Check the headless release gate without cloud resources."""
+
+import json
+from pathlib import Path
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+from driver import write_json
+from recovery_gate import challenge, publish_release, release_record, wait_for_release
+from session import execute, stage
+
+
+class RecoveryGateTests(unittest.TestCase):
+    def test_wait_for_matching_release(self):
+        ticks = [1]
+        records = iter([None, {"run_id": "expected"}])
+        wait_for_release(lambda _: next(records), {"run_id": "expected"}, 10,
+                         now=lambda: ticks[0], sleep=lambda delay: ticks.__setitem__(0, ticks[0] + delay))
+
+    def test_stale_nonce_and_generation_fail_closed(self):
+        expected = {"nonce": "new", "preflight_generation": "42"}
+        for release in ({"nonce": "old", "preflight_generation": "42"},
+                        {"nonce": "new", "preflight_generation": "41"}):
+            with self.subTest(release=release), self.assertRaises(ValueError):
+                wait_for_release(lambda _: release, expected, 10, now=lambda: 1)
+
+    def test_late_and_missing_release_time_out(self):
+        ticks = [1]
+        def sleep(delay):
+            ticks[0] += delay
+
+        with self.assertRaises(TimeoutError):
+            wait_for_release(lambda _: None, {}, 10, now=lambda: ticks[0], sleep=sleep)
+
+        def late(_):
+            ticks[0] = 10
+            return {}
+        ticks[0] = 1
+        with self.assertRaises(TimeoutError):
+            wait_for_release(late, {}, 10, now=lambda: ticks[0])
+
+    def test_independent_restore_requires_exact_bytes_before_release(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            preflight = path / "preflight"
+            durable = path / "durable"
+            scratch = path / "scratch"
+            for directory in (preflight, durable, scratch):
+                directory.mkdir()
+            check = challenge(preflight / "challenge.json", "run-abc", time.time() + 120)
+            for name in ("primary_image.png", "wrist_image.png", "sample_forecast.png"):
+                (preflight / name).write_bytes(b"\x89PNG\r\n\x1a\n")
+            receipt = stage(preflight, str(durable), scratch, "preflight", time.time() + 120)
+            target = "gs://bucket/runs/run-abc"
+            receipt.update(artifact=target + "/preflight.tar.gz", generation="52")
+            published = []
+
+            def cloud(args, timeout):
+                if args[2] == "cat":
+                    return json.dumps(receipt).encode()
+                if args[3] == "--if-generation-match=0":
+                    published.append(json.loads(Path(args[4]).read_text()))
+                    return b""
+                self.assertEqual(args[3], target + "/preflight.tar.gz#52")
+                Path(args[4]).write_bytes((durable / "preflight.tar.gz").read_bytes())
+                return b""
+
+            with patch("recovery_gate.subprocess.check_output", side_effect=cloud):
+                publish_release(target, "run-abc")
+                self.assertEqual(published, [release_record(check, receipt)])
+                receipt["sha256"] = "0" * 64
+                with self.assertRaises(ValueError):
+                    publish_release(target, "run-abc")
+                self.assertEqual(len(published), 1)
+
+    def test_preflight_or_release_failure_never_starts_episodes(self):
+        def run_case(*args):
+            self.fail("An episode started before a successful gate")
+
+        def failed_gate(location, receipt):
+            self.assertTrue((location / "probe.json").is_file())
+            self.assertEqual(receipt["generation"], "123")
+            raise TimeoutError("no release")
+
+        def preflight(location, timeout):
+            write_json(location / "probe.json", {"ok": True})
+
+        def failed_preflight(location, timeout):
+            raise RuntimeError("no EGL")
+
+        for precheck, error in ((preflight, TimeoutError), (failed_preflight, RuntimeError)):
+            with self.subTest(precheck=precheck), tempfile.TemporaryDirectory() as temp:
+                out = Path(temp) / "run"
+                stages = []
+                def preserve(location, target, scratch, name, deadline):
+                    stages.append(name)
+                    return {"generation": "123"}
+
+                with self.assertRaises(error):
+                    execute("mock", out, "unused", time.time() + 3000, run_case, preserve,
+                            preflight=precheck, release_gate=failed_gate)
+                cases = json.loads((out / "metadata" / "cases.json").read_text())
+                self.assertEqual(stages, ["planned", "preflight", "final"])
+                self.assertEqual(len(cases), 12)
+                self.assertTrue(all(case["status"] == "unattempted" for case in cases))
+
+
+if __name__ == "__main__":
+    unittest.main()

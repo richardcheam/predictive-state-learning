@@ -76,7 +76,7 @@ def stage(directory, target, scratch, name, deadline):
         raise RuntimeError(f"Artifact publication or recovery failed: {uri}") from error
 
 
-def execute(model, out, target, deadline, run_case, preserve, manifest=None, preflight=None):
+def execute(model, out, target, deadline, run_case, preserve, manifest=None, preflight=None, release_gate=None):
     out.mkdir(parents=True)
     metadata = out / "metadata"
     metadata.mkdir()
@@ -93,6 +93,7 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
         receipt = preserve(path, target, scratch, name, limit)
         if receipt is not None:
             receipts.append(receipt)
+        return receipt
 
     publish(metadata, "planned", min(deadline - 900, time.time() + 240))
     successful = False
@@ -104,7 +105,9 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
             try:
                 preflight(location, time_budget(deadline - 1140, 300))
             finally:
-                publish(location, "preflight", min(deadline - 900, time.time() + 240))
+                receipt = publish(location, "preflight", min(deadline - 900, time.time() + 240))
+            if release_gate is not None:
+                release_gate(location, receipt)
         for case in cases:
             if deadline - time.time() < 1440:
                 break
@@ -148,9 +151,11 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
         raise RuntimeError("Incomplete smoke deliverables")
 
 
-def container_command(image, model, vae, assets, location, name):
+def container_command(image, model, vae, assets, location, name, *, cos=False):
+    gpu_args = (["--runtime=nvidia", "--env", "NVIDIA_VISIBLE_DEVICES=nvidia.com/gpu=all"]
+                if cos else ["--gpus", "all"])
     return [
-        "docker", "run", "--rm", "--name", name, "--gpus", "all", "--network", "none",
+        "docker", "run", "--rm", "--name", name, *gpu_args, "--network", "none",
         "--mount", f"type=bind,src={model},dst=/inputs/model,readonly",
         "--mount", f"type=bind,src={vae},dst=/inputs/vae.pth,readonly",
         "--mount", f"type=bind,src={assets},dst=/root/.cache/libero/assets,readonly",
@@ -159,9 +164,9 @@ def container_command(image, model, vae, assets, location, name):
     ]
 
 
-def run_case(model, key, location, timeout, forecast, *, image, vae, assets):
+def run_case(model, key, location, timeout, forecast, *, image, vae, assets, cos=False):
     name = f"psl-{uuid.uuid4().hex}"
-    command = container_command(image, model, vae, assets, location.resolve(), name)
+    command = container_command(image, model, vae, assets, location.resolve(), name, cos=cos)
     command += ["python", "/app/driver.py", "--model", "/inputs/model",
                 "--suite", key[0], "--task", str(key[1]), "--out", "/out"]
     if forecast:
@@ -188,20 +193,46 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--target", required=True, help="Unique GCS prefix or pre-existing durable directory")
+    parser.add_argument("--run-id", help="Enables the required independent GCS restore gate on COS")
     parser.add_argument("--deadline", required=True, type=float, help="Provider deletion timestamp in Unix seconds")
     args = parser.parse_args()
     if "@sha256:" not in args.image:
         parser.error("--image must be an immutable image reference")
-    worker = partial(run_case, image=args.image, vae=args.vae.resolve(), assets=args.assets.resolve())
+    worker = partial(run_case, image=args.image, vae=args.vae.resolve(), assets=args.assets.resolve(),
+                     cos=bool(args.run_id))
     model = str(Path(args.model).resolve())
 
     def preflight(location, timeout):
         name = f"psl-{uuid.uuid4().hex}"
         command = container_command(args.image, model, args.vae.resolve(), args.assets.resolve(),
-                                    location.resolve(), name)
+                                    location.resolve(), name, cos=bool(args.run_id))
         run_container([*command, "python", "/app/preflight.py"], name, location / "preflight.log", timeout)
 
-    execute(model, args.out, args.target, args.deadline, worker, stage, manifest=args.manifest, preflight=preflight)
+    def release_gate(location, receipt):
+        from recovery_gate import read_gcs_release, release_record, release_uri, wait_for_release
+
+        record = json.loads((location / "challenge.json").read_text())
+        token = subprocess.check_output(["gcloud", "auth", "print-access-token"],
+                                        text=True, timeout=time_budget(record["expires"], 15)).strip()
+        uri = release_uri(args.target)
+        wait_for_release(lambda timeout: read_gcs_release(uri, token, timeout),
+                         release_record(record, receipt), record["expires"])
+
+    def gated_preflight(location, timeout):
+        from recovery_gate import challenge
+
+        preflight(location, timeout)
+        challenge(location / "challenge.json", args.run_id,
+                  min(args.deadline - 1440, time.time() + 600))
+
+    if args.run_id:
+        from recovery_gate import release_uri
+        release_uri(args.target)
+        if args.target.rsplit("/", 1)[-1] != args.run_id:
+            parser.error("--run-id must match the target prefix")
+    execute(model, args.out, args.target, args.deadline, worker, stage, manifest=args.manifest,
+            preflight=gated_preflight if args.run_id else preflight,
+            release_gate=release_gate if args.run_id else None)
 
 
 if __name__ == "__main__":
