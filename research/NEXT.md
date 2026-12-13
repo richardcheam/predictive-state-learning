@@ -6,4 +6,6 @@ Updated 2026-12-13. **P1 is complete.** The [working baseline](platforms/smolwam
 
 The [artifact observations](platforms/smolwam/p2_artifact_observations.md) describe the cabinet-drawer failure and the available evidence. Pinned LIBERO source identifies separate placement and closure predicates. P1 did not capture their simulator state, so the cabinet failure remains unattributed. No method is selected and no additional execution is queued.
 
-The [BigQuery ingestion](platforms/smolwam/analytics/README.md) is complete in Iowa, with one run, 12 episodes and 11 successes verified across a zero-change replay. Final billed costs await reconciliation. Further cloud execution, training and architecture changes require separate approval. Draft PR #13 remains unmerged. Round 50 is inactive and the historical investigations remain closed or paused as recorded.
+The [BigQuery ingestion](platforms/smolwam/analytics/README.md) is complete in Iowa, with one run, 12 episodes and 11 successes verified across a zero-change replay. Final billed costs await reconciliation. Further cloud execution, training and architecture changes require separate approval. PR #13 was squash-merged as `436e04a`. Round 50 is inactive and the historical investigations remain closed or paused as recorded.
+
+[Proposed P2-A protocol](assessments/smolwam_p2a_protocol_proposal.md) is ready for independent scientific review and Richard's decision. The 24 episodes are a candidate diagnostic sample. Implementation and execution are pending approval.
