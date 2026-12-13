@@ -832,3 +832,7 @@ Richard authorised bounded capacity-only requests within 30 minutes and one allo
 ## 2026-12-13 — P2-A offline descriptive analysis and review isolation (reviewed 463dce4)
 
 Richard accepted data collection and authorised offline analysis. Preserved all 24 cases and prepared private predicate, geometry and action summaries plus 48 grouped review spans from 6,117 eligible persistence windows. Outcomes differ after earlier instructed-term attainment, especially partial drawer movement on both closure failures. Zero confirmed predicate losses give no positive examples for sensitivity or warning lead. Outcome-blind adjudicator and prospective reviewer isolation could not be verified in this session. Recurrence, adjudicated events, and warning and false-alarm statistics remain unresolved. No packets were distributed and no intervention was selected. See the [research-lead-only report](assessments/smolwam_p2a_offline_analysis.md).
+
+## 2026-12-13 — Isolated AI review feasibility (reviewed 1cc131f)
+
+Richard accepted the descriptive analysis and requested synthetic-only feasibility. The local synthetic payload and sealing check excluded four private canaries and rejected attempts to advance without the valid preceding score. Prepared a stateless, no-tool vision endpoint design, cost/workload scenarios and synthetic competence checks. Live endpoint isolation and competence remain unverified. Any scientific distribution remains pending owner approval. See the [feasibility note](assessments/smolwam_p2a_reviewer_feasibility.md).
