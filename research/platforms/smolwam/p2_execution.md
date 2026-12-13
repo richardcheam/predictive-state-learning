@@ -1,6 +1,6 @@
 # P2-A execution and artifact review
 
-Local implementation passed review. The [first approved allocation request](p2_attempt_2026-12-13.md) ended at a capacity stockout; no scientific cases were released. The approved protocol is [P2-A](../../assessments/smolwam_p2a_protocol_proposal.md). GPU execution and budget remain subject to Richard's separate approval. Reuse the P1 COS host, private subnet, existing identities, artifact bucket, staged input generation and frozen research image. No image build is needed. The supervisor mounts the reviewed Python code read-only and runs the unchanged upstream control loop. The approved 24 cases are serial and the task-3/index-0 pair is an engineering gate.
+Local implementation passed review. The [first approved allocation request](p2_attempt_2026-12-13.md) ended at a capacity stockout; no scientific cases were released. The approved protocol is [P2-A](../../assessments/smolwam_p2a_protocol_proposal.md). The [approved recovery run](p2_execution_result_2026-12-13.md) completed the baseline and verified cleanup. Further GPU execution and budget require separate approval. Reuse the P1 COS host, private subnet, existing identities, artifact bucket, staged input generation and frozen research image. No image build is needed. The supervisor mounts the reviewed Python code read-only and runs the unchanged upstream control loop. The approved 24 cases are serial and the task-3/index-0 pair is an engineering gate.
 
 ## Stage and launch after approval
 
