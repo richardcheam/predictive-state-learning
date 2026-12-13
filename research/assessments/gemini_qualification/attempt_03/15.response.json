@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": ""
+          }
+        ]
+      },
+      "finishReason": "MAX_TOKENS"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2791,
+    "totalTokenCount": 3191,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 487
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2304
+      }
+    ],
+    "thoughtsTokenCount": 400
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "createTime": "2026-12-13T22:15:54.126739Z",
+  "responseId": "Ghkfa5PeB66Y_uYP_d7A0Ac",
+  "evidence": {
+    "redacted_fields": [
+      "candidates[0].continuationToken"
+    ],
+    "original_sha256": "82ac123123c9ed9f41dbcd033da0fa7693b0a5e7e3010cb6d48eab9e89a8451d"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\n  \"observed\": \"right\",\n  \"grip\": \"open\",\n  \"command\": \"right\"\n}",
+            "thoughtSignature": "AY89a1/r0S3z335h5cD0R0hmo+hlF6aypgLjM28eI3+I/c4ht2kjXgJFHJoJzQx2wqT1c6byy7RRzzn5xzcFAonfNUHjqFb+Yn5MODPq1QaKJDZtHkLCzjGRhPEnNrdfGhHz98nMqDZohh9D2PxuBjNqoPT10rCLX55bTv2SU2XV4cSqA7WGV3CeAtrpOF90iILulzDhWFQoisgo5aiW+LUaHR7x2hDI2eKj/pXYsabib/bP/v5qFbbjMpBFz5me+CoKcqBIB8AVpDbhuyTafWtdi+ZPTFzgxSH00d0T5VdNAELFH1G7tKagSx6flTO4BO7pNnw0FqwgkdBIq92eQLhZe4eBdTis0XFu1mocGTBy/zbMTo9HTpJ/87UKQ1kscZ0bqQgZEuRxG1si/qz99Vu3/hGaaQET+APwJTe9bfGTJ9ud/mR3MVzNoJBoBFF1Ys4WuNrZsQ0EvFcgTwoY084OIclh9YDMhZdEfnLL+yxbEtiiSO3YXch4V2jud8pwWvbDfkAx+eM1S9Ij5Sy5V5aPsSBrA2w+fP39HDQMaSmn5v+fiwYeAY6cdEyg8l4MStwMdN2hbdLrzngBZVxAX7Rhmo921VxyCN3GOL6b7GAgxILcJnMLKoLnI/9dILJYOLx1Jo1IMjc+DiCK4Ob+Zy22vCaaUBomGgQ6eUfMGCupdRGWxx9xVNSYd54aUZaP1xggEil9apJ1y0k2ZaXOwOglWbzYHOM0ohptWjXdtfPHeEOruYkO5uudrLYcATT0LgMVXOKPL291d3LfoIGUIZhM4h9ZP7bP9/wl7gsytOuMHslZ4puC4s6vXa9kBGmGSR8Qg8fVJy19NaW5xiQXG25xw2vb/20Pi377dHByA2x2As8DGIebozUsAr2x2epenbOk/585olpKjzQv6A8exg9FlSUHnFJtjVRdOTe3R6MUrF1dI0WsV2wOevbRX1A0vYEp6BSfTw2Et3w+7JGpGGTopYU9r0GXQSow9eEHbNG+MkSAtWDk/I89AnFt1ag+QNMuFSczwPbWPtdjw7PXEDh7jT0UjHqUFJEUZa10bfxrvCEhfDYvkE+YhlbEahTJYhFFsKygi+67QasFmGqCv2g4u4xj6IiQsSS4VBISWbITxxTYfPvt8j8l2Mf8E7iqMbjx4z4Vkzd9HoukGGguAVJ9A0zkRCvKbAdwnoBvYTlvETakUPhF17wavI20U/N9H/yi71kfiwMrQFOpKfM0Z6kZdRoy13aP5HiU17ndV9/8h1duAQ=="
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3531,
+    "candidatesTokenCount": 40,
+    "totalTokenCount": 3778,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 3192
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 339
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 40
+      }
+    ],
+    "thoughtsTokenCount": 207
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "createTime": "2026-12-13T22:15:40.952535Z",
+  "responseId": "DBkfa9eROv6Z_uYPosCF0AU"
+}

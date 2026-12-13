@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\n  \"observed\": \"right\",\n  \"grip\": \"closed\",\n  \"command\": \"right\"\n}",
+            "thoughtSignature": "AY89a19vLGg6Xy8BHWCE5UwYLFH4DnpZr1C6eztgPMaD25JeLk4iC9btwZ1iwx8Cy0Cv6dLZuVNRnyNxoA54zEUPgase7tOM/c3gSzXheZiOXJqofm1kzD04xjNIc0uLIUHwCxmJ0tdsEBgyHqeRc8fPNNpJ/YP6g4GAF5HdlkxoHseQNndGqkKosdjcZo1128LkS+AhxQDzB28nevQjfazAA+pOdMFbOpRk4soYHKcOn1eaVR5creCEO4FDZWLDenSnsUDg0KLce6UFYtyh06VEcmCjiX9+eE7oNaqvRpsBXkMxHUgz+mD20bpRbidBbczqcq9VANlkSCHgFduvkbT2uJ+0xhsWWZQw3wW/V5jtfqEVo/NttzCsEJzAS7/2gJDTTyR/wHV4cSDHGKeGAqXWllG23MeWXj4afTHrVgsYR9b3PswGsRR18SlNHQvpwfi0OF9748N2UZh/KbuHXk35ScS+/YYJSa2Z1CGmyctzZVtGNG24bApmiesBOh5OKaZws/32wzxU/ExEqIEGJV8UlNk5bQM7GTAqAafMR2R687Uz57EY+NJRHFtmxjfF68NDKDJ/QbCqGBGa7lTcQPBE5MRiP4FO811M8P419WR4lgI7YFPlGXis2/dkfh9VNqMIK4z7gqMPkrB6QFAyyRz3dQksxVwMcsNCLGP95BLxl3vspUHQFGtEEf6FeGB8LJ/wMHnLRDjp7stWk/0HGfOMCDvfJraij17b5DoRbHb2f4UBW3/DSSkUdMsL9uXtPtpoIE2L9NrMNSI/IqCTXfegrg+iam9PS7cTS6/36P047HtmqKAqqp6LYFr6+t3NdCsmAgZCZqt6hUMw2zsu1VBfsVbnwkSY5yxya8REYdQpp2fZxmgELSuyl0T49mJPMvFKQQd9cklWBa5A0OgKEcpDorv9b9u938e5wWetWL5EnYcGeSDqVQV2DdUkzk6bfgaG9kFUVZ476T2eKxkaYiGaxjz16ZoT0GXSUqtyR/T3iCfOHgr8GBLFG7rfi5XoYkVls5G/itJ/RbLHQQgMD82w4o13DAVWvfsXufRW/+k="
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3531,
+    "candidatesTokenCount": 40,
+    "totalTokenCount": 3751,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 3192
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 339
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 40
+      }
+    ],
+    "thoughtsTokenCount": 180
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "createTime": "2026-12-13T22:14:51.426692Z",
+  "responseId": "2xgfa8SFGrKC7NMP2OHTsQM"
+}

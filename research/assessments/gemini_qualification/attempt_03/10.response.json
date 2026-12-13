@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\n  \"observed\": \"left\",\n  \"grip\": \"closed\",\n  \"command\": \"left\"\n}",
+            "thoughtSignature": "AY89a1+KyEI5/B0DO9R8drgMn6AHgqcTgYiNUTjOOPgMdczC4ebHRkhk3JEXyMhELbmP5/TGPKanwm/3V6FvqtmzehtJiL/O+kKoYPwjWuRe5DLHK1G1jE6Uno16Zy/tGjH5b8N5txBY2lO+UBlQLTz3cM1lUTcBiUpktaN5LyPcZN5/7wu+HzM+ROuIuAWP+yJ0N29aMkh6Fgh0XxA7yCz61rC68s1ueIVqkpfCBNKLcFl0gxf8v2iQVMOj3aKF+a0vc/U5ZFh3vWKbqADuqTHFWowkQ8W2V7IY2L7N5uQdC4R1us6pWlUMMWwIIxBrAfjOt2uD6F4Pe56qhkUpcylhH5nQc4Ve5yQzz09os9SsaDpc3ElAriAWsOcYKdprkbKlVK08/XWechzXX8drzaITIVX4Wf9+vzXv4FDk+/n9vBlV633Utai8bsCd8XQ76kh/SOGQruJKXiB42KEVhOh11glzVXr1dmoJGsf4AbM5hvnn6VyxWyEBnq3ghZUI5n0sX/N/FBwswaLhXf/96ituzay06Ucc32y5vZq4kGPw6RiC36m0IubVm+tHQYtly4mH3dIg38pCB8tBvMedfNzNtGoe3V7yr5j+Ym1hEZPjuzBKeAQyDHIeWtir0rCnYu3WDKE+BvQVKDfhqoWe2aUucjEzLPEq3597F+cw47odOF/wCiK92sP2wz1uM0FMr9eEYMl7Xr9AqE2i2HdpsD8jZLyxC2pWlRhV+4fdSzAbLWKNKzu2sOcQdhnh8oVw3PFoo3OQTm/x4rY7VilsdStiVBmrkcKR8nSDPuOzT3dKsszg4DBkuwKWv2AtpklY2uZtxdYqjkCYaBgp2c8H2hv4gwCwZi7n9iQqRRVi3W2jvK8e2hpZMGm2Y71fOEFdwkvpPa924a9cX12c4Lrm6G9ro+8hJ5SGYr75JBO2Or4nRLK1k4Ko6PevD79WfX0qRAPJzx/mFxBVswdOFweB4fIOKNeWij3IcXM/kA9o5dbWe5jRLFbLQ8T7OpZgksyzZdT8lqo/47AJqq+F/wh7QInD/MklBBn0r3WVKzIOQY7iOYRjf1AeWoqkMUTMlqsZ/DWraOsom3QT5ggT0rlYsFZw1ZQwdu/O6tlKr3w3AQRXC+Io9uxX4Zjl"
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3531,
+    "candidatesTokenCount": 40,
+    "totalTokenCount": 3772,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 3192
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 339
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 40
+      }
+    ],
+    "thoughtsTokenCount": 201
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "createTime": "2026-12-13T22:15:11.576026Z",
+  "responseId": "7xgfa5qUI8vj7NMP77622AM"
+}

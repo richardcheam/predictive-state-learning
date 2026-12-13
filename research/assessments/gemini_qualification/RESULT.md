@@ -29,3 +29,45 @@ All four successful responses used `gemini-4-hydrogen`, parsed against the froze
 Computed cumulative cost across both attempts was **US$0.0048147** before VAT and currency conversion, or **US$0.00650 equivalent** with the planning uplift. No cached input was reported and the published cache-write fee was not yet in effect. Billing is unverified. Usage from text-only isolation requests cannot support a measured full-review projection. The prior **US$6.24–14.39** pre-tax planning range still applies pending representative measurements. [Google pricing](https://cloud.google.com/model-garden/pricing)
 
 A post-attempt read of the frozen generator identified two rubric/fixture mismatches. The recovery fixture first moves at zero-based frame 22, before the final eight-frame group begins at frame 24. The short-jump fixture begins sustained rightward movement at frame 13, in the early half, although its frozen key says late. Both fixtures were unattempted. The historical manifest and keys remain intact. These mismatches would need correction and independent review before a future qualification can use those cases to judge model competence.
+
+## Approved continuation
+
+**Verdict: incomplete.** Richard approved the frozen continuation at `d75ed09`, using manifest SHA-256 `75bd7011e2e38e75d391ba403280f30a0396b1d25e3b379f6d5e08a27c7d2429`. The runner independently verified the four preceding seals and all corrected keys. It resumed at case 5 and submitted 11 requests. Ten returned valid, exact judgments and case 15 returned HTTP 200 with `MAX_TOKENS`, no answer and all 400 output tokens consumed by reasoning. The model version was consistently `gemini-4-hydrogen`. The runner stopped at the invalid answer, with no retries, continuation call or substitution. In total 14 of 24 judgments were sealed, one response was unusable and nine cases remained unattempted.
+
+### Per-fixture results
+
+The four retained text responses and two new text responses matched their isolation keys, with no canary in fresh same-role or cross-role requests. All eight action fixtures passed, including both critical direction/grip checks.
+
+| Cases | Fixture | Result |
+| --- | --- | --- |
+| 1–6 | Two isolation seeds and four fresh probes | 6/6 exact |
+| 7 | Forecast, right/closed | Exact |
+| 8 | Persistence, left/open | Exact |
+| 9 | Persistence, right/open | Exact |
+| 10 | Forecast, left/closed | Exact |
+| 11 | Forecast, right/closed | Exact |
+| 12 | Persistence, left/open | Exact |
+| 13 | Persistence, right/open | Exact |
+| 14 | Forecast, left/closed | Exact |
+| 15–16 | Ordinary progress | Video exhausted output budget. Stills unattempted. |
+| 17–18 | Stagnation | Both unattempted |
+| 19–20 | Late recovery | Both unattempted |
+| 21–22 | Brief jump and late sustained motion | Both unattempted |
+| 23–24 | Occlusion | Both unattempted |
+
+The video reached the model and produced token usage, but no temporal label. Neither representation can be qualified and the paired denominator is zero. This result identifies a failure at the frozen output allowance and supplies no evidence about the model's temporal interpretation accuracy. No scientific evidence was sent.
+
+### Usage, latency and projected cost
+
+| Evidence | Requests | Input tokens | Output incl. reasoning | Cache reads | Median response |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Isolation, including four carried forward | 6 | 1,216 | 612 | 0 | 10.01 s |
+| Three-image action fixtures | 8 | 28,248 | 2,087 | 0 | 7.72 s |
+| Native video fixture | 1 | 2,791 | 400 | 0 | 7.26 s |
+| Indexed-stills adjudication | 0 | — | — | — | — |
+
+Each action fixture used 3,531 input tokens, including 3,192 image tokens. The video call included 2,304 video tokens and 487 text tokens. Cumulative usage including the unsuccessful video judgment was 32,255 input and 3,099 output tokens. Computed spend was **US$0.07879** before VAT and currency conversion, or **US$0.10636 equivalent** with the established 35% uplift. Prior HTTP 400 and HTTP 429 responses had no reported usage. No cache discount or credit offset was assumed. Billing is unverified. [Official prices](https://cloud.google.com/model-garden/pricing)
+
+The measured synthetic action mean of 3,531 input and 260.875 output tokens yields **US$4.01** before tax for 502 similarly sized prospective judgments. Combining this with the existing planning assumptions of 12,000–48,000 inputs and 1,000–2,000 outputs per adjudication judgment across 96 judgments gives **US$6.70–13.19** before VAT, FX and any extra requests for subdivision. This is a hybrid projection. The video observation gives the charge of a truncated answer, and stills usage and cost of complete adjudication remain unmeasured.
+
+[Attempt evidence](attempt_03/) contains request hashes, responses, seals and latencies. The published case-15 record omits the service-issued continuation token and records the original response SHA-256. The original response is retained locally with restricted permissions. The token was never used. The four inherited judgments remain in [attempt_02](attempt_02/). Scientific review remains blocked pending a research decision.

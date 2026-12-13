@@ -852,3 +852,7 @@ Richard authorized one corrected attempt. Codex re-froze only the manifest hostn
 ## 2026-12-13 — Gemini continuation prepared (reviewed 6a0cf07)
 
 Richard accepted the incomplete qualification report and set conditions for a continuation subject to owner approval. Codex corrected two unattempted temporal fixtures while preserving the original manifests and acceptance criteria. Local media decoding verified all 24 answer keys and independently checked four prior seals. Mocked execution verified retry limits and timeout handling. The [continuation](assessments/gemini_qualification/CONTINUATION.md) awaits owner approval. No inference or scientific disclosure occurred.
+
+## 2026-12-13 — Gemini continuation stopped at first adjudication video (reviewed d75ed09)
+
+Richard approved resuming the frozen synthetic qualification. Codex preserved four prior seals and completed ten new exact judgments, bringing isolation to 6/6 and action checks to 8/8. Case 15 returned HTTP 200 with MAX_TOKENS and no answer after spending 400 reasoning tokens. The runner stopped with no retries and nine unattempted cases. There is no paired video/stills evidence. Computed cumulative spend was US$0.07879 before tax and currency conversion, and the hybrid full-review projection is US$6.70–13.19 before tax, conversion and subdivision overhead. See the [result and evidence](assessments/gemini_qualification/RESULT.md#approved-continuation). Scientific review remains blocked pending Richard’s research decision.
