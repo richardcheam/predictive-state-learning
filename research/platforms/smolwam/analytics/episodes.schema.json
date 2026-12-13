@@ -1,0 +1,82 @@
+[
+  {
+    "name": "run_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "attempt_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "episode_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "suite",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "task",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "trial",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "condition_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "split",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "status",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "success",
+    "type": "BOOLEAN",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "termination",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "duration_s",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "executed_actions",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "model_calls",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "mean_inference_ms",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "row_sha256",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  }
+]

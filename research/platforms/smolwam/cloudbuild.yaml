@@ -1,0 +1,27 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: [build, --platform=linux/amd64, -t, '${_IMAGE}', .]
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - run
+      - --rm
+      - --network=none
+      - '${_IMAGE}'
+      - sh
+      - -ec
+      - >
+        python /app/check_dependencies.py &&
+        python -c "import platform, torch, mujoco, robosuite, imageio, smolwam;
+        from importlib.metadata import version;
+        from smolwam.envs.libero import benchmark_suite;
+        assert platform.machine() == 'x86_64';
+        assert torch.version.cuda == '12.8';
+        assert benchmark_suite('libero_spatial').n_tasks == 10;
+        print('Validated x86_64, CUDA wheel', torch.version.cuda, 'Torch', torch.__version__,
+        'MuJoCo', mujoco.__version__, 'robosuite', version('robosuite'), 'and offline LIBERO suite')"
+  - name: gcr.io/cloud-builders/docker
+    args: [image, inspect, '--format={{.Os}}/{{.Architecture}} {{.Size}} bytes', '${_IMAGE}']
+images: ['${_IMAGE}']
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1800s

@@ -1,37 +1,9 @@
 # Next action
 
-Updated 2026-12-12, after PR #11 was merged (`8a1f65a`). This file states only the current state. History lives in the [decision log](decision_log.md) and the [experiment registry](experiments/README.md).
+Updated 2026-12-13. **P1 is complete.** The [working baseline](platforms/smolwam/p1_result_2026-12-13.md) achieved 11/12 on the predefined LIBERO smoke set. Independent review at `68fe86e` accepted the result subject to artifact review. The subsequent local review verified the saved videos, action records and 16-action forecast alignment. The demonstration and original evidence are on LaCie under `runs/psl-p1-smoke-20261213r4`. Compute cleanup was verified. The pinned image, staged inputs and validated private infrastructure remain available. Historical failure records are linked from the [handoff](platforms/smolwam/README.md).
 
-## Current state
+## Proposed P2 exploration
 
-- **Experimentation is paused** (since Round 49). Nothing is queued: no experiment, study, investigation or Round 50.
-- **The scientific ambition remains active.** Richard's interests are predictive representation learning, world models, multimodal learning, physical intelligence and autonomous decision-making.
-- **The next step is the owner's next scientific direction.** Do not choose one yourself.
+The [artifact observations](platforms/smolwam/p2_artifact_observations.md) describe the cabinet-drawer failure and the available evidence. Pinned LIBERO source identifies separate placement and closure predicates. P1 did not capture their simulator state, so the cabinet failure remains unattributed. No method is selected and no additional execution is queued.
 
-## Most recent work (all merged to `main`)
-
-1. **Study cycle S01–S07** ([study README](study/README.md), PR #10). The S07 candidate (composing evidence summaries) was not advanced. Its dependent-evidence variant was not investigated.
-2. **Documented world-model failures** ([assessment](assessments/documented_wm_failures_2026-12-12.md), PR #11). This was a problem-first evidence collection from V-JEPA 2 v1 and JEPA-WMs v4. Observations:
-   - **O1:** prediction quality does not reliably track planning success.
-   - **O2:** gradient planners collapse on latent costs where CEM succeeds.
-   - **O3:** a viewpoint-dependent error in V-JEPA 2-AC's inferred action axis.
-   - **O4 (weak):** contact and grasping failures.
-
-   **Owner disposition.**
-   - O3 was assessed and **not advanced**. Unobservable camera extrinsics and ordinary calibration remain plausible, untested explanations, and no residual failure after calibration is documented.
-   - O1, O2 and O4 are **retained as documented observations, not rejected hypotheses**. They are not queued, so do not continue through them automatically.
-
-## How to resume
-
-Read [AGENTS.md](../AGENTS.md), then this file, the [retrospective](retrospective.md), the [experiment registry](experiments/README.md), the [study README](study/README.md) and the latest assessment. Then wait for, or ask, the owner's direction.
-
-## Not authorised without Richard's explicit approval
-
-- Any experiment, training, model or architecture development, environment or simulator construction, dataset download, or paid or cloud compute.
-- Benchmark searches, broad literature sweeps, or a manuscript claiming an original contribution.
-- Reopening or extending any archived investigation: E01, WM01/WM01-A, OC01, LP01, LP02, JW01, or the S07 candidate. In particular:
-  - no OC01 normalisation variant, repair run or latent-only model;
-  - no E01 held-out evaluation, which stays sealed;
-  - no E01 generator expansion;
-  - no WM01 probes, adaptation or PokeWorld work.
-- Merging any PR or marking it ready.
+The [BigQuery ingestion](platforms/smolwam/analytics/README.md) is complete in Iowa, with one run, 12 episodes and 11 successes verified across a zero-change replay. Final billed costs await reconciliation. Further cloud execution, training and architecture changes require separate approval. Draft PR #13 remains unmerged. Round 50 is inactive and the historical investigations remain closed or paused as recorded.
