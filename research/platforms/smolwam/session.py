@@ -1,7 +1,6 @@
 """Supervise the smoke cases and stage immutable artifact bundles."""
 
 import argparse
-from functools import partial
 import hashlib
 import json
 import os
@@ -158,11 +157,11 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
         raise RuntimeError("Incomplete smoke deliverables")
 
 
-def container_command(image, model, vae, assets, location, name, *, cos=False):
+def container_command(image, model, vae, assets, location, name, *, cos=False, graphics_args=()):
     gpu_args = (["--runtime=nvidia", "--env", "NVIDIA_VISIBLE_DEVICES=nvidia.com/gpu=all"]
                 if cos else ["--gpus", "all"])
     return [
-        "docker", "run", "--rm", "--name", name, *gpu_args, "--network", "none",
+        "docker", "run", "--rm", "--name", name, *gpu_args, "--network", "none", *graphics_args,
         "--mount", f"type=bind,src={model},dst=/inputs/model,readonly",
         "--mount", f"type=bind,src={vae},dst=/inputs/vae.pth,readonly",
         "--mount", f"type=bind,src={assets},dst=/root/.cache/libero/assets,readonly",
@@ -171,9 +170,9 @@ def container_command(image, model, vae, assets, location, name, *, cos=False):
     ]
 
 
-def run_case(model, key, location, timeout, forecast, *, image, vae, assets, cos=False):
+def run_case(model, key, location, timeout, forecast, *, image, vae, assets, cos=False, graphics_args=()):
     name = f"psl-{uuid.uuid4().hex}"
-    command = container_command(image, model, vae, assets, location.resolve(), name, cos=cos)
+    command = container_command(image, model, vae, assets, location.resolve(), name, cos=cos, graphics_args=graphics_args)
     command += ["python", "/app/driver.py", "--model", "/inputs/model",
                 "--suite", key[0], "--task", str(key[1]), "--out", "/out"]
     if forecast:
@@ -201,6 +200,7 @@ def main():
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--target", required=True, help="Unique GCS prefix or pre-existing durable directory")
     parser.add_argument("--run-id", help="Enables the required independent GCS restore gate on COS")
+    parser.add_argument("--diagnose-graphics", action="store_true")
     parser.add_argument("--probe-fixtures", type=Path)
     parser.add_argument("--deadline", required=True, type=float, help="Provider deletion timestamp in Unix seconds")
     args = parser.parse_args()
@@ -208,9 +208,16 @@ def main():
         parser.error("--image must be an immutable image reference")
     if args.probe_fixtures and not (args.run_id or "").startswith("psl-cos-probe-"):
         parser.error("--probe-fixtures requires an isolated psl-cos-probe run ID")
-    worker = partial(run_case, image=args.image, vae=args.vae.resolve(), assets=args.assets.resolve(),
-                     cos=bool(args.run_id))
+    if args.diagnose_graphics and (not args.run_id or args.probe_fixtures):
+        parser.error("--diagnose-graphics requires a live GPU run")
     model = str(Path(args.model).resolve())
+    vae = args.vae.resolve()
+    assets = args.assets.resolve()
+    graphics_args = ()
+
+    def worker(model, key, location, timeout, forecast):
+        run_case(model, key, location, timeout, forecast, image=args.image, vae=vae, assets=assets,
+                 cos=bool(args.run_id), graphics_args=graphics_args)
 
     def preflight(location, timeout):
         if args.probe_fixtures:
@@ -219,7 +226,7 @@ def main():
             return
         name = f"psl-{uuid.uuid4().hex}"
         command = container_command(args.image, model, args.vae.resolve(), args.assets.resolve(),
-                                    location.resolve(), name, cos=bool(args.run_id))
+                                    location.resolve(), name, cos=bool(args.run_id), graphics_args=graphics_args)
         run_container([*command, "python", "/app/preflight.py"], name, location / "preflight.log", timeout)
 
     def release_gate(location, receipt):
@@ -233,8 +240,14 @@ def main():
                          release_record(record, receipt), record["expires"])
 
     def gated_preflight(location, timeout):
+        nonlocal graphics_args
         from recovery_gate import challenge
 
+        if args.diagnose_graphics:
+            from graphics import diagnose
+
+            graphics_args = diagnose(args.image, model, vae, assets, args.out.parent, args.target, args.deadline)
+            timeout = time_budget(args.deadline - 1140, 300)
         preflight(location, timeout)
         challenge(location / "challenge.json", args.run_id,
                   min(args.deadline - (180 if args.probe_fixtures else 1440), time.time() + 600))

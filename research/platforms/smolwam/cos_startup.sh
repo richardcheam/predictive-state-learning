@@ -81,6 +81,11 @@ if [[ $mode == gpu ]]; then
   setup_budget cos-extensions install gpu -- -version=580.178.04
   mkdir -p /etc/cdi
   setup_budget nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+  {
+    cat /etc/cdi/nvidia.yaml
+    ls -l /dev/nvidia* /dev/dri/* /var/lib/nvidia/lib64
+    find /var/lib/nvidia /etc/glvnd /usr/share/glvnd -name '*nvidia*.json' -print
+  } >"$work/graphics-host.log" 2>&1 || true
   setup_budget nvidia-ctk runtime configure --runtime=docker
   setup_budget systemctl restart docker
   setup_budget docker-credential-gcr configure-docker --registries "$registry"
@@ -127,7 +132,11 @@ PYRUN
     gcloud logging write psl-p1 "inputs verified run=$P1_RUN" --project="$P1_PROJECT"
     result=0
     options=()
-    if [[ $P1_MODE == probe ]]; then options+=(--probe-fixtures "$P1_WORK/inputs"); fi
+    if [[ $P1_MODE == probe ]]; then
+      options+=(--probe-fixtures "$P1_WORK/inputs")
+    else
+      options+=(--diagnose-graphics)
+    fi
     python3 -u supervisor/session.py --run-id "$P1_RUN" --image "$P1_IMAGE" \
       --model "$P1_WORK/inputs/model" --vae "$P1_WORK/inputs/Wan2.1_VAE.pth" \
       --assets "$P1_WORK/inputs/assets" --out "$P1_WORK/result" --manifest "$P1_WORK/execution-manifest.json" \
