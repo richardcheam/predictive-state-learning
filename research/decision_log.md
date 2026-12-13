@@ -786,3 +786,9 @@ The first Iowa b capacity request allocated one private L4. Verified immutable l
 ## 2026-12-13 — Bounded live EGL diagnosis launched (Codex, reviewed 53d73a3)
 
 Richard authorised one GPU allocation with a 20-minute graphics diagnosis and conditional P1 continuation. Kept the image, inputs, execution protocol and validated Storage design fixed. Added host CDI and driver inventory, no-model NVIDIA vendor/device and MuJoCo/LIBERO checks, and evidence-gated container-local graphics corrections. Scoped suite: 15 tests passed. The cost reserve is US$3.41 before tax and conversion at zero credit offset. The first request allocated in Iowa b. Verified the private network, host settings, exact metadata, and provider deletion controls. Capacity retries stopped.
+
+## 2026-12-13 — Hardware EGL corrected and P1 working baseline passed (Codex, reviewed 53d73a3)
+
+Baseline CDI loaded NVIDIA libraries but enumerated two EGL devices and failed device display initialization. One reversible change selected NVIDIA's GLVND vendor explicitly. That yielded one EGL device and the NVIDIA L4 renderer on driver 580.178.04. MuJoCo and both LIBERO cameras passed before model load. The frozen graphics configuration passed full preflight and independent recovery and release.
+
+The same allocation completed the original 12 cases with 11 successes. LIBERO-10 task 3 reached the step limit and was preserved without retry. Recovered 28 verified bundles, decoded all 12 videos, and visually verified the Spatial task 0 manipulation with an aligned first-query forecast. Deleted the VM and verified the empty resource inventories. Estimated allocation and disk cost US$0.192 gross for 958.210 seconds. Final billing is pending. See the [P1 report](platforms/smolwam/p1_result_2026-12-13.md). P2 remains a separate decision.
