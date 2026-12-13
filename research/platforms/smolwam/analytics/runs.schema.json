@@ -1,0 +1,77 @@
+[
+  {
+    "name": "run_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "attempt_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "protocol",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "model_revision",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "staging_git_commit",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "container_digest",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "seed",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "provider",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "zone",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "start_time",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "end_time",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "status",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "estimated_vm_disk_usd",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "actual_billed_usd",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "row_sha256",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  }
+]
