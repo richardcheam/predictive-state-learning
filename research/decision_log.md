@@ -836,3 +836,7 @@ Richard accepted data collection and authorised offline analysis. Preserved all 
 ## 2026-12-13 — Isolated AI review feasibility (reviewed 1cc131f)
 
 Richard accepted the descriptive analysis and requested synthetic-only feasibility. The local synthetic payload and sealing check excluded four private canaries and rejected attempts to advance without the valid preceding score. Prepared a stateless, no-tool vision endpoint design, cost/workload scenarios and synthetic competence checks. Live endpoint isolation and competence remain unverified. Any scientific distribution remains pending owner approval. See the [feasibility note](assessments/smolwam_p2a_reviewer_feasibility.md).
+
+## 2026-12-13 — GCP-native reviewer feasibility (reviewed 5a3c4f0)
+
+Richard selected Gemini Platform as the preferred candidate for synthetic qualification. Codex verified ADC project permissions, global Hydrogen catalog metadata and durable project caching with read-only requests. The [Gemini assessment](assessments/smolwam_p2a_gemini_feasibility.md) proposes a bounded EU pilot and records unresolved live inference, temporal coverage and data-release gates. The frozen P2-A protocol and evidence are unchanged. No inference, upload, deployment or cloud configuration change was performed.
