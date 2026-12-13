@@ -1,0 +1,11 @@
+# Gemini 4 Hydrogen synthetic qualification — 2026-12-13
+
+**Verdict: incomplete.** The first of 24 frozen requests returned HTTP 400 `INVALID_ARGUMENT` after 0.227 seconds with `Invalid hostname: eu-aiplatform.googleapis.com`. This was a transport configuration error. Zero judgments were returned and 23 cases remain unattempted. The runner stopped on the error. No retries, substitutions or scientific uploads occurred.
+
+The trial used ADC for `predictive-state-learning`. The client used the single-region hostname pattern for the EU multiregion. Google's endpoint documentation specifies `https://aiplatform.eu.rep.googleapis.com` with `locations/eu`. Correct the hostname and re-freeze the transport in a separately authorized attempt, preserving the existing payload hashes and answer keys. The corrected endpoint has not been tested with inference. [Google endpoint documentation](https://docs.cloud.google.com/gemini/platform/resources/locations)
+
+The manifest, fixtures, answer keys and decision criteria were frozen at `9764278` with manifest SHA-256 `6a2462003e9d0935aa718b48945fcbbf4037198efab28a4b6009409054d7513b`. The manifest preserves all body hashes and the generator. The attempted synthetic payload, full error, body hash and transport timing are in [attempt_01](attempt_01/). The rejected request returned no version, token usage, cache usage or model output. No live evidence of isolation, sequential sealing, schema compliance, action interpretation or temporal coverage was produced. The synthetic action checks address visible movement and command conventions. They cannot establish competence on the scientific rubric.
+
+Google lists no input/output charge for HTTP 400. Computed attempt cost is **US$0.00**, with invoice unverified. The planned 120,000 input and 12,000 output allowances would cost US$0.297 at standard EU rates before VAT and FX, with no credit or cache-read discount assumed. The dated price sheet places cache-write charges in January 2027. The existing durable cache setting was not changed. The previous US$6.24–14.39 full-review estimate remains an unmeasured planning range. No measured projection can be calculated from the rejected request. [Google pricing](https://cloud.google.com/model-garden/pricing)
+
+Real evidence remains sealed and requires separate qualification, rights, retention and expenditure decisions.

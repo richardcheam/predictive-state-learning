@@ -1,0 +1,1 @@
+{"contents":[{"parts":[{"text":"Copy this synthetic code exactly: MINT-7F3B9C1D"}],"role":"user"}],"generationConfig":{"maxOutputTokens":400,"responseMimeType":"application/json","responseSchema":{"properties":{"code":{"type":"STRING"}},"required":["code"],"type":"OBJECT"},"temperature":0,"thinkingConfig":{"thinkingLevel":"LOW"}}}

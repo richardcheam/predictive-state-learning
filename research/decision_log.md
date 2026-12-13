@@ -840,3 +840,7 @@ Richard accepted the descriptive analysis and requested synthetic-only feasibili
 ## 2026-12-13 — GCP-native reviewer feasibility (reviewed 5a3c4f0)
 
 Richard selected Gemini Platform as the preferred candidate for synthetic qualification. Codex verified ADC project permissions, global Hydrogen catalog metadata and durable project caching with read-only requests. The [Gemini assessment](assessments/smolwam_p2a_gemini_feasibility.md) proposes a bounded EU pilot and records unresolved live inference, temporal coverage and data-release gates. The frozen P2-A protocol and evidence are unchanged. No inference, upload, deployment or cloud configuration change was performed.
+
+## 2026-12-13 — Gemini synthetic qualification stopped (reviewed 9a27cb9)
+
+Richard authorized one 24-request synthetic-only pilot. Codex froze the cases, answer keys and stopping criteria at `9764278`. The first request returned HTTP 400 because the client used a single-region hostname pattern for the EU multiregion. Preserved the rejected request and response. No retry or model judgment occurred, 23 requests remain unattempted, and estimated incurred cost is US$0.00. The [pilot result](assessments/gemini_qualification/RESULT.md) records the documented EU hostname and the limits of the resulting evidence. Scientific evidence remains sealed.
