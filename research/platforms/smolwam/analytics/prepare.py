@@ -24,6 +24,7 @@ def prepare(root, output):
     evidence = root / "evidence"
     final = root / "episodes/final"
     manifest = read(final / "run.json")
+    provenance = read(evidence / "execution-provenance.json")
     vm = read(evidence / "vm-verified.json")
     results = read(evidence / "p1-results.json")
     run_id = manifest["run_id"]
@@ -33,6 +34,8 @@ def prepare(root, output):
     assert delete["status"] == "DONE" and not delete.get("error")
     run = dict(run_id=run_id, attempt_id=run_id, protocol=manifest["protocol"],
                model_revision=manifest["model_revision"], staging_git_commit=manifest["git_commit"],
+               execution_git_commit=provenance["execution_git_commit"],
+               supervisor_sha256=provenance["supervisor_sha256"],
                container_digest=manifest["container"].split("@")[1], seed=manifest["seed"],
                provider=manifest["provider"], zone=vm["zone"].rsplit("/", 1)[-1],
                start_time=datetime.fromisoformat(vm["creationTimestamp"]).isoformat(),

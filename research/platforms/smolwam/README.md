@@ -10,7 +10,7 @@ Run local checks with `python -m pytest research/platforms/smolwam`. The driver 
 
 ## Archive and analytics
 
-The verified LaCie archive is under `/Volumes/LaCie/Research/predictive-state-learning/`. The P1 run directory contains the original recovered artifacts, checksums and a local demonstration. [P2 observations](p2_artifact_observations.md) are prepared from the preserved records. [BigQuery ingestion](analytics/README.md) remains outside execution and awaits owner approval.
+The verified LaCie archive is under `/Volumes/LaCie/Research/predictive-state-learning/`. The P1 run directory contains the original recovered artifacts, checksums and a local demonstration. [P2 observations](p2_artifact_observations.md) are prepared from the preserved records. [BigQuery ingestion](analytics/README.md) was verified independently of execution.
 
 ## Prior infrastructure evidence
 
