@@ -12,9 +12,34 @@ meta() {
   curl --fail --silent --show-error --max-time 10 -H 'Metadata-Flavor: Google' \
     "http://metadata.google.internal/computeMetadata/v1/instance/attributes/$1"
 }
+validate_launch() {
+  local run=$1 deadline=$2 bundle=$3 bundle_sha=$4 inputs=$5 inputs_sha=$6 mode=$7
+  [[ $run =~ ^[a-z][a-z0-9-]{0,62}$ && $deadline =~ ^[1-9][0-9]{9}$ ]] || return 1
+  [[ $mode == gpu || ( $mode == probe && $run == psl-cos-probe-* ) ]] || return 1
+  local reference
+  for reference in "$bundle" "$inputs"; do
+    [[ $reference =~ ^gs://predictive-state-learning-p1-artifacts/inputs/[A-Za-z0-9._/-]+#[1-9][0-9]*$ ]] || return 1
+  done
+  [[ $bundle_sha =~ ^[a-f0-9]{64}$ && $inputs_sha =~ ^[a-f0-9]{64}$ ]]
+}
+if [[ ${1:-} == --validate-launch ]]; then
+  shift
+  [[ $# == 7 ]] && validate_launch "$@"
+  exit $?
+fi
 run=$(meta psl-run)
 deadline=$(meta psl-deadline)
-[[ $run =~ ^[a-z][a-z0-9-]{0,62}$ && $deadline =~ ^[0-9]{10}$ ]]
+bundle=$(meta psl-bundle)
+bundle_sha=$(meta psl-bundle-sha256)
+inputs=$(meta psl-inputs)
+inputs_sha=$(meta psl-inputs-sha256)
+mode=$(meta psl-mode)
+validate_launch "$run" "$deadline" "$bundle" "$bundle_sha" "$inputs" "$inputs_sha" "$mode" ||
+  { echo "Invalid launch metadata" >&2; exit 1; }
+reserve=1440
+if [[ $mode == probe ]]; then reserve=180; fi
+sdk_python=/usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3
+sdk_ca=/etc/ssl/certs/ca-certificates.crt
 work="/var/lib/psl-$run"
 mkdir "$work"
 umask 077
@@ -22,6 +47,7 @@ export DOCKER_CONFIG="$work/docker-config"
 mkdir "$DOCKER_CONFIG"
 meta psl-storage-client >"$work/object_storage.py"
 exec > >(tee -a "$work/bootstrap.log") 2>&1
+test -s "$work/object_storage.py"
 
 app="$run-supervisor"
 sdk_ready=false
@@ -30,18 +56,18 @@ report_failure() {
   if (( code != 0 )) && "$sdk_ready"; then
     timeout 20 docker run --rm --network host --entrypoint gcloud "$sdk" logging write \
       psl-p1 "bootstrap or supervisor failed run=$run exit=$code" --project="$project" || true
-    timeout 20 docker run --rm --network host -v "$work:$work:ro" --entrypoint /usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3 "$sdk" \
+    timeout 20 docker run --rm --network host -v "$work:$work:ro" --env "SSL_CERT_FILE=$sdk_ca" --entrypoint "$sdk_python" "$sdk" \
       "$work/object_storage.py" put "$bucket/runs/$run/bootstrap.log" "$work/bootstrap.log" || true
   fi
 }
 trap report_failure EXIT
 
 setup_budget() {
-  local remaining=$(( deadline - $(date +%s) - 1440 ))
+  local remaining=$(( deadline - $(date +%s) - reserve ))
   (( remaining > 0 )) || return 1
   timeout "$remaining" "$@"
 }
-for binary in docker docker-credential-gcr cos-extensions nvidia-ctk systemctl timeout; do
+for binary in docker systemctl timeout; do
   command -v "$binary" >/dev/null
 done
 setup_budget systemctl start gcr-online.target docker.socket
@@ -51,27 +77,21 @@ setup_budget docker pull "$sdk"
 sdk_ready=true
 setup_budget docker run --rm --network host --entrypoint gcloud "$sdk" logging write \
   psl-p1 "bootstrap started run=$run" --project="$project"
-setup_budget cos-extensions install gpu -- -version=580.178.04
-mkdir -p /etc/cdi
-setup_budget nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
-setup_budget nvidia-ctk runtime configure --runtime=docker
-setup_budget systemctl restart docker
-setup_budget docker-credential-gcr configure-docker --registries "$registry"
-setup_budget docker pull "$image"
+if [[ $mode == gpu ]]; then
+  setup_budget cos-extensions install gpu -- -version=580.178.04
+  mkdir -p /etc/cdi
+  setup_budget nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+  setup_budget nvidia-ctk runtime configure --runtime=docker
+  setup_budget systemctl restart docker
+  setup_budget docker-credential-gcr configure-docker --registries "$registry"
+  setup_budget docker pull "$image"
+fi
 setup_budget docker run --rm --entrypoint cat "$builder" /usr/bin/docker >"$work/docker-client"
 chmod 0755 "$work/docker-client"
 
-bundle=$(meta psl-bundle)
-bundle_sha=$(meta psl-bundle-sha256)
-inputs=$(meta psl-inputs)
-inputs_sha=$(meta psl-inputs-sha256)
-for input in "$bundle" "$inputs"; do
-  [[ $input =~ ^gs://predictive-state-learning-p1-artifacts/inputs/[A-Za-z0-9._/-]+#[0-9]+$ ]]
-done
-[[ $bundle_sha =~ ^[a-f0-9]{64}$ && $inputs_sha =~ ^[a-f0-9]{64}$ ]]
-
 # The trusted supervisor alone receives the Docker socket. Evaluation containers have no network or socket.
 setup_budget docker create --name "$app" --network host --entrypoint bash \
+  --env "SSL_CERT_FILE=$sdk_ca" --env "P1_MODE=$mode" --env "P1_RESERVE=$reserve" \
   --env "P1_WORK=$work" --env "P1_RUN=$run" --env "P1_DEADLINE=$deadline" \
   --env "P1_IMAGE=$image" --env "P1_BUCKET=$bucket" --env "P1_PROJECT=$project" \
   --env "P1_BUNDLE=$bundle" --env "P1_BUNDLE_SHA=$bundle_sha" \
@@ -79,12 +99,13 @@ setup_budget docker create --name "$app" --network host --entrypoint bash \
   -v /var/run/docker.sock:/var/run/docker.sock -v "$work:$work" "$sdk" -ec '
     set -euo pipefail
     export PATH="/usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin:$PATH"
+    test -s "$SSL_CERT_FILE"
     cd "$P1_WORK"
     docker version --format "{{.Server.Version}}"
-    remaining() { test "$(( P1_DEADLINE - $(date +%s) ))" -gt 1440; }
+    remaining() { test "$(( P1_DEADLINE - $(date +%s) ))" -gt "$P1_RESERVE"; }
     transfer() {
       remaining
-      timeout "$(( P1_DEADLINE - $(date +%s) - 1440 ))" python3 object_storage.py get "$1" "$2"
+      timeout "$(( P1_DEADLINE - $(date +%s) - P1_RESERVE ))" python3 object_storage.py get "$1" "$2"
       printf "%s  %s\n" "$3" "$2" | sha256sum --check
     }
     transfer "$P1_BUNDLE" supervisor.tar.gz "$P1_BUNDLE_SHA"
@@ -105,14 +126,16 @@ PYRUN
     bundle_target="$P1_BUCKET/runs/$P1_RUN"
     gcloud logging write psl-p1 "inputs verified run=$P1_RUN" --project="$P1_PROJECT"
     result=0
+    options=()
+    if [[ $P1_MODE == probe ]]; then options+=(--probe-fixtures "$P1_WORK/inputs"); fi
     python3 -u supervisor/session.py --run-id "$P1_RUN" --image "$P1_IMAGE" \
       --model "$P1_WORK/inputs/model" --vae "$P1_WORK/inputs/Wan2.1_VAE.pth" \
       --assets "$P1_WORK/inputs/assets" --out "$P1_WORK/result" --manifest "$P1_WORK/execution-manifest.json" \
-      --target "$bundle_target" --deadline "$P1_DEADLINE" || result=$?
+      --target "$bundle_target" --deadline "$P1_DEADLINE" "${options[@]}" || result=$?
     timeout 20 gcloud logging write psl-p1 "supervisor terminal run=$P1_RUN exit=$result" --project="$P1_PROJECT" || true
     exit "$result"
   '
 setup_budget docker cp "$work/docker-client" "$app:/usr/local/bin/docker"
 timeout "$(( deadline - $(date +%s) - 60 ))" docker start --attach "$app"
-timeout 20 docker run --rm --network host -v "$work:$work:ro" --entrypoint /usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3 "$sdk" \
+timeout 20 docker run --rm --network host -v "$work:$work:ro" --env "SSL_CERT_FILE=$sdk_ca" --entrypoint "$sdk_python" "$sdk" \
   "$work/object_storage.py" put "$bucket/runs/$run/bootstrap.log" "$work/bootstrap.log"

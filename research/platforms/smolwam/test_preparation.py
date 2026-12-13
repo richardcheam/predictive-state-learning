@@ -12,6 +12,25 @@ from session import CASES, execute, stage, time_budget
 
 
 class PreparationTests(unittest.TestCase):
+    def test_cos_launch_rejects_missing_or_invalid_metadata(self):
+        startup = Path(__file__).with_name("cos_startup.sh")
+        digest = "a" * 64
+        bundle = "gs://predictive-state-learning-p1-artifacts/inputs/test/supervisor.tar.gz#123"
+        inputs = "gs://predictive-state-learning-p1-artifacts/inputs/test/inputs.tar.gz#456"
+        valid = ["psl-test", "1797160000", bundle, digest, inputs, digest, "gpu"]
+
+        def check(values):
+            return subprocess.run(["bash", str(startup), "--validate-launch", *values],
+                                  capture_output=True, timeout=5).returncode
+
+        self.assertEqual(check(valid), 0)
+        for index, value in ((0, ""), (1, "123"), (2, bundle.split("#")[0]), (3, ""),
+                             (4, inputs.replace("#456", "#0")), (5, "invalid"), (6, "probe")):
+            with self.subTest(index=index):
+                candidate = valid.copy()
+                candidate[index] = value
+                self.assertNotEqual(check(candidate), 0)
+
     def test_observer_preserves_actions_and_transitions(self):
         class Policy:
             last_timing = {"total": 0.1}

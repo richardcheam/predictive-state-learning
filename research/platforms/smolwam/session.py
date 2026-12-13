@@ -78,7 +78,12 @@ def stage(directory, target, scratch, name, deadline):
         raise RuntimeError(f"Artifact publication or recovery failed: {uri}") from error
 
 
-def execute(model, out, target, deadline, run_case, preserve, manifest=None, preflight=None, release_gate=None):
+def execute(model, out, target, deadline, run_case, preserve, manifest=None, preflight=None,
+            release_gate=None, *, probe=False):
+    selected_cases = (("storage_fixture", 0),) if probe else CASES
+    start_reserve, execution_reserve, publication_reserve, episode_upload_reserve = (
+        (180, 150, 120, 90) if probe else (1440, 1140, 900, 420)
+    )
     out.mkdir(parents=True)
     metadata = out / "metadata"
     metadata.mkdir()
@@ -87,7 +92,7 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
     scratch = out / "staging"
     scratch.mkdir()
     cases = [{"suite": suite, "task": task, "trial": 0, "status": "unattempted"}
-             for suite, task in CASES]
+             for suite, task in selected_cases]
     write_json(metadata / "cases.json", cases)
     receipts = []
 
@@ -97,7 +102,7 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
             receipts.append(receipt)
         return receipt
 
-    publish(metadata, "planned", min(deadline - 900, time.time() + 240))
+    publish(metadata, "planned", min(deadline - publication_reserve, time.time() + 240))
     successful = False
     aligned = False
     try:
@@ -105,13 +110,13 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
             location = out / "preflight"
             location.mkdir()
             try:
-                preflight(location, time_budget(deadline - 1140, 300))
+                preflight(location, time_budget(deadline - execution_reserve, 300))
             finally:
-                receipt = publish(location, "preflight", min(deadline - 900, time.time() + 240))
+                receipt = publish(location, "preflight", min(deadline - publication_reserve, time.time() + 240))
             if release_gate is not None:
                 release_gate(location, receipt)
         for case in cases:
-            if deadline - time.time() < 1440:
+            if deadline - time.time() < start_reserve:
                 break
             key = (case["suite"], case["task"])
             name = f"{key[0]}-{key[1]}-0"
@@ -119,12 +124,12 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
             location.mkdir()
             forecast = key == CASES[0] or (key == ("libero_object", 0) and not aligned)
             write_json(location / "status.json", {**case, "status": "starting"})
-            publish(location, name + "-started", min(deadline - 1140, time.time() + 120))
-            if deadline - time.time() <= 1140:
+            publish(location, name + "-started", min(deadline - execution_reserve, time.time() + 120))
+            if deadline - time.time() <= execution_reserve:
                 break
             case["status"] = "interrupted"
             try:
-                run_case(model, key, location, time_budget(deadline - 1140, 300), forecast)
+                run_case(model, key, location, time_budget(deadline - execution_reserve, 300), forecast)
                 result = json.loads((location / "episode.json").read_text())
                 if (result["suite"], result["task"], result["trial"]) != (*key, 0):
                     raise ValueError("Unexpected episode identity")
@@ -139,7 +144,7 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
             finally:
                 write_json(location / "status.json", case)
                 try:
-                    publish(location, name, min(deadline - 420, time.time() + 240))
+                    publish(location, name, min(deadline - episode_upload_reserve, time.time() + 240))
                 except Exception:
                     case["artifact_status"] = "publication_failed"
                     raise
@@ -196,15 +201,22 @@ def main():
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--target", required=True, help="Unique GCS prefix or pre-existing durable directory")
     parser.add_argument("--run-id", help="Enables the required independent GCS restore gate on COS")
+    parser.add_argument("--probe-fixtures", type=Path)
     parser.add_argument("--deadline", required=True, type=float, help="Provider deletion timestamp in Unix seconds")
     args = parser.parse_args()
     if "@sha256:" not in args.image:
         parser.error("--image must be an immutable image reference")
+    if args.probe_fixtures and not (args.run_id or "").startswith("psl-cos-probe-"):
+        parser.error("--probe-fixtures requires an isolated psl-cos-probe run ID")
     worker = partial(run_case, image=args.image, vae=args.vae.resolve(), assets=args.assets.resolve(),
                      cos=bool(args.run_id))
     model = str(Path(args.model).resolve())
 
     def preflight(location, timeout):
+        if args.probe_fixtures:
+            for name in ("primary_image.png", "wrist_image.png", "sample_forecast.png"):
+                shutil.copyfile(args.probe_fixtures / name, location / name)
+            return
         name = f"psl-{uuid.uuid4().hex}"
         command = container_command(args.image, model, args.vae.resolve(), args.assets.resolve(),
                                     location.resolve(), name, cos=bool(args.run_id))
@@ -225,16 +237,24 @@ def main():
 
         preflight(location, timeout)
         challenge(location / "challenge.json", args.run_id,
-                  min(args.deadline - 1440, time.time() + 600))
+                  min(args.deadline - (180 if args.probe_fixtures else 1440), time.time() + 600))
 
     if args.run_id:
         from recovery_gate import release_uri
         release_uri(args.target)
         if args.target.rsplit("/", 1)[-1] != args.run_id:
             parser.error("--run-id must match the target prefix")
-    execute(model, args.out, args.target, args.deadline, worker, stage, manifest=args.manifest,
+    def fixture_episode(model, key, location, timeout, forecast):
+        shutil.copyfile(args.probe_fixtures / "rollout.mp4", location / "rollout.mp4")
+        write_json(location / "episode.json", {
+            "suite": key[0], "task": key[1], "trial": 0, "success": True,
+            "forecast_status": "aligned", "synthetic": True,
+        })
+
+    execute(model, args.out, args.target, args.deadline, fixture_episode if args.probe_fixtures else worker, stage,
+            manifest=args.manifest,
             preflight=gated_preflight if args.run_id else preflight,
-            release_gate=release_gate if args.run_id else None)
+            release_gate=release_gate if args.run_id else None, probe=bool(args.probe_fixtures))
 
 
 if __name__ == "__main__":

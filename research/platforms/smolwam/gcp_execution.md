@@ -24,6 +24,9 @@ set -euo pipefail
 P1_EPOCH=$(( $(date +%s) + 7140 ))
 P1_DEADLINE=$(python3 -c 'from datetime import datetime, timezone; import sys; print(datetime.fromtimestamp(int(sys.argv[1]), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))' "$P1_EPOCH")
 
+bash research/platforms/smolwam/cos_startup.sh --validate-launch \
+  "$P1_RUN" "$P1_EPOCH" "$P1_BUNDLE" "$P1_BUNDLE_SHA256" "$P1_INPUTS" "$P1_INPUTS_SHA256" gpu
+
 gcloud compute instances create "$P1_RUN" --project=predictive-state-learning --zone="$P1_ZONE" \
   --machine-type=g2-standard-4 --provisioning-model=STANDARD \
   --image=cos-125-19216-903-17 --image-project=cos-cloud \
@@ -31,7 +34,7 @@ gcloud compute instances create "$P1_RUN" --project=predictive-state-learning --
   --service-account=psl-worker@predictive-state-learning.iam.gserviceaccount.com --scopes=cloud-platform \
   --maintenance-policy=TERMINATE --no-restart-on-failure --termination-time="$P1_DEADLINE" \
   --instance-termination-action=DELETE --labels="psl-run=$P1_RUN" \
-  --metadata="enable-oslogin=TRUE,block-project-ssh-keys=TRUE,serial-port-enable=FALSE,psl-run=$P1_RUN,psl-deadline=$P1_EPOCH,psl-bundle=$P1_BUNDLE,psl-bundle-sha256=$P1_BUNDLE_SHA256,psl-inputs=$P1_INPUTS,psl-inputs-sha256=$P1_INPUTS_SHA256" \
+  --metadata="enable-oslogin=TRUE,block-project-ssh-keys=TRUE,serial-port-enable=FALSE,psl-mode=gpu,psl-run=$P1_RUN,psl-deadline=$P1_EPOCH,psl-bundle=$P1_BUNDLE,psl-bundle-sha256=$P1_BUNDLE_SHA256,psl-inputs=$P1_INPUTS,psl-inputs-sha256=$P1_INPUTS_SHA256" \
   --metadata-from-file=startup-script=research/platforms/smolwam/cos_startup.sh,psl-storage-client=research/platforms/smolwam/object_storage.py
 ```
 
