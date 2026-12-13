@@ -868,3 +868,7 @@ Richard accepted synthetic qualification and selected Gemini 4 Hydrogen with ind
 ## 2026-12-13 — Scientific review staged cost reassessment (reviewed 96d590e)
 
 Richard archived the 930-request baseline without authorizing the release budget. Codex proposed adjudicating recurrence before any separate warning-scoring decision and round-tripped compact numeric diagnostics across the full local queue. The [reassessment](assessments/smolwam_p2a_review_reassessment.md) separates planned estimates from proposed caps of US$24.50 gross for recurrence and US$21.98 gross for conditional prospective scoring, clarifies cache-price scenarios and records unresolved asset rights and applicable abuse logging. The archived manifest was preserved. No inference, uploads or cloud changes occurred.
+
+## 2026-12-13 — P2-A close-out recommendation (reviewed b7b9962)
+
+Richard accepted the staged reassessment, kept the scientific package sealed and did not authorize either review phase. Codex recommended closing P2-A as a completed exploratory capture with inconclusive scientific review. The [recommendation](assessments/smolwam_p2a_closeout_recommendation.md) records the observed trajectories, unmeasured hypotheses, prior-art overlap and reusable capabilities. No new experiments, evidence disclosure or intervention selection occurred. Final close-out is pending Richard's decision.
