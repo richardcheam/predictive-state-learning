@@ -1,5 +1,6 @@
 """Check the headless release gate without cloud resources."""
 
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -8,11 +9,18 @@ import unittest
 from unittest.mock import patch
 
 from driver import write_json
-from recovery_gate import challenge, publish_release, release_record, wait_for_release
+from recovery_gate import challenge, publish_release, release_record, wait_for_release, read_gcs_release
 from session import execute, stage
 
 
 class RecoveryGateTests(unittest.TestCase):
+    def test_cloud_release_reads_selected_generation(self):
+        responses = [io.BytesIO(b'{"generation":"42"}'), io.BytesIO(b'{"nonce":"new"}')]
+        with patch("recovery_gate.urllib.request.urlopen", side_effect=responses) as get:
+            result = read_gcs_release("gs://bucket/inputs/gates/demo.json", "fake", 5)
+        self.assertEqual(result, {"nonce": "new"})
+        self.assertTrue(get.call_args.args[0].full_url.endswith("?alt=media&generation=42"))
+
     def test_wait_for_matching_release(self):
         ticks = [1]
         records = iter([None, {"run_id": "expected"}])

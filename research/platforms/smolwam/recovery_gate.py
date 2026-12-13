@@ -52,7 +52,7 @@ def read_gcs_release(uri, token, timeout):
         remaining = end - time.monotonic()
         if remaining <= 0:
             raise TimeoutError("Release read exceeded deadline")
-        return urlopen(urllib.request.Request(url, headers=headers), timeout=remaining)
+        return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=remaining)
 
     try:
         with request(url) as response:
