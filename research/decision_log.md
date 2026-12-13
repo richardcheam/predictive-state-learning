@@ -806,3 +806,7 @@ Pinned LIBERO and the staged cabinet asset establish how to read placement and d
 ## 2026-12-13 — P2-A proposal after P1 closeout
 
 Richard confirmed the independently verified PR #13 squash merge at `436e04a` and requested a critical protocol proposal. Codex recommends using 24 fixed baseline episodes as an exploratory recurrence and observability check. Forecast value and recovery efficacy require distinct comparisons. No implementation or execution is approved. See the [P2-A proposal](assessments/smolwam_p2a_protocol_proposal.md).
+
+## 2026-12-13 — P2-A protocol revised after independent review at dd6ddf2
+
+ChatGPT conditionally accepted the fixed 24-case design. Codex recorded the ordered task and initial-state manifest, pinned file hashes, paired instrumentation check, timing and preservation reserve, separate task-8 outcomes and prospective event and censoring rules. A 32-action persistence interval triggers review. The comparator shares observations, history, proposed actions, task conditioning and scoring capacity with the forecast arm. Recurrence guides resource allocation, and warning timing alone cannot establish recoverability. Logged Sentinel, Foresight, ContactGuard and ReAP from primary abstracts. No novelty or architecture claim was advanced. The US$1.25 envelope remains provisional. Final protocol approval, implementation and execution remain pending.
