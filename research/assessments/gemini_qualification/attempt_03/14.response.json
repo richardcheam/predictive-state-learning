@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\n  \"observed\": \"left\",\n  \"grip\": \"closed\",\n  \"command\": \"left\"\n}",
+            "thoughtSignature": "AY89a18JDymKsklJqYMEd5FDOVYcXO1bfwc3t9hXmC1U+tSOCzpiEzTLsjD873A9rV/9QULejPhT6NIODG+8Vc+5HGQxuFDqGg8X0xsNxFazRCM17EaihFsh+y6Azs3dBhAexltrip72vU65xr7Ibo0X9PXzjclnD60s5g/J78nOvztIvCYy4XJADtgJ+UkQVHp3ENf5Mqlxd147a8hfse/NJMOBCZVXQS7OMqepc2JL/0nC3rTC0J1lvvVz8t0Lkmlkb8sAuN9VzrseaRW8653h1G3E4x30RDCb6b/HIOgimGFPkwcU2SdywikfpGNjfOSJb0FQiegFwS8iyqcEb1v/ERjl2yOgz7e8bd7sq3RkK5oOII7u5hN7ItCrzTskxYTZRwX07OmR2L/ksaYYOUVQPM3WH203kTN/VauN7zoQdeemMGNTQNjmySrLnNOffyjeCvYIrwt+5ZsRoyOo0IS1BtMfBfs9NMylhtUTVnhZDExLUA1iG3X1QgzHk/bHnCwh8zG/+x382kcj6gBbmz22O0emxN9YidHBaXmAOFitrGTPZDhrpfXLYJnY6RKnF4T0wUzu+8Qu537yRBMdQpv7QAc0AlFi+qlWHjdlXUvIws6SHP3RB533VQMihvPXkNT/6pR71PaKSQZSOMg1PfxA8lyKnEUpPviBakDIUpWrwfprU/1MVM3FECnnxQv8sQwuIOUTNsfASwMuUBDbe/agO6J4DcE2A20q+cDLT7T6eWw8YjijCz2RuAMEmHLUvHJG7YicOJMe+M7CbpFNU/9Q6tMGfUpiViXIR80NqrKu4oVOqcVwgKFwqdfj7Y5/SP4VgcGKeMJHXWtW9HSUeHxi5TBx1fLAFPeXGLGgo60WWCK8KRJGkntaOky2LzU0XC06VKip0JiDgFuRhQL76pej9N5/7DRd6/GUSqnLgRFP2Vn1ZHuD4TTXMfbMQ+BHjx7Ib2aqA9qlw7+7kuFreCbFCDsUm8+NCeuV96/E2ODDXoxngOvFcARbZV9RV6GKjNEuLPi6dPFR5Yie2/0AGBCDu7TYshk8YWtwaFJXXKSKR+/09zRrJ5UhxKQ5et12NzapUkB94RW8CCYns27XGyA2C2+KjUfRIuUk"
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3531,
+    "candidatesTokenCount": 40,
+    "totalTokenCount": 3767,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 3192
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 339
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 40
+      }
+    ],
+    "thoughtsTokenCount": 196
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "createTime": "2026-12-13T22:15:48.550482Z",
+  "responseId": "FBkfa9LMIa6Y_uYP_d7A0Ac"
+}

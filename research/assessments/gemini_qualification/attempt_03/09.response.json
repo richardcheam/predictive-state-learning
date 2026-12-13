@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\n  \"observed\": \"right\",\n  \"grip\": \"open\",\n  \"command\": \"right\"\n}",
+            "thoughtSignature": "AY89a19aceynNO1HBy7e1u8BS0WkXLYHRfkylxLv27Jg4l3Qqu9wJe3njAJ+sytV238FiGHufwM2G4EqRgrFUaUz7Ty2nX2+KRntu48mbGCLV27YLJdJUSD38bSTY4u59fUsZ9Q99ctsRbkR/xCA4e1YoWM8zjKS9+1g2urSPkSp5/t1O2rO9JEZK4sml7htTKDvkYXdfooYQjIga47dphUGPscVX++A63ZVE0gnMae2EQj2iyrc74zUDtESqbW1/U5BHx4BK9VYA3+1U7NV+lgTMVmBKESsnGafyIWq5yU6nGWw0gm92gO92qC+Do4y0024gnfte5dkfG3FWQZ0w5nsLZpiUcWWinZGu2EHZ7SqVz8IlQSwBUVwhC4NEA38tGcQRAOsqIwQOrR0cotnTKIVoHijwLCecj54yNZY7GY+NXSfYNb9hBOzR7jFNGNf4rIQ7tWB5NyDTNJy7D4v+daXxolTMpHekRbNSaLJbqk4yWrCOm6/idsu9Z/a2rThGylHVzQNMiR1QUIpEeGHYwkss01sRJ1YmyTZ7Qfkl8KeFCNKyTDzZeZDhhZ29wWj1pKHyE/Cr6G52cSR44CsYjWb0MjzpFevPJlvN/o5JaUjUEIpNY8VIqFDckLYvoa+p+u7YRE4r/OlHjym+aRIg75SYoF1lDX5M1t/hpZOnpqNGEw9UFB+W5ZDQq0CTvsgxjV4QJYJOgeJqBQSIyjvTqxo7mIRnXo2fKA/MACZExny4ExXtXrphXErZf9NCeoS4ytGFc3nXt/ICAkBONIBdmx3Pq5JTtUCfCg1NLYpELXcIT+5/u9j3WnopMdE/sRA1URzWE+3U43TEQqImGsUF1OPAfv2IJsD4IBLZAOcnSdGrLdjSmeWaNBzSjQuXQMwG0UBz/X7/5zB4ijAnYox1Kn7G+fyv+vdhLKXjbTUVWWGRkFCLP3dgCJobpCfVFG4lnJd0nnjbVcPzECpohQ/kEVaPc47G99zU9v1QR2cCUj5dHzM8iUSzn/9RzVhCl/HYBE2FzQY55WR2h60R/6UbboGsoOZmEhhwYV6godpxakxdua5lcndD4EZkt+yd028q9NxgCNm/AlH3d24BF4rcpRRC7V3Q4aMPUQcqus3kQ=="
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3531,
+    "candidatesTokenCount": 40,
+    "totalTokenCount": 3759,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 3192
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 339
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 40
+      }
+    ],
+    "thoughtsTokenCount": 188
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "createTime": "2026-12-13T22:15:05.271230Z",
+  "responseId": "6Rgfa_7GEL2D7NMP192vkAk"
+}

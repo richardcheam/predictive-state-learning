@@ -9,7 +9,7 @@ import uuid
 
 
 
-def diagnose(image, model, vae, assets, work, target, deadline):
+def diagnose(image, model, vae, assets, work, target, deadline, *, reserve=5400):
     from session import container_command, run_container, stage, time_budget
 
     out = work / "graphics"
@@ -18,7 +18,7 @@ def diagnose(image, model, vae, assets, work, target, deadline):
     (out / host.name).write_bytes(host.read_bytes())
     scratch = work / "graphics-staging"
     scratch.mkdir()
-    diagnosis_deadline = min(deadline - 5400, time.time() + 1200)
+    diagnosis_deadline = min(deadline - reserve, time.time() + 1200)
     def attempt(label, arguments, reason):
         location = out / label
         location.mkdir()

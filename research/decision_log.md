@@ -802,3 +802,77 @@ Independent review accepted the working baseline subject to local artifact inspe
 Richard authorised ingestion with a US$0.05 incremental gross limit. Added byte-verified execution provenance separately from the input staging revision and corrected supervisor archive membership. Created the Iowa dataset with explicit project-owner access after default dataset creation was rejected by sharing policy. Reservation checks showed no Iowa assignments. Both shared-slot loads passed, the first on-demand transaction inserted one run and twelve episodes, and the replay affected zero rows. The attempted verification SELECT hit anonymous dataset sharing policy. Canonical table reads verified the same hashes and counts, including eleven successes. The two merge jobs reported 209,715,200 billed bytes, about US$0.00119 gross at list price. Invoice reconciliation will append evidence separately from immutable run records. Job IDs and hashes are in the [ingestion record](platforms/smolwam/analytics/README.md).
 
 Pinned LIBERO and the staged cabinet asset establish how to read placement and drawer closure independently. The [source inspection](platforms/smolwam/p2_artifact_observations.md) records those semantics. No new episode or GPU execution occurred.
+
+## 2026-12-13 — P2-A proposal after P1 closeout
+
+Richard confirmed the independently verified PR #13 squash merge at `436e04a` and requested a critical protocol proposal. Codex recommends using 24 fixed baseline episodes as an exploratory recurrence and observability check. Forecast value and recovery efficacy require distinct comparisons. No implementation or execution is approved. See the [P2-A proposal](assessments/smolwam_p2a_protocol_proposal.md).
+
+## 2026-12-13 — P2-A protocol revised after independent review at dd6ddf2
+
+ChatGPT conditionally accepted the fixed 24-case design. Codex recorded the ordered task and initial-state manifest, pinned file hashes, paired instrumentation check, timing and preservation reserve, separate task-8 outcomes and prospective event and censoring rules. A 32-action persistence interval triggers review. The comparator shares observations, history, proposed actions, task conditioning and scoring capacity with the forecast arm. Recurrence guides resource allocation, and warning timing alone cannot establish recoverability. Logged Sentinel, Foresight, ContactGuard and ReAP from primary abstracts. No novelty or architecture claim was advanced. The US$1.25 envelope remains provisional. Final protocol approval, implementation and execution remain pending.
+
+## 2026-12-13 — Accepted P2-A implemented locally (reviewed de37d40)
+
+Richard accepted the scientific protocol and authorised local implementation only. The frozen P1 runtime now has a P2 mode that mounts reviewed capture code, validates the selected state manifest, preserves action-aligned forecasts and traces, and gates evaluation on parity, timing and independent preflight recovery. The blinded operator-only packet queue gates each next window on a sealed score; offline scoring retains unsampled and missed events separately. Local tests passed. Live CUDA, EGL, timing, artifact throughput and parity remain launch gates. No training, GPU or paid operations occurred. The US$1.25 provisional envelope is unchanged.
+
+Recorded ChatGPT's targeted literature update in the [cumulative prior-art note](assessments/smolwam_prior_art_2026-12-13.md). Before P3 selection, compare the actual P2 limitation with the closest existing methods. No novelty claim or protocol change follows from this update.
+
+## 2026-12-13 — Targeted P2-A implementation review closed (reviewed 46bd2a1)
+
+Richard accepted the scientific design and overall implementation. Corrected worst-case FP32 accounting to 79,478,784 uncompressed latent bytes, moved the anchor into the shared 1 GiB artifact pool, and added bounded essential-record recovery on oversize stops. A composed mocked rollout verifies predicates, actions, saved FP32 arrays and the exact terminal endpoint. Defined counterbalanced reviewer assignment, matched query denominators and separate task-8 stove and instructed-placement event scopes. Twenty-seven focused tests and fifteen subtests passed. The frozen image, 59-minute provider deadline, independent recovery gate and US$1.25 envelope remain in place. GPU execution remains pending separate approval.
+
+## 2026-12-13 — Single P2-A request rejected on capacity (reviewed ee27011)
+
+Richard authorised one bounded launch at the reviewed head, with no automatic retries. Verified the pinned input and image, quota, private routing and a gross planning reserve of US$1.2033 equivalent including VAT, FX and incremental retention. The Iowa b insert ended with a confirmed capacity stockout. No VM was allocated. Independent inventories were empty, all 24 cases were unattempted, and no scientific artifacts were made available to reviewers. Staging and rejection evidence are hash-verified on LaCie. See the [attempt report](platforms/smolwam/p2_attempt_2026-12-13.md). Another request requires fresh approval.
+
+## 2026-12-13 — P2-A baseline capture completed (reviewed 9869faa)
+
+Richard authorised bounded capacity-only requests within 30 minutes and one allocated session. Iowa c rejected the first request with verified empty inventories. Iowa a allocated the second and capacity requests stopped. The frozen inputs and graphics configuration passed live preflight, paired parity, timing and artifact projection, and independent recovery and release. The original 24 cases completed with 19 successes and five step-limit failures. Independently verified all 53 compressed bundles, 24 videos, trace and action alignment and FP32 arrays. VM cleanup was verified. Computed cost US$0.349 for VM and disk, US$0.522 estimated all-in with tax, FX margin, prior staging and retention. Final billing is pending. The [capture report](platforms/smolwam/p2_execution_result_2026-12-13.md) records per-task outcomes. Preserve reviewer separation. No prospective scoring, P3 selection, behavioural retries or training occurred.
+
+## 2026-12-13 — P2-A offline descriptive analysis and review isolation (reviewed 463dce4)
+
+Richard accepted data collection and authorised offline analysis. Preserved all 24 cases and prepared private predicate, geometry and action summaries plus 48 grouped review spans from 6,117 eligible persistence windows. Outcomes differ after earlier instructed-term attainment, especially partial drawer movement on both closure failures. Zero confirmed predicate losses give no positive examples for sensitivity or warning lead. Outcome-blind adjudicator and prospective reviewer isolation could not be verified in this session. Recurrence, adjudicated events, and warning and false-alarm statistics remain unresolved. No packets were distributed and no intervention was selected. See the [research-lead-only report](assessments/smolwam_p2a_offline_analysis.md).
+
+## 2026-12-13 — Isolated AI review feasibility (reviewed 1cc131f)
+
+Richard accepted the descriptive analysis and requested synthetic-only feasibility. The local synthetic payload and sealing check excluded four private canaries and rejected attempts to advance without the valid preceding score. Prepared a stateless, no-tool vision endpoint design, cost/workload scenarios and synthetic competence checks. Live endpoint isolation and competence remain unverified. Any scientific distribution remains pending owner approval. See the [feasibility note](assessments/smolwam_p2a_reviewer_feasibility.md).
+
+## 2026-12-13 — GCP-native reviewer feasibility (reviewed 5a3c4f0)
+
+Richard selected Gemini Platform as the preferred candidate for synthetic qualification. Codex verified ADC project permissions, global Hydrogen catalog metadata and durable project caching with read-only requests. The [Gemini assessment](assessments/smolwam_p2a_gemini_feasibility.md) proposes a bounded EU pilot and records unresolved live inference, temporal coverage and data-release gates. The frozen P2-A protocol and evidence are unchanged. No inference, upload, deployment or cloud configuration change was performed.
+
+## 2026-12-13 — Gemini synthetic qualification stopped (reviewed 9a27cb9)
+
+Richard authorized one 24-request synthetic-only pilot. Codex froze the cases, answer keys and stopping criteria at `9764278`. The first request returned HTTP 400 because the client used a single-region hostname pattern for the EU multiregion. Preserved the rejected request and response. No retry or model judgment occurred, 23 requests remain unattempted, and estimated incurred cost is US$0.00. The [pilot result](assessments/gemini_qualification/RESULT.md) records the documented EU hostname and the limits of the resulting evidence. Scientific evidence remains sealed.
+
+## 2026-12-13 — Corrected Gemini EU pilot stopped on resource exhaustion (reviewed 5b66cef)
+
+Richard authorized one corrected attempt. Codex re-froze only the manifest hostname and verified all 24 original payload hashes. Four text-only isolation calls returned exact structured responses with a stable Hydrogen model version. Call five returned HTTP 429 and the remaining 19 were unattempted. No retries, media judgments or scientific disclosure occurred. Computed cost was US$0.00481 before tax and currency conversion, and the full review cost remains unmeasured. The [result](assessments/gemini_qualification/RESULT.md) preserves transport evidence and documents two frozen fixture/key mismatches discovered in unattempted adjudication cases.
+
+## 2026-12-13 — Gemini continuation prepared (reviewed 6a0cf07)
+
+Richard accepted the incomplete qualification report and set conditions for a continuation subject to owner approval. Codex corrected two unattempted temporal fixtures while preserving the original manifests and acceptance criteria. Local media decoding verified all 24 answer keys and independently checked four prior seals. Mocked execution verified retry limits and timeout handling. The [continuation](assessments/gemini_qualification/CONTINUATION.md) awaits owner approval. No inference or scientific disclosure occurred.
+
+## 2026-12-13 — Gemini continuation stopped at first adjudication video (reviewed d75ed09)
+
+Richard approved resuming the frozen synthetic qualification. Codex preserved four prior seals and completed ten new exact judgments, bringing isolation to 6/6 and action checks to 8/8. Case 15 returned HTTP 200 with MAX_TOKENS and no answer after spending 400 reasoning tokens. The runner stopped with no retries and nine unattempted cases. There is no paired video/stills evidence. Computed cumulative spend was US$0.07879 before tax and currency conversion, and the hybrid full-review projection is US$6.70–13.19 before tax, conversion and subdivision overhead. See the [result and evidence](assessments/gemini_qualification/RESULT.md#approved-continuation). Scientific review remains blocked pending Richard’s research decision.
+
+## 2026-12-13 — Gemini adjudication amendment completed (reviewed 04e0263)
+
+Richard accepted the 14 prior judgments and approved increasing only the output-token allowance for the ten adjudication requests. All ten produced complete answers. Indexed stills passed 5/5. Native video passed 4/5 and did not meet the frozen criterion. Its incorrect event label occurred on the short-motion fixture despite correctly identifying the jump and late onset. Computed cumulative spend was US$0.20550 equivalent with the tax and currency margin. The [final qualification record](assessments/gemini_qualification/RESULT.md#adjudication-output-budget-amendment) preserves the paired results and measured synthetic cost scenarios. No scientific disclosure or further qualification is authorized.
+
+## 2026-12-13 — Indexed-stills scientific review package sealed (reviewed eb4c1b0)
+
+Richard accepted synthetic qualification and selected Gemini 4 Hydrogen with indexed stills. Codex prepared 502 prospective and 428 independent adjudication requests locally. The package retains all 48 grouped spans and 6,117 candidate windows, both cameras, action alignment, counterbalanced roles and sealed delivery metadata. Native video's failed fixture remains on record. The [release assessment](assessments/smolwam_p2a_scientific_release.md) sets a US$66.61 gross no-cache ceiling, identifies unresolved disclosure rights and retention requirements, and preserves the distinction between synthetic and scientific validity. No uploads, inference or cloud configuration changes occurred.
+
+## 2026-12-13 — Scientific review staged cost reassessment (reviewed 96d590e)
+
+Richard archived the 930-request baseline without authorizing the release budget. Codex proposed adjudicating recurrence before any separate warning-scoring decision and round-tripped compact numeric diagnostics across the full local queue. The [reassessment](assessments/smolwam_p2a_review_reassessment.md) separates planned estimates from proposed caps of US$24.50 gross for recurrence and US$21.98 gross for conditional prospective scoring, clarifies cache-price scenarios and records unresolved asset rights and applicable abuse logging. The archived manifest was preserved. No inference, uploads or cloud changes occurred.
+
+## 2026-12-13 — P2-A close-out recommendation (reviewed b7b9962)
+
+Richard accepted the staged reassessment, kept the scientific package sealed and did not authorize either review phase. Codex recommended closing P2-A as a completed exploratory capture with inconclusive scientific review. The [recommendation](assessments/smolwam_p2a_closeout_recommendation.md) records the observed trajectories, unmeasured hypotheses, prior-art overlap and reusable capabilities. No new experiments, evidence disclosure or intervention selection occurred. Final close-out is pending Richard's decision.
+
+## 2026-12-13 — P2-A closed (reviewed e6cae71)
+
+Richard approved closing P2-A as a completed exploratory capture with inconclusive scientific review. Stagnation recurrence, predictive warning usefulness and intervention efficacy remain unmeasured. All experimental artifacts, the sealed reviewer package, synthetic qualification and negative results, cost records and cumulative literature assessment are preserved. P3 is unselected and no further execution is authorized. The [final close-out](assessments/smolwam_p2a_closeout_recommendation.md) is in draft PR #14 pending independent pre-merge verification and separate merge approval.

@@ -1,0 +1,28 @@
+# Cumulative prior-art update · 2026-12-13
+
+ChatGPT supplied the targeted update. Codex checked the primary abstracts linked below, except JEPA-TTT, which was scoped from the primary project page. Descriptions are author-reported. Full experimental methods, code, compatibility, statistics, ablations and releases were not independently audited here. Keep the [P2-A monitoring references](smolwam_p2a_protocol_proposal.md#prior-art-reviewed-for-scope), the [P0 assessment](smolwam_p0_readiness.md) and historical [scientific synthesis](../study/07_scientific_synthesis.md) as part of the cumulative record.
+
+## Closed-loop adaptation
+
+- **AdaJEPA (v1):** Observed transitions update a latent world model between MPC replans. The abstract reports goal-reaching gains with few gradient steps. Scope is adaptive MPC, with no established transfer to frozen SmolWAM diagnosis. [Primary abstract](https://arxiv.org/abs/2606.32026v1)
+- **OpTTA (v1, priority):** Adds a goal-reaching cost on candidate rollouts to prediction-based test-time adaptation. Relevant to the gap between predicting experienced transitions and choosing better actions. The proposed P2-A comparison tests no candidate-action planner or adaptation. [Primary abstract](https://arxiv.org/abs/2610.35636v1)
+- **JEPA-TTT:** Persistent test-time training of latent world models for planning under dynamics shifts. The project page establishes this scope. Training protocol, task overlap and suitability for short-horizon failure monitoring remain unverified. [Primary project page](https://jepa-ttt.github.io/)
+- **LAPA (v1, priority):** Learns where its own controller lands and uses failure attribution to assign adaptation within a planning hierarchy. The abstract's competence-gap claim concerns off-demonstration-support subgoals. P2-A does not establish a hierarchy or that particular gap. [Primary abstract](https://arxiv.org/abs/2612.04158v1)
+
+## Failure detection and recovery
+
+- **VSAS/AVS (v1, priority):** Detects stagnation from persistent visual-state and attention stability, and amplifies state changes as a training-free response. A close comparator if repetitive ineffective policy actions recur. The necessary SmolWAM signals and comparable thresholds remain unverified. [Primary abstract](https://arxiv.org/abs/2612.16143v1)
+- **FAVOR (v1, priority):** Uses predicted visual anchors, observations and executed actions for verification and online recovery. Direct overlap with future-guided recovery. Its anchor and recovery interfaces have not been mapped to SmolWAM's joint single-endpoint output. [Primary abstract](https://arxiv.org/abs/2610.06280v1)
+- **When to Trust Imagination (v3):** A learned future–reality verifier gates adaptive execution and replanning, alongside horizon-mixture training. Reported speed and success gains concern the authors' benchmark and robot setup. P2-A keeps execution fixed. [Primary abstract](https://arxiv.org/abs/2605.06222v3)
+- **Backtrack (v1):** Learns a failure head from outcome-labeled rollouts of frozen VLAs and retraces executed arm motion before retrying. Relevant to whether a simple recovery choice improves completion. Retracing the arm need not restore displaced objects. [Primary abstract](https://arxiv.org/abs/2610.32941v1)
+- **Causal-History Test-Time Scaling (v1):** Uses progress-triggered history repair and compares continuation hypotheses for autoregressive WAMs. The causal-prefix and KV-state mechanism assumes architecture support absent from the P2-A design. [Primary abstract](https://arxiv.org/abs/2609.18016v1)
+- **LIBERO-RECOVER (v4):** Constructs recovery scenarios using manipulation failures and distinguishes retry, adaptation, object-state and environmental recovery. A benchmark reference for a later behavioural test. P2-A observes native rollouts from fixed official starts. [Primary abstract](https://arxiv.org/abs/2609.05178v4)
+
+## Predictive representation and action coupling
+
+- **Fast-WAM (v2):** Separates video co-training from explicit future generation at inference and reports competitive policy performance without generation. This does not evaluate readable forecast utility for monitoring a frozen policy. [Primary abstract](https://arxiv.org/abs/2603.16666v2)
+- **BadWAM (v2):** Its adversarial evaluation shows a failure of alignment between imagined futures and executed actions under perturbation. That counterexample does not establish the frequency of such divergence on ordinary P2-A starts. [Primary abstract](https://arxiv.org/abs/2607.15207v2)
+- **LAWA (v2):** Uses compact latent actions as intentions and reports gains over matched Fast-WAM under scarce data and shifts. Relevant to action-future coupling; those trained models and benchmarks do not measure our decoded-monitor contrast. [Primary abstract](https://arxiv.org/abs/2608.24882v2)
+- **SPARK (v1, priority):** Continual WAM experiments compare native-action deterioration with what an inverse-dynamics decoder can recover from imagined futures. The abstract emphasises representation drift and readout stability, and reports retention with frozen-encoder behaviour cloning too. This concerns continual replay and does not establish why a frozen policy stagnates. [Primary abstract](https://arxiv.org/abs/2612.13298v1)
+
+Generic closed-loop adaptation, predictive failure detection, stagnation mitigation and forecast-guided recovery are substantially investigated. Before selecting a P3 intervention, compare the actual P2 limitation, signals, supervision, action access and behavioural evidence with the closest methods. Prioritise VSAS, FAVOR, OpTTA, LAPA and SPARK as applicable. Novelty requires that targeted comparison. This update adds no experiment, dependency or design change.

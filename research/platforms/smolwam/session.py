@@ -34,11 +34,34 @@ def time_budget(deadline, ceiling):
     return min(ceiling, remaining)
 
 
-def stage(directory, target, scratch, name, deadline):
+class ArtifactBudgetExceeded(RuntimeError):
+    pass
+
+
+P2_ARTIFACT_BYTES = 1024**3
+P2_RESERVE_BYTES = 32 * 1024**2
+P2_ESSENTIAL_FILES = ("episode.json", "trace.json", "queries.json", "status.json", "evaluation.log",
+                      "p2-preflight.json", "p2-manifest.json", "preflight.log")
+
+
+def preserve_p2_essentials(source, scratch, name, publish, deadline):
+    """Preserve small diagnostic records after an oversize stop, when possible."""
+    location = scratch / f"{name}-essential"
+    location.mkdir()
+    for filename in P2_ESSENTIAL_FILES:
+        path = source / filename
+        if path.is_file():
+            shutil.copyfile(path, location / filename)
+    return publish(location, f"{name}-essential", deadline)
+
+
+def stage(directory, target, scratch, name, deadline, *, max_bytes=None):
     """Preserve a bundle, restore it, then publish its immutable receipt."""
     bundle = scratch / f"{name}.tar.gz"
     subprocess.run(["tar", "-czf", str(bundle), "-C", str(directory), "."],
                    check=True, timeout=time_budget(deadline, 60), env={**os.environ, "LC_ALL": "C"})
+    if max_bytes is not None and bundle.stat().st_size > max_bytes:
+        raise ArtifactBudgetExceeded(f"Portable artifact budget exceeded: {name}")
     uri = f"{target.rstrip('/')}/{bundle.name}"
     recovered = scratch / f"recovered-{bundle.name}"
     receipt_path = scratch / f"{name}.receipt.json"
@@ -78,11 +101,17 @@ def stage(directory, target, scratch, name, deadline):
 
 
 def execute(model, out, target, deadline, run_case, preserve, manifest=None, preflight=None,
-            release_gate=None, *, probe=False):
+            release_gate=None, *, probe=False, p2=False, timing=None):
     selected_cases = (("storage_fixture", 0),) if probe else CASES
     start_reserve, execution_reserve, publication_reserve, episode_upload_reserve = (
         (180, 150, 120, 90) if probe else (1440, 1140, 900, 420)
     )
+    if p2:
+        from p2_capture import CASES as P2_CASES
+
+        start_reserve, execution_reserve, publication_reserve, episode_upload_reserve = (600, 540, 420, 360)
+    else:
+        P2_CASES = [(suite, task, 0) for suite, task in selected_cases]
     out.mkdir(parents=True)
     metadata = out / "metadata"
     metadata.mkdir()
@@ -90,8 +119,8 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
         shutil.copyfile(manifest, metadata / "run.json")
     scratch = out / "staging"
     scratch.mkdir()
-    cases = [{"suite": suite, "task": task, "trial": 0, "status": "unattempted"}
-             for suite, task in selected_cases]
+    cases = [{"suite": suite, "task": task, "trial": trial, "status": "unattempted"}
+             for suite, task, trial in P2_CASES]
     write_json(metadata / "cases.json", cases)
     receipts = []
 
@@ -111,14 +140,25 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
             try:
                 preflight(location, time_budget(deadline - execution_reserve, 300))
             finally:
-                receipt = publish(location, "preflight", min(deadline - publication_reserve, time.time() + 240))
+                try:
+                    receipt = publish(location, "preflight", min(deadline - publication_reserve, time.time() + 240))
+                except ArtifactBudgetExceeded:
+                    if p2:
+                        preserve_p2_essentials(location, scratch, "preflight", publish,
+                                               min(deadline - 120, time.time() + 90))
+                    raise
             if release_gate is not None:
                 release_gate(location, receipt)
-        for case in cases:
+        for index, case in enumerate(cases):
+            if p2 and (timing["case_seconds"] * (len(cases) - index) + start_reserve
+                       > deadline - time.time()):
+                break
             if deadline - time.time() < start_reserve:
                 break
             key = (case["suite"], case["task"])
-            name = f"{key[0]}-{key[1]}-0"
+            if p2:
+                key = (*key, case["trial"])
+            name = f"{key[0]}-{key[1]}-{case['trial']}"
             location = out / name
             location.mkdir()
             forecast = key == CASES[0] or (key == ("libero_object", 0) and not aligned)
@@ -128,12 +168,16 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
                 break
             case["status"] = "interrupted"
             try:
-                run_case(model, key, location, time_budget(deadline - execution_reserve, 300), forecast)
+                case_start = time.monotonic()
+                timeout = timing["case_seconds"] if p2 else 300
+                run_case(model, key, location, time_budget(deadline - execution_reserve, timeout), forecast)
                 result = json.loads((location / "episode.json").read_text())
-                if (result["suite"], result["task"], result["trial"]) != (*key, 0):
+                if (result["suite"], result["task"], result["trial"]) != (key if p2 else (*key, 0)):
                     raise ValueError("Unexpected episode identity")
                 if not isinstance(result["success"], bool) or not (location / "rollout.mp4").is_file():
                     raise ValueError("Incomplete episode output")
+                if p2 and not all((location / name).is_file() for name in ("trace.json", "queries.json")):
+                    raise ValueError("Missing P2 diagnostic records")
                 aligned |= result["forecast_status"] == "aligned"
                 successful |= result["success"]
                 case["status"] = "completed"
@@ -144,16 +188,27 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
                 write_json(location / "status.json", case)
                 try:
                     publish(location, name, min(deadline - episode_upload_reserve, time.time() + 240))
+                except ArtifactBudgetExceeded:
+                    case["artifact_status"] = "budget_exceeded"
+                    if p2:
+                        try:
+                            preserve_p2_essentials(location, scratch, name, publish,
+                                                   min(deadline - 120, time.time() + 90))
+                        except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+                            case["diagnostic_recovery_error"] = str(error)
+                    raise
                 except Exception:
                     case["artifact_status"] = "publication_failed"
                     raise
                 case["artifact_status"] = "verified"
+            if p2:
+                timing["case_seconds"] = max(timing["case_seconds"], int(time.monotonic() - case_start) + 1)
     finally:
         write_json(metadata / "cases.json", cases)
         write_json(metadata / "receipts.json", receipts)
         publish(metadata, "final", min(deadline - 120, time.time() + 240))
 
-    if any(case["status"] != "completed" for case in cases) or not aligned or not successful:
+    if any(case["status"] != "completed" for case in cases) or (not p2 and (not aligned or not successful)):
         raise RuntimeError("Incomplete smoke deliverables")
 
 
@@ -170,11 +225,19 @@ def container_command(image, model, vae, assets, location, name, *, cos=False, g
     ]
 
 
-def run_case(model, key, location, timeout, forecast, *, image, vae, assets, cos=False, graphics_args=()):
+def run_case(model, key, location, timeout, forecast, *, image, vae, assets, cos=False, graphics_args=(), p2=False, p2_control=False):
     name = f"psl-{uuid.uuid4().hex}"
     command = container_command(image, model, vae, assets, location.resolve(), name, cos=cos, graphics_args=graphics_args)
-    command += ["python", "/app/driver.py", "--model", "/inputs/model",
+    driver_path = "/app/driver.py"
+    if p2 or p2_control:
+        command[-1:-1] = ["--mount", f"type=bind,src={Path(__file__).parent},dst=/psl,readonly"]
+        driver_path = "/psl/driver.py"
+    command += ["python", driver_path, "--model", "/inputs/model",
                 "--suite", key[0], "--task", str(key[1]), "--out", "/out"]
+    if p2:
+        command += ["--p2", "--trial", str(key[2])]
+    if p2_control:
+        command.append("--p2-control")
     if forecast:
         command.append("--forecast")
     run_container(command, name, location / "evaluation.log", timeout)
@@ -201,6 +264,7 @@ def main():
     parser.add_argument("--target", required=True, help="Unique GCS prefix or pre-existing durable directory")
     parser.add_argument("--run-id", help="Enables the required independent GCS restore gate on COS")
     parser.add_argument("--diagnose-graphics", action="store_true")
+    parser.add_argument("--p2", action="store_true")
     parser.add_argument("--probe-fixtures", type=Path)
     parser.add_argument("--deadline", required=True, type=float, help="Provider deletion timestamp in Unix seconds")
     args = parser.parse_args()
@@ -210,14 +274,27 @@ def main():
         parser.error("--probe-fixtures requires an isolated psl-cos-probe run ID")
     if args.diagnose_graphics and (not args.run_id or args.probe_fixtures):
         parser.error("--diagnose-graphics requires a live GPU run")
+    if args.p2 and (not args.diagnose_graphics or not (args.run_id or "").startswith("psl-p2a-")
+                    or not 0 < args.deadline - time.time() <= 3540):
+        parser.error("P2 requires headless graphics preflight and a 59-minute or shorter deadline")
     model = str(Path(args.model).resolve())
     vae = args.vae.resolve()
     assets = args.assets.resolve()
     graphics_args = ()
+    timing = {}
+    manifest_path = None
+    remaining_bytes = P2_ARTIFACT_BYTES - P2_RESERVE_BYTES
+    diagnostic_bytes = 8 * 1024**2
 
     def worker(model, key, location, timeout, forecast):
         run_case(model, key, location, timeout, forecast, image=args.image, vae=vae, assets=assets,
-                 cos=bool(args.run_id), graphics_args=graphics_args)
+                 cos=bool(args.run_id), graphics_args=graphics_args, p2=args.p2)
+        if args.p2:
+            record = json.loads((location / "episode.json").read_text())
+            manifest = json.loads(manifest_path.read_text())["cases"]
+            expected, = [r for r in manifest if (r["task"], r["trial"]) == key[1:]]
+            if record["selected_state_sha256"] != expected["state_sha256"]:
+                raise ValueError("Selected state differs from verified preflight manifest")
 
     def preflight(location, timeout):
         if args.probe_fixtures:
@@ -240,17 +317,23 @@ def main():
                          release_record(record, receipt), record["expires"])
 
     def gated_preflight(location, timeout):
-        nonlocal graphics_args
+        nonlocal graphics_args, manifest_path
         from recovery_gate import challenge
 
         if args.diagnose_graphics:
             from graphics import diagnose
 
-            graphics_args = diagnose(args.image, model, vae, assets, args.out.parent, args.target, args.deadline)
-            timeout = time_budget(args.deadline - 1140, 300)
+            graphics_args = diagnose(args.image, model, vae, assets, args.out.parent, args.target,
+                                     args.deadline, reserve=2700 if args.p2 else 5400)
+            timeout = time_budget(args.deadline - (540 if args.p2 else 1140), 300)
         preflight(location, timeout)
+        if args.p2:
+            from p2_preflight import check
+
+            timing.update(check(args, model, vae, assets, location, graphics_args, preserve))
+            manifest_path = location / "p2-manifest.json"
         challenge(location / "challenge.json", args.run_id,
-                  min(args.deadline - (180 if args.probe_fixtures else 1440), time.time() + 600))
+                  min(args.deadline - (180 if args.probe_fixtures else 600 if args.p2 else 1440), time.time() + 600))
 
     if args.run_id:
         from recovery_gate import release_uri
@@ -264,10 +347,25 @@ def main():
             "forecast_status": "aligned", "synthetic": True,
         })
 
-    execute(model, args.out, args.target, args.deadline, fixture_episode if args.probe_fixtures else worker, stage,
+    def preserve(location, target, scratch, name, deadline):
+        nonlocal remaining_bytes, diagnostic_bytes
+        if not args.p2:
+            return stage(location, target, scratch, name, deadline)
+        if name == "final":
+            return stage(location, target, scratch, name, deadline, max_bytes=1024**2)
+        essential = name.endswith("-essential")
+        receipt = stage(location, target, scratch, name, deadline,
+                        max_bytes=diagnostic_bytes if essential else remaining_bytes)
+        if essential:
+            diagnostic_bytes -= receipt["bytes"]
+        else:
+            remaining_bytes -= receipt["bytes"]
+        return receipt
+
+    execute(model, args.out, args.target, args.deadline, fixture_episode if args.probe_fixtures else worker, preserve,
             manifest=args.manifest,
             preflight=gated_preflight if args.run_id else preflight,
-            release_gate=release_gate if args.run_id else None, probe=bool(args.probe_fixtures))
+            release_gate=release_gate if args.run_id else None, probe=bool(args.probe_fixtures), p2=args.p2, timing=timing)
 
 
 if __name__ == "__main__":

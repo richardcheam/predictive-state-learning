@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\n  \"label\": \"indeterminate\",\n  \"jump\": \"unknown\",\n  \"onset\": \"unknown\"\n}",
+            "thoughtSignature": "AY89a18JJy6XrDxFN7DyLiaeSJJcGlWWa0VuZoE1xU9P1rFbyGmwNC2nQ63N3J70n+MqWdt73dhAqwD2sEyggiHQmOZlP2cRa4/Kr6ij6N7CsHkuO3kCK+3Irg8zEjP9AZOr0rqNcsMzzJrZoaZEclcBAmo3UcWo1xrZPywn9bcSaCGR/yGtvxlbMyxMCBuu1xJBfnblCHCklulXiR2A4HqK4JRouOgGp/1DjGkKldtVakjEweggu+B9JAnVOm7W6bsIJdj8v7J3Tx6X1nsRohmkjXXhDuZWZkS2zl1OgCeR+HoNGJxwTbHKHz3LjALddT7aI1lkz0ZXtUkCk9+5Xusk14YHCbfOnxbJw9AzwJPSootIKf2us8IlIti9mQFWlF7/sHoZ6sr2eRyX5vttD9UERjqgHRpmF0Vh/c0YW9R7AnN+WEM/cJozwaxIJNb0mxgztPuVhjevar+cVJdypI7LHIM2BMSJjEF4WbiyKSZdZeJwYFmHSAX7uNrBJRMZjZ/Bp3mCq/macYeovydNafckhKoABfbyTu8Us4chmVzNvY/QhGi0RR29xtpskBseLAENoOWERNK9EBRzih2GYO+a/aLV94mZ2p6CRVX6xsI0j2X/5t5j3yPTNiFdGdBvm5N+n7VldvRuusWAcBrlaq0FbT+YIcfS209puC6eBQJ/jQxfY1YgIqTllh9/nVl5H4M444Vejpx0bhlzCdl1gbieVykwKJ08xP8Iwnee4PX9FzUgtc1K1VClD6q2EPdfO3Wf85ZupUk0fFUhZ2d8QGilrtpvzjFfbiYgOXCz9uJ634574eRCDCjJwhnYbRLYcXFvRDiUA9/eNS1iIuYg4b6sPoYPrgkT7+mkcS8Qpw9Tc7bfqjIybZd+Nf3XLV3+goOC2xXosWV/+L0FwZC83QVQTV/9dqFgoeVNhKuuPVTAPk4IjhkvocSjGNLnCL8gPZ/u+MgH4n1o0knW+rzc8/jLFtN57VS8gNcAI6sQTcSmhm14xbF/fF8mJv8guevQw0TGj59QX5LNOy0VeS39pbo6HVXDqR9jd68Wyq30GKt2xgo6QkJTqAyQtitgJjEGbiBiEH+x0u6Ef2XZWKMiHOqoB+/BFEPWlfLwqJ/moLh1i+xf1ciceJjSzAODGF4ONF1OvQnMUQvxgxTFkleUCx291CaoXNNBiWbSL2Qr4RmkqgeAToKkddjh0gTm7mdhQkYxmJINv2NGwed8z7aEr04WGe4M91no5yy4E7O9Km18RP7t5T3UqRCs4PB0LSN2dDLf317oSNHPkdRdY/tu/Ax2bYBAfLIBM7noh2y0w148nu8+XoslUTPCmgGEZHKLV8uyFoV8vdQihJ2RaDjL3vYqZUz41GTPjSfHrVhSGxecm/x2AQ9RQ3hzoTJKHpvSH4K8GF7bGpNjmihBeURVVBx1OmjQ6yrFi5fDyKOeQXyk0CvUxTMlzpPwy3KCB5Qafe94jZYwuSkYRT4OPSa3yHtNpJZjyVRLZsnZ2c/WWxMyNrFZkoNIB9cKLBGmGm8UzuxHUemSMynLXHBENwULl4YWMaQN80KrZ4iRvZ0DY72rXHn08OdW9g9NnM1ibBz929kWPidKy6WTsXUEl4Xn1i/++4sTKU9d6Asuzdm+LDnZPciwel9V26E1MbxXc/ItQUnfJL6S8HEdp2n8KvSfvQ=="
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 1505,
+    "candidatesTokenCount": 41,
+    "totalTokenCount": 1787,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 425
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1080
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 41
+      }
+    ],
+    "thoughtsTokenCount": 241
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "createTime": "2026-12-13T22:20:53.384872Z",
+  "responseId": "RRofa-i-F_6Z_uYPosCF0AU"
+}
