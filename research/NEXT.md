@@ -10,8 +10,8 @@ The second independent review at `9157be0` is addressed in the validation hooks,
 
 ## Next decision
 
-Richard authorized zero-offset preparation and one native build. Quota is sufficient. The dedicated IAP subnet/firewall, private storage/registry and scoped build/worker identities are in place. Organization policy prevents the additional IAP binding for the current operator. The only build failed after 22.447 s at APT package resolution. No image exists and no retry was run. See the [build record](platforms/smolwam/gcp_build_2026-12-13.md) for evidence, gross costs and the LaCie archive.
+The [recovery record](platforms/smolwam/gcp_build_recovery_2026-12-13.md) confirms the second recovery attempt published the validated Linux amd64 image. Use its immutable digest. The two recovery attempts totaled US$0.11245 gross worker compute. Review registry retention by day 21. Local observations, logs and registry evidence are hashed on LaCie.
 
-Resolve the operator IAP/OS Login access path and review an APT snapshot correction before separately authorizing another build. P1 provisioning needs separate approval after a validated registry image and independent artifact recovery. Prepare BigQuery ingestion after preserving actual results.
+Existing Owner permissions cover IAP and project-side OS Login. The active external principal lacks the organization-level OS Login permission and has no POSIX profile or registered SSH key. Confirm an organization-eligible operator or an approved external-user path before provisioning. Richard must explicitly approve the GPU run. Verify actual IAP/OS Login, GPU/EGL, model loading and independent artifact recovery before the first episode. Prepare BigQuery ingestion after preserving actual results.
 
 Training, architecture modification, large downloads, billable preparation and P1 execution remain paused pending explicit authorization. Round 50 is inactive. E01, WM01, OC01, LP01, LP02, JW01 and S07 remain archived, and the E01 held-out manifest stays sealed. O3 was not advanced. O1/O2/O4 remain recorded observations. PR #13 stays draft pending explicit owner direction.
