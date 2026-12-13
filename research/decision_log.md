@@ -848,3 +848,7 @@ Richard authorized one 24-request synthetic-only pilot. Codex froze the cases, a
 ## 2026-12-13 — Corrected Gemini EU pilot stopped on resource exhaustion (reviewed 5b66cef)
 
 Richard authorized one corrected attempt. Codex re-froze only the manifest hostname and verified all 24 original payload hashes. Four text-only isolation calls returned exact structured responses with a stable Hydrogen model version. Call five returned HTTP 429 and the remaining 19 were unattempted. No retries, media judgments or scientific disclosure occurred. Computed cost was US$0.00481 before tax and currency conversion, and the full review cost remains unmeasured. The [result](assessments/gemini_qualification/RESULT.md) preserves transport evidence and documents two frozen fixture/key mismatches discovered in unattempted adjudication cases.
+
+## 2026-12-13 — Gemini continuation prepared (reviewed 6a0cf07)
+
+Richard accepted the incomplete qualification report and set conditions for a continuation subject to owner approval. Codex corrected two unattempted temporal fixtures while preserving the original manifests and acceptance criteria. Local media decoding verified all 24 answer keys and independently checked four prior seals. Mocked execution verified retry limits and timeout handling. The [continuation](assessments/gemini_qualification/CONTINUATION.md) awaits owner approval. No inference or scientific disclosure occurred.

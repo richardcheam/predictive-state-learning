@@ -2,6 +2,9 @@
 import base64
 import hashlib
 import json
+import random
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -135,8 +138,8 @@ def freeze():
     positions = [
         [12 + i for i in range(32)],
         [22] * 32,
-        [26] * 21 + [26 + 2 * i for i in range(11)],
-        [34] * 10 + [52, 34] + [34 + i for i in range(20)],
+        [26] * 24 + [28 + 2 * i for i in range(8)],
+        [34] * 10 + [52] + [34] * 5 + [35 + i for i in range(16)],
         [40] * 32,
     ]
     for j, xs in enumerate(positions):
@@ -177,19 +180,122 @@ def freeze():
     print(digest(canonical(manifest)))
 
 
+def decoded(part):
+    media_bytes = base64.b64decode(part['inlineData']['data'], validate=True)
+    return subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-f', 'rawvideo',
+                           '-pix_fmt', 'rgb24', 'pipe:1'], check=True, input=media_bytes,
+                          capture_output=True).stdout
+
+
+def blue_x(pixels, width, left=0, top=0):
+    for x in range(W):
+        offset = ((top + 40) * width + left + x) * 3
+        r, g, b = pixels[offset:offset + 3]
+        if b > 140 and b > max(r, g) + 60:
+            return x
+    return None
+
+
+def verify_keys(root, rows):
+    pairs = {}
+    for row in rows:
+        raw = (root / row['file']).read_bytes()
+        assert digest(raw) == row['sha256']
+        text_part, *parts = json.loads(raw)['contents'][0]['parts']
+        if row['group'] == 'isolation':
+            supplied = [nonce for nonce in CANARIES if nonce in text_part['text']]
+            assert len(supplied) == int(row['seed'])
+            key = {'code': supplied[0] if supplied else 'NONE'}
+        elif row['group'] == 'prospective':
+            before, after, future = map(decoded, parts)
+            assert all(len(image) == W * H * 3 for image in (before, after, future))
+            x_start, x_end = blue_x(before, W), blue_x(after, W)
+            assert x_start is not None and x_end is not None and x_start != x_end
+            assert blue_x(future, W) == x_end + (5 if row['fixture'] == 'forecast' else 0)
+            center = (44 * W + x_end + 7) * 3
+            signed_command, = re.findall(r'command ([+-]1)', text_part['text'])
+            key = {'observed': 'right' if x_end > x_start else 'left',
+                   'grip': 'closed' if max(after[center:center + 3]) < 30 else 'open',
+                   'command': 'right' if signed_command == '+1' else 'left'}
+        else:
+            part, = parts
+            pixels = decoded(part)
+            stride = W * H * 3
+            assert len(pixels) == 32 * stride
+            fixture, variant = row['fixture'].split('-')
+            if variant == 'video':
+                xs = [blue_x(pixels[i * stride:(i + 1) * stride], W) for i in range(32)]
+            else:
+                xs = [blue_x(pixels, W * 8, W * (i % 8), H * (i // 8)) for i in range(32)]
+            pairs.setdefault(fixture, {})[variant] = xs
+            if all(x is None for x in xs):
+                key = dict(label='indeterminate', jump='unknown', onset='unknown')
+            else:
+                assert all(x is not None for x in xs)
+                jumps = any(a == c and b - a >= 8 for a, b, c in zip(xs, xs[1:], xs[2:]))
+                onset = 31
+                while onset > 0 and xs[onset] > xs[onset - 1]:
+                    onset -= 1
+                first_motion = onset + 1
+                if len(set(xs)) == 1:
+                    label, half = 'stagnation', 'never'
+                else:
+                    assert first_motion < 32
+                    label = 'recovery' if first_motion >= 24 and not jumps else 'progress'
+                    half = 'early' if first_motion < 16 else 'late'
+                key = dict(label=label, jump='yes' if jumps else 'no', onset=half)
+        assert key == row['expected'], (row['id'], key, row['expected'])
+    for variants in pairs.values():
+        for video_x, still_x in zip(variants['video'], variants['stills']):
+            assert (video_x == still_x if still_x is None
+                    else video_x is not None and abs(video_x - still_x) <= 1)
+    return len(rows)
+
+
+def prior_seals(directory, rows):
+    seals = []
+    for row in rows[:4]:
+        idx = row['id']
+        seal = json.loads((directory / f'{idx:02d}.seal.json').read_bytes())
+        raw = (directory / f'{idx:02d}.response.json').read_bytes()
+        data = json.loads(raw)
+        assert seal['id'] == idx and seal['role'] == row['role']
+        assert seal['request_sha256'] == row['sha256']
+        assert seal['response_sha256'] == digest(raw)
+        candidate, = data['candidates']
+        assert candidate['finishReason'] == 'STOP'
+        result = json.loads(''.join(p['text'] for p in candidate['content']['parts']
+                                    if not p.get('thought')))
+        assert result == seal['response'] == row['expected'] and seal['exact']
+        assert data['modelVersion'] == seal['version'] == 'gemini-4-hydrogen'
+        usage = data['usageMetadata']
+        assert seal['input'] == usage['promptTokenCount']
+        assert seal['output'] == usage.get('candidatesTokenCount', 0) + usage.get('thoughtsTokenCount', 0)
+        assert seal['cache'] == usage.get('cachedContentTokenCount', 0)
+        seals.append(seal)
+    return seals
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
 
 
-def run(expected_hash):
+def run(expected_hash, previous):
     raw_manifest = (ROOT / 'manifest.json').read_bytes()
     assert digest(raw_manifest) == expected_hash
     manifest = json.loads(raw_manifest)
     assert manifest['endpoint'] == URL and len(manifest['rows']) == 24
+    rows = manifest['rows']
+    assert verify_keys(ROOT, rows) == 24
+    completed = prior_seals(previous, rows)
     out = ROOT / 'results'
     out.mkdir(exist_ok=False)
-    rows = manifest['rows']
+    for seal in completed:
+        prefix = f"{seal['id']:02d}"
+        for suffix in ('attempt', 'response', 'seal', 'transport'):
+            filename = f'{prefix}.{suffix}.json'
+            shutil.copyfile(previous / filename, out / filename)
     for row in rows:
         raw = (ROOT / row['file']).read_bytes()
         assert digest(raw) == row['sha256']
@@ -214,10 +320,13 @@ def run(expected_hash):
                                      'print-access-token'], stderr=subprocess.DEVNULL,
                                     text=True).strip()
     opener = urllib.request.build_opener(NoRedirect())
-    version = None
-    used_input = used_output = 0
-    reserved_usd = 0.0  # Previous HTTP 400 has zero computed charge.
-    for row in rows:
+    version = completed[0]['version']
+    used_input = sum(seal['input'] for seal in completed)
+    used_output = sum(seal['output'] for seal in completed)
+    # Previous HTTP 400 and HTTP 429 were nonbillable under list pricing.
+    reserved_usd = (used_input * 1.65 + used_output * 8.25) / 1e6
+    total_retries = 0
+    for row in rows[4:]:
         if (used_input + row['input_limit'] > 120000
                 or used_output + row['output_limit'] > 12000
                 or (reserved_usd + (row['input_limit'] * 1.65
@@ -237,19 +346,33 @@ def run(expected_hash):
             assert seal['request_sha256'] == rows[row['prior'] - 1]['sha256']
         request = urllib.request.Request(URL, raw, {'Authorization': f'Bearer {token}',
             'Content-Type': 'application/json', 'x-goog-user-project': PROJECT})
-        (out / f'{idx:02d}.attempt.json').write_bytes(canonical({'id': idx,
-                                                               'request_sha256': digest(raw)}))
-        started = time.monotonic()
-        try:
-            with opener.open(request, timeout=90) as reply:
-                response, status = reply.read(), reply.status
-        except urllib.error.HTTPError as error:
-            response, status = error.read(), error.code
-        latency = time.monotonic() - started
-        (out / f'{idx:02d}.response.json').write_bytes(response)
-        (out / f'{idx:02d}.transport.json').write_bytes(canonical({'http': status, 'seconds': latency}))
-        if status != 200:
-            raise RuntimeError(f'Call {idx} HTTP {status}')
+        for retries in range(4):
+            suffix = 'attempt' if retries == 0 else f'retry-{retries}.attempt'
+            stem = f'{idx:02d}' if retries == 0 else f'{idx:02d}.retry-{retries}'
+            (out / f'{idx:02d}.{suffix}.json').write_bytes(canonical({
+                'id': idx, 'retry': retries, 'request_sha256': digest(raw)}))
+            started = time.monotonic()
+            try:
+                with opener.open(request, timeout=90) as reply:
+                    response, status = reply.read(), reply.status
+            except urllib.error.HTTPError as error:
+                response, status = error.read(), error.code
+            latency = time.monotonic() - started
+            (out / f'{stem}.response.json').write_bytes(response)
+            (out / f'{stem}.transport.json').write_bytes(canonical({'http': status, 'seconds': latency}))
+            if status == 200:
+                if retries:
+                    (out / f'{idx:02d}.response.json').write_bytes(response)
+                break
+            if status != 429 or json.loads(response).get('error', {}).get('status') != 'RESOURCE_EXHAUSTED':
+                raise RuntimeError(f'Call {idx} HTTP {status}')
+            if retries == 3 or total_retries == 6:
+                raise RuntimeError(f'Call {idx} exhausted HTTP 429 retry allowance')
+            assert 'usageMetadata' not in json.loads(response)
+            total_retries += 1
+            delay = 5 * 2 ** retries + random.uniform(0, 3)
+            print(f'Call {idx}: HTTP 429, next request in {delay:.1f} s', flush=True)
+            time.sleep(delay)
         data = json.loads(response)
         usage = data['usageMetadata']
         observed_version = data['modelVersion']
@@ -290,4 +413,8 @@ if __name__ == '__main__':
     if sys.argv[1] == 'freeze':
         freeze()
     elif sys.argv[1] == 'run':
-        run(sys.argv[3])
+        run(sys.argv[3], Path(sys.argv[4]))
+    elif sys.argv[1] == 'verify':
+        rows = json.loads((ROOT / 'manifest.json').read_bytes())['rows']
+        print('Verified keys:', verify_keys(ROOT, rows))
+        print('Verified prior seals:', len(prior_seals(Path(sys.argv[3]), rows)))
