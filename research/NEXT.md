@@ -10,8 +10,8 @@ The second independent review at `9157be0` is addressed in the validation hooks,
 
 ## Next decision
 
-Richard authorized P1 staging and one launch without automatic retry. [The P1 attempt record](platforms/smolwam/p1_launch_2026-12-13.md) records all verified inputs and the single `us-central1-a` request, which failed with `ZONE_RESOURCE_POOL_EXHAUSTED`. No VM, disk or address remains. All 12 cases are unattempted. The archive and provider evidence are on LaCie. Live preflight and independent recovery did not run.
+Richard authorized up to six additional capacity-only requests. The [retry record](platforms/smolwam/p1_capacity_retries_2026-12-13.md) records two clean stockouts (Iowa b/c) and a successful private allocation in Iowa a. Retries stopped on allocation. COS loaded the pinned driver, the frozen image was pulled and staged input hashes passed. The supervisor failed before live preflight because its first GCS upload attempted bucket-wide listing outside the worker's object-level grants. All 12 cases are unattempted. The VM was deleted and the absence of all related compute resources was verified. Evidence is hashed on LaCie.
 
-The image digest and staged generations remain frozen. Gross projected total is US$3.0549 within the US$5-equivalent envelope. A new capacity attempt requires separate authorization. No automatic alternate zone, provider or hardware fallback.
+The next decision is whether to authorize a scoped exact-object Storage transfer correction and later execution after an independent permission check. Retain the same frozen image, input generations and evaluation protocol. No retry or privilege expansion is queued.
 
 Training, architecture modification, large downloads, billable preparation and P1 execution remain paused pending explicit authorization. Round 50 is inactive. E01, WM01, OC01, LP01, LP02, JW01 and S07 remain archived, and the E01 held-out manifest stays sealed. O3 was not advanced. O1/O2/O4 remain recorded observations. PR #13 stays draft pending explicit owner direction.
