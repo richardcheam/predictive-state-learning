@@ -20,6 +20,7 @@ mkdir "$work"
 umask 077
 export DOCKER_CONFIG="$work/docker-config"
 mkdir "$DOCKER_CONFIG"
+meta psl-storage-client >"$work/object_storage.py"
 exec > >(tee -a "$work/bootstrap.log") 2>&1
 
 app="$run-supervisor"
@@ -29,8 +30,8 @@ report_failure() {
   if (( code != 0 )) && "$sdk_ready"; then
     timeout 20 docker run --rm --network host --entrypoint gcloud "$sdk" logging write \
       psl-p1 "bootstrap or supervisor failed run=$run exit=$code" --project="$project" || true
-    timeout 20 docker run --rm --network host -v "$work:$work:ro" --entrypoint gcloud "$sdk" \
-      storage cp --if-generation-match=0 "$work/bootstrap.log" "$bucket/runs/$run/bootstrap.log" || true
+    timeout 20 docker run --rm --network host -v "$work:$work:ro" --entrypoint /usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3 "$sdk" \
+      "$work/object_storage.py" put "$bucket/runs/$run/bootstrap.log" "$work/bootstrap.log" || true
   fi
 }
 trap report_failure EXIT
@@ -83,7 +84,7 @@ setup_budget docker create --name "$app" --network host --entrypoint bash \
     remaining() { test "$(( P1_DEADLINE - $(date +%s) ))" -gt 1440; }
     transfer() {
       remaining
-      timeout "$(( P1_DEADLINE - $(date +%s) - 1440 ))" gcloud storage cp "$1" "$2"
+      timeout "$(( P1_DEADLINE - $(date +%s) - 1440 ))" python3 object_storage.py get "$1" "$2"
       printf "%s  %s\n" "$3" "$2" | sha256sum --check
     }
     transfer "$P1_BUNDLE" supervisor.tar.gz "$P1_BUNDLE_SHA"
@@ -93,17 +94,25 @@ setup_budget docker create --name "$app" --network host --entrypoint bash \
     tar --no-same-owner -xzf inputs.tar.gz -C inputs
     remaining
     (cd inputs && sha256sum --check SHA256SUMS)
+    python3 - "$P1_RUN" <<PYRUN
+import json, sys
+from pathlib import Path
+data = json.loads(Path("inputs/run.json").read_text())
+data["staged_manifest_run_id"] = data["run_id"]
+data["run_id"] = sys.argv[1]
+Path("execution-manifest.json").write_text(json.dumps(data, indent=2))
+PYRUN
     bundle_target="$P1_BUCKET/runs/$P1_RUN"
     gcloud logging write psl-p1 "inputs verified run=$P1_RUN" --project="$P1_PROJECT"
     result=0
     python3 -u supervisor/session.py --run-id "$P1_RUN" --image "$P1_IMAGE" \
       --model "$P1_WORK/inputs/model" --vae "$P1_WORK/inputs/Wan2.1_VAE.pth" \
-      --assets "$P1_WORK/inputs/assets" --out "$P1_WORK/result" --manifest "$P1_WORK/inputs/run.json" \
+      --assets "$P1_WORK/inputs/assets" --out "$P1_WORK/result" --manifest "$P1_WORK/execution-manifest.json" \
       --target "$bundle_target" --deadline "$P1_DEADLINE" || result=$?
     timeout 20 gcloud logging write psl-p1 "supervisor terminal run=$P1_RUN exit=$result" --project="$P1_PROJECT" || true
     exit "$result"
   '
 setup_budget docker cp "$work/docker-client" "$app:/usr/local/bin/docker"
 timeout "$(( deadline - $(date +%s) - 60 ))" docker start --attach "$app"
-timeout 20 docker run --rm --network host -v "$work:$work:ro" --entrypoint gcloud "$sdk" \
-  storage cp --if-generation-match=0 "$work/bootstrap.log" "$bucket/runs/$run/bootstrap.log"
+timeout 20 docker run --rm --network host -v "$work:$work:ro" --entrypoint /usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3 "$sdk" \
+  "$work/object_storage.py" put "$bucket/runs/$run/bootstrap.log" "$work/bootstrap.log"

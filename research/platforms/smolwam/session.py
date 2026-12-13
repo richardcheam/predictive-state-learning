@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 import uuid
 
@@ -43,17 +44,18 @@ def stage(directory, target, scratch, name, deadline):
     recovered = scratch / f"recovered-{bundle.name}"
     receipt_path = scratch / f"{name}.receipt.json"
 
-    def cloud(*args):
-        return subprocess.check_output(["gcloud", "storage", *args], text=True,
-                                       timeout=time_budget(deadline, 90))
+    def cloud(method, uri, path):
+        return subprocess.check_output(
+            [sys.executable, str(Path(__file__).with_name("object_storage.py")), method, uri, str(path)],
+            text=True, timeout=time_budget(deadline, 90),
+        ).strip()
 
     try:
         if target.startswith("gs://"):
-            cloud("cp", "--if-generation-match=0", str(bundle), uri)
-            generation = cloud("objects", "describe", uri, "--format=value(generation)").strip()
+            generation = cloud("put", uri, bundle)
             if not generation.isdecimal():
                 raise RuntimeError(f"No object generation returned: {uri}")
-            cloud("cp", f"{uri}#{generation}", str(recovered))
+            cloud("get", f"{uri}#{generation}", recovered)
         else:
             generation = None
             with Path(uri).open("xb") as sink, bundle.open("rb") as source:
@@ -67,7 +69,7 @@ def stage(directory, target, scratch, name, deadline):
         write_json(receipt_path, receipt)
         receipt_uri = f"{target.rstrip('/')}/{receipt_path.name}"
         if generation:
-            cloud("cp", "--if-generation-match=0", str(receipt_path), receipt_uri)
+            cloud("put", receipt_uri, receipt_path)
         else:
             with Path(receipt_uri).open("xb") as sink, receipt_path.open("rb") as source:
                 shutil.copyfileobj(source, sink)

@@ -44,15 +44,27 @@ def wait_for_release(read, expected, deadline, *, now=time.time, sleep=time.slee
 
 def read_gcs_release(uri, token, timeout):
     bucket, key = uri.removeprefix("gs://").split("/", 1)
-    url = f"https://storage.googleapis.com/storage/v1/b/{bucket}/o/{urllib.parse.quote(key, safe='')}?alt=media"
-    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+    url = f"https://storage.googleapis.com/storage/v1/b/{bucket}/o/{urllib.parse.quote(key, safe='')}"
+    headers = {"Authorization": f"Bearer {token}"}
+    end = time.monotonic() + timeout
+
+    def request(url):
+        remaining = end - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Release read exceeded deadline")
+        return urlopen(urllib.request.Request(url, headers=headers), timeout=remaining)
+
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return json.loads(response.read(4096))
+        with request(url) as response:
+            generation = json.load(response)["generation"]
     except urllib.error.HTTPError as error:
         if error.code == 404:
             return None
         raise
+    if not generation.isdecimal():
+        raise ValueError("Invalid release generation")
+    with request(f"{url}?alt=media&generation={generation}") as response:
+        return json.loads(response.read(4096))
 
 
 def release_uri(target):
