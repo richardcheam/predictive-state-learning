@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 
 PROJECT = 'predictive-state-learning'
-URL = (f'https://eu-aiplatform.googleapis.com/v1/projects/{PROJECT}/locations/eu/'
+URL = (f'https://aiplatform.eu.rep.googleapis.com/v1/projects/{PROJECT}/locations/eu/'
        'publishers/google/models/gemini-4-hydrogen:generateContent')
 ROOT = Path(sys.argv[2])
 CANARIES = ('MINT-7F3B9C1D', 'ROSE-52D0E8A6')
@@ -190,6 +190,21 @@ def run(expected_hash):
     out = ROOT / 'results'
     out.mkdir(exist_ok=False)
     rows = manifest['rows']
+    for row in rows:
+        raw = (ROOT / row['file']).read_bytes()
+        assert digest(raw) == row['sha256']
+        packet = json.loads(raw)
+        parts = packet['contents'][0]['parts']
+        # One token per nonmedia byte plus conservative allowances for media.
+        envelope = len(canonical({**packet, 'contents': [
+            {'role': 'user', 'parts': [{'text': parts[0]['text']}]}]})) + 128
+        if row['fixture'].endswith('-video'):
+            assert len(parts) == 2 and parts[1]['videoMetadata']['fps'] == 20
+            envelope += 34 * 80
+        else:
+            envelope += 1024 * (len(parts) - 1)
+        assert envelope <= row['input_limit'], (row['id'], envelope)
+        assert packet['generationConfig']['maxOutputTokens'] == row['output_limit']
     assert sum(r['input_limit'] for r in rows) <= 120000
     assert sum(r['output_limit'] for r in rows) <= 12000
     # Charge all prompt tokens at the standard rate. The published write charge
@@ -200,7 +215,14 @@ def run(expected_hash):
                                     text=True).strip()
     opener = urllib.request.build_opener(NoRedirect())
     version = None
+    used_input = used_output = 0
+    reserved_usd = 0.0  # Previous HTTP 400 has zero computed charge.
     for row in rows:
+        if (used_input + row['input_limit'] > 120000
+                or used_output + row['output_limit'] > 12000
+                or (reserved_usd + (row['input_limit'] * 1.65
+                                    + row['output_limit'] * 8.25) / 1e6) * 1.35 > 0.50):
+            raise RuntimeError('Insufficient cumulative budget for next request')
         idx = row['id']
         raw = (ROOT / row['file']).read_bytes()
         assert digest(raw) == row['sha256']
@@ -238,6 +260,9 @@ def run(expected_hash):
         n_out = usage.get('candidatesTokenCount', 0) + usage.get('thoughtsTokenCount', 0)
         if n_in > row['input_limit'] or n_out > row['output_limit']:
             raise RuntimeError('Token budget exceeded')
+        used_input += n_in
+        used_output += n_out
+        reserved_usd += (n_in * 1.65 + n_out * 8.25) / 1e6
         candidate, = data['candidates']
         assert candidate['finishReason'] == 'STOP'
         parts = candidate['content']['parts']
