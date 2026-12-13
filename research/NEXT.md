@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-12. [Draft PR #13](https://github.com/richardcheam/predictive-state-learning/pull/13) contains the [P0 assessment](assessments/smolwam_p0_readiness.md), [P1 protocol](assessments/smolwam_p1_protocol.md), [cloud plan](assessments/smolwam_cloud_and_data.md) and [pre-P1 handoff](platforms/smolwam/README.md). Independent review accepted SmolWAM + LIBERO conditionally at `2742df0`. GAWM is out of scope. Use on-demand GCP G2/L4 if approved and eligible. Thunder requires separate approval.
+Updated 2026-12-13. [Draft PR #13](https://github.com/richardcheam/predictive-state-learning/pull/13) contains the [P0 assessment](assessments/smolwam_p0_readiness.md), [P1 protocol](assessments/smolwam_p1_protocol.md), [cloud plan](assessments/smolwam_cloud_and_data.md) and [pre-P1 handoff](platforms/smolwam/README.md). Independent review accepted SmolWAM + LIBERO conditionally at `2742df0`. GAWM is out of scope. Use on-demand GCP G2/L4 if approved and eligible. Thunder requires separate approval.
 
 ## Current phase
 
@@ -12,6 +12,9 @@ The second independent review at `9157be0` is addressed in the validation hooks,
 
 The [recovery record](platforms/smolwam/gcp_build_recovery_2026-12-13.md) confirms the second recovery attempt published the validated Linux amd64 image. Use its immutable digest. The two recovery attempts totaled US$0.11245 gross worker compute. Review registry retention by day 21. Local observations, logs and registry evidence are hashed on LaCie.
 
-Existing Owner permissions cover IAP and project-side OS Login. The active external principal lacks the organization-level OS Login permission and has no POSIX profile or registered SSH key. Confirm an organization-eligible operator or an approved external-user path before provisioning. Richard must explicitly approve the GPU run. Verify actual IAP/OS Login, GPU/EGL, model loading and independent artifact recovery before the first episode. Prepare BigQuery ingestion after preserving actual results.
+[Execution access assessment](platforms/smolwam/gcp_execution_access_2026-12-13.md) freezes the verified image accepted at `913cf79`. Richard is organization administrator, but the active consumer Gmail identity is external to OS Login and the organization restricts new IAM grants to its principal set. Existing Owner permissions already cover IAP. No eligible managed operator was found in the local auth configuration.
+
+Prefer a bounded non-interactive GCE startup path. The current org denies external VM IPs. Enable Private Google Access on the existing Iowa subnet with authorization, validate a pinned offline-capable host bootstrap and independent pre-episode recovery gate, then obtain separate P1 authorization. No network or IAM changes have been applied. BigQuery ingestion follows preservation of actual results.
+
 
 Training, architecture modification, large downloads, billable preparation and P1 execution remain paused pending explicit authorization. Round 50 is inactive. E01, WM01, OC01, LP01, LP02, JW01 and S07 remain archived, and the E01 held-out manifest stays sealed. O3 was not advanced. O1/O2/O4 remain recorded observations. PR #13 stays draft pending explicit owner direction.

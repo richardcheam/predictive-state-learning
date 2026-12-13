@@ -1,6 +1,6 @@
 # P1 GCP command sheet · pending approval
 
-The authenticated project is active and linked to My Billing Account. Richard authorized preparation at zero promotional offset. The [GCP readiness record](gcp_readiness_2026-12-12.md) contains account and quota evidence. The owner-approved run remains one on-demand L4 with the existing lifetime and cost ceilings.
+The authenticated project is active and linked to My Billing Account. Richard authorized preparation at zero promotional offset. The [GCP readiness record](gcp_readiness_2026-12-12.md) contains account and quota evidence. The proposed run remains one on-demand L4 within the existing lifetime and cost ceilings. The [access decision](gcp_execution_access_2026-12-13.md) supersedes the older SSH/public IP and build commands below. The validated digest is frozen. There is no authorized rebuild or provisioning.
 
 Run only the blocks Richard approves. Use the existing upgraded billing account and project. Keep all resources in Iowa for this estimate. In particular, keep the only billable build native x86 in Cloud Build.
 
