@@ -71,3 +71,28 @@ Each action fixture used 3,531 input tokens, including 3,192 image tokens. The v
 The measured synthetic action mean of 3,531 input and 260.875 output tokens yields **US$4.01** before tax for 502 similarly sized prospective judgments. Combining this with the existing planning assumptions of 12,000–48,000 inputs and 1,000–2,000 outputs per adjudication judgment across 96 judgments gives **US$6.70–13.19** before VAT, FX and any extra requests for subdivision. This is a hybrid projection. The video observation gives the charge of a truncated answer, and stills usage and cost of complete adjudication remain unmeasured.
 
 [Attempt evidence](attempt_03/) contains request hashes, responses, seals and latencies. The published case-15 record omits the service-issued continuation token and records the original response SHA-256. The original response is retained locally with restricted permissions. The token was never used. The four inherited judgments remain in [attempt_02](attempt_02/). Scientific review remains blocked pending a research decision.
+
+## Adjudication output-budget amendment
+
+**Final synthetic qualification:** indexed stills passed **5/5**. Native video failed the frozen all-fields-exact criterion at **4/5**. Video recognized the single-frame jump and correctly placed sustained motion in the late half, but labelled that fixture a recovery instead of ordinary progress. Both formats handled the other motion, stagnation and occlusion fixtures. The 14 earlier isolation and action judgments remain accepted. Automated agreement with these synthetic keys does not establish accuracy on scientific trajectories.
+
+Richard approved cases 15–24 only at `04e0263`. Freeze commit `2653231` and manifest SHA-256 `b38aa8f9e3c8637d29c9d2fd1e585a3ddf0d697396bd0433e97a07bf6885c835` record the increase from 400 to 2,000 output tokens per adjudication request. A byte-level comparison verified that this value alone changed in the ten request bodies. The first 14 bodies and all keys, prompts, media, model, endpoint, LOW thinking and acceptance criteria were preserved. The historical truncated case-15 response remains separate. All ten amended calls returned complete structured answers with reported version `gemini-4-hydrogen`, no isolation canaries, no retries and no continuation tokens.
+
+| Synthetic fixture | Indexed stills | Native video |
+| --- | --- | --- |
+| Ordinary progress | Exact | Exact |
+| Stagnation | Exact | Exact |
+| Late recovery | Exact | Exact |
+| One-frame jump and late sustained motion | Exact | Jump and onset exact, event label incorrect |
+| Occlusion | Exact | Exact |
+
+| Modality, five calls each | Input | Output incl. reasoning | Cache reads | Median response | Computed cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Indexed stills | 7,525 | 2,193 | 0 | 3.70 s | US$0.03051 |
+| Native video | 13,955 | 2,549 | 721 | 4.71 s | US$0.04292 |
+
+The amendment consumed 21,480 input and 4,742 output tokens. Total measured response time was 42.87 seconds across the ten calls. Cumulative usage including prior calls was **53,735 input and 7,841 output tokens**. Cumulative on-demand cost was **US$0.15222** at list rates including the observed cache read and **US$0.20550 equivalent** with the established 35% tax and currency margin. No Welcome credit offset was assumed. No cache write fee applied under the dated pricing schedule. Billing remains unverified. [Official prices](https://cloud.google.com/model-garden/pricing)
+
+For the passing stills representation, the observed mean was 1,505 input and 438.6 output tokens per adjudication fixture. The 502 prospective judgments project to US$4.01 at the measured synthetic packet mean. Adding 96 stills adjudication judgments at one synthetic-sized sheet each gives **US$4.59** before tax and currency conversion. At an average of two, four or eight such requests per adjudication judgment, the same arithmetic gives **US$5.18, US$6.35 or US$8.69**. These are size and subdivision scenarios. One synthetic sheet covers 32 frames at low resolution, and the number and density of sheets needed to preserve each scientific span are unmeasured. The equivalent one-request video projection is approximately US$4.85 without a cache discount, but video did not pass. No scientific review budget is authorized by these projections.
+
+[Attempt evidence](attempt_04/) preserves request hashes, raw responses, model versions, usage and latency for each case. The amendment is complete. Scientific evidence remains sealed pending a separate rights, retention and expenditure decision.
