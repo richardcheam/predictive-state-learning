@@ -278,14 +278,19 @@ def build(archive, output):
                             max_wire=max(p["wire_bytes"] for p in entries),
                             input_bound=sum(p["input_bound"] for p in entries),
                             output_bound=sum(p["output_bound"] for p in entries))
-    upper = sum(g["input_bound"] * 1.65 + g["output_bound"] * 8.25 for g in groups.values()) / 1e6
-    # Reserve 25% above published input list price for potential cache writes.
-    upper += sum(g["input_bound"] for g in groups.values()) * 1.65 * .25 / 1e6
+    input_bound = sum(g["input_bound"] for g in groups.values())
+    output_bound = sum(g["output_bound"] for g in groups.values())
+    output_usd = output_bound * 8.25 / 1e6
+    cache_disabled_usd = input_bound * 1.65 / 1e6 + output_usd
+    all_input_at_cache_write_rate_usd = input_bound * 2.0625 / 1e6 + output_usd
     put(output / "execution-private.json", dict(endpoint=URL, model_version="gemini-4-hydrogen",
         prospective=prospective, adjudication=adjudication, eligibility=eligibility,
         release_status="sealed", requests=930, retry_allowance=0))
     summary = dict(groups=groups, spans=spans_seen, windows=windows_seen, unique_media=len(
-        list((output / "media").glob("*.png"))), gross_bound_usd=math.ceil(upper * 1.35 * 100) / 100)
+        list((output / "media").glob("*.png"))),
+        gross_bound_cache_disabled_usd=math.ceil(cache_disabled_usd * 1.35 * 100) / 100,
+        gross_scenario_all_input_at_cache_write_rate_usd=math.ceil(
+            all_input_at_cache_write_rate_usd * 1.35 * 100) / 100)
     put(output / "summary.json", summary)
     print(json.dumps(summary, indent=2))
 

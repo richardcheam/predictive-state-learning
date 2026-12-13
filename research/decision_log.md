@@ -864,3 +864,7 @@ Richard accepted the 14 prior judgments and approved increasing only the output-
 ## 2026-12-13 — Indexed-stills scientific review package sealed (reviewed eb4c1b0)
 
 Richard accepted synthetic qualification and selected Gemini 4 Hydrogen with indexed stills. Codex prepared 502 prospective and 428 independent adjudication requests locally. The package retains all 48 grouped spans and 6,117 candidate windows, both cameras, action alignment, counterbalanced roles and sealed delivery metadata. Native video's failed fixture remains on record. The [release assessment](assessments/smolwam_p2a_scientific_release.md) sets a US$66.61 gross no-cache ceiling, identifies unresolved disclosure rights and retention requirements, and preserves the distinction between synthetic and scientific validity. No uploads, inference or cloud configuration changes occurred.
+
+## 2026-12-13 — Scientific review staged cost reassessment (reviewed 96d590e)
+
+Richard archived the 930-request baseline without authorizing the release budget. Codex proposed adjudicating recurrence before any separate warning-scoring decision and round-tripped compact numeric diagnostics across the full local queue. The [reassessment](assessments/smolwam_p2a_review_reassessment.md) separates planned estimates from proposed caps of US$24.50 gross for recurrence and US$21.98 gross for conditional prospective scoring, clarifies cache-price scenarios and records unresolved asset rights and applicable abuse logging. The archived manifest was preserved. No inference, uploads or cloud changes occurred.
