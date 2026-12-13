@@ -1,7 +1,6 @@
 FROM python:3.11-slim-bookworm@sha256:0f6686ddd2ccdb042d2b5b15f1cc6f015b2fdf5dc159fcccd9d4ad9d70904898
-RUN rm /etc/apt/sources.list.d/debian.sources \
-    && echo 'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20261124T000000Z bookworm main' >/etc/apt/sources.list \
-    && apt-get update \
+COPY debian.sources /etc/apt/sources.list.d/debian.sources
+RUN apt-get update \
     && apt-get install -y --no-install-recommends git ca-certificates libegl1 libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
