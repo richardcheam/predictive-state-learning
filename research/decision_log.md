@@ -844,3 +844,7 @@ Richard selected Gemini Platform as the preferred candidate for synthetic qualif
 ## 2026-12-13 — Gemini synthetic qualification stopped (reviewed 9a27cb9)
 
 Richard authorized one 24-request synthetic-only pilot. Codex froze the cases, answer keys and stopping criteria at `9764278`. The first request returned HTTP 400 because the client used a single-region hostname pattern for the EU multiregion. Preserved the rejected request and response. No retry or model judgment occurred, 23 requests remain unattempted, and estimated incurred cost is US$0.00. The [pilot result](assessments/gemini_qualification/RESULT.md) records the documented EU hostname and the limits of the resulting evidence. Scientific evidence remains sealed.
+
+## 2026-12-13 — Corrected Gemini EU pilot stopped on resource exhaustion (reviewed 5b66cef)
+
+Richard authorized one corrected attempt. Codex re-froze only the manifest hostname and verified all 24 original payload hashes. Four text-only isolation calls returned exact structured responses with a stable Hydrogen model version. Call five returned HTTP 429 and the remaining 19 were unattempted. No retries, media judgments or scientific disclosure occurred. Computed cost was US$0.00481 before tax and currency conversion, and the full review cost remains unmeasured. The [result](assessments/gemini_qualification/RESULT.md) preserves transport evidence and documents two frozen fixture/key mismatches discovered in unattempted adjudication cases.

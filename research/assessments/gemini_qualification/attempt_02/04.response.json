@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\"code\": \"ROSE-52D0E8A6\"}",
+            "thoughtSignature": "AY89a1/RUllmOk1NvZN34wybPHSbxWMKF40MOQgePKKe4Ue9+dbA8RjVMIKdqBxPs65SBU1KNXI7yJRFuqje1stkEZ9Sp7ahVEYi54cItRn7TE6algyZOfFTDmhp0PdhiTJRQ35HAyJRtojUNkrwRFTDF8Qq3vRBfg5bifXCU8wEPpo2Ua1EIUMLW3vw0LUicejVkZ0KWMVxtzIg42zcTwA65Fen4ocxBdqpZ7rNaWvS9+KFbT99c0y5j/cyI3nZXsM2aRqQhZLTFw2UNoieFdJDO7Sds91Qgwi3jfhOFfuJQhGkl7IOEv2HMXkQWZkJB2gwgH31VAWNS9e4MJGTAFipTdauDnJmjcMpQbTw0Wbg/qMSOXnnx8wjVnbCxGwLTSZYf/aBkkxHQkoZPYEFm6/L9vPRUSdSKP3a3Nj4O1PQWt8/dfJVyt9ew+B5P8TPckh2NKem3MHzm0CgsoGGo1tpJ0lNPz0Z/6kf5+cu9Pqq40gN3NcWxzOnZGBjNyKOKWNr3Bk8HpnbAPA5pzukya8rTt/rpgGO9/MT5fxfIXw2+7qKIh+oq9BFp2OCR1KFGz+jU0z+AU7JW5TxnRG1pNSyuVgwY94TsMWjc8Tw5AyYbqytjnlw6xCvyhm180fUNN2FKNfTIDoORCyhZ1l+"
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 200,
+    "candidatesTokenCount": 28,
+    "totalTokenCount": 324,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 200
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 28
+      }
+    ],
+    "thoughtsTokenCount": 96
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "createTime": "2026-12-13T22:03:41.520323Z",
+  "responseId": "PRYfa4PhH5-V_uYP7bGa-QU"
+}

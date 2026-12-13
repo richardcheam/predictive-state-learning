@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\n  \"code\": \"MINT-7F3B9C1D\"\n}",
+            "thoughtSignature": "AY89a1/Gw9pViHyf8gAJPq/LjSGKRQb97gp+FzRNeWDfq1FjNroygK/LVDhh0UYJ1qNX0h8TUsaz4/5HZtTOLOoQtZs3+IziojjPx38BrbyNHM0oYfOzfxQv+1qQFHI4TOsKhcUY8oagm/nDbYtAHs8RW8UPeC2RG1PsMlL/lx5SiSnDUmBfuZ+ijeZI+yysHpBWtm1XDZ/1EkmsZAbmwupVepDIj8NxxM+hmQhZ8SRutSWd4rMYK+/s/eIK6ONrHfIct6t1sc4oTxwWjTzxkj0+4i6swtr9HeMBHXmh01MqqtbAZb/mB9fQsUZ0cu3aXhUQ8Z2dJxio99b/RII7UzSo4/OXLiUwwhfo+lyV1OsYvWBix+4+wf8bVyf6ovt/raDofOGysVmFqqQRslUabnvmdBTI4YtqtReAWSHckAdj3KiYv56LIJUYRPY6uwxOLElnk97WKg=="
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 200,
+    "candidatesTokenCount": 34,
+    "totalTokenCount": 299,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 200
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34
+      }
+    ],
+    "thoughtsTokenCount": 65
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "createTime": "2026-12-13T22:03:04.223186Z",
+  "responseId": "GBYfa9LPDf6Z_uYPosCF0AU"
+}
