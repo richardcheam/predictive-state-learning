@@ -1,6 +1,6 @@
 # P2-A proposal — Identify incomplete physical objectives during baseline execution
 
-**Decision pending.** Richard owns protocol and spend approval. Codex implements approved work. ChatGPT independently reviews the science and implementation and provides technical mentoring.
+**Scientific protocol accepted at `de37d40`.** Richard authorised local implementation and validation. GPU execution and spend approval remain pending. Codex implements approved work. ChatGPT independently reviews the science and implementation and provides technical mentoring.
 
 ## Scientific decision
 
@@ -74,3 +74,5 @@ The original published abstract for Sentinel and the primary arXiv abstracts for
 - **ReAP** combines current visual risk recognition and action-conditioned prediction in a failure-relevant representation, directly overlapping the current-versus-future question. [arXiv v1](https://arxiv.org/abs/2610.16309v1)
 
 Generic future-aware failure detection and progress monitoring have substantial prior art. No novelty claim is justified. The candidate here is to measure the incremental utility of SmolWAM's existing joint action/future output in reproducible incomplete-objective situations.
+
+The [cumulative literature update](smolwam_prior_art_2026-12-13.md) is a separate record. The [implementation and launch handoff](../platforms/smolwam/p2_execution.md) documents validation and outstanding runtime gates.

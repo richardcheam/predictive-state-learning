@@ -97,6 +97,27 @@ def publish_release(target, run_id):
                 with archive.extractfile(f"./{name}") as stream:
                     if stream.read(8) != b"\x89PNG\r\n\x1a\n":
                         raise ValueError(f"Bad preflight PNG: {name}")
+            if run_id.startswith("psl-p2a-"):
+                from p2_capture import CASES
+
+                with archive.extractfile("./p2-preflight.json") as stream:
+                    proof = json.load(stream)
+                with archive.extractfile("./p2-manifest.json") as stream:
+                    plan = json.load(stream)["cases"]
+                keys = [("libero_10", row["task"], row["trial"]) for row in plan]
+                if proof["parity"] != "passed" or keys != list(CASES):
+                    raise ValueError("P2 parity or case coverage failed")
+                anchor = proof["receipt"]
+                if anchor["artifact"] != f"{target}/p2-anchor.tar.gz" or not str(anchor["generation"]).isdecimal():
+                    raise ValueError("Unexpected P2 anchor receipt")
+                restored = Path(temp) / "p2-anchor.tar.gz"
+                cloud("cp", f'{anchor["artifact"]}#{anchor["generation"]}', str(restored))
+                with restored.open("rb") as stream:
+                    if (restored.stat().st_size != anchor["bytes"]
+                            or hashlib.file_digest(stream, "sha256").hexdigest() != anchor["sha256"]):
+                        raise ValueError("Independent P2 anchor restore mismatch")
+                if 24 * proof["case_seconds"] + 600 > proof["deadline"] - time.time():
+                    raise TimeoutError("Insufficient P2 time after independent restore")
         if expected["run_id"] != run_id or target.rsplit("/", 1)[-1] != run_id or time.time() >= expected["expires"]:
             raise ValueError("Preflight challenge is for another run or expired")
         release = Path(temp) / "release.json"

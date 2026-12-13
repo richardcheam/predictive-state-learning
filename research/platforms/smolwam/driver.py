@@ -111,8 +111,17 @@ def run(args):
     from smolwam.layout import CAMERAS, CHUNK
     from smolwam.preprocessing import preprocess_env_frame
 
+    if args.p2_manifest:
+        from p2_capture import verify_manifest
+
+        write_json(args.out / "p2-manifest.json", verify_manifest(benchmark_suite("libero_10")))
+        return
     if args.task not in SCREEN_TASKS.get(args.suite, []):
         raise ValueError("Case is outside the upstream smoke selection")
+    if args.p2_control and (args.p2 or (args.suite, args.task, args.trial) != ("libero_10", 3, 0)):
+        raise ValueError("P2 control is fixed to LIBERO-10 task 3, state 0")
+    if args.trial and not args.p2:
+        raise ValueError("Nonzero trial requires P2")
     seed_everything(SEED)
     suite = benchmark_suite(args.suite)
     task = suite.get_task(args.task)
@@ -121,6 +130,14 @@ def run(args):
     state_file = Path(get_libero_path("init_states")) / task.problem_folder / task.init_states_file
     with state_file.open("rb") as stream:
         state_hash = hashlib.file_digest(stream, "sha256").hexdigest()
+    if args.p2 or args.p2_control:
+        from p2_capture import CASES, Capture, verify_states
+
+        if (args.suite, args.task, args.trial) not in (*CASES, ("libero_10", 3, 0)):
+            raise ValueError("Case is outside P2")
+        selected_hash = verify_states(args.task, state_file, states)[args.trial]
+    else:
+        selected_hash = None
     from smolwam.hub import TEXT_CACHE_FILE, resolve_model_dir
     from smolwam.text import TextCache
     cache = TextCache.load(resolve_model_dir(args.model) / TEXT_CACHE_FILE)
@@ -132,10 +149,12 @@ def run(args):
     load_seconds = time.monotonic() - load_start
     env, instruction = make_env(task)
     observed = Observer(policy, env, CHUNK, {1} if args.forecast else set(), validate=True)
+    if args.p2:
+        observed = Capture(policy, env, args.task, NUM_STEPS_WAIT, horizon=CHUNK)
     try:
         start = time.monotonic()
         success, steps, latencies, frames = run_episode(
-            observed, observed, instruction, states[0], TASK_MAX_STEPS[args.suite], record="step"
+            observed, observed, instruction, states[args.trial], TASK_MAX_STEPS[args.suite], record="step"
         )
         duration = time.monotonic() - start
         peak = torch.cuda.max_memory_allocated() / 2**30
@@ -148,6 +167,8 @@ def run(args):
                 raise ValueError("Recorded video endpoints failed decode validation")
         finally:
             reader.close()
+        if args.p2:
+            observed.finish(args.out, frames, success)
         forecast_query = None
         if observed.aligned:
             forecast_query, _, current, forecast, actual = observed.aligned[0]
@@ -167,8 +188,9 @@ def run(args):
                     raise ValueError("Blank forecast panel")
             imageio.imwrite(args.out / "forecast-current_predicted_actual.png", grid)
         write_json(args.out / "episode.json", {
-            "suite": args.suite, "task": args.task, "trial": 0, "seed": SEED,
-            "state_sha256": state_hash, "instruction": instruction, "success": success,
+            "suite": args.suite, "task": args.task, "trial": args.trial, "seed": SEED,
+            "state_sha256": state_hash,
+            **({"selected_state_sha256": selected_hash} if selected_hash else {}), "instruction": instruction, "success": success,
             "termination": "success" if success else "step_limit",
             "steps_including_settle": steps, "actions": observed.actions[NUM_STEPS_WAIT:],
             "model_calls": observed.calls, "latencies_s": latencies,
@@ -188,6 +210,10 @@ def main():
     parser.add_argument("--suite", required=True)
     parser.add_argument("--task", required=True, type=int)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--p2-control", action="store_true")
+    parser.add_argument("--p2", action="store_true")
+    parser.add_argument("--p2-manifest", action="store_true")
+    parser.add_argument("--trial", type=int, default=0)
     parser.add_argument("--forecast", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)

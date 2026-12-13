@@ -15,7 +15,7 @@ meta() {
 validate_launch() {
   local run=$1 deadline=$2 bundle=$3 bundle_sha=$4 inputs=$5 inputs_sha=$6 mode=$7
   [[ $run =~ ^[a-z][a-z0-9-]{0,62}$ && $deadline =~ ^[1-9][0-9]{9}$ ]] || return 1
-  [[ $mode == gpu || ( $mode == probe && $run == psl-cos-probe-* ) ]] || return 1
+  [[ $mode == gpu || ( $mode == p2 && $run == psl-p2a-* ) || ( $mode == probe && $run == psl-cos-probe-* ) ]] || return 1
   local reference
   for reference in "$bundle" "$inputs"; do
     [[ $reference =~ ^gs://predictive-state-learning-p1-artifacts/inputs/[A-Za-z0-9._/-]+#[1-9][0-9]*$ ]] || return 1
@@ -38,6 +38,10 @@ validate_launch "$run" "$deadline" "$bundle" "$bundle_sha" "$inputs" "$inputs_sh
   { echo "Invalid launch metadata" >&2; exit 1; }
 reserve=1440
 if [[ $mode == probe ]]; then reserve=180; fi
+if [[ $mode == p2 ]]; then
+  (( deadline > $(date +%s) && deadline - $(date +%s) <= 3540 ))
+  reserve=600
+fi
 sdk_python=/usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3
 sdk_ca=/etc/ssl/certs/ca-certificates.crt
 work="/var/lib/psl-$run"
@@ -77,7 +81,7 @@ setup_budget docker pull "$sdk"
 sdk_ready=true
 setup_budget docker run --rm --network host --entrypoint gcloud "$sdk" logging write \
   psl-p1 "bootstrap started run=$run" --project="$project"
-if [[ $mode == gpu ]]; then
+if [[ $mode != probe ]]; then
   setup_budget cos-extensions install gpu -- -version=580.178.04
   mkdir -p /etc/cdi
   setup_budget nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
@@ -120,12 +124,15 @@ setup_budget docker create --name "$app" --network host --entrypoint bash \
     tar --no-same-owner -xzf inputs.tar.gz -C inputs
     remaining
     (cd inputs && sha256sum --check SHA256SUMS)
-    python3 - "$P1_RUN" <<PYRUN
+    python3 - "$P1_RUN" "$P1_MODE" <<PYRUN
 import json, sys
 from pathlib import Path
 data = json.loads(Path("inputs/run.json").read_text())
 data["staged_manifest_run_id"] = data["run_id"]
 data["run_id"] = sys.argv[1]
+if sys.argv[2] == "p2":
+    data.update(protocol="P2-A de37d40", scientific_objective="Incomplete-objective diagnostics",
+                max_duration_minutes=59, gross_budget_usd_equivalent=1.25, zone=None)
 Path("execution-manifest.json").write_text(json.dumps(data, indent=2))
 PYRUN
     bundle_target="$P1_BUCKET/runs/$P1_RUN"
@@ -136,6 +143,7 @@ PYRUN
       options+=(--probe-fixtures "$P1_WORK/inputs")
     else
       options+=(--diagnose-graphics)
+      if [[ $P1_MODE == p2 ]]; then options+=(--p2); fi
     fi
     python3 -u supervisor/session.py --run-id "$P1_RUN" --image "$P1_IMAGE" \
       --model "$P1_WORK/inputs/model" --vae "$P1_WORK/inputs/Wan2.1_VAE.pth" \

@@ -810,3 +810,9 @@ Richard confirmed the independently verified PR #13 squash merge at `436e04a` an
 ## 2026-12-13 — P2-A protocol revised after independent review at dd6ddf2
 
 ChatGPT conditionally accepted the fixed 24-case design. Codex recorded the ordered task and initial-state manifest, pinned file hashes, paired instrumentation check, timing and preservation reserve, separate task-8 outcomes and prospective event and censoring rules. A 32-action persistence interval triggers review. The comparator shares observations, history, proposed actions, task conditioning and scoring capacity with the forecast arm. Recurrence guides resource allocation, and warning timing alone cannot establish recoverability. Logged Sentinel, Foresight, ContactGuard and ReAP from primary abstracts. No novelty or architecture claim was advanced. The US$1.25 envelope remains provisional. Final protocol approval, implementation and execution remain pending.
+
+## 2026-12-13 — Accepted P2-A implemented locally (reviewed de37d40)
+
+Richard accepted the scientific protocol and authorised local implementation only. The frozen P1 runtime now has a P2 mode that mounts reviewed capture code, validates the selected state manifest, preserves action-aligned forecasts and traces, and gates evaluation on parity, timing and independent preflight recovery. The blinded operator-only packet queue gates each next window on a sealed score; offline scoring retains unsampled and missed events separately. Local tests passed. Live CUDA, EGL, timing, artifact throughput and parity remain launch gates. No training, GPU or paid operations occurred. The US$1.25 provisional envelope is unchanged.
+
+Recorded ChatGPT's targeted literature update in the [cumulative prior-art note](assessments/smolwam_prior_art_2026-12-13.md). Before P3 selection, compare the actual P2 limitation with the closest existing methods. No novelty claim or protocol change follows from this update.
