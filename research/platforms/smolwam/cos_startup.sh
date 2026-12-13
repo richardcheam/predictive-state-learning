@@ -43,6 +43,9 @@ setup_budget() {
 for binary in docker docker-credential-gcr cos-extensions nvidia-ctk systemctl timeout; do
   command -v "$binary" >/dev/null
 done
+setup_budget systemctl start gcr-online.target docker.socket
+setup_budget systemctl is-active --quiet gcr-online.target
+setup_budget systemctl is-active --quiet docker.socket
 setup_budget docker pull "$sdk"
 sdk_ready=true
 setup_budget docker run --rm --network host --entrypoint gcloud "$sdk" logging write \
