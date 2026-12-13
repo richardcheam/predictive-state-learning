@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 from driver import write_json
@@ -20,6 +21,46 @@ class RecoveryGateTests(unittest.TestCase):
             result = read_gcs_release("gs://bucket/inputs/gates/demo.json", "fake", 5)
         self.assertEqual(result, {"nonce": "new"})
         self.assertTrue(get.call_args.args[0].full_url.endswith("?alt=media&generation=42"))
+
+    def test_poll_exact_object_until_release_or_failure(self):
+        expected = {"run_id": "expected", "expires": 10}
+        metadata = b'{"generation":"42"}'
+        valid = json.dumps(expected).encode()
+
+        def missing():
+            return HTTPError("https://storage.googleapis.com", 404, "missing", {}, None)
+
+        scenarios = (
+            ("missing then valid", [missing(), io.BytesIO(metadata), io.BytesIO(valid)], None),
+            ("missing", [missing(), missing()], TimeoutError),
+            ("malformed", [io.BytesIO(metadata), io.BytesIO(b"{")], json.JSONDecodeError),
+            ("expired", [io.BytesIO(metadata), io.BytesIO(valid)], TimeoutError),
+        )
+        for name, responses, error in scenarios:
+            with self.subTest(name=name):
+                ticks = [1]
+                def open_response(*args, **kwargs):
+                    response = responses.pop(0)
+                    if isinstance(response, HTTPError):
+                        raise response
+                    if name == "expired" and not responses:
+                        ticks[0] = 10
+                    return response
+
+                def poll():
+                    wait_for_release(
+                        lambda timeout: read_gcs_release("gs://bucket/inputs/gates/demo.json", "fake", timeout),
+                        expected, 10, now=lambda: ticks[0],
+                        sleep=lambda delay: ticks.__setitem__(0, ticks[0] + delay),
+                    )
+
+                with patch("recovery_gate.urllib.request.urlopen", side_effect=open_response):
+                    if error is None:
+                        poll()
+                    else:
+                        with self.assertRaises(error):
+                            poll()
+                self.assertEqual(responses, [])
 
     def test_wait_for_matching_release(self):
         ticks = [1]
