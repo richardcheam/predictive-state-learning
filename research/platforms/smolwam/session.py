@@ -34,13 +34,34 @@ def time_budget(deadline, ceiling):
     return min(ceiling, remaining)
 
 
+class ArtifactBudgetExceeded(RuntimeError):
+    pass
+
+
+P2_ARTIFACT_BYTES = 1024**3
+P2_RESERVE_BYTES = 32 * 1024**2
+P2_ESSENTIAL_FILES = ("episode.json", "trace.json", "queries.json", "status.json", "evaluation.log",
+                      "p2-preflight.json", "p2-manifest.json", "preflight.log")
+
+
+def preserve_p2_essentials(source, scratch, name, publish, deadline):
+    """Preserve small diagnostic records after an oversize stop, when possible."""
+    location = scratch / f"{name}-essential"
+    location.mkdir()
+    for filename in P2_ESSENTIAL_FILES:
+        path = source / filename
+        if path.is_file():
+            shutil.copyfile(path, location / filename)
+    return publish(location, f"{name}-essential", deadline)
+
+
 def stage(directory, target, scratch, name, deadline, *, max_bytes=None):
     """Preserve a bundle, restore it, then publish its immutable receipt."""
     bundle = scratch / f"{name}.tar.gz"
     subprocess.run(["tar", "-czf", str(bundle), "-C", str(directory), "."],
                    check=True, timeout=time_budget(deadline, 60), env={**os.environ, "LC_ALL": "C"})
     if max_bytes is not None and bundle.stat().st_size > max_bytes:
-        raise RuntimeError(f"Portable artifact budget exceeded: {name}")
+        raise ArtifactBudgetExceeded(f"Portable artifact budget exceeded: {name}")
     uri = f"{target.rstrip('/')}/{bundle.name}"
     recovered = scratch / f"recovered-{bundle.name}"
     receipt_path = scratch / f"{name}.receipt.json"
@@ -119,7 +140,13 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
             try:
                 preflight(location, time_budget(deadline - execution_reserve, 300))
             finally:
-                receipt = publish(location, "preflight", min(deadline - publication_reserve, time.time() + 240))
+                try:
+                    receipt = publish(location, "preflight", min(deadline - publication_reserve, time.time() + 240))
+                except ArtifactBudgetExceeded:
+                    if p2:
+                        preserve_p2_essentials(location, scratch, "preflight", publish,
+                                               min(deadline - 120, time.time() + 90))
+                    raise
             if release_gate is not None:
                 release_gate(location, receipt)
         for index, case in enumerate(cases):
@@ -161,6 +188,15 @@ def execute(model, out, target, deadline, run_case, preserve, manifest=None, pre
                 write_json(location / "status.json", case)
                 try:
                     publish(location, name, min(deadline - episode_upload_reserve, time.time() + 240))
+                except ArtifactBudgetExceeded:
+                    case["artifact_status"] = "budget_exceeded"
+                    if p2:
+                        try:
+                            preserve_p2_essentials(location, scratch, name, publish,
+                                                   min(deadline - 120, time.time() + 90))
+                        except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+                            case["diagnostic_recovery_error"] = str(error)
+                    raise
                 except Exception:
                     case["artifact_status"] = "publication_failed"
                     raise
@@ -247,7 +283,8 @@ def main():
     graphics_args = ()
     timing = {}
     manifest_path = None
-    remaining_bytes = 1024**3 - 32 * 1024**2
+    remaining_bytes = P2_ARTIFACT_BYTES - P2_RESERVE_BYTES
+    diagnostic_bytes = 8 * 1024**2
 
     def worker(model, key, location, timeout, forecast):
         run_case(model, key, location, timeout, forecast, image=args.image, vae=vae, assets=assets,
@@ -293,7 +330,7 @@ def main():
         if args.p2:
             from p2_preflight import check
 
-            timing.update(check(args, model, vae, assets, location, graphics_args))
+            timing.update(check(args, model, vae, assets, location, graphics_args, preserve))
             manifest_path = location / "p2-manifest.json"
         challenge(location / "challenge.json", args.run_id,
                   min(args.deadline - (180 if args.probe_fixtures else 600 if args.p2 else 1440), time.time() + 600))
@@ -311,13 +348,18 @@ def main():
         })
 
     def preserve(location, target, scratch, name, deadline):
-        nonlocal remaining_bytes
+        nonlocal remaining_bytes, diagnostic_bytes
         if not args.p2:
             return stage(location, target, scratch, name, deadline)
-        # Keep a separate allowance for final disposition even after a cap stop.
-        allowance = remaining_bytes + (1024**2 if name == "final" else 0)
-        receipt = stage(location, target, scratch, name, deadline, max_bytes=allowance)
-        remaining_bytes -= receipt["bytes"]
+        if name == "final":
+            return stage(location, target, scratch, name, deadline, max_bytes=1024**2)
+        essential = name.endswith("-essential")
+        receipt = stage(location, target, scratch, name, deadline,
+                        max_bytes=diagnostic_bytes if essential else remaining_bytes)
+        if essential:
+            diagnostic_bytes -= receipt["bytes"]
+        else:
+            remaining_bytes -= receipt["bytes"]
         return receipt
 
     execute(model, args.out, args.target, args.deadline, fixture_episode if args.probe_fixtures else worker, preserve,

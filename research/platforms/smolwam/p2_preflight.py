@@ -6,7 +6,10 @@ from pathlib import Path
 import time
 
 from driver import write_json
-from session import container_command, run_case, run_container, stage, time_budget
+from session import (
+    ArtifactBudgetExceeded, P2_ARTIFACT_BYTES, P2_RESERVE_BYTES, container_command,
+    preserve_p2_essentials, run_case, run_container, time_budget,
+)
 
 
 def parity(original, observed):
@@ -28,13 +31,13 @@ def projection(captured, case_elapsed, publish_elapsed, bytes_per_case, remainin
         raise ValueError("Invalid anchor length")
     case_seconds = math.ceil(case_elapsed * max(1, 520 / captured) + publish_elapsed + 5)
     bytes_required = math.ceil(bytes_per_case * (1 + 24 * max(1, 520 / captured)))
-    if 24 * case_seconds > min(remaining - 600, 2100) or bytes_required > 1024**3 - 32 * 1024**2:
+    if 24 * case_seconds > min(remaining - 600, 2100) or bytes_required > P2_ARTIFACT_BYTES - P2_RESERVE_BYTES:
         raise TimeoutError("P2 worst-case time or artifact projection exceeds the envelope")
     return dict(case_seconds=case_seconds, bytes_required=bytes_required,
                 captured_actions=captured, case_elapsed=case_elapsed, publish_elapsed=publish_elapsed)
 
 
-def check(args, model, vae, assets, location, graphics_args):
+def check(args, model, vae, assets, location, graphics_args, preserve):
     end = args.deadline - 2640
     name = "psl-p2-manifest"
     command = container_command(args.image, model, vae, assets, location, name, cos=True,
@@ -44,7 +47,8 @@ def check(args, model, vae, assets, location, graphics_args):
                    "--suite", "libero_10", "--task", "3", "--out", "/out"],
                   name, location / "manifest.log", time_budget(end, 90))
     common = dict(image=args.image, vae=vae, assets=assets, cos=True, graphics_args=graphics_args)
-    original, instrumented = (location / label for label in ("anchor-original", "anchor-instrumented"))
+    original = location / "anchor-original"
+    instrumented = location.parent / "anchor-instrumented"
     original.mkdir()
     instrumented.mkdir()
     run_case(model, ("libero_10", 3), original, time_budget(end, 120), False, p2_control=True, **common)
@@ -59,13 +63,21 @@ def check(args, model, vae, assets, location, graphics_args):
     scratch = location.parent / "p2-anchor-staging"
     scratch.mkdir()
     started = time.monotonic()
-    receipt = stage(instrumented, args.target, scratch, "p2-anchor", min(end, time.time() + 120),
-                    max_bytes=16 * 1024**2)
+    try:
+        receipt = preserve(instrumented, args.target, scratch, "p2-anchor", min(end, time.time() + 120))
+    except ArtifactBudgetExceeded:
+        report = {"parity": "passed", "artifact_status": "budget_exceeded"}
+        try:
+            def publish(path, name, deadline):
+                return preserve(path, args.target, scratch, name, deadline)
+
+            report["essential_receipt"] = preserve_p2_essentials(
+                instrumented, scratch, "p2-anchor", publish, min(args.deadline - 120, time.time() + 90))
+        except (RuntimeError, OSError) as error:
+            report["diagnostic_recovery_error"] = str(error)
+        write_json(location / "p2-preflight.json", report)
+        raise
     result = projection(len(b["actions"]), elapsed, time.monotonic() - started,
                         receipt["bytes"], args.deadline - time.time())
     write_json(location / "p2-preflight.json", dict(**result, parity="passed", receipt=receipt, deadline=args.deadline))
-    # Keep one copy of the large anchor on durable storage. The preflight
-    # package contains the receipt and baseline record for independent recovery.
-    from shutil import rmtree
-    rmtree(instrumented)
     return result

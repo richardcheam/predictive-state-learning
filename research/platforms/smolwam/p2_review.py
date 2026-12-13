@@ -144,6 +144,40 @@ def score_events(events, rows, scores_by_query, family):
                 false_alarms=sum(scores_by_query[r["query"]][family] == 2 for r in negatives))
 
 
+
+def score_matched(events, rows, persistence, forecast, family, *, task, scope="instruction"):
+    """Compare only query IDs scored in both arms, on one shared event definition."""
+    if scope not in ("instruction", "stove"):
+        raise ValueError("Invalid event scope")
+    if task == 8:
+        scoped = []
+        for event in events:
+            if event["family"] != family:
+                continue
+            if family == "predicate_loss":
+                if event.get("term") not in (0, 1, 2):
+                    raise ValueError("Task-8 predicate loss requires a goal-term index")
+                event_scope = "stove" if event["term"] == 2 else "instruction"
+            else:
+                event_scope = event.get("scope")
+                if event_scope not in ("instruction", "stove", "indeterminate"):
+                    raise ValueError("Task-8 stagnation requires an explicitly adjudicated scope")
+            if event_scope in (scope, "indeterminate"):
+                scoped.append(dict(event, indeterminate=True) if event_scope == "indeterminate" else event)
+    elif scope == "instruction":
+        scoped = events
+    else:
+        raise ValueError("Stove scope is only defined for task 8")
+
+    known = {row["query"] for row in rows if row["query"] % 2}
+    if not (persistence.keys() | forecast.keys()) <= known:
+        raise ValueError("Scores include a query outside the assigned review grid")
+    matched = persistence.keys() & forecast.keys()
+    left, right = (score_events(scoped, rows, {idx: scores[idx] for idx in matched}, family)
+                   for scores in (persistence, forecast))
+    return dict(persistence=left, forecast=right,
+                unmatched_queries=sorted(persistence.keys() ^ forecast.keys()))
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("episode", type=Path)

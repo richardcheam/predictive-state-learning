@@ -186,3 +186,125 @@ def test_all_p2_negative_outcomes_still_complete_the_fixed_sample(tmp_path):
     assert attempted == list(CASES)
     assert all(case["status"] == "completed" for case in
                json.loads((out / "metadata/cases.json").read_text()))
+
+
+def test_matched_review_drops_unpaired_scores_and_separates_stove_events():
+    from p2_review import score_matched
+
+    rows = [dict(query=1, action=0, endpoint=16), dict(query=3, action=32, endpoint=48)]
+    events = [dict(family="predicate_loss", onset=8, term=2, recovery=12),
+              dict(family="predicate_loss", onset=40, term=0)]
+    left = {1: dict(predicate_loss=2), 3: dict(predicate_loss=2)}
+    right = {1: dict(predicate_loss=0)}
+    result = score_matched(events, rows, left, right, "predicate_loss", task=8)
+    assert result["unmatched_queries"] == [3]
+    assert result["persistence"]["negatives"] == result["forecast"]["negatives"] == 1
+    assert result["persistence"]["events"][0]["status"] == "unscored"
+    stove = score_matched(events, rows, left, right, "predicate_loss", task=8, scope="stove")
+    assert stove["persistence"]["events"][0]["status"] == "warned"
+    assert stove["forecast"]["events"][0]["status"] == "missed"
+
+
+def test_capture_composed_saves_aligned_terminal_arrays(tmp_path, monkeypatch):
+    from contextlib import nullcontext
+    import sys
+    from types import SimpleNamespace
+    from p2_capture import Capture, VIEWS
+
+    class Latent:
+        def __init__(self):
+            self.values = np.full((2, 16, 28, 28), 0.1234567, dtype=np.float32)
+            self.shape = self.values.shape
+
+        def isfinite(self):
+            return np.isfinite(self.values)
+
+        def detach(self):
+            return self
+
+        cpu = detach
+
+        def to(self, device):
+            assert device == "cuda"
+            return self
+
+        def numpy(self):
+            return self.values
+
+    actions = np.tile([0., 0., 0., 0., 0., 0., -1.], (16, 1))
+    latent = Latent()
+    observation = {view: np.broadcast_to(np.arange(256, dtype=np.uint8)[None, :, None],
+                                         (256, 256, 3)).copy() for view in VIEWS}
+    observation["proprio"] = np.zeros(9)
+
+    class Environment:
+        index = -1
+
+        def __init__(self):
+            self.env = SimpleNamespace(parsed_problem={"goal_state": TASKS[3][1]},
+                                       _eval_predicate=lambda term: self.index >= (16 if term[0] == "close" else 8))
+
+        def step(self, action):
+            self.index += 1
+            return observation, 0, self.index == 16, {}
+
+    policy = SimpleNamespace(predict_action=lambda obs, instruction, return_future: (actions, latent),
+                             decode_future=lambda values: {view: observation[view] for view in VIEWS})
+    imageio = SimpleNamespace(imwrite=lambda path, value: np.save(str(path) + ".npy", value))
+    monkeypatch.setitem(sys.modules, "imageio", SimpleNamespace(v2=imageio))
+    monkeypatch.setitem(sys.modules, "imageio.v2", imageio)
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(inference_mode=nullcontext))
+    monkeypatch.setitem(sys.modules, "smolwam.preprocessing",
+                        SimpleNamespace(preprocess_env_frame=lambda image: image))
+    monkeypatch.setattr("p2_capture.diagnostic", lambda env, term: {"stub": term[0]})
+    capture = Capture(policy, Environment(), task=3, settle=1)
+    capture.step(actions[0].tolist())
+    assert capture.predict_action(observation, "bowl") is actions
+    frames = []
+    for i, action in enumerate(actions, 1):
+        _, _, terminal, _ = capture.step(action.tolist())
+        assert terminal == (i == 16)
+        frames.append(np.full((1, 1, 3), i, dtype=np.uint8))
+    capture.finish(tmp_path, frames, success=True)
+    trace = json.loads((tmp_path / "trace.json").read_text())
+    assert [row["action"] for row in trace["steps"]] == list(range(17))
+    assert trace["steps"][8]["truth"] == [False, True]
+    assert trace["steps"][-1]["truth"] == [True, True]
+    query, = json.loads((tmp_path / "queries.json").read_text())
+    assert query["endpoint"] == 16 and query["proposed"] == actions.tolist()
+    arrays = tmp_path / "queries"
+    with np.load(arrays / "1-observation.npz", allow_pickle=False) as saved:
+        assert np.array_equal(saved["primary_image"], observation["primary_image"])
+    saved_latent = np.load(arrays / "1-latent.npy", allow_pickle=False)
+    assert saved_latent.dtype == np.float32 and np.array_equal(saved_latent, latent.values)
+    assert np.array_equal(np.load(arrays / "1-actual.png.npy"), frames[-1])
+
+
+def test_oversized_case_preserves_diagnostics_and_stops(tmp_path):
+    from session import ArtifactBudgetExceeded
+
+    durable = tmp_path / "durable"
+    durable.mkdir()
+    attempted = []
+
+    def run(model, key, location, timeout, forecast):
+        attempted.append(key)
+        write_json(location / "episode.json", dict(suite=key[0], task=key[1], trial=key[2],
+                                                   success=False, forecast_status="not_requested"))
+        write_json(location / "trace.json", [{"action": 0}])
+        write_json(location / "queries.json", [])
+        (location / "rollout.mp4").write_bytes(b"fixture")
+
+    def preserve(path, target, scratch, name, deadline):
+        cap = 1 if name == "libero_10-3-1" else None
+        return stage(path, target, scratch, name, deadline, max_bytes=cap)
+
+    with pytest.raises(ArtifactBudgetExceeded):
+        execute("model", tmp_path / "out", str(durable), time.time() + 3540, run, preserve,
+                p2=True, timing={"case_seconds": 30})
+    assert attempted == [CASES[0]]
+    assert (durable / "libero_10-3-1-essential.receipt.json").is_file()
+    assert (durable / "final.receipt.json").is_file()
+    cases = json.loads((tmp_path / "out/metadata/cases.json").read_text())
+    assert cases[0]["artifact_status"] == "budget_exceeded"
+    assert all(case["status"] == "unattempted" for case in cases[1:])
