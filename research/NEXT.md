@@ -10,11 +10,8 @@ The second independent review at `9157be0` is addressed in the validation hooks,
 
 ## Next decision
 
-The [recovery record](platforms/smolwam/gcp_build_recovery_2026-12-13.md) confirms the second recovery attempt published the validated Linux amd64 image. Use its immutable digest. The two recovery attempts totaled US$0.11245 gross worker compute. Review registry retention by day 21. Local observations, logs and registry evidence are hashed on LaCie.
+Richard authorized P1 staging and one launch without automatic retry. [The P1 attempt record](platforms/smolwam/p1_launch_2026-12-13.md) records all verified inputs and the single `us-central1-a` request, which failed with `ZONE_RESOURCE_POOL_EXHAUSTED`. No VM, disk or address remains. All 12 cases are unattempted. The archive and provider evidence are on LaCie. Live preflight and independent recovery did not run.
 
-[Execution access assessment](platforms/smolwam/gcp_execution_access_2026-12-13.md) freezes the verified image accepted at `913cf79`. Richard is organization administrator, but the active consumer Gmail identity is external to OS Login and the organization restricts new IAM grants to its principal set. Existing Owner permissions already cover IAP. No eligible managed operator was found in the local auth configuration.
-
-Richard approved Private Google Access, which is now enabled and verified on Iowa subnet `psl-p1-iowa`. Pinned COS 125, L4 driver 580.178.04, fixed startup script and independent GCS restore/release gate are prepared. The two official tooling images were validated locally. A mocked preflight, invalid or late release and failed publication cannot trigger evaluation. Large run inputs and the small supervisor package still require approved staging. The documented launch command is available for separate P1 approval. Live COS driver/CUDA/EGL, released model and Storage/logging checks remain preflight gates. No VM, rebuild or evaluation took place.
-
+The image digest and staged generations remain frozen. Gross projected total is US$3.0549 within the US$5-equivalent envelope. A new capacity attempt requires separate authorization. No automatic alternate zone, provider or hardware fallback.
 
 Training, architecture modification, large downloads, billable preparation and P1 execution remain paused pending explicit authorization. Round 50 is inactive. E01, WM01, OC01, LP01, LP02, JW01 and S07 remain archived, and the E01 held-out manifest stays sealed. O3 was not advanced. O1/O2/O4 remain recorded observations. PR #13 stays draft pending explicit owner direction.
