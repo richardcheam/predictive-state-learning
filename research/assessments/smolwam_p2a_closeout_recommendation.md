@@ -1,12 +1,12 @@
-# P2-A close-out recommendation — 2026-12-13
+# P2-A final close-out — 2026-12-13
 
-**Recommend closing P2-A as a completed exploratory capture with an inconclusive scientific review.** Preserve all 24 cases, the negative video qualification result and the sealed 930-request package. No intervention is selected. Richard's final close-out decision is pending.
+**P2-A is closed as a completed exploratory capture with inconclusive scientific review.** Richard approved close-out after independent review of `e6cae714e7f3deacde899b287a53f7728f6cc3ab`. P3 is unselected and no further execution is authorized.
 
 ## What the sample establishes
 
 The frozen SmolWAM policy completed all 24 cases, with 19 benchmark successes and five step-limit failures. The two task-3 failures retained bowl placement and moved the drawer partway toward closure. The other failures left a mug or moka pot unplaced. Both task-8 failures concerned instructed placement, with the stove already on. These are distinct observed trajectories. Command changes and residual distances do not establish contact, intent or a representation-level cause. The locked trace rule found zero confirmed predicate-loss examples. The 48 grouped spans are candidate evidence for review, including many windows from successful cases. [Descriptive analysis](smolwam_p2a_offline_analysis.md)
 
-Stagnation recurrence, spontaneous recovery within candidate spans, false alarms, warning lead time and the incremental usefulness of decoded forecasts over matched persistence were not measured. Predicate-loss sensitivity and lead time are unestimable in this sample. The observations cannot establish a representation deficiency or whether a recovery action would improve behaviour. Those questions remain open.
+Stagnation recurrence, predictive warning usefulness and intervention efficacy remain unmeasured. Spontaneous recovery within candidate spans, false alarms and warning lead time also remain unmeasured. Predicate-loss sensitivity and lead time are unestimable in this sample. The observations cannot establish a representation deficiency or whether a recovery action would improve behaviour. Those questions remain open.
 
 ## Why stop here
 
@@ -22,3 +22,7 @@ Existing work on stagnation monitoring and forecast-guided recovery, including V
 - The methodological distinction between a step-limit outcome, persistent incompletion, confirmed stagnation and recoverability. Separating official benchmark predicates from the instruction exposed a concrete task-8 scoring issue that should remain visible in future protocols.
 
 Keep the records sealed. No further investigation or execution is proposed under this close-out.
+
+## Preservation record
+
+All 24 episodes and their execution evidence remain on LaCie in `runs/psl-p2a-20261213r2`. The owner analysis and the 930-request scientific package remain in `analysis/psl-p2a-20261213r2-owner` and `analysis/psl-p2a-20261213r2-release-v1`. The package remains sealed. At close-out, its private manifest and summary matched the archived SHA-256 values. The [capture and cost record](../platforms/smolwam/p2_execution_result_2026-12-13.md), [synthetic qualification and negative results](gemini_qualification/RESULT.md), [release and cost reassessment](smolwam_p2a_review_reassessment.md), and [cumulative literature assessment](smolwam_prior_art_2026-12-13.md) remain available for independent verification.

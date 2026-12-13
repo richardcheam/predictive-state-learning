@@ -872,3 +872,7 @@ Richard archived the 930-request baseline without authorizing the release budget
 ## 2026-12-13 — P2-A close-out recommendation (reviewed b7b9962)
 
 Richard accepted the staged reassessment, kept the scientific package sealed and did not authorize either review phase. Codex recommended closing P2-A as a completed exploratory capture with inconclusive scientific review. The [recommendation](assessments/smolwam_p2a_closeout_recommendation.md) records the observed trajectories, unmeasured hypotheses, prior-art overlap and reusable capabilities. No new experiments, evidence disclosure or intervention selection occurred. Final close-out is pending Richard's decision.
+
+## 2026-12-13 — P2-A closed (reviewed e6cae71)
+
+Richard approved closing P2-A as a completed exploratory capture with inconclusive scientific review. Stagnation recurrence, predictive warning usefulness and intervention efficacy remain unmeasured. All experimental artifacts, the sealed reviewer package, synthetic qualification and negative results, cost records and cumulative literature assessment are preserved. P3 is unselected and no further execution is authorized. The [final close-out](assessments/smolwam_p2a_closeout_recommendation.md) is in draft PR #14 pending independent pre-merge verification and separate merge approval.
