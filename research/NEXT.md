@@ -1,6 +1,6 @@
 # Next action
 
-**ContactWorld accepted conditionally at `ad0327e`.** Review the [private execution configuration](assessments/contactworld_execution.md) alongside the [12-rollout proposal](assessments/contactworld_system.md) and [input register](assessments/contactworld_system_sources.md). First establish private use and exact TacSL provenance. Dependency resolution, archive inspection and live GPU PhysX/Vulkan checks remain pending separate approvals. US$6 gross proposed only. No acquisition, build, installation, execution, spend, outreach, training, P3 selection or merge authorized.
+**ContactWorld deployment authorized conditionally, blocked before acquisition.** Richard approved [configuration](assessments/contactworld_execution.md) at `f9303e0f05dacd446956ee25059f67dd520c37e6`. Obtain documented private code and asset permissions and a trusted digest and applicable terms for the exact TacSL build before proceeding. No outreach authorized. US$0 of US$6 gross consumed, zero credit assumed. One build and one L4 request remain unused, 12 rollouts pending. No resources or jobs started. No training, migration, second allocation, P3 selection or merge.
 
 Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.
 

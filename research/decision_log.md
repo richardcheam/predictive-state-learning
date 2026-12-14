@@ -964,3 +964,7 @@ Richard confirmed the independently accepted `08d5e06c578098cc8d3bb1e7954d89a7ef
 ## 2026-12-14 · ContactWorld independent review and compatibility preparation
 
 Richard accepted the conditional platform after ChatGPT review of `ad0327ebe6d312a1390f515fa872dee1c7aaea45`. Codex recorded agreement and [technical gates](assessments/contactworld_execution.md). Prioritize private research use, defer redistribution. Different TacSL identifiers, missing comprehensive software grant, peg gravity settings and demonstration-conditioned planning limit readiness and claims. Prefer one standard L4 driver path subject to hardware Vulkan and GPU PhysX evidence. Dependency pins are candidates. No installation or memory measurements. Preserve 12 rollouts and US$6 gross proposal, no spending or execution authority. Drafts #16 → #17 → #18 require separate approvals. Route B remains an analytical no-go and P3 unselected.
+
+## 2026-12-14 · ContactWorld conditional execution authorization and acquisition stop
+
+Richard approved `f9303e0f05dacd446956ee25059f67dd520c37e6`. Codex stopped at the [private-use and provenance gate](assessments/contactworld_execution.md) after direct metadata checks. Neither the trusted special-build digest nor the required private-use evidence was available. No outreach, jobs, acquisition or costs. Entire US$6 gross allowance and sole allocation request unused. No change to scientific scope or merge authority.
