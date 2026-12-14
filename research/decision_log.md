@@ -976,3 +976,7 @@ Richard authorized direct installer acquisition and local hashing without prior 
 ## 2026-12-14 · Local ContactWorld input and checkpoint validation
 
 Codex continued from be25b8b under Richard’s acquisition amendment. [Private preparation](assessments/contactworld_execution.md) recovered source and dataset integrity failures, verified all HF hashes, froze the four episode pairs and passed strict CPU loading for both models. Target installation remains untested. Explicit bundled NVIDIA restriction pending owner decision. No GPU or cloud spend, all 12 rollouts unattempted.
+
+## 2026-12-14 · Preview 4 comparison following a198b5c
+
+Richard requested compatibility inspection. Codex [compared both private archives](assessments/contactworld_execution.md). Matching license notices and version labels coexist with different native bindings and GPU physics libraries. Stock lacks required SDF and compliant contact interfaces. No substitution, execution, expenditure or change to the protocol. Custom license coverage remains unresolved.
