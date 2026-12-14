@@ -39,3 +39,7 @@ The [versioned evidence ledger](assessments/physical_knowledge_sources.md) exten
 ### Dec 14 · Route B final qualification
 
 [PokeWorld source](https://github.com/tantansir/latent-world-model-identifiability/blob/9537ee017fe73676e5803286544600c66f5cad2c/exp/e001_xmodal_jepa/pokeworld.py) HEAD rechecked at `9537ee017`. [Final analysis](assessments/route_b_qualification.md) uses Gymnasium-Robotics `600a0b425` FetchSlide XML and success threshold only for independent geometric scale. No Fetch runtime, assets, model or license dependency adopted. Neither environment is selected. Revisit only under a new decision.
+
+## 2026-12-14 · visual–tactile predictive deployment
+
+[Exact release register](assessments/contactworld_system_sources.md) and [system assessment](assessments/contactworld_system.md). Historical ContactWorld pin `8d0d0edf` still current, paper v3, HF `6587189d`. The PC+TacFF peg release is the closest practical fit to paired sensory input and candidate planning among the inspected systems. No matched superiority claim. JEPA-WMs and RoboJEPA provide visual planning comparators. TouchCompass inference availability unresolved. License and ABI gates prevent launch. Round 47's separate memory finding stands.

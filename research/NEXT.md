@@ -1,6 +1,8 @@
 # Next action
 
-**Final Route B decision pending.** Richard relayed conditional acceptance of [the ranked routes](assessments/physical_knowledge_design.md) at `e7bd75e`. The [final qualification](assessments/route_b_qualification.md) recommends stopping before construction. Robust release and incidental measurement challenge the need for persistence. The bounded throughput screen is a proposal only. No further design loop. Route C needs separate assessment. No P3, simulator construction, run, training, spending or merge authorized.
+**Review the [ContactWorld system proposal](assessments/contactworld_system.md) and [artifact register](assessments/contactworld_system_sources.md).** Technical fit conditional for goal-conditioned visual–tactile peg planning. Hold deployment pending permission for the code and specific TacSL package, then separate owner approval. No build, dataset or weight downloads, execution, cloud spend, outreach, training, P3 selection or merge authorized.
+
+Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.
 
 Consult the [dated component registry](component_registry.md) and refresh primary evidence before any component recommendation. Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
 
