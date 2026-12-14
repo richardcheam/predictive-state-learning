@@ -14,6 +14,14 @@ This repository is the **shared, durable research context**. Assistants change f
 - Several assistants may work on the same branch. One drafts and another reviews independently.
 - An explanation written by an assistant (for example of an exercise) is not the owner's answer. Never infer the owner's mastery or agreement from one.
 
+## Long-term scientific responsibilities
+
+The stable objective is autonomous physical intelligence through multimodal perception, predictive representation learning, persistent physical knowledge and latent-space reasoning. Methods may change. Richard sets direction and approves execution. Assistants independently own comprehensive, cumulative literature coverage, comparison with competitors and verification of novelty claims. Challenge proposals, including Richard’s, against the strongest contrary evidence.
+
+Use the [current strategy](research/strategy.md) before proposing implementation or experimentation. Update the linked landscape, component inventory, opportunity assessments and roadmap as evidence changes. Treat new methods as possible components, competitors or evidence. Discovery confers no authority to change direction, implement, experiment or spend. A low-level test must resolve a named uncertainty in the approved programme and have explicit execution approval.
+
+Before recommending any architecture, pretrained encoder, learning objective, world model, dataset or benchmark, independently verify current primary sources and update the [dated component registry](research/component_registry.md). Search beyond owner suggestions for newer releases, successors, competing approaches, manuscript revisions and official implementation changes. Distinguish historical use, latest availability, strongest comparable evidence and practical fit. Recheck at major architecture selection, protocol freeze and publication. Adopt improvements only when they serve the existing objective and Richard authorizes the change.
+
 ## Reading order for a new session
 1. [research/NEXT.md](research/NEXT.md): current state and what is authorised.
 2. [research/retrospective.md](research/retrospective.md): what the programme did, found and learned (Rounds 1–49).
@@ -21,7 +29,7 @@ This repository is the **shared, durable research context**. Assistants change f
 4. [research/study/README.md](research/study/README.md) and the latest assessment in `research/assessments/`.
 5. [research/HANDOFF.md](research/HANDOFF.md): active branch, execution state, remaining authorization and recovery steps.
 6. [research/decision_log.md](research/decision_log.md): append-only history of every decision. Search it rather than reading it whole.
-7. [research/strategy.md](research/strategy.md): the Round 43 methodology, kept for reference.
+7. [research/strategy.md](research/strategy.md): current roadmap and evidence requirements, followed by historical methodology.
 
 ## Hard rules
 - **Experimentation is paused.** Do not do any of the following without the owner's **explicit** approval in the current conversation:
@@ -43,6 +51,7 @@ This repository is the **shared, durable research context**. Assistants change f
 - **No unilateral topics.** Do not start a new study topic or investigation on your own. Propose it, then wait.
 
 ## Working conventions
+- **Cloud execution.** Follow the [general GCP workflow](research/platforms/gcp_workflow.md). Derive runtime, hardware, region, qualification and recovery requirements from each approved workload. Treat prior launch commands and limits as historical examples.
 - **Operational recovery.** Reduce repeated infrastructure work. Prefer existing services and reuse verified artifacts. Within an approved experiment, make the smallest necessary infrastructure adaptations, including regional routing or private subnets where authorized, and resolve routine operational failures within the existing security and spending boundaries. Verify transfer and temporary resource costs and remove temporary infrastructure after verified recovery. After a capacity search is exhausted, require fresh provider availability evidence before repeating it. Treat advisory uptime as an estimate and verify provider-side lifetime separately. Preserve scientific protocols, integrity gates, security and spending limits. Escalate when recovery would exceed those limits, require a substantive protocol change or leave no viable execution path.
 - **Branches.** Work on a branch (`research/<topic>` or `study/<topic>`) and open a **draft PR**. `main` holds only reviewed, merged work.
 - **Synchronising** before editing a shared branch:
