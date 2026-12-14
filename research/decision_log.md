@@ -968,3 +968,7 @@ Richard accepted the conditional platform after ChatGPT review of `ad0327ebe6d31
 ## 2026-12-14 · ContactWorld conditional execution authorization and acquisition stop
 
 Richard approved `f9303e0f05dacd446956ee25059f67dd520c37e6`. Codex stopped at the [private-use and provenance gate](assessments/contactworld_execution.md) after direct metadata checks. Neither the trusted special-build digest nor the required private-use evidence was available. No outreach, jobs, acquisition or costs. Entire US$6 gross allowance and sole allocation request unused. No change to scientific scope or merge authority.
+
+## 2026-12-14 · Acquisition amendment following 487a942
+
+Richard authorized direct installer acquisition and local hashing without prior maintainer clearance. Codex acquired the [TacSL package](assessments/contactworld_execution.md) privately and identified an explicit NVIDIA agreement requirement. Independent artifact preparation continues. No change to deployment limits.

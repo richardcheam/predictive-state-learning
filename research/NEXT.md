@@ -1,6 +1,6 @@
 # Next action
 
-**ContactWorld deployment authorized conditionally, blocked before acquisition.** Richard approved [configuration](assessments/contactworld_execution.md) at `f9303e0f05dacd446956ee25059f67dd520c37e6`. Obtain documented private code and asset permissions and a trusted digest and applicable terms for the exact TacSL build before proceeding. No outreach authorized. US$0 of US$6 gross consumed, zero credit assumed. One build and one L4 request remain unused, 12 rollouts pending. No resources or jobs started. No training, migration, second allocation, P3 selection or merge.
+**ContactWorld acquisition resumed.** Richard waived preliminary written clearance and maintainer checksum, directing local hashing and compliance with explicit restrictions. See [execution record](assessments/contactworld_execution.md). Private files under LaCie Research/predictive-state-learning/runs/cw-peg-01/private. Check local transfers and archive receipts before resuming. No cloud resources started, US$6 gross ceiling unconsumed. No outreach, redistribution, training, migration, second GPU, P3 selection or merge.
 
 Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.
 
