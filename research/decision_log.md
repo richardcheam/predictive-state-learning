@@ -972,3 +972,7 @@ Richard approved `f9303e0f05dacd446956ee25059f67dd520c37e6`. Codex stopped at th
 ## 2026-12-14 · Acquisition amendment following 487a942
 
 Richard authorized direct installer acquisition and local hashing without prior maintainer clearance. Codex acquired the [TacSL package](assessments/contactworld_execution.md) privately and identified an explicit NVIDIA agreement requirement. Independent artifact preparation continues. No change to deployment limits.
+
+## 2026-12-14 · Local ContactWorld input and checkpoint validation
+
+Codex continued from be25b8b under Richard’s acquisition amendment. [Private preparation](assessments/contactworld_execution.md) recovered source and dataset integrity failures, verified all HF hashes, froze the four episode pairs and passed strict CPU loading for both models. Target installation remains untested. Explicit bundled NVIDIA restriction pending owner decision. No GPU or cloud spend, all 12 rollouts unattempted.
