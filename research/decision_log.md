@@ -900,3 +900,7 @@ Richard authorized six bounded sequential stockout recoveries and asked to reduc
 ## 2026-12-14 — Regional branching capacity search exhausted (reviewed b4c9745)
 
 Richard authorized minimal temporary regional adaptations and autonomous recovery within the approved experiment's security and spending boundaries. Codex updated AGENTS.md, reverified the immutable artifacts and priced the 39-billed-minute regional envelope at US$1.13932 gross. Temporary private subnets allowed six allocation requests across Virginia, South Carolina and Oregon. All were confirmed capacity rejections. Cleanup verified no residual VM, disk, address, snapshot or temporary subnet. The [regional recovery report](platforms/smolwam/branching_regional_recovery_2026-12-14.md) records all eight starts as unattempted. P2-A remains closed and P3 unselected. No further execution is authorized by this completed search.
+
+## 2026-12-14 — Queued capacity recovery authorized (reviewed 45394aa)
+
+Richard accepted the regional stockout record and prohibited more immediate on-demand L4 attempts as the default strategy. The authorized priority is a bounded Flex-start queue, controlled Spot, compatible GCP GPUs, then documented outside-provider assessment. Existing science, security and gross limits still apply. Codex established an incremental model-agnostic handoff. No new resource was active at the checkpoint.
