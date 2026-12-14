@@ -265,6 +265,7 @@ def main():
     parser.add_argument("--run-id", help="Enables the required independent GCS restore gate on COS")
     parser.add_argument("--diagnose-graphics", action="store_true")
     parser.add_argument("--p2", action="store_true")
+    parser.add_argument("--branching", action="store_true")
     parser.add_argument("--probe-fixtures", type=Path)
     parser.add_argument("--deadline", required=True, type=float, help="Provider deletion timestamp in Unix seconds")
     args = parser.parse_args()
@@ -277,6 +278,9 @@ def main():
     if args.p2 and (not args.diagnose_graphics or not (args.run_id or "").startswith("psl-p2a-")
                     or not 0 < args.deadline - time.time() <= 3540):
         parser.error("P2 requires headless graphics preflight and a 59-minute or shorter deadline")
+    if args.branching and (args.p2 or args.probe_fixtures or not args.diagnose_graphics
+                           or not (args.run_id or "").startswith("psl-branch-")):
+        parser.error("Branching requires its own live headless recovery path")
     model = str(Path(args.model).resolve())
     vae = args.vae.resolve()
     assets = args.assets.resolve()
@@ -296,14 +300,15 @@ def main():
             if record["selected_state_sha256"] != expected["state_sha256"]:
                 raise ValueError("Selected state differs from verified preflight manifest")
 
-    def preflight(location, timeout):
+    def preflight(location, timeout, configuration=None):
         if args.probe_fixtures:
             for name in ("primary_image.png", "wrist_image.png", "sample_forecast.png"):
                 shutil.copyfile(args.probe_fixtures / name, location / name)
             return
         name = f"psl-{uuid.uuid4().hex}"
         command = container_command(args.image, model, args.vae.resolve(), args.assets.resolve(),
-                                    location.resolve(), name, cos=bool(args.run_id), graphics_args=graphics_args)
+                                    location.resolve(), name, cos=bool(args.run_id),
+                                    graphics_args=graphics_args if configuration is None else configuration)
         run_container([*command, "python", "/app/preflight.py"], name, location / "preflight.log", timeout)
 
     def release_gate(location, receipt):
@@ -340,6 +345,11 @@ def main():
         release_uri(args.target)
         if args.target.rsplit("/", 1)[-1] != args.run_id:
             parser.error("--run-id must match the target prefix")
+    if args.branching:
+        from branching_job import execute_branching
+
+        return execute_branching(args, model, vae, assets, preflight, release_gate)
+
     def fixture_episode(model, key, location, timeout, forecast):
         shutil.copyfile(args.probe_fixtures / "rollout.mp4", location / "rollout.mp4")
         write_json(location / "episode.json", {

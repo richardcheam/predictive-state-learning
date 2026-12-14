@@ -1,0 +1,94 @@
+{
+  "protocol": "d3612f63295dbf76ee56e8ba2e8bfe7b603695cc",
+  "suite": "libero_10",
+  "tasks": {
+    "3": {
+      "state_file_sha256": "e98ded151f64a036c74c872336dd09b968c379f3c9db7bc333aba37e7c235b86",
+      "bddl_sha256": "5255fe54d7f25fad4dee8fa30a30033d8cb908f1708d953c91ab609264fb4fb8",
+      "selected": {
+        "9": "5a55a76afddbf522462c41c3f0e9ee5823061d9632721d6f652fe855fca74736",
+        "10": "5fd1895f41fc1fd6032c6ea5592fb32d61cc6cb0e5af3e89e6ee06ad287187e9",
+        "11": "163d19b5b7ba8f4ae1a9abd652b429ced34817799c94171852fa6775fd6da1f1",
+        "12": "2338f1117044e1f570956b03990b0a68523ecb07c32fa68fbe017085a7797748"
+      }
+    },
+    "4": {
+      "state_file_sha256": "b6f20784b381c75d715f4fdaadda1fb460cbe24adcbad76f381a009419b8474e",
+      "bddl_sha256": "0c6749b920bff1e1efe47ffb0e0b801a3e6959a650e710f376dd2b812c74e865",
+      "selected": {
+        "9": "3d2e8682243eea8849aa951f676fe1951030d2f89713571e23724c45d22d03e5",
+        "10": "03d2ad0efa258979c55567ee8c76735572d94d9d542184f28b3870213f119953",
+        "11": "7d0034440f25275f8160619177394ba604e5179340e52da8d4a1bdfb17e05b2b",
+        "12": "15954d8f96d3f923d28e4ab44fd0dde7cd5e8a9767aa35b5bfb0ee49ae84977d"
+      }
+    }
+  },
+  "cases": [
+    {
+      "task": 3,
+      "trial": 9
+    },
+    {
+      "task": 4,
+      "trial": 9
+    },
+    {
+      "task": 3,
+      "trial": 10
+    },
+    {
+      "task": 4,
+      "trial": 10
+    },
+    {
+      "task": 3,
+      "trial": 11
+    },
+    {
+      "task": 4,
+      "trial": 11
+    },
+    {
+      "task": 3,
+      "trial": 12
+    },
+    {
+      "task": 4,
+      "trial": 12
+    }
+  ],
+  "seed": 195,
+  "step_seed": 0,
+  "settle": 10,
+  "anchor_cap": 256,
+  "anchor_delay": 16,
+  "chunk": 16,
+  "horizon": 128,
+  "replan": 8,
+  "gain": 0.75,
+  "replay": {
+    "state_atol": 1e-08,
+    "proprio_atol": 1e-07,
+    "camera_max_abs": 0,
+    "rtol": 0
+  },
+  "limits": {
+    "actions": 10500,
+    "allocation_requests": 1,
+    "billed_seconds": 2700,
+    "delete_after_seconds": 2640,
+    "collection_seconds": 2100,
+    "artifact_bytes": 1073741824,
+    "gross_usd_equivalent": 1.15,
+    "egl_step_reserve": 30,
+    "model_preflight_steps": 10
+  },
+  "gate": {
+    "min_eligible_per_task": 3,
+    "min_discordant_starts": 3,
+    "min_oracle_advantage": 0.1
+  },
+  "image": "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/smolwam@sha256:d8b5b908bd28d7edb3d31fd1a8124d38fc733118a97fe9146b70bcd7cf96f225",
+  "inputs": "gs://predictive-state-learning-p1-artifacts/inputs/psl-p1-smoke-20261213/inputs.tar.gz#1797123924460082",
+  "inputs_sha256": "7e5c2ef26e54579d166d6779db7c15996c3b7b89c47d20670de626e8088740f1"
+}

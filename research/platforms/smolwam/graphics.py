@@ -9,7 +9,7 @@ import uuid
 
 
 
-def diagnose(image, model, vae, assets, work, target, deadline, *, reserve=5400):
+def diagnose(image, model, vae, assets, work, target, deadline, *, reserve=5400, max_bytes=None):
     from session import container_command, run_container, stage, time_budget
 
     out = work / "graphics"
@@ -62,4 +62,5 @@ def diagnose(image, model, vae, assets, work, target, deadline, *, reserve=5400)
         (out / "selected.json").write_text(json.dumps({"graphics_args": arguments}))
         return arguments
     finally:
-        stage(out, target, scratch, "graphics", min(deadline - 900, time.time() + 150))
+        stage(out, target, scratch, "graphics", min(deadline - 900, time.time() + 150),
+              max_bytes=max_bytes)

@@ -97,6 +97,13 @@ def publish_release(target, run_id):
                 with archive.extractfile(f"./{name}") as stream:
                     if stream.read(8) != b"\x89PNG\r\n\x1a\n":
                         raise ValueError(f"Bad preflight PNG: {name}")
+            if run_id.startswith("psl-branch-"):
+                from branching_plan import MANIFEST_SHA256, manifest
+
+                with archive.extractfile("./branching-pins.json") as stream:
+                    proof = json.load(stream)
+                if proof != dict(manifest_sha256=MANIFEST_SHA256, cases=manifest()["cases"]):
+                    raise ValueError("Unexpected branching pins in independently restored bundle")
             if run_id.startswith("psl-p2a-"):
                 from p2_capture import CASES
 

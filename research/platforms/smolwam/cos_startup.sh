@@ -15,11 +15,17 @@ meta() {
 validate_launch() {
   local run=$1 deadline=$2 bundle=$3 bundle_sha=$4 inputs=$5 inputs_sha=$6 mode=$7
   [[ $run =~ ^[a-z][a-z0-9-]{0,62}$ && $deadline =~ ^[1-9][0-9]{9}$ ]] || return 1
-  [[ $mode == gpu || ( $mode == p2 && $run == psl-p2a-* ) || ( $mode == probe && $run == psl-cos-probe-* ) ]] || return 1
+  [[ $mode == gpu || ( $mode == p2 && $run == psl-p2a-* ) || ( $mode == probe && $run == psl-cos-probe-* ) || ( $mode == branching && $run == psl-branch-* ) ]] || return 1
   local reference
   for reference in "$bundle" "$inputs"; do
     [[ $reference =~ ^gs://predictive-state-learning-p1-artifacts/inputs/[A-Za-z0-9._/-]+#[1-9][0-9]*$ ]] || return 1
   done
+  if [[ $mode == branching ]]; then
+    [[ $inputs == "$bucket/inputs/psl-p1-smoke-20261213/inputs.tar.gz#1797123924460082" &&
+       $inputs_sha == 7e5c2ef26e54579d166d6779db7c15996c3b7b89c47d20670de626e8088740f1 ]] || return 1
+    local remaining=$(( deadline - $(date +%s) ))
+    (( remaining > 0 && remaining <= 2640 )) || return 1
+  fi
   [[ $bundle_sha =~ ^[a-f0-9]{64}$ && $inputs_sha =~ ^[a-f0-9]{64}$ ]]
 }
 if [[ ${1:-} == --validate-launch ]]; then
@@ -42,6 +48,10 @@ if [[ $mode == p2 ]]; then
   (( deadline > $(date +%s) && deadline - $(date +%s) <= 3540 ))
   reserve=600
 fi
+if [[ $mode == branching ]]; then
+  (( deadline > $(date +%s) && deadline - $(date +%s) <= 2640 ))
+  reserve=1500
+fi
 sdk_python=/usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3
 sdk_ca=/etc/ssl/certs/ca-certificates.crt
 work="/var/lib/psl-$run"
@@ -54,14 +64,25 @@ exec > >(tee -a "$work/bootstrap.log") 2>&1
 test -s "$work/object_storage.py"
 
 app="$run-supervisor"
+publish_bootstrap() {
+  local source="$work/bootstrap.log"
+  if [[ $mode == branching ]]; then
+    source="$work/bootstrap-upload.log"
+    head -c 16777150 "$work/bootstrap.log" >"$source"
+    if (( $(wc -c <"$work/bootstrap.log") > 16777150 )); then
+      printf "\n[bootstrap evidence truncated at 16 MiB cap]\n" >>"$source"
+    fi
+  fi
+  timeout 20 docker run --rm --network host -v "$work:$work:ro" --env "SSL_CERT_FILE=$sdk_ca" --entrypoint "$sdk_python" "$sdk" \
+    "$work/object_storage.py" put "$bucket/runs/$run/bootstrap.log" "$source"
+}
 sdk_ready=false
 report_failure() {
   code=$?
   if (( code != 0 )) && "$sdk_ready"; then
     timeout 20 docker run --rm --network host --entrypoint gcloud "$sdk" logging write \
       psl-p1 "bootstrap or supervisor failed run=$run exit=$code" --project="$project" || true
-    timeout 20 docker run --rm --network host -v "$work:$work:ro" --env "SSL_CERT_FILE=$sdk_ca" --entrypoint "$sdk_python" "$sdk" \
-      "$work/object_storage.py" put "$bucket/runs/$run/bootstrap.log" "$work/bootstrap.log" || true
+    publish_bootstrap || true
   fi
 }
 trap report_failure EXIT
@@ -133,6 +154,9 @@ data["run_id"] = sys.argv[1]
 if sys.argv[2] == "p2":
     data.update(protocol="P2-A de37d40", scientific_objective="Incomplete-objective diagnostics",
                 max_duration_minutes=59, gross_budget_usd_equivalent=1.25, zone=None)
+if sys.argv[2] == "branching":
+    data.update(protocol="Compression feasibility d3612f6", scientific_objective="Same-state comparator headroom",
+                max_duration_minutes=45, gross_budget_usd_equivalent=1.15, zone=None)
 Path("execution-manifest.json").write_text(json.dumps(data, indent=2))
 PYRUN
     bundle_target="$P1_BUCKET/runs/$P1_RUN"
@@ -144,6 +168,7 @@ PYRUN
     else
       options+=(--diagnose-graphics)
       if [[ $P1_MODE == p2 ]]; then options+=(--p2); fi
+      if [[ $P1_MODE == branching ]]; then options+=(--branching); fi
     fi
     python3 -u supervisor/session.py --run-id "$P1_RUN" --image "$P1_IMAGE" \
       --model "$P1_WORK/inputs/model" --vae "$P1_WORK/inputs/Wan2.1_VAE.pth" \
@@ -154,5 +179,4 @@ PYRUN
   '
 setup_budget docker cp "$work/docker-client" "$app:/usr/local/bin/docker"
 timeout "$(( deadline - $(date +%s) - 60 ))" docker start --attach "$app"
-timeout 20 docker run --rm --network host -v "$work:$work:ro" --env "SSL_CERT_FILE=$sdk_ca" --entrypoint "$sdk_python" "$sdk" \
-  "$work/object_storage.py" put "$bucket/runs/$run/bootstrap.log" "$work/bootstrap.log"
+publish_bootstrap
