@@ -908,3 +908,7 @@ Richard accepted the regional stockout record and prohibited more immediate on-d
 ## 2026-12-14 — Flex-start queue expired in capacity stockout
 
 The zonal Iowa Flex-start insert remained pending for its 600-second window, then reported a terminal stockout. Empty instance, disk, address and snapshot inventories were verified. No lifecycle release or science ran. The next authorized fallback is bounded Spot L4 with per-case recovery and a best-effort interruption record. See the [capacity procedure](platforms/smolwam/branching_capacity_strategy.md) and [handoff](HANDOFF.md).
+
+### 2026-12-14 — Queued capacity recovery and qualified hardware fallback
+
+Richard accepted the regional stockout report at `45394aac1b74c14723bf71154a51b208418a74bc` and authorized queued capacity, Spot and compatible alternatives within the existing US$1.15 gross ceiling. The Iowa Flex-start request and six Spot requests ended in confirmed preallocation stockouts. The temporary regional subnets were removed and verified after these rejected Spot requests. A final same-device Flex-start queue in Northern Virginia was recorded at `9cf015c`. The contingent G4 route at `5d910c2` holds the same scientific manifest and requires native CUDA bf16, hardware EGL, the previously used strict engineering-anchor parity, exact model and environment checks and independently restored artifacts before release. It has a 10,420-action worst case and a US$0.70 gross reserve. A second allocated session remains outside scope. P2-A remains closed and P3 unselected.
