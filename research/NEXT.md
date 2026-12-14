@@ -1,6 +1,6 @@
 # Next action
 
-**Review pending.** [Physical knowledge assessment](assessments/physical_knowledge.md) and [release ledger](assessments/physical_knowledge_sources.md) recommend holding implementation. No environment yet establishes the incremental value of selectively revising acquired evidence for later goals over explicit estimates, recent history and fresh measurement. Richard has not selected a direction.
+**Design decision pending.** Richard accepted the strategy at `1178ed2` and the [assessment](assessments/physical_knowledge.md) at `be06ebf` in substance. Review the [ranked design](assessments/physical_knowledge_design.md) and [focused evidence](assessments/physical_knowledge_sources.md#design-review-addendum). B first for conditional feasibility, C if selective reuse lacks a natural decision, A deferred. No P3, build, experiments, spending or merge authorized.
 
 Consult the [dated component registry](component_registry.md) and refresh primary evidence before any component recommendation. Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
 

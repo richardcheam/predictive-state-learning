@@ -1,5 +1,7 @@
 # When is earlier physical evidence still worth using?
 
+Richard accepted this assessment in substance. The [bounded design review](physical_knowledge_design.md) ranks routes B, C and A and identifies what could resolve the hold without waiting for a new benchmark.
+
 Strategic assessment · 14 December 2026 · [Primary evidence, versions, code and licenses](physical_knowledge_sources.md) · [Programme strategy](../strategy.md)
 
 **No-go for implementation or P3 selection.** Keep the capability as a long-term objective. The strongest remaining question is narrower. **When a previously handled object or contact changes, can a robot decide what needs checking again while still benefiting from what remains valid, under a goal revealed later?** That question earns consideration only where another measurement has a real cost and stale knowledge causes consequential errors. No reviewed setting establishes both requirements and an advantage over strong conventional control. No scientific failure of predictive representations follows from this assessment.
