@@ -34,7 +34,19 @@ if [[ ${1:-} == --validate-launch ]]; then
   exit $?
 fi
 run=$(meta psl-run)
-deadline=$(meta psl-deadline)
+# Queued launches receive the provider-derived absolute time only after RUNNING.
+# Guests do not use a local boot clock to manufacture a later kill time.
+if [[ $(meta psl-lifecycle 2>/dev/null || true) == allocation-relative ]]; then
+  for (( attempt=0; attempt<24; attempt++ )); do
+    deadline=$(meta psl-deadline 2>/dev/null || true)
+    [[ -z $deadline ]] || break
+    sleep 5
+  done
+  [[ ${deadline:-} =~ ^[1-9][0-9]{9}$ ]] ||
+    { echo "Missing operator-confirmed provider deletion timestamp" >&2; exit 1; }
+else
+  deadline=$(meta psl-deadline)
+fi
 bundle=$(meta psl-bundle)
 bundle_sha=$(meta psl-bundle-sha256)
 inputs=$(meta psl-inputs)
