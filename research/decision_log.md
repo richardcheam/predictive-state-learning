@@ -940,3 +940,7 @@ Following the strategy checkpoint at `7f98f00`, Richard requested reusable cloud
 ### 2026-12-14 — Richard requires independent component freshness checks
 
 Following `3221070`, Richard requires independent primary-source verification before recommendations and renewed checks at architecture selection, protocol freeze and publication. The [registry](component_registry.md) preserves dated historical pins and separates recency, comparative strength and practical suitability. The initial inventory consolidates prior evidence. No fresh ranking, scientific direction or spending decision was made.
+
+### 2026-12-14 — Codex · strategic assessment opened at Richard’s request
+
+Reviewed `1178ed2` and merged #15 on main (`f359e23`). The checksummed Dec 14 handoff supplies leads. Verify them independently and compare simpler explanations before recommending any work. No implementation, execution, expenditure, direction selection or merge authorized.
