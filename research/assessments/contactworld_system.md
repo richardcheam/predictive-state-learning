@@ -33,6 +33,10 @@ This answers a different question from [Round 47](contactworld_round47.md). That
 - At each query retain candidate actions, terminal cost components, elite indices, chosen latent sequence and next observed encoding. Verify the saved first action equals the applied command and recompute the winning score from saved components. For the first query include a candidate-cost distribution and a sensor panel. Plot predicted distance to goal at steps 1–6, compare **only the next step** with the corresponding observed encoding unless every subsequent command matches. Never display demonstration frames as predicted images. Stock rollout-versus-GT videos compare observations with demonstrations.
 - Capture actual front RGB, force maps and point-cloud views alongside commands and outcomes. Save all three arms, including failed, interrupted and untouched cases. Preserve privately via the [general workflow](../platforms/gcp_workflow.md), periodic create-only uploads, generation and SHA-256 receipts, independent readback before release, final replayable local archive, verified videos, arrays and cleanup. No external publication until permissions are resolved.
 
+## Independent review · 14 December 2026
+
+Richard accepted the conditional platform and engineering scope after independent review of `ad0327e`. See the [five findings and private execution configuration](contactworld_execution.md). Private research permission and technical compatibility remain open. No deployment approval.
+
 ## Cost and exit conditions
 
 **Proposed hard gross ceiling US$6 equivalent, zero credit offset. No spending approved.** One request only for a private on-demand GCP Iowa g2-standard-8 (one NVIDIA L4 24 GB, 8 vCPU, 32 GiB host RAM), 120 GiB auto-delete balanced disk. This is a sizing choice, not validated Isaac Gym support. The M1 cannot host this stack. Require provider DELETE at 119 minutes, no restart, ≤120 billed minutes, supervised independent deletion and cleanup. No NAT, public IP, alternate provider, extra build or automatic retry.

@@ -1,6 +1,6 @@
 # Next action
 
-**Review the [ContactWorld system proposal](assessments/contactworld_system.md) and [artifact register](assessments/contactworld_system_sources.md).** Technical fit conditional for goal-conditioned visual–tactile peg planning. Hold deployment pending permission for the code and specific TacSL package, then separate owner approval. No build, dataset or weight downloads, execution, cloud spend, outreach, training, P3 selection or merge authorized.
+**ContactWorld accepted conditionally at `ad0327e`.** Review the [private execution configuration](assessments/contactworld_execution.md) alongside the [12-rollout proposal](assessments/contactworld_system.md) and [input register](assessments/contactworld_system_sources.md). First establish private use and exact TacSL provenance. Dependency resolution, archive inspection and live GPU PhysX/Vulkan checks remain pending separate approvals. US$6 gross proposed only. No acquisition, build, installation, execution, spend, outreach, training, P3 selection or merge authorized.
 
 Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.
 
