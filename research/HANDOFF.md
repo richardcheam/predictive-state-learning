@@ -1,6 +1,6 @@
 # Research handoff
 
-Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
+Consult the [dated component registry](component_registry.md) and refresh primary evidence before any component recommendation. Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
 
 Updated 2026-12-14. Read [AGENTS.md](../AGENTS.md) and [NEXT.md](NEXT.md) first.
 

@@ -20,6 +20,8 @@ The stable objective is autonomous physical intelligence through multimodal perc
 
 Use the [current strategy](research/strategy.md) before proposing implementation or experimentation. Update the linked landscape, component inventory, opportunity assessments and roadmap as evidence changes. Treat new methods as possible components, competitors or evidence. Discovery confers no authority to change direction, implement, experiment or spend. A low-level test must resolve a named uncertainty in the approved programme and have explicit execution approval.
 
+Before recommending any architecture, pretrained encoder, learning objective, world model, dataset or benchmark, independently verify current primary sources and update the [dated component registry](research/component_registry.md). Search beyond owner suggestions for newer releases, successors, competing approaches, manuscript revisions and official implementation changes. Distinguish historical use, latest availability, strongest comparable evidence and practical fit. Recheck at major architecture selection, protocol freeze and publication. Adopt improvements only when they serve the existing objective and Richard authorizes the change.
+
 ## Reading order for a new session
 1. [research/NEXT.md](research/NEXT.md): current state and what is authorised.
 2. [research/retrospective.md](research/retrospective.md): what the programme did, found and learned (Rounds 1–49).

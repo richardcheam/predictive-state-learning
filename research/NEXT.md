@@ -1,6 +1,6 @@
 # Next action
 
-Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
+Consult the [dated component registry](component_registry.md) and refresh primary evidence before any component recommendation. Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
 
 Updated 2026-12-14. **P2-A is closed. P3 is unselected.** Richard closed the [SmolWAM action-selection headroom screen](assessments/smolwam_branching_closeout_2026-12-14.md) as a completed negative feasibility result after independent acceptance of `8d0623b07ed7ace3f049251ef2705b3b0eab54c7`. All eight starts were eligible and all three branches succeeded on each start. The primary headroom criterion did not pass. Timing differences remain descriptive within the phase-aligned sample and binary success ceiling. Predictive ranking, counterfactual reasoning and decision-preserving compression remain untested. SmolWAM and the verified branching platform remain available as research references. PR #15 merged as `f359e23` with verified tree equality. Review the [long-term strategy](strategy.md) and await Richard’s next research decision. No new execution or merge is authorized. See [HANDOFF.md](HANDOFF.md).
 

@@ -16,6 +16,8 @@ Assistants conduct the literature work independently. For each approved assessme
 
 ## Component inventory
 
+Use the [dated component registry](component_registry.md) for version history and mandatory primary-source checks before recommendations, major architecture selection, protocol freeze and publication. The table below summarizes demonstrated capabilities. Historical validation alone establishes no current ranking.
+
 | Component | Demonstrated use | Boundary |
 | --- | --- | --- |
 | [SmolWAM and LIBERO](platforms/smolwam/p1_result_2026-12-13.md) | Autonomous reference controller, two camera views and aligned native forecasts | Joint prediction does not establish arbitrary action-conditioned simulation |

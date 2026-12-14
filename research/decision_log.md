@@ -936,3 +936,7 @@ PR #15 merged as `f359e23297e26c79bf12a385d5a552e3c286d281` with tree equality t
 ### 2026-12-14 — Richard requests a general GCP workflow
 
 Following the strategy checkpoint at `7f98f00`, Richard requested reusable cloud guidance as experimental setups evolve. The [general workflow](platforms/gcp_workflow.md) separates persistent security, cost, recovery and continuity requirements from per-workload runtime and scientific qualification. Historical launchers remain evidence for their pinned environments. No deployment or execution was authorized.
+
+### 2026-12-14 — Richard requires independent component freshness checks
+
+Following `3221070`, Richard requires independent primary-source verification before recommendations and renewed checks at architecture selection, protocol freeze and publication. The [registry](component_registry.md) preserves dated historical pins and separates recency, comparative strength and practical suitability. The initial inventory consolidates prior evidence. No fresh ranking, scientific direction or spending decision was made.
