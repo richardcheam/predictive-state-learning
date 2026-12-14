@@ -916,3 +916,7 @@ Richard accepted the regional stockout report at `45394aac1b74c14723bf71154a51b2
 ### 2026-12-14 — G4 recorded, branching release withheld
 
 The alternate-host qualification from `5d910c2` and provider lifecycle correction `db566d2` reached the live G4 session after nine preallocation dispositions. Hardware EGL and native bf16 passed, but the fixed engineering anchor failed numerical action parity against the archived L4 reference. No release was issued. All eight scientific starts remain unattempted, with no headroom result. Artifact restoration and teardown were verified. See the [capacity result](platforms/smolwam/branching_capacity_result_2026-12-14.md) for procurement history, provenance, computed expenditure and the conditional external-provider estimate. The one-session authorization is consumed. P2-A remains closed and P3 unselected.
+
+### 2026-12-14 — One renewed L4 authorization and live capacity signal
+
+Richard accepted `b74a284632438548c08a37590a9c5fa2bf2d7a54` and authorized one additional allocated L4 session under US$2.40 cumulative gross at zero credit offset. No scientific changes. The authenticated read-only GCE Spot advisory found a new Belgium G2-4 signal, 0.90 obtainability and an estimated one-hour uptime. Quota and the private-network plan were checked. This supports a bounded same-device request with unchanged model, inputs and gates. Earlier negative engineering evidence remains archived.
