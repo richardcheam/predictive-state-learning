@@ -876,3 +876,55 @@ Richard accepted the staged reassessment, kept the scientific package sealed and
 ## 2026-12-13 — P2-A closed (reviewed e6cae71)
 
 Richard approved closing P2-A as a completed exploratory capture with inconclusive scientific review. Stagnation recurrence, predictive warning usefulness and intervention efficacy remain unmeasured. All experimental artifacts, the sealed reviewer package, synthetic qualification and negative results, cost records and cumulative literature assessment are preserved. P3 is unselected and no further execution is authorized. The [final close-out](assessments/smolwam_p2a_closeout_recommendation.md) is in draft PR #14 pending independent pre-merge verification and separate merge approval.
+
+## 2026-12-14 — Decision-preserving compression opportunity assessment (after merge 39abf56)
+
+Richard authorized a read-only research assessment after P2-A close-out. Codex inspected the pinned SmolWAM and simulator interfaces, reviewed eight relevant original papers and compared compression, compact action-conditioned prediction and JEPA policy options. The [assessment](assessments/decision_preserving_predictive_compression_2026-12-14.md) proposes a separately approved same-state oracle screen and makes no novelty claim or architecture selection. P2-A artifacts and negative and inconclusive results remain archived. No experiment or paid work occurred.
+
+## 2026-12-14 — Behavioural feasibility screen revised (reviewed 2530f32)
+
+Richard accepted the opportunity assessment and requested design corrections before implementation. Codex checked historical completion and term-attainment times and proposed one phase-aligned anchor per frozen start with a 128-action outcome horizon. The native/attenuated contrast matches feedback budget, while a separate eight-action replan tests cadence. The [revision](assessments/decision_preserving_predictive_compression_2026-12-14.md#revised-behavioural-feasibility-screen-for-a-later-approval) proposes one allocation, 45 billed minutes and US$1.15 gross maximum, pending owner approval. P2-A remains closed and P3 unselected. No implementation or execution took place.
+
+## 2026-12-14 — Branching feasibility implementation ready for review (reviewed d3612f6)
+
+Richard approved local implementation only. Codex pinned eight start-array hashes and exact replay tolerances, implemented native, translation-attenuated and eight-action replan branches, and separated equal-budget headroom from cadence results. The [launch contract](platforms/smolwam/branching_execution.md) binds the existing image, inputs and recovery gate. The worst-case action charge is 9,890 including integrity, discovery and preflight, and the refreshed estimate is US$1.08017 gross within the proposed US$1.15 ceiling. Local mocked tests passed. Actual simulator parity, controller semantics at runtime, throughput and resource controls remain live preflight checks. No execution expenditure is authorized.
+
+## 2026-12-14 — Branching allocation rejected before execution (reviewed 21a6120)
+
+Richard authorized one allocation after a local timing correction. Codex recorded branch-specific execution, inference and replay timing with cached-anchor accounting, verified the immutable staging and submitted one Iowa L4 request. GCE rejected it for capacity before allocation. No retry occurred, cleanup inventories were empty, and all eight starts are unattempted. The [attempt report](platforms/smolwam/branching_attempt_2026-12-14.md) preserves the evidence and estimated staging cost. No behavioural test or live timing ran. P2-A remains closed and P3 unselected.
+
+## 2026-12-14 — Branching capacity recovery exhausted (reviewed 04736c1)
+
+Richard authorized six bounded sequential stockout recoveries and asked to reduce routine operational friction within scientific, security and spending controls. Codex reverified immutable inputs and regional eligibility. Six Iowa requests across b, c and a ended before allocation, with empty resource inventories after each. No other region had the required existing private Google API path. The [recovery record](platforms/smolwam/branching_capacity_recovery_2026-12-14.md) preserves stockout and cleanup evidence. All starts remain unattempted. The operational recovery principle is recorded in AGENTS.md. No further execution is authorized, P2-A remains closed and P3 unselected.
+
+## 2026-12-14 — Regional branching capacity search exhausted (reviewed b4c9745)
+
+Richard authorized minimal temporary regional adaptations and autonomous recovery within the approved experiment's security and spending boundaries. Codex updated AGENTS.md, reverified the immutable artifacts and priced the 39-billed-minute regional envelope at US$1.13932 gross. Temporary private subnets allowed six allocation requests across Virginia, South Carolina and Oregon. All were confirmed capacity rejections. Cleanup verified no residual VM, disk, address, snapshot or temporary subnet. The [regional recovery report](platforms/smolwam/branching_regional_recovery_2026-12-14.md) records all eight starts as unattempted. P2-A remains closed and P3 unselected. No further execution is authorized by this completed search.
+
+## 2026-12-14 — Queued capacity recovery authorized (reviewed 45394aa)
+
+Richard accepted the regional stockout record and prohibited more immediate on-demand L4 attempts as the default strategy. The authorized priority is a bounded Flex-start queue, controlled Spot, compatible GCP GPUs, then documented outside-provider assessment. Existing science, security and gross limits still apply. Codex established an incremental model-agnostic handoff. No new resource was active at the checkpoint.
+
+## 2026-12-14 — Flex-start queue expired in capacity stockout
+
+The zonal Iowa Flex-start insert remained pending for its 600-second window, then reported a terminal stockout. Empty instance, disk, address and snapshot inventories were verified. No lifecycle release or science ran. The next authorized fallback is bounded Spot L4 with per-case recovery and a best-effort interruption record. See the [capacity procedure](platforms/smolwam/branching_capacity_strategy.md) and [handoff](HANDOFF.md).
+
+### 2026-12-14 — Queued capacity recovery and qualified hardware fallback
+
+Richard accepted the regional stockout report at `45394aac1b74c14723bf71154a51b208418a74bc` and authorized queued capacity, Spot and compatible alternatives within the existing US$1.15 gross ceiling. The Iowa Flex-start request and six Spot requests ended in confirmed preallocation stockouts. The temporary regional subnets were removed and verified after these rejected Spot requests. A final same-device Flex-start queue in Northern Virginia was recorded at `9cf015c`. The contingent G4 route at `5d910c2` holds the same scientific manifest and requires native CUDA bf16, hardware EGL, the previously used strict engineering-anchor parity, exact model and environment checks and independently restored artifacts before release. It has a 10,420-action worst case and a US$0.70 gross reserve. A second allocated session remains outside scope. P2-A remains closed and P3 unselected.
+
+### 2026-12-14 — G4 recorded, branching release withheld
+
+The alternate-host qualification from `5d910c2` and provider lifecycle correction `db566d2` reached the live G4 session after nine preallocation dispositions. Hardware EGL and native bf16 passed, but the fixed engineering anchor failed numerical action parity against the archived L4 reference. No release was issued. All eight scientific starts remain unattempted, with no headroom result. Artifact restoration and teardown were verified. See the [capacity result](platforms/smolwam/branching_capacity_result_2026-12-14.md) for procurement history, provenance, computed expenditure and the conditional external-provider estimate. The one-session authorization is consumed. P2-A remains closed and P3 unselected.
+
+### 2026-12-14 — One renewed L4 authorization and live capacity signal
+
+Richard accepted `b74a284632438548c08a37590a9c5fa2bf2d7a54` and authorized one additional allocated L4 session under US$2.40 cumulative gross at zero credit offset. No scientific changes. The authenticated read-only GCE Spot advisory found a new Belgium G2-4 signal, 0.90 obtainability and an estimated one-hour uptime. Quota and the private-network plan were checked. This supports a bounded same-device request with unchanged model, inputs and gates. Earlier negative engineering evidence remains archived.
+
+### 2026-12-14 — Frozen L4 branching result
+
+Following Richard's acceptance of `b74a284` and renewed authorization, the live Belgium capacity signal yielded one L4 Spot allocation. Preflight restoration and independent release were recorded at `3031887`. Exact contact replay passed and all eight starts completed with durable and independently audited records. Native, attenuation and replan-at-eight succeeded 8/8 each. The two binary comparisons tied at all eight starts, with no oracle gain. The locked action-selection headroom criterion did not pass. Temporal differences remain descriptive and the broader predictive-compression question remains open. Cleanup is verified and the authorized session is consumed. See the [result](platforms/smolwam/branching_l4_result_2026-12-14.md). P2-A remains closed and P3 unselected.
+
+### 2026-12-14 — Richard closes the SmolWAM headroom screen
+
+ChatGPT independently reviewed and accepted `8d0623b07ed7ace3f049251ef2705b3b0eab54c7`. Richard closed the screen as a completed negative feasibility result. All eight starts were eligible and each branch succeeded 8/8. The frozen headroom criterion did not pass. Timing differences are descriptive, with interpretation limited by the binary success ceiling and phase-aligned sample. Predictive ranking, counterfactual reasoning and decision-preserving compression remain untested. Preserve SmolWAM and the branching, deterministic replay, automatic evaluation and region-flexible compute capabilities. The [formal close-out](assessments/smolwam_branching_closeout_2026-12-14.md) is submitted for independent pre-merge verification. No extension, tuning, rerun, retrospective endpoint, expenditure or merge is authorized. P2-A remains closed and P3 unselected.

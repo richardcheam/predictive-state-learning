@@ -19,8 +19,9 @@ This repository is the **shared, durable research context**. Assistants change f
 2. [research/retrospective.md](research/retrospective.md): what the programme did, found and learned (Rounds 1–49).
 3. [research/experiments/README.md](research/experiments/README.md): registry of every experiment, with final reports, PRs and costs.
 4. [research/study/README.md](research/study/README.md) and the latest assessment in `research/assessments/`.
-5. [research/decision_log.md](research/decision_log.md): append-only history of every decision. Search it rather than reading it whole.
-6. [research/strategy.md](research/strategy.md): the Round 43 methodology, kept for reference.
+5. [research/HANDOFF.md](research/HANDOFF.md): active branch, execution state, remaining authorization and recovery steps.
+6. [research/decision_log.md](research/decision_log.md): append-only history of every decision. Search it rather than reading it whole.
+7. [research/strategy.md](research/strategy.md): the Round 43 methodology, kept for reference.
 
 ## Hard rules
 - **Experimentation is paused.** Do not do any of the following without the owner's **explicit** approval in the current conversation:
@@ -42,14 +43,16 @@ This repository is the **shared, durable research context**. Assistants change f
 - **No unilateral topics.** Do not start a new study topic or investigation on your own. Propose it, then wait.
 
 ## Working conventions
+- **Operational recovery.** Reduce repeated infrastructure work. Prefer existing services and reuse verified artifacts. Within an approved experiment, make the smallest necessary infrastructure adaptations, including regional routing or private subnets where authorized, and resolve routine operational failures within the existing security and spending boundaries. Verify transfer and temporary resource costs and remove temporary infrastructure after verified recovery. After a capacity search is exhausted, require fresh provider availability evidence before repeating it. Treat advisory uptime as an estimate and verify provider-side lifetime separately. Preserve scientific protocols, integrity gates, security and spending limits. Escalate when recovery would exceed those limits, require a substantive protocol change or leave no viable execution path.
 - **Branches.** Work on a branch (`research/<topic>` or `study/<topic>`) and open a **draft PR**. `main` holds only reviewed, merged work.
 - **Synchronising** before editing a shared branch:
   1. `git fetch`.
   2. Fast-forward to the remote head.
   3. Just before pushing, re-check that the remote head has not moved.
-- **Continuity records.** After every substantive step, update:
+- **Continuity records.** Update incrementally after each meaningful milestone. Before long-running work, commit and push a checkpoint to the active draft PR. Record pending requests, resources, absolute limits, evidence locations and exact recovery steps. Preserve prior decisions and spent budgets across agents. Maintain:
   - `research/NEXT.md`: current state only; replace it, don't accumulate history.
   - `research/decision_log.md`: append a dated entry naming the author and the commit reviewed.
+  - `research/HANDOFF.md`: short, model-agnostic takeover instructions and the current operational state.
   - the relevant assessment or report.
 - **Evidence standards.**
   - Cite the paper version, section, table or figure.

@@ -1,0 +1,11 @@
+# SmolWAM action-selection headroom close-out
+
+Richard closed the screen as a **completed negative feasibility result** following ChatGPT's independent acceptance of `8d0623b07ed7ace3f049251ef2705b3b0eab54c7`. The [frozen protocol](../platforms/smolwam/branching_execution.md) and [L4 result](../platforms/smolwam/branching_l4_result_2026-12-14.md) retain the original definitions, per-start outcomes and verified evidence.
+
+All eight predeclared starts were eligible. Native, fixed 0.75 translation attenuation and replan-at-eight each achieved benchmark success on all eight starts within the 128-action post-anchor horizon. The same-budget native-versus-attenuation comparison had zero native wins, zero attenuation wins, eight ties and zero gain over the best fixed branch. The separate feedback-cadence comparison also tied on all eight starts. The frozen action-selection headroom criterion did not pass.
+
+Attenuation reached success sooner on all four task-3 starts and later on all four task-4 starts. These timing differences remain descriptive and cannot replace the primary binary outcome. Native success on every start created a ceiling effect for improvements in success. The small phase-aligned sample starts branching after earlier objective attainment and covers two tasks and the frozen alternatives. The result therefore applies to those starts, candidates and horizon. Predictive ranking, counterfactual reasoning and decision-preserving compression remain untested.
+
+Preserve SmolWAM as a working reference controller, with the simulator branching harness, deterministic reset-and-prefix replay, automatic benchmark evaluation and region-flexible private compute and artifact recovery procedures. Retain the verified L4 archive and hashes, the separate G4 numerical qualification failure, capacity records, cost estimates pending billing and the closed P2-A evidence. See [HANDOFF.md](../HANDOFF.md) for exact evidence locations.
+
+The candidate menu, attenuation factor and primary endpoint are frozen. No tuning, rerun or retrospective success criterion is authorized. P2-A remains closed and P3 unselected. The draft PR is ready for independent pre-merge verification and requires Richard's separate approval to merge.

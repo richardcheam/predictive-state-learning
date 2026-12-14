@@ -55,10 +55,25 @@ def render(out):
         vendor = GL.glGetString(GL.GL_VENDOR).decode()
         renderer = GL.glGetString(GL.GL_RENDERER).decode()
         print("OpenGL", vendor, renderer, GL.glGetString(GL.GL_VERSION))
-        if "NVIDIA" not in vendor.upper() or "L4" not in renderer.upper():
-            raise RuntimeError(f"Expected hardware NVIDIA L4 rendering, got {vendor} / {renderer}")
+        expected = os.environ.get("PSL_EXPECTED_EGL_DEVICE", "L4")
+        if expected not in ("L4", "RTX PRO 6000") or "NVIDIA" not in vendor.upper() or expected not in renderer.upper():
+            raise RuntimeError(f"Expected hardware NVIDIA rendering on {expected}, got {vendor} / {renderer}")
     finally:
         context.free()
+
+    if expected == "RTX PRO 6000":
+        import torch
+
+        if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported(including_emulation=False):
+            raise RuntimeError("The alternate GPU did not expose native CUDA bf16")
+        device_name = torch.cuda.get_device_name(0)
+        if expected not in device_name.upper():
+            raise RuntimeError(f"Unexpected CUDA device {device_name}")
+        sample = torch.full((32, 32), 0.5, dtype=torch.bfloat16, device="cuda")
+        result = sample @ sample
+        if result.dtype != torch.bfloat16 or not torch.all(result == 8).item():
+            raise RuntimeError("Alternate GPU bf16 matmul check failed")
+        print("CUDA native bf16", device_name, torch.version.cuda)
 
     model = mujoco.MjModel.from_xml_string(
         '<mujoco><worldbody><light pos="0 0 2"/><geom type="sphere" size=".2" '
