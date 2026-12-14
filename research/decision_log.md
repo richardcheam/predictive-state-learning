@@ -888,3 +888,7 @@ Richard accepted the opportunity assessment and requested design corrections bef
 ## 2026-12-14 — Branching feasibility implementation ready for review (reviewed d3612f6)
 
 Richard approved local implementation only. Codex pinned eight start-array hashes and exact replay tolerances, implemented native, translation-attenuated and eight-action replan branches, and separated equal-budget headroom from cadence results. The [launch contract](platforms/smolwam/branching_execution.md) binds the existing image, inputs and recovery gate. The worst-case action charge is 9,890 including integrity, discovery and preflight, and the refreshed estimate is US$1.08017 gross within the proposed US$1.15 ceiling. Local mocked tests passed. Actual simulator parity, controller semantics at runtime, throughput and resource controls remain live preflight checks. No execution expenditure is authorized.
+
+## 2026-12-14 — Branching allocation rejected before execution (reviewed 21a6120)
+
+Richard authorized one allocation after a local timing correction. Codex recorded branch-specific execution, inference and replay timing with cached-anchor accounting, verified the immutable staging and submitted one Iowa L4 request. GCE rejected it for capacity before allocation. No retry occurred, cleanup inventories were empty, and all eight starts are unattempted. The [attempt report](platforms/smolwam/branching_attempt_2026-12-14.md) preserves the evidence and estimated staging cost. No behavioural test or live timing ran. P2-A remains closed and P3 unselected.
