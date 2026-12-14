@@ -880,3 +880,7 @@ Richard approved closing P2-A as a completed exploratory capture with inconclusi
 ## 2026-12-14 — Decision-preserving compression opportunity assessment (after merge 39abf56)
 
 Richard authorized a read-only research assessment after P2-A close-out. Codex inspected the pinned SmolWAM and simulator interfaces, reviewed eight relevant original papers and compared compression, compact action-conditioned prediction and JEPA policy options. The [assessment](assessments/decision_preserving_predictive_compression_2026-12-14.md) proposes a separately approved same-state oracle screen and makes no novelty claim or architecture selection. P2-A artifacts and negative and inconclusive results remain archived. No experiment or paid work occurred.
+
+## 2026-12-14 — Behavioural feasibility screen revised (reviewed 2530f32)
+
+Richard accepted the opportunity assessment and requested design corrections before implementation. Codex checked historical completion and term-attainment times and proposed one phase-aligned anchor per frozen start with a 128-action outcome horizon. The native/attenuated contrast matches feedback budget, while a separate eight-action replan tests cadence. The [revision](assessments/decision_preserving_predictive_compression_2026-12-14.md#revised-behavioural-feasibility-screen-for-a-later-approval) proposes one allocation, 45 billed minutes and US$1.15 gross maximum, pending owner approval. P2-A remains closed and P3 unselected. No implementation or execution took place.
