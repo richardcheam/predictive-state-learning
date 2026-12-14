@@ -11,7 +11,7 @@ def epoch(timestamp):
     return datetime.fromisoformat(timestamp.replace("Z", "+00:00")).timestamp()
 
 
-def verified_epoch(vm, *, run, zone, subnet, model, seconds, now):
+def verified_epoch(vm, *, run, zone, subnet, model, seconds, now, machine_type="g2-standard-4"):
     scheduling = vm["scheduling"]
     disk, = vm["disks"]
     nic, = vm["networkInterfaces"]
@@ -19,7 +19,8 @@ def verified_epoch(vm, *, run, zone, subnet, model, seconds, now):
     metadata = {m["key"]: m["value"] for m in vm["metadata"]["items"]}
     if not (
         vm["status"] == "RUNNING" and vm["name"] == run and vm["zone"].endswith("/" + zone)
-        and vm["machineType"].endswith("/g2-standard-4")
+        and machine_type in ("g2-standard-4", "g2-standard-8")
+        and vm["machineType"].endswith("/" + machine_type)
         and scheduling["provisioningModel"] == model
         and scheduling["instanceTerminationAction"] == "DELETE"
         and scheduling["onHostMaintenance"] == "TERMINATE" and not scheduling["automaticRestart"]

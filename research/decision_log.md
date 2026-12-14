@@ -904,3 +904,7 @@ Richard authorized minimal temporary regional adaptations and autonomous recover
 ## 2026-12-14 — Queued capacity recovery authorized (reviewed 45394aa)
 
 Richard accepted the regional stockout record and prohibited more immediate on-demand L4 attempts as the default strategy. The authorized priority is a bounded Flex-start queue, controlled Spot, compatible GCP GPUs, then documented outside-provider assessment. Existing science, security and gross limits still apply. Codex established an incremental model-agnostic handoff. No new resource was active at the checkpoint.
+
+## 2026-12-14 — Flex-start queue expired in capacity stockout
+
+The zonal Iowa Flex-start insert remained pending for its 600-second window, then reported a terminal stockout. Empty instance, disk, address and snapshot inventories were verified. No lifecycle release or science ran. The next authorized fallback is bounded Spot L4 with per-case recovery and a best-effort interruption record. See the [capacity procedure](platforms/smolwam/branching_capacity_strategy.md) and [handoff](HANDOFF.md).
