@@ -920,3 +920,7 @@ The alternate-host qualification from `5d910c2` and provider lifecycle correctio
 ### 2026-12-14 — One renewed L4 authorization and live capacity signal
 
 Richard accepted `b74a284632438548c08a37590a9c5fa2bf2d7a54` and authorized one additional allocated L4 session under US$2.40 cumulative gross at zero credit offset. No scientific changes. The authenticated read-only GCE Spot advisory found a new Belgium G2-4 signal, 0.90 obtainability and an estimated one-hour uptime. Quota and the private-network plan were checked. This supports a bounded same-device request with unchanged model, inputs and gates. Earlier negative engineering evidence remains archived.
+
+### 2026-12-14 — Frozen L4 branching result
+
+Following Richard's acceptance of `b74a284` and renewed authorization, the live Belgium capacity signal yielded one L4 Spot allocation. Preflight restoration and independent release were recorded at `3031887`. Exact contact replay passed and all eight starts completed with durable and independently audited records. Native, attenuation and replan-at-eight succeeded 8/8 each. The two binary comparisons tied at all eight starts, with no oracle gain. The locked action-selection headroom criterion did not pass. Temporal differences remain descriptive and the broader predictive-compression question remains open. Cleanup is verified and the authorized session is consumed. See the [result](platforms/smolwam/branching_l4_result_2026-12-14.md). P2-A remains closed and P3 unselected.
