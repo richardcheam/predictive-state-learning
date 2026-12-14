@@ -892,3 +892,7 @@ Richard approved local implementation only. Codex pinned eight start-array hashe
 ## 2026-12-14 — Branching allocation rejected before execution (reviewed 21a6120)
 
 Richard authorized one allocation after a local timing correction. Codex recorded branch-specific execution, inference and replay timing with cached-anchor accounting, verified the immutable staging and submitted one Iowa L4 request. GCE rejected it for capacity before allocation. No retry occurred, cleanup inventories were empty, and all eight starts are unattempted. The [attempt report](platforms/smolwam/branching_attempt_2026-12-14.md) preserves the evidence and estimated staging cost. No behavioural test or live timing ran. P2-A remains closed and P3 unselected.
+
+## 2026-12-14 — Branching capacity recovery exhausted (reviewed 04736c1)
+
+Richard authorized six bounded sequential stockout recoveries and asked to reduce routine operational friction within scientific, security and spending controls. Codex reverified immutable inputs and regional eligibility. Six Iowa requests across b, c and a ended before allocation, with empty resource inventories after each. No other region had the required existing private Google API path. The [recovery record](platforms/smolwam/branching_capacity_recovery_2026-12-14.md) preserves stockout and cleanup evidence. All starts remain unattempted. The operational recovery principle is recorded in AGENTS.md. No further execution is authorized, P2-A remains closed and P3 unselected.
