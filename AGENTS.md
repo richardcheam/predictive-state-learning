@@ -14,6 +14,12 @@ This repository is the **shared, durable research context**. Assistants change f
 - Several assistants may work on the same branch. One drafts and another reviews independently.
 - An explanation written by an assistant (for example of an exercise) is not the owner's answer. Never infer the owner's mastery or agreement from one.
 
+## Long-term scientific responsibilities
+
+The stable objective is autonomous physical intelligence through multimodal perception, predictive representation learning, persistent physical knowledge and latent-space reasoning. Methods may change. Richard sets direction and approves execution. Assistants independently own comprehensive, cumulative literature coverage, comparison with competitors and verification of novelty claims. Challenge proposals, including Richard’s, against the strongest contrary evidence.
+
+Use the [current strategy](research/strategy.md) before proposing implementation or experimentation. Update the linked landscape, component inventory, opportunity assessments and roadmap as evidence changes. Treat new methods as possible components, competitors or evidence. Discovery confers no authority to change direction, implement, experiment or spend. A low-level test must resolve a named uncertainty in the approved programme and have explicit execution approval.
+
 ## Reading order for a new session
 1. [research/NEXT.md](research/NEXT.md): current state and what is authorised.
 2. [research/retrospective.md](research/retrospective.md): what the programme did, found and learned (Rounds 1–49).
@@ -21,7 +27,7 @@ This repository is the **shared, durable research context**. Assistants change f
 4. [research/study/README.md](research/study/README.md) and the latest assessment in `research/assessments/`.
 5. [research/HANDOFF.md](research/HANDOFF.md): active branch, execution state, remaining authorization and recovery steps.
 6. [research/decision_log.md](research/decision_log.md): append-only history of every decision. Search it rather than reading it whole.
-7. [research/strategy.md](research/strategy.md): the Round 43 methodology, kept for reference.
+7. [research/strategy.md](research/strategy.md): current roadmap and evidence requirements, followed by historical methodology.
 
 ## Hard rules
 - **Experimentation is paused.** Do not do any of the following without the owner's **explicit** approval in the current conversation:
