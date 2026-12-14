@@ -980,3 +980,7 @@ Codex continued from be25b8b under Richard’s acquisition amendment. [Private p
 ## 2026-12-14 · Preview 4 comparison following a198b5c
 
 Richard requested compatibility inspection. Codex [compared both private archives](assessments/contactworld_execution.md). Matching license notices and version labels coexist with different native bindings and GPU physics libraries. Stock lacks required SDF and compliant contact interfaces. No substitution, execution, expenditure or change to the protocol. Custom license coverage remains unresolved.
+
+## 2026-12-14 · ContactWorld private execution released after d974abd
+
+Richard accepted the evaluation agreement and explicitly authorized TacSL evaluation despite unresolved exact distribution coverage. Codex prepared the [single private build](assessments/contactworld_execution.md) and verified the Python interpreter and system package availability. No change to science or US$6 gross ceiling.
