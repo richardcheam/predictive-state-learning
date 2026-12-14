@@ -876,3 +876,7 @@ Richard accepted the staged reassessment, kept the scientific package sealed and
 ## 2026-12-13 — P2-A closed (reviewed e6cae71)
 
 Richard approved closing P2-A as a completed exploratory capture with inconclusive scientific review. Stagnation recurrence, predictive warning usefulness and intervention efficacy remain unmeasured. All experimental artifacts, the sealed reviewer package, synthetic qualification and negative results, cost records and cumulative literature assessment are preserved. P3 is unselected and no further execution is authorized. The [final close-out](assessments/smolwam_p2a_closeout_recommendation.md) is in draft PR #14 pending independent pre-merge verification and separate merge approval.
+
+## 2026-12-14 — Decision-preserving compression opportunity assessment (after merge 39abf56)
+
+Richard authorized a read-only research assessment after P2-A close-out. Codex inspected the pinned SmolWAM and simulator interfaces, reviewed eight relevant original papers and compared compression, compact action-conditioned prediction and JEPA policy options. The [assessment](assessments/decision_preserving_predictive_compression_2026-12-14.md) proposes a separately approved same-state oracle screen and makes no novelty claim or architecture selection. P2-A artifacts and negative and inconclusive results remain archived. No experiment or paid work occurred.

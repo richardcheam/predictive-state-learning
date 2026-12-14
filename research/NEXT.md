@@ -1,6 +1,6 @@
 # Next action
 
-Updated 2026-12-13. **P2-A is closed. P3 is unselected. No further execution is authorized.** Draft PR #14 awaits independent pre-merge verification and a separate merge decision.
+Updated 2026-12-14. **P2-A is closed. P3 is unselected. No further execution is authorized.** PR #14 was squash-merged as `39abf562aa5cd359b50e7458a32a0c6293e24dfb`, with tree equality to the approved head verified. The [decision-preserving compression assessment](assessments/decision_preserving_predictive_compression_2026-12-14.md) is pending owner review. It proposes a bounded oracle headroom screen for consideration and selects no architecture.
 
 The [P2-A capture](platforms/smolwam/p2_execution_result_2026-12-13.md) completed 24/24 cases with 19 benchmark successes, five step-limit failures and verified cleanup. The [final close-out](assessments/smolwam_p2a_closeout_recommendation.md) records the completed capture and inconclusive scientific review. Stagnation recurrence, predictive warning usefulness and intervention efficacy remain unmeasured. The capture, [descriptive analysis](assessments/smolwam_p2a_offline_analysis.md), [synthetic qualification](assessments/gemini_qualification/RESULT.md), [sealed reviewer package](assessments/smolwam_p2a_scientific_release.md), [cost reassessment](assessments/smolwam_p2a_review_reassessment.md) and [cumulative literature assessment](assessments/smolwam_prior_art_2026-12-13.md) remain archived.
 
