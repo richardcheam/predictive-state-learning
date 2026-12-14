@@ -1,5 +1,7 @@
 # When is earlier physical evidence still worth using?
 
+**Subsequent decision point.** [Final Route B qualification](route_b_qualification.md) recommends stopping before implementation. The earlier conditional ranking is preserved below.
+
 Richard accepted this assessment in substance. The [bounded design review](physical_knowledge_design.md) ranks routes B, C and A and identifies what could resolve the hold without waiting for a new benchmark.
 
 Strategic assessment · 14 December 2026 · [Primary evidence, versions, code and licenses](physical_knowledge_sources.md) · [Programme strategy](../strategy.md)

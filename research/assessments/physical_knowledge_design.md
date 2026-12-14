@@ -1,5 +1,7 @@
 # Which physical knowledge is worth checking again?
 
+**Subsequent decision point.** [Final Route B qualification](route_b_qualification.md) recommends stopping before implementation. The earlier conditional ranking is preserved below.
+
 14 December 2026 · Design review following [the strategic assessment](physical_knowledge.md) at `be06ebf`. [Source ledger and focused additions](physical_knowledge_sources.md#design-review-addendum). No execution, approved protocol or P3 selection.
 
 **Rank 1 · B, conditional design go.** Use PokeWorld's existing contact dynamics to qualify whether earlier experience saves real manipulation work without reducing placement reliability. Preserve a physically credible way for the answer to be zero. Do not start by training a memory model.

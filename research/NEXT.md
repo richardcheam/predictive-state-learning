@@ -1,6 +1,6 @@
 # Next action
 
-**Design decision pending.** Richard accepted the strategy at `1178ed2` and the [assessment](assessments/physical_knowledge.md) at `be06ebf` in substance. Review the [ranked design](assessments/physical_knowledge_design.md) and [focused evidence](assessments/physical_knowledge_sources.md#design-review-addendum). B first for conditional feasibility, C if selective reuse lacks a natural decision, A deferred. No P3, build, experiments, spending or merge authorized.
+**Final Route B decision pending.** Richard relayed conditional acceptance of [the ranked routes](assessments/physical_knowledge_design.md) at `e7bd75e`. The [final qualification](assessments/route_b_qualification.md) recommends stopping before construction. Robust release and incidental measurement challenge the need for persistence. The bounded throughput screen is a proposal only. No further design loop. Route C needs separate assessment. No P3, simulator construction, run, training, spending or merge authorized.
 
 Consult the [dated component registry](component_registry.md) and refresh primary evidence before any component recommendation. Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
 

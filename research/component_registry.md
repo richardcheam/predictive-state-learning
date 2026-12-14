@@ -35,3 +35,7 @@ The [versioned evidence ledger](assessments/physical_knowledge_sources.md) exten
 | Releases checked | V-JEPA 2.1 dense features, 2-AC and JEPA-WMs have distinct contracts. PhysGuide source and both estimator weight listings found. Official VIP-Bench and RoboTwin-Phys runtime releases unresolved. |
 | Strongest directly relevant evidence | ReuseMem for late visual requests, LeMémoire for cross-episode dynamics and PhysGuide for acquisition. No common selective-revision comparison or verified overall leader. |
 | Practicality | PokeWorld is inspectable at low cost but lacks the target behaviour. PhysVarBench has a credible decision interface and substantial runtime requirements. No component or benchmark selected. |
+
+### Dec 14 · Route B final qualification
+
+[PokeWorld source](https://github.com/tantansir/latent-world-model-identifiability/blob/9537ee017fe73676e5803286544600c66f5cad2c/exp/e001_xmodal_jepa/pokeworld.py) HEAD rechecked at `9537ee017`. [Final analysis](assessments/route_b_qualification.md) uses Gymnasium-Robotics `600a0b425` FetchSlide XML and success threshold only for independent geometric scale. No Fetch runtime, assets, model or license dependency adopted. Neither environment is selected. Revisit only under a new decision.
