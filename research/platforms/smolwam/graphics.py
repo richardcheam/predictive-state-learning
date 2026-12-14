@@ -9,7 +9,7 @@ import uuid
 
 
 
-def diagnose(image, model, vae, assets, work, target, deadline, *, reserve=5400, max_bytes=None):
+def diagnose(image, model, vae, assets, work, target, deadline, *, reserve=5400, max_bytes=None, device="L4"):
     from session import container_command, run_container, stage, time_budget
 
     out = work / "graphics"
@@ -26,7 +26,7 @@ def diagnose(image, model, vae, assets, work, target, deadline, *, reserve=5400,
         name = f"psl-egl-{uuid.uuid4().hex}"
         mount = ("--mount", f"type=bind,src={Path(__file__).with_name('egl_probe.py')},dst=/app/egl_probe.py,readonly")
         command = container_command(image, model, vae, assets, location, name, cos=True,
-                                    graphics_args=(*arguments, *mount))
+                                    graphics_args=(*arguments, *mount, "--env", f"PSL_EXPECTED_EGL_DEVICE={device}"))
         log = location / "egl.log"
         try:
             run_container([*command, "python", "-u", "/app/egl_probe.py"], name, log,
@@ -46,7 +46,7 @@ def diagnose(image, model, vae, assets, work, target, deadline, *, reserve=5400,
         arguments = ()
         passed, log = attempt("baseline-cdi", arguments, "Compare actual mounts, device and EGL loader.")
         if not passed and "dlopen OK libEGL_nvidia.so.0" in log and any(error in log for error in (
-                "Cannot initialize a EGL device display", "Expected hardware NVIDIA L4 rendering")):
+                "Cannot initialize a EGL device display", "Expected hardware NVIDIA rendering")):
             arguments = vendor_args("explicit-vendor", "libEGL_nvidia.so.0")
             passed, log = attempt("explicit-vendor", arguments, "NVIDIA vendor loads, but default EGL failed.")
         if (not passed and "libEGL_nvidia.so.0" in host.read_text()
@@ -58,7 +58,7 @@ def diagnose(image, model, vae, assets, work, target, deadline, *, reserve=5400,
             passed, _ = attempt("cos-driver-mount", arguments,
                                 "Host NVIDIA EGL library present; CDI container loader failed.")
         if not passed:
-            raise RuntimeError("No verified NVIDIA L4 EGL configuration")
+            raise RuntimeError(f"No verified hardware EGL configuration for {device}")
         (out / "selected.json").write_text(json.dumps({"graphics_args": arguments}))
         return arguments
     finally:

@@ -178,8 +178,8 @@ def test_camera_mismatch_rejects_replay():
         branching.compare(snap, dict(snap, camera_sha256=["a", "c"]), manifest()["replay"])
 
 
-@pytest.mark.parametrize("release", [True, False])
-def test_supervisor_restores_artifacts_before_releasing_cases(tmp_path, monkeypatch, release):
+@pytest.mark.parametrize("release,gpu", [(True, "L4"), (False, "L4"), (True, "G4"), (True, "G4 mismatch")])
+def test_supervisor_restores_artifacts_before_releasing_cases(tmp_path, monkeypatch, release, gpu):
     import branching_job
     import graphics
     from driver import write_json
@@ -195,6 +195,25 @@ def test_supervisor_restores_artifacts_before_releasing_cases(tmp_path, monkeypa
     monkeypatch.setattr(graphics, "diagnose", lambda *a, **k: ())
     monkeypatch.setattr(branching_job, "worker_command", lambda *a: ("fixture", a[6:]))
     called = []
+    alternate = gpu != "L4"
+    if alternate:
+        reference = dict(suite="libero_10", task=3, trial=0, seed=195, steps_including_settle=530,
+                         state_sha256="state", selected_state_sha256="selected", success=False,
+                         termination="step_limit", model_calls=33, actions=[[0] * 7 for _ in range(520)])
+        args.branching_g4_reference = tmp_path / "engineering.json"
+        write_json(args.branching_g4_reference, reference)
+        monkeypatch.setattr(branching_job, "L4_ANCHOR_SHA256",
+                            branching.sha(args.branching_g4_reference.read_bytes()))
+
+        def run_anchor(*_, **kwargs):
+            location = _[2]
+            assert kwargs["p2_control"]
+            observed = dict(reference)
+            if gpu == "G4 mismatch":
+                observed["actions"] = [[0.001] * 7, *reference["actions"][1:]]
+            write_json(location / "episode.json", observed)
+
+        monkeypatch.setattr(branching_job, "run_case", run_anchor)
 
     def fixture(command, name, log, timeout):
         location = log.parent
@@ -212,13 +231,22 @@ def test_supervisor_restores_artifacts_before_releasing_cases(tmp_path, monkeypa
     def restore(location, receipt):
         assert (target / "preflight.tar.gz").exists()
         assert receipt["sha256"] == branching.sha((target / "preflight.tar.gz").read_bytes())
+        if alternate:
+            assert (location / "g4-parity.json").is_file()
+            assert (target / "g4-engineering-anchor.receipt.json").is_file()
         if not release:
             raise TimeoutError("no release")
         called.append("independent restore")
 
     monkeypatch.setattr(branching_job, "run_container", fixture)
     run = lambda: branching_job.execute_branching(args, "model", "vae", "assets", lambda *a: None, restore)
-    if release:
+    if gpu == "G4 mismatch":
+        with pytest.raises(ValueError, match="action parity failed"):
+            run()
+        assert not list(target.glob("libero*.tar.gz"))
+        assert (target / "g4-engineering-anchor.receipt.json").is_file()
+        assert not (target / "preflight.receipt.json").exists()
+    elif release:
         run()
         assert len(list(target.glob("libero*trial.json"))) == 0  # bundled exclusively
         assert len(list(target.glob("libero*.tar.gz"))) == 16
@@ -228,7 +256,8 @@ def test_supervisor_restores_artifacts_before_releasing_cases(tmp_path, monkeypa
         assert not list(target.glob("libero*.tar.gz"))
     summary = json.loads((args.out / "metadata/summary.json").read_text())
     assert len(summary["cases"]) == 8
-    assert summary["action_upper_charge"] == (48 if release else 40)
+    expected = 48 if release and gpu != "G4 mismatch" else 40
+    assert summary["action_upper_charge"] == expected + (530 if alternate else 0)
     assert not summary["headroom_pass"]
     assert (target / "final.receipt.json").exists()
 

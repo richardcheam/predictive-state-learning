@@ -266,9 +266,12 @@ def main():
     parser.add_argument("--diagnose-graphics", action="store_true")
     parser.add_argument("--p2", action="store_true")
     parser.add_argument("--branching", action="store_true")
+    parser.add_argument("--branching-g4-reference", type=Path)
     parser.add_argument("--probe-fixtures", type=Path)
     parser.add_argument("--deadline", required=True, type=float, help="Provider deletion timestamp in Unix seconds")
     args = parser.parse_args()
+    if args.branching_g4_reference and not args.branching:
+        parser.error("A G4 engineering reference requires the branching mode")
     if "@sha256:" not in args.image:
         parser.error("--image must be an immutable image reference")
     if args.probe_fixtures and not (args.run_id or "").startswith("psl-cos-probe-"):

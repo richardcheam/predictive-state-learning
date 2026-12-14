@@ -19,7 +19,7 @@ def verified_epoch(vm, *, run, zone, subnet, model, seconds, now, machine_type="
     metadata = {m["key"]: m["value"] for m in vm["metadata"]["items"]}
     if not (
         vm["status"] == "RUNNING" and vm["name"] == run and vm["zone"].endswith("/" + zone)
-        and machine_type in ("g2-standard-4", "g2-standard-8")
+        and machine_type in ("g2-standard-4", "g2-standard-8", "g4-standard-6")
         and vm["machineType"].endswith("/" + machine_type)
         and scheduling["provisioningModel"] == model
         and scheduling["instanceTerminationAction"] == "DELETE"
@@ -32,6 +32,7 @@ def verified_epoch(vm, *, run, zone, subnet, model, seconds, now, machine_type="
         and metadata.get("enable-oslogin") == "TRUE" and metadata.get("block-project-ssh-keys") == "TRUE"
         and metadata.get("serial-port-enable") == "FALSE" and metadata.get("psl-mode") == "branching"
         and metadata.get("psl-lifecycle") == "allocation-relative" and metadata.get("psl-run") == run
+        and metadata.get("psl-host-profile", "") == ("g4-fractional" if machine_type == "g4-standard-6" else "")
         and "psl-deadline" not in metadata
     ):
         raise ValueError("Provider lifecycle, private network or metadata verification failed")

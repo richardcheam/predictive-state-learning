@@ -35,3 +35,10 @@ def test_bounded_relative_deadline_and_failure_gates():
     bad["networkInterfaces"][0]["accessConfigs"] = [{}]
     with pytest.raises(ValueError):
         verified_epoch(bad, **options)
+
+    g4_options = dict(options, machine_type="g4-standard-6")
+    g4 = dict(vm, machineType="machines/g4-standard-6")
+    with pytest.raises(ValueError):
+        verified_epoch(g4, **g4_options)
+    g4["metadata"] = {"items": vm["metadata"]["items"] + [{"key": "psl-host-profile", "value": "g4-fractional"}]}
+    assert verified_epoch(g4, **g4_options) == 7640

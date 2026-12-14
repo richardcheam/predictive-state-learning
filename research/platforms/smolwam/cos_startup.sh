@@ -64,6 +64,8 @@ if [[ $mode == branching ]]; then
   (( deadline > $(date +%s) && deadline - $(date +%s) <= 2640 ))
   reserve=1500
 fi
+host_profile=$(meta psl-host-profile 2>/dev/null || true)
+[[ -z $host_profile || ( $host_profile == g4-fractional && $mode == branching ) ]] || exit 1
 sdk_python=/usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3
 sdk_ca=/etc/ssl/certs/ca-certificates.crt
 work="/var/lib/psl-$run"
@@ -115,7 +117,9 @@ sdk_ready=true
 setup_budget docker run --rm --network host --entrypoint gcloud "$sdk" logging write \
   psl-p1 "bootstrap started run=$run" --project="$project"
 if [[ $mode != probe ]]; then
-  setup_budget cos-extensions install gpu -- -version=580.178.04
+  driver_version=580.178.04
+  if [[ $host_profile == g4-fractional ]]; then driver_version=580.126.09-grid-gcp; fi
+  setup_budget cos-extensions install gpu -- "-version=$driver_version"
   mkdir -p /etc/cdi
   setup_budget nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
   {
@@ -134,7 +138,7 @@ chmod 0755 "$work/docker-client"
 # The trusted supervisor alone receives the Docker socket. Evaluation containers have no network or socket.
 setup_budget docker create --name "$app" --network host --entrypoint bash \
   --env "SSL_CERT_FILE=$sdk_ca" --env "P1_MODE=$mode" --env "P1_RESERVE=$reserve" \
-  --env "P1_WORK=$work" --env "P1_RUN=$run" --env "P1_DEADLINE=$deadline" \
+  --env "P1_HOST_PROFILE=$host_profile" --env "P1_WORK=$work" --env "P1_RUN=$run" --env "P1_DEADLINE=$deadline" \
   --env "P1_IMAGE=$image" --env "P1_BUCKET=$bucket" --env "P1_PROJECT=$project" \
   --env "P1_BUNDLE=$bundle" --env "P1_BUNDLE_SHA=$bundle_sha" \
   --env "P1_INPUTS=$inputs" --env "P1_INPUTS_SHA=$inputs_sha" \
@@ -181,6 +185,9 @@ PYRUN
       options+=(--diagnose-graphics)
       if [[ $P1_MODE == p2 ]]; then options+=(--p2); fi
       if [[ $P1_MODE == branching ]]; then options+=(--branching); fi
+      if [[ $P1_HOST_PROFILE == g4-fractional ]]; then
+        options+=(--branching-g4-reference "$P1_WORK/supervisor/l4-engineering-anchor.json")
+      fi
     fi
     python3 -u supervisor/session.py --run-id "$P1_RUN" --image "$P1_IMAGE" \
       --model "$P1_WORK/inputs/model" --vae "$P1_WORK/inputs/Wan2.1_VAE.pth" \
