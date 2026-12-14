@@ -1,5 +1,7 @@
 # Cumulative component registry
 
+The [Dec 14 design addendum](assessments/physical_knowledge_sources.md#design-review-addendum) rechecks PokeWorld and PhysGuide pins, adds the two online adaptation comparators and flags a split-dependent transport constraint. [Ranked assessment](assessments/physical_knowledge_design.md). Neither benchmark is approved.
+
 ## Verification procedure
 
 Before recommending an architecture, pretrained encoder, learning objective, world model, dataset or benchmark, independently update the relevant entries. Recheck them at major architecture selection, protocol freeze and publication. Owner-supplied papers supplement the search. Record dates, queries, scope, exclusions, inaccessible evidence and changes since the previous check, including searches that found no update.
@@ -22,3 +24,18 @@ These entries consolidate earlier primary-source inspections and execution recor
 | Benchmark · Dec 12–14 | [LIBERO 0.1.1](https://pypi.org/project/libero/0.1.1/), [meshes 9000134](https://huggingface.co/jadechoghari/libero-assets/tree/90001343cb134b7e26e18fde0fa2416f3ed6e6a3), [frozen states and tasks](platforms/smolwam/branching_manifest.json) | Automatic outcomes and replay verified on the pinned L4 setup. The [eight-start ceiling](assessments/smolwam_branching_closeout_2026-12-14.md) limits discrimination. Alternative benchmark suitability remains open. |
 
 Use the [cumulative literature record](assessments/smolwam_prior_art_2026-12-13.md) and [compression comparison](assessments/decision_preserving_predictive_compression_2026-12-14.md) for prior competitors and evidence limits. Keep new verification entries here and detailed comparisons in the linked assessments.
+
+## 2026-12-14 · acquired physical knowledge
+
+The [versioned evidence ledger](assessments/physical_knowledge_sources.md) extends this registry with paper revisions, source pins, artifact metadata, licenses and gaps. See the [qualification matrix](assessments/physical_knowledge.md#benchmark-qualification) for the corresponding sensor and decision audit.
+
+| Judgment | Finding |
+|---|---|
+| Historical | SmolWAM/LIBERO remains a reference for autonomy and replay. No inherited qualification for changed physical dynamics. |
+| Releases checked | V-JEPA 2.1 dense features, 2-AC and JEPA-WMs have distinct contracts. PhysGuide source and both estimator weight listings found. Official VIP-Bench and RoboTwin-Phys runtime releases unresolved. |
+| Strongest directly relevant evidence | ReuseMem for late visual requests, LeMémoire for cross-episode dynamics and PhysGuide for acquisition. No common selective-revision comparison or verified overall leader. |
+| Practicality | PokeWorld is inspectable at low cost but lacks the target behaviour. PhysVarBench has a credible decision interface and substantial runtime requirements. No component or benchmark selected. |
+
+### Dec 14 · Route B final qualification
+
+[PokeWorld source](https://github.com/tantansir/latent-world-model-identifiability/blob/9537ee017fe73676e5803286544600c66f5cad2c/exp/e001_xmodal_jepa/pokeworld.py) HEAD rechecked at `9537ee017`. [Final analysis](assessments/route_b_qualification.md) uses Gymnasium-Robotics `600a0b425` FetchSlide XML and success threshold only for independent geometric scale. No Fetch runtime, assets, model or license dependency adopted. Neither environment is selected. Revisit only under a new decision.

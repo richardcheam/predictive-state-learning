@@ -940,3 +940,19 @@ Following the strategy checkpoint at `7f98f00`, Richard requested reusable cloud
 ### 2026-12-14 — Richard requires independent component freshness checks
 
 Following `3221070`, Richard requires independent primary-source verification before recommendations and renewed checks at architecture selection, protocol freeze and publication. The [registry](component_registry.md) preserves dated historical pins and separates recency, comparative strength and practical suitability. The initial inventory consolidates prior evidence. No fresh ranking, scientific direction or spending decision was made.
+
+### 2026-12-14 — Codex · strategic assessment opened at Richard’s request
+
+Reviewed `1178ed2` and merged #15 on main (`f359e23`). The checksummed Dec 14 handoff supplies leads. Verify them independently and compare simpler explanations before recommending any work. No implementation, execution, expenditure, direction selection or merge authorized.
+
+### 2026-12-14 — Codex · strategic assessment submitted for Richard’s review
+
+Following checkpoint `13acd8c` on #17, reviewed the strategy at `1178ed2` and the merged #15 record at `f359e23`. The [assessment](assessments/physical_knowledge.md) and [primary evidence](assessments/physical_knowledge_sources.md) document substantial overlap in acquisition, later-goal reuse and adaptation. No audited task establishes the joint need for selective revision and behaviourally useful persistence over strong simple controls. Recommend holding implementation. This is a feasibility judgment, not a negative experimental finding or a decision by Richard. No simulation, model or dataset acquisition, cloud operation, spending or merge. P2-A and the headroom screen remain closed. P3 remains unselected.
+
+### 2026-12-14 — Codex · bounded research design review
+
+Richard accepted #16 at `1178ed24d533f75fd4d92fdb2c9ffa03b896a706` and #17 at `be06ebf8244ab4bf8be99d22a4e8f26c9aa59e46` in substance and requested a concrete route comparison. [Design review](assessments/physical_knowledge_design.md) recommends B conditionally over C and A. Existing within-attempt adaptation, possible robust releases, required sensing and fresh-estimator ceilings constrain the case for learned persistent memory. No natural selective advantage has been measured. The hold permits design work without waiting for a benchmark. Both PRs remain drafts, #17 based on #16 to isolate changes. No authorization to build, execute, spend, select P3 or merge. No historical outcomes changed.
+
+### 2026-12-14 — Codex · Route B final qualification submitted
+
+Following independent review of `e7bd75eaf318c4a196fc5475ec94703b642edf9c`, Richard requested the [bounded design qualification](assessments/route_b_qualification.md). Recommend stopping before construction. A late glide tolerates the nominal uncertainty in a sufficient release state, gain can be inferred during approach, and the proposed throughput margin lacks an external operational mandate. No measured equivalence, negative experimental result or owner closure is implied. Pair-only changes lack a later revisit in the eight-order design. The CPU contingency remains unauthorized. Route C is independent, P2-A closed and P3 unselected. [Merge sequence](HANDOFF.md#merge-sequence) documents #16 before #17, each needing explicit approval. No execution or expenditure.
