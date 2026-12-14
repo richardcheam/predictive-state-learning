@@ -99,14 +99,19 @@ def run_trial(plan, task, trial, state, make, observe, seed, dummy, policy, outp
                   state_sha256=sha(np.ascontiguousarray(state).tobytes()))
     snapshots = []
     native_actions = []
-    counts = dict(discovery=0, native=0, attenuated=0, replan=0)
+    timing = {label: dict(reset_seconds=0.0, settling_seconds=0.0, prefix_replay_seconds=0.0,
+                          execution_seconds=0.0, execution_overhead_seconds=0.0,
+                          integrity_suffix_seconds=0.0,
+                          inference_seconds=0.0, model_calls=0, cached_anchor_uses=0)
+              for label in ("discovery", *BRANCHES, "integrity")}
     anchor = None
     first = None
     contact_verified = False
 
     @contextmanager
-    def fresh():
+    def fresh(label):
         nonlocal terms, robot_geoms, object_geoms
+        reset_started = time.monotonic()
         seed(plan["seed"])
         env, instruction = make()
         try:
@@ -128,16 +133,20 @@ def run_trial(plan, task, trial, state, make, observe, seed, dummy, policy, outp
                 raise ValueError("Cannot identify robot and task-object contact geometry")
             env.reset()
             obs = env.set_init_state(state.copy())
+            timing[label]["reset_seconds"] += time.monotonic() - reset_started
             yield env, instruction, bounds, obs
         finally:
             env.close()
 
     def step(env, bounds, action, phase, *, settling=False, already_seeded=False):
+        started = time.monotonic()
         a = checked_action(action, bounds)
         if not already_seeded:
             seed(plan["step_seed"])
         ledger.use(actions_stream, phase, a)
+        execution_started = time.monotonic()
         obs, _, done, _ = env.step(a.tolist())
+        execution_elapsed = time.monotonic() - execution_started
         if settling:
             return obs, bool(done)
         parsed = observe(obs)
@@ -157,15 +166,20 @@ def run_trial(plan, task, trial, state, make, observe, seed, dummy, policy, outp
                       diagnostics=[diagnostic(env.env, term) for term in terms])
         trace.write(json.dumps(dict(phase=phase, record=record), allow_nan=False) + "\n")
         trace.flush()
+        if phase in timing and phase != "integrity":
+            timing[phase]["execution_seconds"] += execution_elapsed
+            timing[phase]["execution_overhead_seconds"] += time.monotonic() - started - execution_elapsed
         return obs, record
 
     def settle(env, bounds, obs, label):
+        started = time.monotonic()
         for _ in range(plan["settle"]):
             obs, done = step(env, bounds, dummy(), label + "_settle", settling=True)
             if done:
                 raise ValueError("Benchmark completed during settling")
         if env.check_success():
             raise ValueError("Unexpected successful post-settle state")
+        timing[label]["settling_seconds"] += time.monotonic() - started
         return obs
 
     def query(obs, instruction, bounds, label, future=False):
@@ -174,11 +188,15 @@ def run_trial(plan, task, trial, state, make, observe, seed, dummy, policy, outp
         seed(plan["step_seed"])
         parsed = observe(obs)
         validate_observation(parsed)
-        prediction = policy.predict_action(parsed, instruction, return_future=future)
+        inference_started = time.monotonic()
+        timing[label]["model_calls"] += 1
+        try:
+            prediction = policy.predict_action(parsed, instruction, return_future=future)
+        finally:
+            timing[label]["inference_seconds"] += time.monotonic() - inference_started
         actions, forecast = prediction if future else (prediction, None)
         validate_prediction(actions, forecast)
         chunk = np.stack([checked_action(a, bounds) for a in actions])
-        counts[label] += 1
         return chunk, forecast
 
     def outcome(records, start):
@@ -188,20 +206,23 @@ def run_trial(plan, task, trial, state, make, observe, seed, dummy, policy, outp
                     decision_end=records[min(plan["chunk"], len(records)) - 1]["diagnostics"],
                     final_diagnostics=end["diagnostics"])
 
-    def replay(env, bounds, obs, through, label):
-        for i, action in enumerate(native_actions[:through]):
+    def replay(env, bounds, obs, through, label, *, start=0):
+        started = time.monotonic()
+        for i, action in enumerate(native_actions[start:through], start=start):
             obs, record = step(env, bounds, action, label)
             compare(snapshots[i], record, tolerance)
+        key = "integrity_suffix_seconds" if start else "prefix_replay_seconds"
+        timing[label.removesuffix("_prefix")][key] += time.monotonic() - started
         return obs
 
     def alternative(name):
-        with fresh() as (env, instruction, bounds, obs):
+        with fresh(name) as (env, instruction, bounds, obs):
             if not all(np.array_equal(a, b) for a, b in zip(anchor_bounds, bounds)):
                 raise ValueError("Replay controller bounds changed")
             obs = settle(env, bounds, obs, name)
             obs = replay(env, bounds, obs, anchor, name + "_prefix")
             chunk = attenuate(proposal, plan["gain"], bounds) if name == "attenuated" else proposal
-            counts[name] += 1  # shared cached anchor inference, charged once per logical arm
+            timing[name]["cached_anchor_uses"] = 1
             records = []
             for offset in range(plan["horizon"]):
                 queried = False
@@ -224,9 +245,9 @@ def run_trial(plan, task, trial, state, make, observe, seed, dummy, policy, outp
     started = time.monotonic()
     try:
         with ledger.path.open("x") as actions_stream, (output / "trace.jsonl").open("x") as trace:
-            with fresh() as (env, instruction, bounds, obs):
+            with fresh("discovery") as (env, instruction, bounds, obs):
                 result["action_bounds"] = [axis.tolist() for axis in bounds]
-                obs = settle(env, bounds, obs, "native")
+                obs = settle(env, bounds, obs, "discovery")
                 term = 1 if task == 3 else 0
                 if env.env._eval_predicate(terms[term]):
                     first = 0
@@ -247,7 +268,8 @@ def run_trial(plan, task, trial, state, make, observe, seed, dummy, policy, outp
                                      latents=forecast.detach().cpu().numpy(), anchor=anchor,
                                      **{f"current_{v}": observe(obs)[v] for v in VIEWS})
                     action = chunk[index % plan["chunk"]]
-                    obs, record = step(env, bounds, action, "native", already_seeded=index % plan["chunk"] == 0)
+                    phase = "discovery" if anchor is None else "native"
+                    obs, record = step(env, bounds, action, phase, already_seeded=index % plan["chunk"] == 0)
                     native_actions.append(action)
                     snapshots.append(record)
                     if first is None and record["truth"][term]:
@@ -267,9 +289,10 @@ def run_trial(plan, task, trial, state, make, observe, seed, dummy, policy, outp
             result["native_forecast_status"] = ("aligned" if len(snapshots) >= anchor + plan["chunk"]
                                                 else "censored")
             if integrity:
-                with fresh() as (env, _, bounds, obs):
+                with fresh("integrity") as (env, _, bounds, obs):
                     obs = settle(env, bounds, obs, "integrity")
-                    replay(env, bounds, obs, len(native_actions), "integrity")
+                    obs = replay(env, bounds, obs, anchor, "integrity")
+                    replay(env, bounds, obs, len(native_actions), "integrity", start=anchor)
                 contact_verified = any(s["contact"] for s in snapshots[anchor:])
                 if not contact_verified:
                     raise ValueError("Integrity replay lacked robot/task-object contact after the anchor")
@@ -279,7 +302,9 @@ def run_trial(plan, task, trial, state, make, observe, seed, dummy, policy, outp
             result["status"] = "completed"
             return result
     finally:
-        result.update(actions_attempted=ledger.count, logical_queries=counts,
+        result.update(actions_attempted=ledger.count, timing=timing,
+                      logical_queries={label: values["model_calls"] + values["cached_anchor_uses"]
+                                       for label, values in timing.items() if label != "integrity"},
                       integrity_contact=contact_verified, elapsed_seconds=time.monotonic() - started)
         write_json(output / "trial.json", result)
 

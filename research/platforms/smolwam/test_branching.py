@@ -104,10 +104,23 @@ def test_composed_branching_preserves_commands_and_forecast(tmp_path, monkeypatc
     assert result["status"] == "completed"
     assert result["actions_attempted"] == 4 * (10 + 32 + 128)
     assert result["logical_queries"] == {"discovery": 2, "native": 8, "attenuated": 8, "replan": 9}
+    timings = result["timing"]
+    assert timings["native"]["model_calls"] == 8
+    assert timings["attenuated"]["model_calls"] == 7
+    assert timings["replan"]["model_calls"] == 8
+    assert timings["attenuated"]["cached_anchor_uses"] == timings["replan"]["cached_anchor_uses"] == 1
+    assert timings["native"]["cached_anchor_uses"] == timings["integrity"]["model_calls"] == 0
+    assert timings["native"]["prefix_replay_seconds"] == 0
+    assert timings["attenuated"]["prefix_replay_seconds"] > 0
+    assert timings["replan"]["reset_seconds"] > 0
+    assert timings["native"]["execution_seconds"] > 0
+    assert timings["discovery"]["settling_seconds"] > 0
+    assert timings["integrity"]["prefix_replay_seconds"] > 0
+
     records = [json.loads(line) for line in (tmp_path / "actions.jsonl").read_text().splitlines()]
     assert len(records) == result["actions_attempted"]
     assert sum(r["phase"].endswith("_settle") for r in records) == 40
-    native = [r["action"] for r in records if r["phase"] == "native"][32:48]
+    native = [r["action"] for r in records if r["phase"] == "native"][:16]
     changed = [r["action"] for r in records if r["phase"] == "attenuated"][:16]
     assert np.allclose(np.array(changed)[:, :3], np.array(native)[:, :3] * .75)
     assert np.array_equal(np.array(changed)[:, 3:], np.array(native)[:, 3:])
