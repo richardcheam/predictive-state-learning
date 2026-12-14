@@ -1,5 +1,7 @@
 # Research handoff
 
+Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
+
 Updated 2026-12-14. Read [AGENTS.md](../AGENTS.md) and [NEXT.md](NEXT.md) first.
 
 - **Branch:** `research/cumulative-strategy` from `f359e23297e26c79bf12a385d5a552e3c286d281`. PR #15 was squash-merged with the approved tree. This documentation update consolidates the [roadmap, landscape and inventory](strategy.md).

@@ -20,7 +20,7 @@ Assistants conduct the literature work independently. For each approved assessme
 | --- | --- | --- |
 | [SmolWAM and LIBERO](platforms/smolwam/p1_result_2026-12-13.md) | Autonomous reference controller, two camera views and aligned native forecasts | Joint prediction does not establish arbitrary action-conditioned simulation |
 | [Branching and automatic evaluation](platforms/smolwam/branching_l4_result_2026-12-14.md) | Reset-and-prefix replay, contact checks, matched branches, predicate traces and official outcomes | Replay verified in the pinned L4 environment. [G4 numerical parity failed](platforms/smolwam/branching_capacity_result_2026-12-14.md) |
-| [Portable execution and recovery](platforms/smolwam/branching_capacity_strategy.md) | Private regional compute, bounded lifetime and independent artifact restoration | Recheck capacity, security and gross costs under each authorization |
+| [General GCP workflow](platforms/gcp_workflow.md) | [Validated example](platforms/smolwam/branching_l4_result_2026-12-14.md) of private regional compute, bounded lifetime and independent recovery | Recheck capacity, security and gross costs under each authorization |
 | [Experiment analytics](platforms/smolwam/analytics/README.md) | Reproducible batch ingestion of P1 records | Scientific evaluation remains independent of the warehouse |
 
 Prefer validated components where they meet requirements. Record missing capabilities and evidence of compatibility before proposing replacements. Concentrate original work on the unresolved behaviour.

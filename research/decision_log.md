@@ -932,3 +932,7 @@ ChatGPT independently reviewed and accepted `8d0623b07ed7ace3f049251ef2705b3b0ea
 ### 2026-12-14 — Richard establishes cumulative research responsibilities
 
 PR #15 merged as `f359e23297e26c79bf12a385d5a552e3c286d281` with tree equality to approved `c84d23f`. Richard directed assistants to maintain independent literature coverage and assess scientific value, observed limitations, relevant baselines, capability requirements and behavioural headroom before proposing implementation or experiments. The [strategy](strategy.md) consolidates the existing landscape, component inventory, opportunity dispositions and conditional roadmap. No direction, architecture, execution or expenditure was selected or authorized.
+
+### 2026-12-14 — Richard requests a general GCP workflow
+
+Following the strategy checkpoint at `7f98f00`, Richard requested reusable cloud guidance as experimental setups evolve. The [general workflow](platforms/gcp_workflow.md) separates persistent security, cost, recovery and continuity requirements from per-workload runtime and scientific qualification. Historical launchers remain evidence for their pinned environments. No deployment or execution was authorized.
