@@ -8,6 +8,7 @@ Develop autonomous systems that can use multimodal perception, predictive repres
 
 Maintain these records together. Extend the relevant assessment with dated changes and preserve earlier decisions, negative results and uncertainties.
 
+- [Physical knowledge assessment](assessments/physical_knowledge.md) and [source ledger](assessments/physical_knowledge_sources.md) compare active identification, late goals and selective revision. Consider vision, touch, proprioception and environmental audio as physical evidence. Speech or text may supply a goal. Require a demonstrated benefit from each additional modality.
 - [Foundational synthesis](study/07_scientific_synthesis.md) and [programme retrospective](retrospective.md) cover the relationship between prediction, decision sufficiency, physical evidence and reuse. For each opportunity, identify which information could change a consequential action and when it is available.
 - [Documented world-model failures](assessments/documented_wm_failures_2026-12-12.md) distinguish observed failures from explanations such as calibration. Check conventional explanations before attributing behaviour to learned representations.
 - [Cumulative prior art](assessments/smolwam_prior_art_2026-12-13.md) covers monitoring, recovery, adaptation and action–prediction coupling. [Compression assessment](assessments/decision_preserving_predictive_compression_2026-12-14.md) compares compact predictive approaches. Generic capability labels alone cannot establish novelty.

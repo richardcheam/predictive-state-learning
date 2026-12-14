@@ -944,3 +944,7 @@ Following `3221070`, Richard requires independent primary-source verification be
 ### 2026-12-14 — Codex · strategic assessment opened at Richard’s request
 
 Reviewed `1178ed2` and merged #15 on main (`f359e23`). The checksummed Dec 14 handoff supplies leads. Verify them independently and compare simpler explanations before recommending any work. No implementation, execution, expenditure, direction selection or merge authorized.
+
+### 2026-12-14 — Codex · strategic assessment submitted for Richard’s review
+
+Following checkpoint `13acd8c` on #17, reviewed the strategy at `1178ed2` and the merged #15 record at `f359e23`. The [assessment](assessments/physical_knowledge.md) and [primary evidence](assessments/physical_knowledge_sources.md) document substantial overlap in acquisition, later-goal reuse and adaptation. No audited task establishes the joint need for selective revision and behaviourally useful persistence over strong simple controls. Recommend holding implementation. This is a feasibility judgment, not a negative experimental finding or a decision by Richard. No simulation, model or dataset acquisition, cloud operation, spending or merge. P2-A and the headroom screen remain closed. P3 remains unselected.

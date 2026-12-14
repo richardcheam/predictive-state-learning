@@ -1,6 +1,6 @@
 # Next action
 
-Assessment in progress on `research/physical-knowledge-assessment` from PR #16 (`1178ed2`). Resume the primary-source audit of hidden physical knowledge, changed conditions and late goals. Documentation only. No pending execution from this assessment.
+**Review pending.** [Physical knowledge assessment](assessments/physical_knowledge.md) and [release ledger](assessments/physical_knowledge_sources.md) recommend holding implementation. No environment yet establishes the incremental value of selectively revising acquired evidence for later goals over explicit estimates, recent history and fresh measurement. Richard has not selected a direction.
 
 Consult the [dated component registry](component_registry.md) and refresh primary evidence before any component recommendation. Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
 
