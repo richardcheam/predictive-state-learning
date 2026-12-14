@@ -42,3 +42,11 @@ def test_bounded_relative_deadline_and_failure_gates():
         verified_epoch(g4, **g4_options)
     g4["metadata"] = {"items": vm["metadata"]["items"] + [{"key": "psl-host-profile", "value": "g4-fractional"}]}
     assert verified_epoch(g4, **g4_options) == 7640
+
+    nested = copy.deepcopy(g4)
+    del nested["terminationTimestamp"]
+    nested["resourceStatus"] = {"scheduling": {"terminationTimestamp": stamp(7634)}}
+    assert verified_epoch(nested, **g4_options) == 7634
+    nested["terminationTimestamp"] = stamp(7640)
+    with pytest.raises(ValueError, match="Conflicting"):
+        verified_epoch(nested, **g4_options)

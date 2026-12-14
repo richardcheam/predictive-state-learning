@@ -11,6 +11,16 @@ def epoch(timestamp):
     return datetime.fromisoformat(timestamp.replace("Z", "+00:00")).timestamp()
 
 
+def provider_deadline(vm):
+    reported = vm.get("resourceStatus", {}).get("scheduling", {}).get("terminationTimestamp")
+    top_level = vm.get("terminationTimestamp")
+    if reported and top_level and abs(epoch(reported) - epoch(top_level)) > 1:
+        raise ValueError("Conflicting provider deletion timestamps")
+    if not (reported or top_level):
+        raise ValueError("Missing provider deletion timestamp")
+    return reported or top_level
+
+
 def verified_epoch(vm, *, run, zone, subnet, model, seconds, now, machine_type="g2-standard-4"):
     scheduling = vm["scheduling"]
     disk, = vm["disks"]
@@ -37,8 +47,10 @@ def verified_epoch(vm, *, run, zone, subnet, model, seconds, now, machine_type="
     ):
         raise ValueError("Provider lifecycle, private network or metadata verification failed")
     start = epoch(vm["lastStartTimestamp"])
-    end = epoch(vm["terminationTimestamp"])
-    if abs(end - start - seconds) > 2 or not (start - 5 <= now <= start + 90):
+    end = epoch(provider_deadline(vm))
+    # GCE can start its runtime timer while exposing the instance as STAGING.
+    # An earlier end shortens the budget. A later one would violate the ceiling.
+    if not (seconds - 15 <= end - start <= seconds + 2 and start - 5 <= now <= start + 115):
         raise ValueError("Provider deadline is stale or disagrees with allocation-relative cap")
     return int(end)
 
