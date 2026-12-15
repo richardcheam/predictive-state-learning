@@ -1120,3 +1120,7 @@ Richard accepted the foundation at 0bf8ad4155b512c87d7e2020792dbfcd3447c848. [Pr
 ### 2026-12-15 · Research operator · Taco preparation and permission hold
 
 Richard approved 3aaf9e3c2a17f81035ab73281b5db4fac15940a5 including compatible hardware alternatives. [Local preparation](platforms/taco/preparation.md) verified the one-GPU quota, identified a single full G4 Spot route and preserved the private metadata and seven local checks. Await separate Isaac Sim terms acceptance. No allocation, execution or paid submission. Both rollouts remain unattempted. Retain all original limits.
+
+### 2026-12-15 · Research operator · Taco resumption
+
+Richard accepted NVIDIA terms for this private use and approved ad44fc7. Preserve $6 cumulative, 90 billed minutes, one G4 session and 600 commands. Acquisition started and CPU packaging prepared. Neither case attempted.
