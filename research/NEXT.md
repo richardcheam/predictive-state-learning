@@ -1,6 +1,6 @@
 # Next action
 
-**15 December · [Q1](platforms/contactworld/q1_execution.md)** Richard accepted cfe0d03. Q1 closed negative for insufficient headroom. No Q2, repeat or change of menu or thresholds. Preserve ContactWorld. Focused direction assessment only. No training, P3, registry change or merge.
+**15 December · [Q1 closed](platforms/contactworld/q1_result.md) at cfe0d03. [Direction assessment](assessments/post_q1_direction.md) ready for Richard.** Prioritize the physical question of precise placement under hidden load and changed goals. No evidence yet that strong feedback and explicit identification are insufficient. Hold P3. No Q2, repeat, experiment, training, spending, security change or merge. Preserve tested ContactWorld capabilities, S2 failure and Route B analytical no-go. PR #18 research/contactworld-system-readiness, stacked on #17 and #16. No pending execution. See [release ledger](component_registry.md#post-q1--15-december-2026).
 
 Before each major scientific decision proactively refresh [current evidence](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update) and the [registry](component_registry.md), including competing releases and contrary findings. Do not wait for failure or owner leads. Record the decision impact. No new direction follows from discovery.
 

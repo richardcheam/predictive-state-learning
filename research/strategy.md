@@ -36,6 +36,8 @@ Prefer validated components where they meet requirements. Record missing capabil
 
 ## Opportunity assessment and roadmap
 
+[15 December · after Q1](assessments/post_q1_direction.md). Prioritize evidence of actual position and orientation errors under variable load and flexible goals. Classical feedback remains a credible sufficient solution. This is a problem ranking only. Retain the prior analytical no-go and all empirical closures.
+
 P1 established a working baseline. [P2-A](assessments/smolwam_p2a_closeout_recommendation.md) closed with descriptive observations and inconclusive scientific review. Recurrence, warning usefulness and intervention efficacy remain unmeasured. The [branching screen](assessments/smolwam_branching_closeout_2026-12-14.md) closed with a negative feasibility result. All eight phase-aligned starts succeeded under every branch. The success ceiling left no evidence of improvement headroom for the frozen alternatives. Timing differences remain descriptive. Predictive ranking, counterfactual reasoning and decision-preserving compression remain untested.
 
 **P3 is unselected.** Before proposing implementation or an experiment, document the following in the relevant opportunity assessment.

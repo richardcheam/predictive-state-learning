@@ -1088,3 +1088,7 @@ Completed [Q1 results](platforms/contactworld/q1_result.md) on 2381a13. Exact re
 ### 2026-12-15 · Q1 · Research operator · cfe0d03
 
 Richard accepted cfe0d03. Q1 closed negative for insufficient headroom. No Q2, repeat or change of menu or thresholds. Preserve ContactWorld. Focused direction assessment only. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Research collaborator · post-Q1 direction assessment
+
+Following acceptance of cfe0d03ff994b0602f30a1db7404b3b87ff31c66 and closure 3e4962a, [ranked problems](assessments/post_q1_direction.md) against [refreshed components](component_registry.md#post-q1--15-december-2026). AP-SysID exposes a translation/yaw trade-off. C3+ demonstrates successive pose goals with shared physics assumptions. AnyGoal measures shorter pose attainment than the full collector, and explicit context with tactile feedback already resolves some handling cases. Recommend hidden-load placement as a scientific priority for owner consideration only. No demonstrated need for a new representation. No new direction selected or execution authorized.
