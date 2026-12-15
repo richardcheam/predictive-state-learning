@@ -1,6 +1,6 @@
 # Next action
 
-**LIVE ContactWorld** PR #18. Single session consumed, no retry. psl-cw-peg-01 in us-east1-d with psl-cw-us-east1 subnet. DELETE 10:58:23 UTC. LaCie runs/cw-peg-01/private/execution/recovery/us-east1-d. First supervisor exited before simulator. Same VM reset, use psl-cw-peg-01-capture for artifacts. Independent recovery passed and release issued. No repeats. Restore ff, pc, zero and final with restore.py under evidence-capture. Recover all outputs and verify VM, disk and subnet cleanup. $6 cumulative, $0.51 previously reserved. No merge or training.
+**15 December · [ContactWorld completed](platforms/contactworld/deployment.md).** PR #18 research/contactworld-system-readiness. Executed wrapper 0428a8d. All 12 completed, 2/4 multimodal, 1/4 points, 0/4 zero. No causal claim. Session and step allowance exhausted. VM, disk and subnets gone. $1.20 estimated gross pending billing. Preserve private LaCie evidence. Transient registry and bucket cleanup due 18 December 06:00 UTC, no automatic expiry. Independent review next. No repeat, training, P3 selection or merge.
 
 Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.
 

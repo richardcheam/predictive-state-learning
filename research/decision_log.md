@@ -1032,3 +1032,7 @@ EGL ICD passed. Recovered Python 3.8 capture failure before first planner call. 
 ### 2026-12-15 · Deployment operator · 0428a8d
 
 Independent preflight recovery passed, readback including four videos, changing tactile fields, costs and command selection. Released once at 09:15 UTC. Verification and cleanup pending.
+
+### 2026-12-15 · Deployment operator · 1d5589b
+
+[Deployment completed](platforms/contactworld/deployment.md). All twelve completed, no behavioural retries. Two multimodal, one points-only and zero drift controls met both outcomes at step 30. Preserve intermittent insertion results and unmatched noise. No modality attribution. One allocation removed, resource inventories clear, private evidence verified. Await independent review.
