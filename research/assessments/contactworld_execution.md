@@ -92,3 +92,7 @@ Private build source under the same run's build/ directory. Use existing scoped 
 ## 15 December 2026 · Runtime construction stopped
 
 The [only approved build failed during pysdf compilation](../platforms/contactworld/README.md). Explicit GCC selection passed isolated local validation. All four frozen starts and three arms are unattempted. No image, allocation, preflight or scientific outcome. A second build requires a change to the single-submission limit.
+
+### 15 December 2026 · Execution disposition
+
+Richard's later authorization superseded the initial hold and allowed three bounded CPU submissions and one GPU request. The third build passed. Iowa rejected the sole request before allocation. [Receipts and private staging inventory](../platforms/contactworld/README.md). All twelve rollouts remain unattempted. Runtime physics, Vulkan, tactile sensing and predictive planning remain unverified. No inference about platform behaviour follows.

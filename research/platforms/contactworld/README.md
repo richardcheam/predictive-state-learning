@@ -37,3 +37,16 @@ The repackaged archive passed exact file checks, extraction, patch overlay, look
 ### Runtime published, 15 December
 
 Submission 3 passed in 1,036.148 seconds. CPU-only checks passed including Python 3.8.18, Torch 2.2.0+cu118, NumPy 1.23.3, planner, task, TacSL SDF interfaces, Zarr round trip and x264. Registry confirmed contactworld@sha256:d2aecccf645a9dcb222c471b9010a5ea9f71f7721aff34e87964d1b529f1419b (7,542,934,060 bytes registry, 14,807,190,016 bytes linux/amd64). LaCie private/build3/log.json SHA-256 6d509c635a57bd1b7b876f3b514880ac008cde1acd38aa88076105f05d609ef5. Transient source removed by exact generation, live GET 404. $0.104 build compute plus $0.015 staging/log allowance with 35% uplift rounds to $0.17, $0.38 cumulative reserve. Even adding the entire $4.76 plan including duplicated build allowance gives $5.14 under $6.
+
+### 2026-12-15 · Pre-allocation rejection
+
+Private LaCie Research/predictive-state-learning/runs/cw-peg-01/private/execution/ contains the exact startup, package, launch script, generations, VM metadata snapshot during rollback, provider receipts and quota evidence. CPU-qualified input from f273af0 staged create-only at inputs/psl-cw-peg-01/ in the existing private bucket. CRC32C matched both uploads.
+
+| Object | Generation | Bytes | SHA-256 |
+|---|---|---:|---|
+| inputs.tar.gz | 1797314557702330 | 541806568 | 30898c3a7f01625bde64b2500a75386a00b4aa54e3946a47b3999fb30977fef8 |
+| supervisor.tar.gz | 1797314563683599 | 16595 | edf877ba37c1dc404b659df267d7c01a41394b06865975ef8562c2f1bcf42a1f |
+
+Readback of concatenated preserved/part-* matched the input digest. Launch metadata validation passed. Single standard g2-standard-8 request psl-cw-peg-01 in us-central1-a with private Iowa network, required OS Login, restart off and auto-delete boot, DELETE at 08:01:55 UTC. Operation operation-1797314577478-662a5e8f0b533-3c856c8f-1f8926b8 finished at 06:03:28 UTC with ZONE_RESOURCE_POOL_EXHAUSTED. final.json SHA-256 056bef4866e5849cee88414370629c51640e63db9acfc0efc0f0cb641b3aebd0. STOPPING observed during rollback. After DONE both project VM and disk inventories empty, Iowa SSD and L4 usage zero. No retry. Preflight and all four starts per FF, PC and zero arm unattempted. No behavioural result.
+
+Reserve $0.13 gross for staging and up to 72 hours' retention (7.03 GiB registry at $0.10/GiB-month, ≤$0.02 for objects including soft retention and operations, 35% uplift). With builds $0.51 total estimated reserve, no GPU use observed, billing pending. Reuse only after authorization and fresh verification. Remove only this run's transient registry digest and two exact staged generations by 2026-12-18 06:00 UTC. No automatic cleanup scheduled. Preserve private local evidence.

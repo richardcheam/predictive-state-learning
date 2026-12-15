@@ -1008,3 +1008,7 @@ Codex reproduced the second build's restricted archive read failure, tested the 
 ### 2026-12-15 · Deployment operator · f273af0
 
 Final permitted CPU submission passed the offline checks and published the digest in the [runtime record](platforms/contactworld/README.md). Proceed to the single authorized private GCE request with the existing gates. GPU compatibility remains unmeasured.
+
+### 2026-12-15 · Deployment operator · c0db663
+
+Iowa us-central1-a rejected the sole ContactWorld request for capacity before allocation. [Final operation and cleanup](platforms/contactworld/README.md). No GPU or disk remains. Preserve all twelve as unattempted. Request limit exhausted despite no GPU use. Hold for explicit capacity-only recovery decision. No change to science or US$6 cumulative ceiling.
