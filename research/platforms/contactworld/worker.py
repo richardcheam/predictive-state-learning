@@ -39,7 +39,7 @@ def main():
             protocol=bank["protocol"],
             passes=arms,
             scientific_objective="Q1 matched decisions",
-            gross_budget_usd_equivalent=2.25,
+            gross_budget_usd_equivalent=1.86 if run == "psl-cw-peg-q1-02" else 2.25,
             max_duration_minutes=44,
             steps=30,
             arms=arms,

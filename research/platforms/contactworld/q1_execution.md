@@ -42,3 +42,9 @@ LaCie q1/verified.json records generations and SHA-256 for all nine staged or pu
 VM deletion completed 11:06:31.676 UTC, 497.461 seconds after recorded start. Empty VM, disk and temporary subnet inventories verified. Nine generation-guarded temporary objects cleared after local integrity checks, both live prefixes verified empty. Registry and security unchanged. Incremental estimate **$0.39 gross** at zero credit, pending billing. Reserve 9 minutes × $0.850829188/hour, $0.01 disk, $0.08 image transfer, $0.02 data and recovery, $0.05 logs, storage and operations, times 1.35 as in [deployment](deployment.md). Remaining dollars confer no further allocation authority.
 
 Review status · preserve original failed wrapper and records separately from the local correction. S2 gate remains failed.
+
+## Replacement authorization · 15 December 2026
+
+Preserve attempt one above. Replacement psl-cw-peg-q1-02 in sibling private/q1r2 uses the same bank.npz and decisions, fresh wrapper provenance, identical gates, 868 commands, seven passes and encoder batches, 44-minute DELETE and 45 billed minutes maximum. Existing estimated $0.39 plus at most $1.86. US east1/east4/west1 quote ≤$0.854/h, reserve $0.65 compute, $0.02 disk, $0.20 regional transfers, $0.15 recovery, $0.10 storage and operations, $0.24 contingency ×1.35 on total = $1.836 replacement, $2.226 cumulative. Zero credits assumed.
+
+q1_fixture.py takes first attempt directory, original ff folder and selected/rows.npz. It used recovered boundary-zero fields, verified three nulls without unpickling, rejected omitted gain keys and exercised production audit, prefix, command, endpoint serialization, independent readback and analysis for all seven arms with archived inputs and mocked devices/encoder. Repeated static audit extras and tied endpoints are fixtures only. Ten unit tests and Ruff F821 passed.

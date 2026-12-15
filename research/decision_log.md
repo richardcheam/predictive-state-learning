@@ -1068,3 +1068,7 @@ Sole L4 allocated in us-east4-c. No retry. Monitor psl-cw-peg-q1-01, release onl
 ### 2026-12-15 · Q1 · Research operator · 926ac6a
 
 Q1 inconclusive. 926ac6a stopped at boundary zero on inactive controller gains. All 16 endpoints unmeasured. One allocation exhausted, cleanup verified, estimated $0.39 gross. Local correction tested only. Return to Richard for review. No retry authorized. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · b483970
+
+Richard approved b483970 and one replacement allocation. Private q1r2, ID psl-cw-peg-q1-02. Local regression passed. Check operations before resuming. No second replacement. [Evidence](platforms/contactworld/q1_execution.md).
