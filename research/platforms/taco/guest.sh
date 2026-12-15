@@ -1,6 +1,7 @@
 #!/bin/bash
 # Called inside a network-isolated, single-device runtime with mounted private inputs.
 set -euo pipefail
+export OMNI_KIT_ALLOW_ROOT=1
 export LD_LIBRARY_PATH="/opt/driver:${LD_LIBRARY_PATH:-}"
 export VK_ICD_FILENAMES=/tmp/nvidia.json ACCEPT_EULA=Y PRIVACY_CONSENT=N
 printf '%s\n' '{"file_format_version":"1.0.0","ICD":{"library_path":"/opt/driver/libEGL_nvidia.so.0","api_version":"1.3.0"}}' >"$VK_ICD_FILENAMES"
@@ -15,6 +16,7 @@ ln -s /inputs/assets/benchmarks/datasets/realworld/USD_aug assets/USD_aug
 for dir in Sensors/Xense/calibs Scenes/RealArmless Robots/xarm_umi; do
   path=source/tac_manip/tac_manip/assets/data/$dir
   mkdir -p "$(dirname "$path")"
+  if [[ -L "$path" ]]; then unlink "$path"; fi
   test ! -e "$path"
   ln -s "/inputs/assets/$path" "$path"
 done
@@ -31,6 +33,7 @@ preflight)
   vulkaninfo > /out/vulkan.txt
   grep -E 'deviceName\s*=.*NVIDIA RTX PRO 6000' /out/vulkan.txt
   grep -q VK_KHR_ray_tracing_pipeline /out/vulkan.txt
+  timeout 240 isaacsim isaacsim.exp.compatibility_check --/app/quitAfter=10 --no-window > /out/compatibility.log 2>&1
   cp /opt/{packages.tsv,t2.lock,sim.lock} /out/
   python -c 'import torch; assert torch.cuda.is_available(); x=torch.eye(2,device="cuda"); print(torch.linalg.solve(x,x)); print(torch.cuda.get_device_capability())'
   cd /opt/T2-VLA
@@ -40,10 +43,14 @@ preflight)
   id=$1
   export TACO_CAPTURE=/out/events
   mkdir "$TACO_CAPTURE"
+  export TACO_EXPECTED_PROMPT=$(python -c 'import json,sys; print(json.load(open("benchmarks/datasets/realworld/config/pick_and_place.json"))["tasks"][int(sys.argv[1])]["language_instruction"])' "$id")
+  test -n "$TACO_EXPECTED_PROMPT"
+  /opt/nvidia-bin/nvidia-smi --query-gpu=timestamp,uuid,memory.used,utilization.gpu --format=csv -l 2 >/out/gpu.csv &
+  monitor=$!
   cd /opt/T2-VLA
   .venv/bin/python -u scripts/serve_policy.py --port 8000 policy:checkpoint --policy.config="$M" --policy.dir="$ckpt" >/out/policy.log 2>&1 &
   server=$!
-  trap 'kill "$server" 2>/dev/null || true' EXIT
+  trap 'kill "$monitor" "$server" 2>/dev/null || true' EXIT
   for i in {1..300}; do
     kill -0 "$server"
     if (echo >/dev/tcp/127.0.0.1/8000) 2>/dev/null; then break; fi

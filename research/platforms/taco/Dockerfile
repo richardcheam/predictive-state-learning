@@ -1,6 +1,6 @@
 FROM ubuntu:22.04
 SHELL ["/bin/bash","-euo","pipefail","-c"]
-ENV DEBIAN_FRONTEND=noninteractive PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 PIP_DEFAULT_TIMEOUT=180 UV_HTTP_TIMEOUT=180 UV_NATIVE_TLS=true GIT_LFS_SKIP_SMUDGE=1 NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics ACCEPT_EULA=Y
+ENV DEBIAN_FRONTEND=noninteractive PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 PIP_DEFAULT_TIMEOUT=180 UV_HTTP_TIMEOUT=180 UV_NATIVE_TLS=true GIT_LFS_SKIP_SMUDGE=1 NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics ACCEPT_EULA=Y OMNI_KIT_ACCEPT_EULA=YES
 RUN apt-get update && apt-get install -y --no-install-recommends git git-lfs curl ca-certificates build-essential pkg-config libgl1 libglx0 libegl1 libglib2.0-0 libsm6 libxext6 libxrender1 libxrandr2 libxi6 libxinerama1 libxcursor1 libxfixes3 ffmpeg libvulkan1 vulkan-tools libgomp1 libusb-1.0-0 libxt6 libxkbcommon0 libxkbcommon-x11-0 libxcb-xinerama0 libxcb-cursor0 libnss3 libasound2 libxcomposite1 libxdamage1 libxtst6 libglu1-mesa libfontconfig1 libdbus-1-3 libnuma1 libgstreamer1.0-0 unzip && dpkg-query -W >/opt/packages.tsv && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/astral-sh/uv:0.9.18 /uv /usr/local/bin/uv
 ENV UV_PYTHON_INSTALL_DIR=/opt/python UV_LINK_MODE=copy UV_PYTHON=3.11

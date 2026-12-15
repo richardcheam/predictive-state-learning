@@ -35,6 +35,11 @@ def save(kind, step, **data):
 
 
 def request(step, element):
+    if (
+        "TACO_EXPECTED_PROMPT" in os.environ
+        and element["prompt"] != os.environ["TACO_EXPECTED_PROMPT"]
+    ):
+        raise ValueError("unexpected task prompt")
     state = array(element["state"])
     markers = array(element["tactile_marker_motion"])
     if markers.shape != (9, 440, 2) or state.shape != (7,):

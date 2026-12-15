@@ -1128,3 +1128,7 @@ Richard accepted NVIDIA terms for this private use and approved ad44fc7. Preserv
 ### 2026-12-15 · Research operator · Private runtime staging
 
 From 9395530, started CPU build 870fa4bf-ed43-42b3-8a16-3ca67915ed01. Preserve partial downloads, switch to sequential verified packing after LaCie contention. Ten local tests passed including mock recovery gates. No VM request or command. Charge build time even if unsuccessful.
+
+### 2026-12-16 · Research operator · Taco packaging recovery
+
+After fc010e9, corrected Kit acceptance on observed import failure. Rejected archive due to independent SHA mismatch. See preparation for both builds and replacement transfer. No allocation.
