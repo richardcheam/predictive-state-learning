@@ -1092,3 +1092,7 @@ Richard accepted cfe0d03. Q1 closed negative for insufficient headroom. No Q2, r
 ### 2026-12-15 · Research collaborator · post-Q1 direction assessment
 
 Following acceptance of cfe0d03ff994b0602f30a1db7404b3b87ff31c66 and closure 3e4962a, [ranked problems](assessments/post_q1_direction.md) against [refreshed components](component_registry.md#post-q1--15-december-2026). AP-SysID exposes a translation/yaw trade-off. C3+ demonstrates successive pose goals with shared physics assumptions. AnyGoal measures shorter pose attainment than the full collector, and explicit context with tactile feedback already resolves some handling cases. Recommend hidden-load placement as a scientific priority for owner consideration only. No demonstrated need for a new representation. No new direction selected or execution authorized.
+
+### 2026-12-15 · Research collaborator · one AnyGoal proposal
+
+Richard accepted the scientific priority at 8dde5dd3a30cf5be59fc4b341e07b4b30fe7db0c. [Source audit and proposal](assessments/anygoal_experience.md) distinguish goal shifts from reuse under unknown dynamics. The CoG setting supports a constrained effective-response question. Stock observations, resets and data alone cannot demonstrate retained experience. Six additional references and a related hidden-physics PushT comparison strengthen the conventional and short-history objections. Recommend only a conditional utility study for review. No execution or P3 authorization. Preserve all prior closures.
