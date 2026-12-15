@@ -9,3 +9,7 @@ Reproduction order from that folder (scripts here). q1.py takes the S2 ff direct
 Bind bank.json to execution commit before staging with bank.npz and wrapper. Use make_startup.py --q1 and the original deployment digest. Independently restore planned via q1_restore.py RUN planned, verify provider lifecycle and run q1_restore.py RUN a aa --release only after both receipts and successful checks. Restore b bb c d guard final in order. Never release a mismatch. Only after full integrity run q1_result.py ../selected/rows.npz. Preserve interrupted evidence even if it cannot pass the scientific checks.
 
 Limit one allocated L4, DELETE minute 44, 45 billed minutes, 7 passes, 868 lane commands, 7 endpoint batches, 1 GiB output. Same-day G2 reference $0.853624312/h. Protocol reserves $2.052 including tax/FX and contingency against $2.25 gross incremental with zero credit. Separate registry disposition unchanged.
+
+## Launch record
+
+Wrapper 926ac6a. Input SHA-256 30898c3a7f01625bde64b2500a75386a00b4aa54e3946a47b3999fb30977fef8 generation 1797330095429596. Supervisor SHA-256 f504233d08bd4322c30e75848b4708831f0f47a8b6f4cc5d14cdd0c80fa190c9 generation 1797330080447332. CRC32C matched both. Reused ContactWorld digest d2aecccf645a9dcb222c471b9010a5ea9f71f7721aff34e87964d1b529f1419b. us-east1-d stockout, no VM or disk, temporary subnet removal verified. Private zone folders contain requests and cleanup checks.
