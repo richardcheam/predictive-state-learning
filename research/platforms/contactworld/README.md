@@ -17,3 +17,9 @@ Original submission files are at `da87533`. The current Dockerfile and matching 
 ## 15 December 2026 · Replacement build
 
 Authorization supersedes the earlier one-build limit. The second submission `b83a6737-5f29-4481-86ab-5435a9787d82` in us-central1 uses the GCC correction at 0bf0995 and no dependency changes. Source SHA-256 `ee2022020e1860af6b863f8e55217ae4d6aa792e1ebd6a2300c799195c14227d`, 557,206,562 bytes, generation 1797312417311434, CRC32C /LW4KA== verified. Private receipts in build2/. Never duplicate this submission.
+
+### Local runtime preparation
+
+- Private selected/rows.npz SHA-256 `d1c98a8d7c781b60848b8b4ac5aa85e019dc7eb304a3c4e22672bb862dbe1175`. Stream the ordered dataset from parts/ to prepare_rows.py as in the private selection/rows.py run. Use the same offline amd64 Python 3.8.18 image with NumPy 1.23.3, numcodecs 0.12.1, the selected.json, ends.0 and data_meta.json from selection/, and a writable /out. Verified the full dataset hash again and retained only start/goal data plus all 11,728 action rows.
+- Private validate/export.py uses sandboxed weights-only loading. Numeric tensor exports compared exactly to source. selected/ff.npz SHA-256 `b31b3ce7b0bc5110914bb6e08c0271f4261d65ab24ac9be27b94f16c040d2ca3`, pc.npz `7934429daf3a6149e3fb87a289fed84f76d3a8c65d326e3e58c43aeee002f2b5`. Restricted impedance-table load passed for the pinned fork copy. No model or physics changes.
+- Development scripts in this directory are pending live qualification. Capture observes the original planner without issuing additional queries. The local synthetic model test with upstream planner matched both output command and generator state. Two repository tests passed including invalid launch boundary and observation rejection. The preflight process requires a separate independent release and each arm has four lanes. No preflight or scientific GPU calls yet.

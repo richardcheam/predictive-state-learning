@@ -996,3 +996,7 @@ Codex archived the [Cloud Build failure and local GCC correction](platforms/cont
 ## 2026-12-15 · Bounded build recovery after 0bf0995
 
 Richard approved submission two and, only following a locally validated correction to an observed CPU build failure, at most one more. All builds ≤30 minutes. Reserve US$0.07 already consumed. Even allowing $0.30 gross each for two builds plus the original $4.76 planning total, $5.43 stays within $6. GPU allocation remains single-use. Codex started repackaging the unchanged inputs with explicit GCC selection.
+
+## 2026-12-15 · Local evidence preparation during build 2
+
+Codex verified the data stream and exported the two exact sets of model tensors to numeric arrays. Synthetic capture and launch validation passed. No scientific outcomes. See [local checks](platforms/contactworld/README.md). Build 2 passed wheel compilation, offline test pending.
