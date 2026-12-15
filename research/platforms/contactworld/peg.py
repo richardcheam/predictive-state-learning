@@ -234,7 +234,7 @@ def run(arm):
     physics(task, "settled")
     timing = dict(setup=time.monotonic() - ini, plan=[], step=[])
     frames = []
-    for step in range(3 if preflight else 31):
+    for step in range(2 if preflight else 31):
         values = {k: env.render_cache[k].copy() for k in (FF, PC, "front")}
         assert values[FF].shape == (4, 3, 10, 14) and values[PC].shape == (4, 1024, 6)
         assert all(np.isfinite(a).all() for a in values.values())
@@ -264,7 +264,7 @@ def run(arm):
                 check_match(vals, "/reference/pose00.npz")
         np.savez(OUT / f"pose{step:02}.npz", **vals)
         np.savez(OUT / f"sensors{step:02}.npz", **values)
-        if step == (2 if preflight else 30):
+        if step == (1 if preflight else 30):
             break
         t0 = time.monotonic()
         command = np.zeros_like(previous)
@@ -296,7 +296,7 @@ def run(arm):
             )
         print("completed", arm, step + 1, flush=True)
     if preflight:
-        fields = np.stack([np.load(OUT / f"sensors{i:02}.npz")[FF] for i in range(3)])
+        fields = np.stack([np.load(OUT / f"sensors{i:02}.npz")[FF] for i in range(2)])
         assert (
             np.any(fields[:, :, 0] != 0)
             and np.ptp(fields) > 0

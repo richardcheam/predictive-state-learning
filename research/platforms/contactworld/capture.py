@@ -41,13 +41,9 @@ def query(planner, current, goal, previous):
         candidates.append(kwargs["action_candidates"])
         return original(**kwargs)
 
-    with (
-        patch.object(torch, "randn", sample),
-        patch.object(torch, "topk", choose),
-        patch.object(model, "criterion", criterion),
-        patch.object(model, "get_cost", observe),
-    ):
-        command, sequence, chosen_cost = planner.plan(current, goal, previous)
+    with patch.object(torch, "randn", sample), patch.object(torch, "topk", choose):
+        with patch.object(model, "criterion", criterion), patch.object(model, "get_cost", observe):
+            command, sequence, chosen_cost = planner.plan(current, goal, previous)
     if not all(len(items) == 4 for items in (records, predictions, noise, candidates)):
         raise ValueError("CEM trace incomplete")
     samples = torch.stack(candidates)

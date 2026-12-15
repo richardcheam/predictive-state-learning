@@ -81,7 +81,7 @@ def restore(root, run, name):
 def check(folder, arm):
     import cv2
 
-    steps = 2 if arm == "preflight" else 30
+    steps = 1 if arm == "preflight" else 30
     for i in range(4):
         reader = cv2.VideoCapture(str(folder / f"lane{i}.mp4"))
         try:

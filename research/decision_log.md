@@ -1024,3 +1024,7 @@ Richard superseded the ContactWorld request-count limit with sequential capacity
 ### 2026-12-15 · Deployment operator · 2a8bd91
 
 Preserved failed driver utility lookup and applied the read-only mount correction on the same VM. Original timing gates remain in force. See runtime receipts.
+
+### 2026-12-15 · Deployment operator · dbc54fe
+
+EGL ICD passed. Recovered Python 3.8 capture failure before first planner call. Preserve remaining preflight allowance and all 12 scientific cases. See runtime receipts.
