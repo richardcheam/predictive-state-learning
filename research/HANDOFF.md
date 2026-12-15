@@ -1,6 +1,6 @@
 # Research handoff
 
-**15 December · [Q1](platforms/contactworld/q1_execution.md)** Replacement allocated us-central1-c at 11:52:50 UTC. No retry. Monitor psl-cw-peg-q1-02 in private/q1r2. Verify a and aa before release by 12:13:39 UTC, DELETE 12:36:39 UTC. Preserve permanent Iowa subnet. No training, P3, registry change or merge.
+**15 December · [Q1](platforms/contactworld/q1_execution.md)** Replacement A/AA and B/BB exact recovery passed, release consumed. Monitor C, D, guard, final in private/q1r2. No further launch. DELETE 12:36:39 UTC. No training, P3, registry change or merge.
 
 Before each major scientific decision proactively refresh [current evidence](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update) and the [registry](component_registry.md), including competing releases and contrary findings. Do not wait for failure or owner leads. Record the decision impact. No new direction follows from discovery.
 

@@ -1076,3 +1076,7 @@ Richard approved b483970 and one replacement allocation. Private q1r2, ID psl-cw
 ### 2026-12-15 · Q1 · Research operator · b483970
 
 Replacement allocated us-central1-c at 11:52:50 UTC. No retry. Monitor psl-cw-peg-q1-02 in private/q1r2. Verify a and aa before release by 12:13:39 UTC, DELETE 12:36:39 UTC. Preserve permanent Iowa subnet. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · b483970
+
+Replacement A/AA and B/BB exact recovery passed, release consumed. Monitor C, D, guard, final in private/q1r2. No further launch. DELETE 12:36:39 UTC. [Evidence](platforms/contactworld/q1_execution.md).
