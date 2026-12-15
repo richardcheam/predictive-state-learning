@@ -1,6 +1,6 @@
 # Next action
 
-**15 December · [Q1](platforms/contactworld/q1_execution.md)** Completed [Q1 results](platforms/contactworld/q1_result.md) on 2381a13. Exact replay passed, 0/24 consequential pairs, headroom 0.01284. Stop for insufficient headroom. Cleanup verified, $0.87 cumulative estimate. No execution remaining. Await independent review. No training, P3, registry change or merge.
+**15 December · [Q1](platforms/contactworld/q1_execution.md)** Richard accepted cfe0d03. Q1 closed negative for insufficient headroom. No Q2, repeat or change of menu or thresholds. Preserve ContactWorld. Focused direction assessment only. No training, P3, registry change or merge.
 
 Before each major scientific decision proactively refresh [current evidence](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update) and the [registry](component_registry.md), including competing releases and contrary findings. Do not wait for failure or owner leads. Record the decision impact. No new direction follows from discovery.
 

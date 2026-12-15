@@ -56,3 +56,7 @@ Both independent duplicate comparisons passed all prefix and continuation audits
 ## Final disposition
 
 [Replacement result, all rankings, physical evidence and expenditure](q1_result.md). All seven passes completed and recovered. Insufficient headroom, consequential ranking agreement undefined. Preserve both archives. No scientific retry or P3 authorization.
+
+## Owner close-out · 15 December 2026
+
+Independent review accepted cfe0d03ff994b0602f30a1db7404b3b87ff31c66. Richard closes Q1 as a completed negative feasibility result. The fixed menu failed the headroom requirement. No conclusion on consequential ranking accuracy. No repeat, threshold change, menu extension or Q2. Retain the qualified visual–tactile sensing, planning, tested deterministic replay, branching, scoring and recovery assets. Keep S2 demonstration failure and the first Q1 interruption in the record.
