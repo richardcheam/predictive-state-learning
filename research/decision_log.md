@@ -1004,3 +1004,7 @@ Codex verified the data stream and exported the two exact sets of model tensors 
 ## 2026-12-15 · Last authorized build following 8d97c25
 
 Codex reproduced the second build's restricted archive read failure, tested the targeted ownership correction including nested archive extraction and confirmed sufficient gross budget. Submitted [build three](platforms/contactworld/README.md). No further submission allowed. One GPU request unused.
+
+### 2026-12-15 · Deployment operator · f273af0
+
+Final permitted CPU submission passed the offline checks and published the digest in the [runtime record](platforms/contactworld/README.md). Proceed to the single authorized private GCE request with the existing gates. GPU compatibility remains unmeasured.

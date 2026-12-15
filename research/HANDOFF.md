@@ -1,6 +1,6 @@
 # Research handoff
 
-**ContactWorld build 3 submitted.** Check [receipts](platforms/contactworld/README.md) and Iowa job 33432d2b-78e9-4ce1-b502-4627b7db4f4d. No remaining build authorization. US$0.21 reserved for prior attempts of US$6 gross. LaCie Research/predictive-state-learning/runs/cw-peg-01/private/build3. One L4 request unused. Only after full runtime validation, proceed under [frozen scope](assessments/contactworld_execution.md) with independent recovery and twelve rollouts. No training, migration, P3 selection or merge.
+**ContactWorld runtime published.** [Receipts](platforms/contactworld/README.md). Builds exhausted, $0.38 reserved of $6. PR #18 research/contactworld-system-readiness, runtime f273af0. Before any action check LaCie Research/predictive-state-learning/runs/cw-peg-01/private/execution/once and GCE psl-cw-peg-01 us-central1-a. One request only, never resubmit. Verify VM lifecycle and independent preflight recovery before release under [frozen scope](assessments/contactworld_execution.md). No training, migration, P3 selection or merge.
 
 Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.
 

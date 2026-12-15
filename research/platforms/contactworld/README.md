@@ -33,3 +33,7 @@ Local Ubuntu amd64 reproduced the failure with the source UID 501 and mode 0700 
 ### Submission 3 · no further build authorized
 
 The repackaged archive passed exact file checks, extraction, patch overlay, lookup digest, native dependency resolution and Python syntax validation locally in an isolated Linux amd64 container without capabilities. This did not test the actual CUDA image imports. See private build3/validation.log. Final authorized Iowa job `33432d2b-78e9-4ce1-b502-4627b7db4f4d` (tag cwpeg03) uses source generation 1797313432358356, SHA-256 `f2af424a7d5b77995abad46c721eebbecce471f8c58d75f4d416bc3a2ea4eda0`, 557,206,443 bytes, CRC32C b2FKWw==. The submission request overrides the original tag in the private job JSON. Keep all earlier evidence.
+
+### Runtime published, 15 December
+
+Submission 3 passed in 1,036.148 seconds. CPU-only checks passed including Python 3.8.18, Torch 2.2.0+cu118, NumPy 1.23.3, planner, task, TacSL SDF interfaces, Zarr round trip and x264. Registry confirmed contactworld@sha256:d2aecccf645a9dcb222c471b9010a5ea9f71f7721aff34e87964d1b529f1419b (7,542,934,060 bytes registry, 14,807,190,016 bytes linux/amd64). LaCie private/build3/log.json SHA-256 6d509c635a57bd1b7b876f3b514880ac008cde1acd38aa88076105f05d609ef5. Transient source removed by exact generation, live GET 404. $0.104 build compute plus $0.015 staging/log allowance with 35% uplift rounds to $0.17, $0.38 cumulative reserve. Even adding the entire $4.76 plan including duplicated build allowance gives $5.14 under $6.
