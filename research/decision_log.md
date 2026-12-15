@@ -1016,3 +1016,7 @@ Iowa us-central1-a rejected the sole ContactWorld request for capacity before al
 ### 2026-12-15 · Deployment operator · 31986e1
 
 Richard superseded the ContactWorld request-count limit with sequential capacity-only recovery under unchanged one-session, security, retention, protocol and $6 cumulative boundaries. General policy recorded in AGENTS and GCP workflow. No rebuild or scientific retry.
+
+### 2026-12-15 · Deployment operator · 0d5c556
+
+**LIVE ContactWorld** PR #18. Single session consumed, no retry. psl-cw-peg-01 in us-east1-d with psl-cw-us-east1 subnet. DELETE 10:58:23 UTC. LaCie runs/cw-peg-01/private/execution/recovery/us-east1-d. Verify logs, independently restore preflight before release by 09:29:23 UTC. Recover all outputs and verify VM, disk and subnet cleanup. $6 cumulative, $0.51 previously reserved. No merge or training.

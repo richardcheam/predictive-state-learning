@@ -1,6 +1,6 @@
 # Research handoff
 
-**15 December · ContactWorld blocked by L4 stockout.** PR #18 research/contactworld-system-readiness, runtime f273af0, publication c0db663. [Evidence, hashes and retention deadline](platforms/contactworld/README.md). Three builds and one request consumed. No running VM, disk or pending job. All 12 unattempted. $0.51 reserved of $6. Richard authorized sequential capacity-only recovery. Check private/execution/recovery and live operations first. One successful allocation total, fresh 119-minute DELETE deadline per request. Never retry after allocation. Retain private LaCie cw-peg-01 evidence. Remove transient cloud copies by 18 December 06:00 UTC, no scheduled cleanup. No training, migration, P3 selection or merge.
+**LIVE ContactWorld** PR #18. Single session consumed, no retry. psl-cw-peg-01 in us-east1-d with psl-cw-us-east1 subnet. DELETE 10:58:23 UTC. LaCie runs/cw-peg-01/private/execution/recovery/us-east1-d. Verify logs, independently restore preflight before release by 09:29:23 UTC. Recover all outputs and verify VM, disk and subnet cleanup. $6 cumulative, $0.51 previously reserved. No merge or training.
 
 Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.
 
