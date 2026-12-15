@@ -24,3 +24,9 @@ After acceptance, resume the [deployment](deployment.md) with the G4 adaptation.
 ## 15 December · approved resumption
 
 Richard personally accepted the Isaac Sim and applicable Omniverse agreements and authorized the acceptance flag. Supersedes the permission hold above. Full G4 route approved at ad44fc7. Rechecked Iowa G4 Spot $1.78458/h, GPU quota 1 and HDB 500 GB, no live VM or disk. Concurrent acquisition on LaCie started with pinned SHA checks. Do not start a parallel acquisition. CPU build source contains only Dockerfile. Use tag taco01 for the build record and digest-only registry publication to avoid creating an immutable image tag. Reconcile elapsed costs before any GPU request.
+
+### Private deployment checkpoint
+
+Build 870fa4bf-ed43-42b3-8a16-3ca67915ed01, Iowa, started 22:51:56 UTC. Direct Cloud Build API using build/taco01-7e8f25882efb83b9.tar.gz generation 1797375032358594 after the CLI staging copy failed authorization before submission. No IAM change. Build timeout 3000 s. Check live status before any action. Original concurrent LaCie acquisition and subsequent resume stopped for severe I/O stalls. Partial files preserved. pack.py reads pinned metadata in B, validates each private scratch download, writes a single sequential uncompressed tar in R. Treat verified.tar as incomplete until successful exit, 542 logged members, independent archive verification and generation pinning.
+
+bootstrap.py adapts the existing COS script. Bundle worker.py, guest.sh, recorder.py, audit.py and existing SmolWAM session.py, object_storage.py, recovery_gate.py and driver.py. Independent operator restore.py verifies generation, hash and safe extraction. Only release preflight after lifecycle and hardware checks and firm after verified recovery. Mock checks include stale release rejection and both gates. No live validation implied.

@@ -1,0 +1,62 @@
+#!/bin/bash
+# Called inside a network-isolated, single-device runtime with mounted private inputs.
+set -euo pipefail
+export LD_LIBRARY_PATH="/opt/driver:${LD_LIBRARY_PATH:-}"
+export VK_ICD_FILENAMES=/tmp/nvidia.json ACCEPT_EULA=Y PRIVACY_CONSENT=N
+printf '%s\n' '{"file_format_version":"1.0.0","ICD":{"library_path":"/opt/driver/libEGL_nvidia.so.0","api_version":"1.3.0"}}' >"$VK_ICD_FILENAMES"
+export OPENPI_DATA_HOME=/inputs/cache UV_OFFLINE=1 HF_HUB_OFFLINE=1 USE_RELATIVE_MODE=False
+export XLA_PYTHON_CLIENT_MEM_FRACTION=.40 CUDA_VISIBLE_DEVICES=0
+export HDF5_TRAJ_SOURCE_DIR=/tmp/empty
+mkdir "$HDF5_TRAJ_SOURCE_DIR"
+unset HDF5_TRAJ_SOURCE_PATH TACMANIP_HDF5_FOLDER TACMANIP_HDF5_FOLDER_PATH
+cd /opt/Taco
+ln -s /inputs/assets/benchmarks/datasets/realworld/USD assets/USD
+ln -s /inputs/assets/benchmarks/datasets/realworld/USD_aug assets/USD_aug
+for dir in Sensors/Xense/calibs Scenes/RealArmless Robots/xarm_umi; do
+  path=source/tac_manip/tac_manip/assets/data/$dir
+  mkdir -p "$(dirname "$path")"
+  test ! -e "$path"
+  ln -s "/inputs/assets/$path" "$path"
+done
+M=pi05_lora_tacfield_pick_and_place_sim_replay_4x4
+ckpt=/inputs/model/checkpoints/$M/$M/29999
+test -s "$ckpt/params/_METADATA"
+client=benchmarks/openpi/sim/openpi_inference_client.py
+python /code/recorder.py "$client" benchmarks/openpi/sim/observed.py
+export PYTHONPATH=/code
+case "$1" in
+preflight)
+  /opt/nvidia-bin/nvidia-smi --query-gpu=name,uuid,driver_version,memory.total --format=csv >/out/device.csv
+  grep -q 'RTX PRO 6000' /out/device.csv
+  vulkaninfo > /out/vulkan.txt
+  grep -E 'deviceName\s*=.*NVIDIA RTX PRO 6000' /out/vulkan.txt
+  grep -q VK_KHR_ray_tracing_pipeline /out/vulkan.txt
+  cp /opt/{packages.tsv,t2.lock,sim.lock} /out/
+  python -c 'import torch; assert torch.cuda.is_available(); x=torch.eye(2,device="cuda"); print(torch.linalg.solve(x,x)); print(torch.cuda.get_device_capability())'
+  cd /opt/T2-VLA
+  .venv/bin/python -c 'import jax; assert jax.default_backend()=="gpu"; print(jax.devices()); print(jax.numpy.eye(2).block_until_ready())'
+  ;;
+0|1)
+  id=$1
+  export TACO_CAPTURE=/out/events
+  mkdir "$TACO_CAPTURE"
+  cd /opt/T2-VLA
+  .venv/bin/python -u scripts/serve_policy.py --port 8000 policy:checkpoint --policy.config="$M" --policy.dir="$ckpt" >/out/policy.log 2>&1 &
+  server=$!
+  trap 'kill "$server" 2>/dev/null || true' EXIT
+  for i in {1..300}; do
+    kill -0 "$server"
+    if (echo >/dev/tcp/127.0.0.1/8000) 2>/dev/null; then break; fi
+    sleep 1
+  done
+  test "$i" -lt 300
+  cd /opt/Taco
+  python -u benchmarks/openpi/sim/observed.py --server-host 127.0.0.1 --server-port 8000 \
+    --task-domain realworld --task-suite pick_and_place --task-id "$id" --control-mode hybrid_tactile \
+    --force-alignment auto --hdf5-folder "$HDF5_TRAJ_SOURCE_DIR" --num-envs 1 --num-total-experiments 1 \
+    --seed 11 --inference-mode async --max-inference-steps 30 --replan-steps 10 --num-success-steps 8 \
+    --debug-mode 6 --debug-run-dir /out/debug --eval-result-path /out/result.json
+  python /code/audit.py /out/events benchmarks/datasets/realworld/config/pick_and_place.json "$id" >/out/measured.csv
+  ;;
+*) exit 2;;
+esac
