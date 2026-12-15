@@ -22,6 +22,8 @@ Use the [current strategy](research/strategy.md) before proposing implementation
 
 Before recommending any architecture, pretrained encoder, learning objective, world model, dataset or benchmark, independently verify current primary sources and update the [dated component registry](research/component_registry.md). Search beyond owner suggestions for newer releases, successors, competing approaches, manuscript revisions and official implementation changes. Distinguish historical use, latest availability, strongest comparable evidence and practical fit. Recheck at major architecture selection, protocol freeze and publication. Adopt improvements only when they serve the existing objective and Richard authorizes the change.
 
+**Proactive literature duty.** Before recommending a major scientific decision, independently seek recent and contrary results, revisions, successors, competing benchmarks and released implementations, including outside the preferred method family. Start before proposing the decision, even following success. Do not wait for a failure or an owner-provided citation. Record the dated primary-source delta, availability, alternative explanations and decision impact in the cumulative registry and handoff. If nothing relevant changed, record the scope checked. Keep each search bounded to the decision. Discovery never authorizes execution or a change of direction.
+
 ## Reading order for a new session
 1. [research/NEXT.md](research/NEXT.md): current state and what is authorised.
 2. [research/retrospective.md](research/retrospective.md): what the programme did, found and learned (Rounds 1–49).

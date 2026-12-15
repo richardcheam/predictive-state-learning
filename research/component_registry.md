@@ -2,6 +2,12 @@
 
 The [Dec 14 design addendum](assessments/physical_knowledge_sources.md#design-review-addendum) rechecks PokeWorld and PhysGuide pins, adds the two online adaptation comparators and flags a split-dependent transport constraint. [Ranked assessment](assessments/physical_knowledge_design.md). Neither benchmark is approved.
 
+## 15 December 2026 · Q1 decision update
+
+At each major scientific decision the responsible assistant proactively discovers and verifies current primary research, revisions, competing benchmarks and implementations before recommending action, independent of owner leads or experimental failures. Preserve dated negative searches and report changes in NEXT and HANDOFF.
+
+[Versioned ledger, release pins and evidence limits](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update). Historical and practical runtime remains ContactWorld 8d0d0edf. Closest decision diagnostic is the revised action-ranking study v2. Reuse its observed endpoint control only. AnyGoal v2 and Fast-JEPA v2 with DynaGoal offer separate generalization and latency controls. 360°-JEPA addresses geometry. Counterfactual World Models, executable memory and continual spatial models address different conditioning regimes. WorldTruth and RoboWorld100 expand failure and play evaluation. No new component demonstrated strongest on this matched peg decision. No migration or new experiment follows.
+
 ## Verification procedure
 
 Before recommending an architecture, pretrained encoder, learning objective, world model, dataset or benchmark, independently update the relevant entries. Recheck them at major architecture selection, protocol freeze and publication. Owner-supplied papers supplement the search. Record dates, queries, scope, exclusions, inaccessible evidence and changes since the previous check, including searches that found no update.
