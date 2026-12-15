@@ -1,6 +1,6 @@
 # Research handoff
 
-**15 December · [Q1](platforms/contactworld/q1_execution.md)** Replacement A/AA and B/BB exact recovery passed, release consumed. Monitor C, D, guard, final in private/q1r2. No further launch. DELETE 12:36:39 UTC. No training, P3, registry change or merge.
+**15 December · [Q1](platforms/contactworld/q1_execution.md)** Completed [Q1 results](platforms/contactworld/q1_result.md) on 2381a13. Exact replay passed, 0/24 consequential pairs, headroom 0.01284. Stop for insufficient headroom. Cleanup verified, $0.87 cumulative estimate. No execution remaining. Await independent review. No training, P3, registry change or merge.
 
 Before each major scientific decision proactively refresh [current evidence](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update) and the [registry](component_registry.md), including competing releases and contrary findings. Do not wait for failure or owner leads. Record the decision impact. No new direction follows from discovery.
 

@@ -52,3 +52,7 @@ q1_fixture.py takes first attempt directory, original ff folder and selected/row
 Wrapper 2381a13, supervisor SHA-256 4370da61d019ed311a0460095a378e5301a088057ee1103e18a83714cd18ede4 generation 1797334950804783. Same inputs generation 1797334968333771 (new staging). Exact bank.npz equality and bank.json equality except source. Ten verified preallocation stockouts, eight temporary subnets removed. Eleventh request succeeded on existing private Iowa subnet. Independently verified supervisor and input references, worker identity, private IP only, OS Login, no restart, automatic boot disk deletion and provider deadline.
 
 Both independent duplicate comparisons passed all prefix and continuation audits, including endpoints. Planned bank restored byte-identically. Operator release followed A/AA recovery. Additional evidence join is retrospective only.
+
+## Final disposition
+
+[Replacement result, all rankings, physical evidence and expenditure](q1_result.md). All seven passes completed and recovered. Insufficient headroom, consequential ranking agreement undefined. Preserve both archives. No scientific retry or P3 authorization.
