@@ -1108,3 +1108,7 @@ Richard approved 4c15eca. Range extraction complete, fixtures passed. Freeze the
 ### 2026-12-15 · Research operator · AnyGoal development complete
 
 After approval of 4c15eca, executed frozen 2b01671 once. [Report and offline audit](experiments/anygoal_dev/README.md). All 60 jobs complete, 1,214 commands, $0. Known failed both utility contrasts. First-contact sustained identification 4/12 failed the rapid veto. Close the simplified hypothesis on utility grounds. Preserve large opposing effects and wrong confidence. No general rejection of experience reuse. No held-out execution or learned follow-up.
+
+### 2026-12-15 · Research operator · accepted AnyGoal close-out and contact handling
+
+Independent review accepted 91f7c33d35b6a93d721f6e9b5eb94e971e5c6cf9. Richard closed the simplified hypothesis on utility grounds, with pair 5 preserved, rapid veto unmet and known-controller limitations explicit. Seal 24 evaluation pairs. No optimization, added parameters or repeats. [Focused assessment](assessments/contact_handling.md) recommends Taco conditionally for system reuse. Separate measured handling, placement and actual damage from scientific claims. No architecture decision, execution, acquisition, expenditure or merge.

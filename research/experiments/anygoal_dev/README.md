@@ -77,3 +77,7 @@ shasum -a 256 -c results.sha256
 ```
 
 Independent offline recomputation matched the job table and gallery byte for byte. It checks recorded predictions against innovations and posterior updates, not simulator reproduction. No automatic expansion, evaluation, learned intervention or P3 selection.
+
+## Accepted close-out · 15 December 2026
+
+Independent review of 91f7c33 accepted and Richard closed this simplified hypothesis. Aggregate prior utility failed. Rapid identification fell short of its separate veto. Pair 5 demonstrated meaningful experience-dependent completion benefits on both signs that did not generalize consistently. Known had the sign but lacked block velocities, contact caches and exact search. It was no optimal-control oracle. Preserve the 24 reserved pairs sealed. No rerun, controller optimization, additional parameters or expansion.
