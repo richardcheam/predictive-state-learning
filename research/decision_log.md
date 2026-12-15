@@ -1116,3 +1116,7 @@ Independent review accepted 91f7c33d35b6a93d721f6e9b5eb94e971e5c6cf9. Richard cl
 ### 2026-12-15 · Research operator · conditional Taco deployment proposal
 
 Richard accepted the foundation at 0bf8ad4155b512c87d7e2020792dbfcd3447c848. [Protocol](platforms/taco/deployment.md) uses native simulator resets without demonstration trajectories, original calibration, one firm and one gentle request. Proposed $6 including recovery and tax, pending approval. Dual L4 quota, private asset terms and live compatibility unresolved. Four direct competitors added. No generic novelty, deployment, P3 or merge. Preserve all closed findings.
+
+### 2026-12-15 · Research operator · Taco preparation and permission hold
+
+Richard approved 3aaf9e3c2a17f81035ab73281b5db4fac15940a5 including compatible hardware alternatives. [Local preparation](platforms/taco/preparation.md) verified the one-GPU quota, identified a single full G4 Spot route and preserved the private metadata and seven local checks. Await separate Isaac Sim terms acceptance. No allocation, execution or paid submission. Both rollouts remain unattempted. Retain all original limits.
