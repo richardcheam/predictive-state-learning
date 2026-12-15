@@ -1040,3 +1040,7 @@ Independent preflight recovery passed, readback including four videos, changing 
 ### 2026-12-15 · Research operator review · 8ffff0e
 
 Accept the independent correction. The frozen last-three-boundary demonstration failed. Retain engineering completion and two final multimodal hits. Offline S2 only, no execution or selection. Archive reverified before cloud cleanup.
+
+### 2026-12-15 · Research operator · 891be09
+
+[Offline S2](platforms/contactworld/s2.md) finished from reverified private archive. Reconstructed all virtual keypoints, preserved the missed 28th boundary and compared selected forecasts with persistence. No ranking or modality attribution. Gallery, figures and data private. No intervention or additional rollout. Confirmed no live transient GCS copies or compute. Exact image cleanup blocked by shared tag immutability. No security change. Billing unavailable, retain estimates and [cleanup exception](platforms/contactworld/deployment.md).
