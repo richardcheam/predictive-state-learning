@@ -1060,3 +1060,7 @@ Richard approved 99f7811912e956fb9acd33ef7055ccbedcb834d8. [Execution record](pl
 ### 2026-12-15 · Q1 · Research operator · 926ac6a
 
 Staged 926ac6a. Serial capacity search in progress. Inspect private/q1/search.log, operations and psl-cw-peg-q1-01 before resuming. Never launch twice. Independent recovery required before release. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · 926ac6a
+
+Sole L4 allocated in us-east4-c. No retry. Monitor psl-cw-peg-q1-01, release only after exact independent a/aa recovery before 11:19 UTC. DELETE 11:42 UTC. Verify cleanup. [Evidence](platforms/contactworld/q1_execution.md).

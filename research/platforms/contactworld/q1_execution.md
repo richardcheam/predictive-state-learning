@@ -13,3 +13,5 @@ Limit one allocated L4, DELETE minute 44, 45 billed minutes, 7 passes, 868 lane 
 ## Launch record
 
 Wrapper 926ac6a. Input SHA-256 30898c3a7f01625bde64b2500a75386a00b4aa54e3946a47b3999fb30977fef8 generation 1797330095429596. Supervisor SHA-256 f504233d08bd4322c30e75848b4708831f0f47a8b6f4cc5d14cdd0c80fa190c9 generation 1797330080447332. CRC32C matched both. Reused ContactWorld digest d2aecccf645a9dcb222c471b9010a5ea9f71f7721aff34e87964d1b529f1419b. us-east1-d stockout, no VM or disk, temporary subnet removal verified. Private zone folders contain requests and cleanup checks.
+
+Six verified stockouts in order us-east1-d/b/c, us-west1-a/b/c. All six terminal, empty VM and disk inventories, temporary subnets removed. Seventh request allocated us-east4-c at 10:58:14 UTC, standard g2-standard-8 ($0.850829188/h from Google GPU pricing table). Verified private subnet, OS Login, identity, generations, digests, restart disabled, auto-delete boot disk and DELETE 11:42:00 UTC. No second allocation authorized.

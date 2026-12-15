@@ -1,6 +1,6 @@
 # Next action
 
-**15 December · [Q1](platforms/contactworld/q1_execution.md)** Staged 926ac6a. Serial capacity search in progress. Inspect private/q1/search.log, operations and psl-cw-peg-q1-01 before resuming. Never launch twice. Independent recovery required before release. No training, P3, registry change or merge.
+**15 December · [Q1](platforms/contactworld/q1_execution.md)** Sole L4 allocated in us-east4-c. No retry. Monitor psl-cw-peg-q1-01, release only after exact independent a/aa recovery before 11:19 UTC. DELETE 11:42 UTC. Verify cleanup. No training, P3, registry change or merge.
 
 Before each major scientific decision proactively refresh [current evidence](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update) and the [registry](component_registry.md), including competing releases and contrary findings. Do not wait for failure or owner leads. Record the decision impact. No new direction follows from discovery.
 
