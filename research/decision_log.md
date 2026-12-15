@@ -1112,3 +1112,7 @@ After approval of 4c15eca, executed frozen 2b01671 once. [Report and offline aud
 ### 2026-12-15 · Research operator · accepted AnyGoal close-out and contact handling
 
 Independent review accepted 91f7c33d35b6a93d721f6e9b5eb94e971e5c6cf9. Richard closed the simplified hypothesis on utility grounds, with pair 5 preserved, rapid veto unmet and known-controller limitations explicit. Seal 24 evaluation pairs. No optimization, added parameters or repeats. [Focused assessment](assessments/contact_handling.md) recommends Taco conditionally for system reuse. Separate measured handling, placement and actual damage from scientific claims. No architecture decision, execution, acquisition, expenditure or merge.
+
+### 2026-12-15 · Research operator · conditional Taco deployment proposal
+
+Richard accepted the foundation at 0bf8ad4155b512c87d7e2020792dbfcd3447c848. [Protocol](platforms/taco/deployment.md) uses native simulator resets without demonstration trajectories, original calibration, one firm and one gentle request. Proposed $6 including recovery and tax, pending approval. Dual L4 quota, private asset terms and live compatibility unresolved. Four direct competitors added. No generic novelty, deployment, P3 or merge. Preserve all closed findings.

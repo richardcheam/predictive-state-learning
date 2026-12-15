@@ -1,6 +1,6 @@
 # Next action
 
-**15 December · Await Richard’s decision on [contact handling](assessments/contact_handling.md).** Draft #18 research/contactworld-system-readiness, after accepted 91f7c33. Prefer Tacinf/Taco as a conditional engineering foundation. [Release ledger](component_registry.md#contact-handling--15-december-2026). Task-specific calibration and low-level feedback can explain force differences. Native placement does not certify damage prevention. No deployment, downloads, training, spending, architecture, P3 or merge authorized. No active run.
+**15 December · [Taco deployment protocol](platforms/taco/deployment.md) pending Richard.** Draft #18 research/contactworld-system-readiness after accepted 0bf8ad4. Proposal only, native Vitasoy 0/1, one two-L4 Spot guest, 90 minutes, $6 gross. Verify quota, rights, immutable artifacts, runtime and recorder gates first. No active job or authorization to implement, download, spend, train, intervene or merge. [Slip competition](component_registry.md#slip-and-handling-competition--15-december-2026) precludes generic predictive slip novelty. P3 and scientific contribution unselected.
 
 [AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
 
