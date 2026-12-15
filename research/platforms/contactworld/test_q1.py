@@ -144,3 +144,27 @@ def test_session_gate(tmp_path, monkeypatch, allow):
         with pytest.raises(TimeoutError):
             worker.main()
     assert calls == (PASSES if allow else PASSES[:2])
+
+
+def test_impedance_audit(tmp_path):
+    from q1_replay import controller_gains
+
+    cfg = dict(joint_prop_gains=None, joint_deriv_gains=None, wrench_prop_gains=None)
+    for group, width in (("task", 6), ("gripper", 2)):
+        for mode in ("prop", "deriv"):
+            cfg[f"{group}_{mode}_gains"] = np.ones((4, width))
+    values = controller_gains(cfg, np.asarray)
+    np.savez(tmp_path / "audit.npz", **values)
+    with np.load(tmp_path / "audit.npz", allow_pickle=False) as saved:
+        assert len(saved.files) == 7
+        for k in values:
+            assert digest(saved[k]) == digest(values[k])
+    for key, bad in [
+        ("joint_prop_gains", 0),
+        ("task_prop_gains", None),
+        ("task_deriv_gains", np.full((4, 6), np.nan)),
+        ("gripper_prop_gains", np.zeros((4, 1))),
+        ("other_gains", None),
+    ]:
+        with pytest.raises(AssertionError):
+            controller_gains({**cfg, key: bad}, np.asarray)

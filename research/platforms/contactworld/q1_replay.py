@@ -17,6 +17,26 @@ def exact(saved, current, step):
         raise ValueError(f"Exact replay mismatch at {step}: {diff}")
 
 
+def controller_gains(cfg, cpu):
+    """Preserve inactive channels explicitly under task_space_impedance."""
+    inactive = {"joint_prop_gains", "joint_deriv_gains", "wrench_prop_gains"}
+    result = {}
+    for key in inactive:
+        assert cfg[key] is None, key
+        result[key + "_is_none"] = np.asarray(True)
+    for group, width in (("task", 6), ("gripper", 2)):
+        for mode in ("prop", "deriv"):
+            key = f"{group}_{mode}_gains"
+            array = cpu(cfg[key])
+            assert array.shape == (4, width), key
+            digest(array)
+            result[key] = array
+    assert {k for k in cfg if "gains" in k} == inactive | {
+        k for k in result if k.endswith("_gains")
+    }
+    return result
+
+
 class Replay:
     def __init__(self, arm, out):
         assert arm in PASSES
@@ -72,10 +92,7 @@ class Replay:
                 "socket_obs_noise",
             )
         }
-        for k, v in task.cfg_ctrl.items():
-            if "gains" in k:
-                extra[k] = cpu(v)
-        assert "task_prop_gains" in extra and "task_deriv_gains" in extra
+        extra.update(controller_gains(task.cfg_ctrl, cpu))
         for k, v in vars(task).items():
             if torch.is_tensor(v) and any(
                 t in k for t in ("sdf", "tactile", "ctrl_target", "torque")
