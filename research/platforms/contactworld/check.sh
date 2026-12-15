@@ -1,4 +1,5 @@
 set -euo pipefail
+export TAR_OPTIONS=--no-same-owner
 cd /workspace
 sha256sum -c inputs.sha256
 mkdir -p /tmp/cw/thirdparty

@@ -1000,3 +1000,7 @@ Richard approved submission two and, only following a locally validated correcti
 ## 2026-12-15 · Local evidence preparation during build 2
 
 Codex verified the data stream and exported the two exact sets of model tensors to numeric arrays. Synthetic capture and launch validation passed. No scientific outcomes. See [local checks](platforms/contactworld/README.md). Build 2 passed wheel compilation, offline test pending.
+
+## 2026-12-15 · Last authorized build following 8d97c25
+
+Codex reproduced the second build's restricted archive read failure, tested the targeted ownership correction including nested archive extraction and confirmed sufficient gross budget. Submitted [build three](platforms/contactworld/README.md). No further submission allowed. One GPU request unused.
