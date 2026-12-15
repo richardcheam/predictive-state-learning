@@ -1104,3 +1104,7 @@ Richard accepted the question at db10fb4dfdec1e6db29fd9a83bcbb018f58c41b0. [Deve
 ### 2026-12-15 · Research operator · development freeze
 
 Richard approved 4c15eca. Range extraction complete, fixtures passed. Freeze the six development pairs and four conditions before outcomes. Run once within 60 jobs, 3000 physical commands, two local days and zero spend. No training or evaluation split access.
+
+### 2026-12-15 · Research operator · AnyGoal development complete
+
+After approval of 4c15eca, executed frozen 2b01671 once. [Report and offline audit](experiments/anygoal_dev/README.md). All 60 jobs complete, 1,214 commands, $0. Known failed both utility contrasts. First-contact sustained identification 4/12 failed the rapid veto. Close the simplified hypothesis on utility grounds. Preserve large opposing effects and wrong confidence. No general rejection of experience reuse. No held-out execution or learned follow-up.
