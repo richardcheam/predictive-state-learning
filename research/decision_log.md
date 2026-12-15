@@ -992,3 +992,7 @@ Codex submitted [cwpeg01](platforms/contactworld/README.md) using the existing I
 ## 2026-12-15 · Build disposition after da87533
 
 Codex archived the [Cloud Build failure and local GCC correction](platforms/contactworld/README.md). No automatic resubmission. Verified cleanup, reserve US$0.07 gross including soft retention. The L4 request is unused. All 12 cases unattempted. No scientific inference.
+
+## 2026-12-15 · Bounded build recovery after 0bf0995
+
+Richard approved submission two and, only following a locally validated correction to an observed CPU build failure, at most one more. All builds ≤30 minutes. Reserve US$0.07 already consumed. Even allowing $0.30 gross each for two builds plus the original $4.76 planning total, $5.43 stays within $6. GPU allocation remains single-use. Codex started repackaging the unchanged inputs with explicit GCC selection.
