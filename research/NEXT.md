@@ -1,5 +1,7 @@
 # Next action
 
+**Review correction · 15 December 2026. Engineering passed. Frozen demonstration gate FAILED (0/4 multimodal).** Both predicates had to hold at boundaries 28, 29 and 30. Insertion on 137 held only at 30 and on 7 at 27, 29 and 30. Both final successes stand. Offline S2 review and cleanup only.
+
 **15 December · [ContactWorld completed](platforms/contactworld/deployment.md).** PR #18 research/contactworld-system-readiness. Executed wrapper 0428a8d. All 12 completed, 2/4 multimodal, 1/4 points, 0/4 zero. No causal claim. Session and step allowance exhausted. VM, disk and subnets gone. $1.20 estimated gross pending billing. Preserve private LaCie evidence. Transient registry and bucket cleanup due 18 December 06:00 UTC, no automatic expiry. Independent review next. No repeat, training, P3 selection or merge.
 
 Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.

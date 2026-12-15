@@ -1036,3 +1036,7 @@ Independent preflight recovery passed, readback including four videos, changing 
 ### 2026-12-15 · Deployment operator · 1d5589b
 
 [Deployment completed](platforms/contactworld/deployment.md). All twelve completed, no behavioural retries. Two multimodal, one points-only and zero drift controls met both outcomes at step 30. Preserve intermittent insertion results and unmatched noise. No modality attribution. One allocation removed, resource inventories clear, private evidence verified. Await independent review.
+
+### 2026-12-15 · Research operator review · 8ffff0e
+
+Accept the independent correction. The frozen last-three-boundary demonstration failed. Retain engineering completion and two final multimodal hits. Offline S2 only, no execution or selection. Archive reverified before cloud cleanup.

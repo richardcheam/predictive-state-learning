@@ -1,5 +1,7 @@
 # ContactWorld peg deployment · 15 December 2026
 
+**Review correction · 15 December 2026. Engineering passed. Frozen demonstration gate FAILED (0/4 multimodal).** Both predicates had to hold at boundaries 28, 29 and 30. Insertion on 137 held only at 30 and on 7 at 27, 29 and 30. Both final successes stand. Offline S2 review and cleanup only.
+
 **Engineering demonstration completed.** All twelve rollouts completed at 30 actions each. No behavioural retries. Four paired starts cannot identify the causal contribution of touch. No P3 decision.
 
 ## Direct observations
