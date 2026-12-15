@@ -1012,3 +1012,7 @@ Final permitted CPU submission passed the offline checks and published the diges
 ### 2026-12-15 · Deployment operator · c0db663
 
 Iowa us-central1-a rejected the sole ContactWorld request for capacity before allocation. [Final operation and cleanup](platforms/contactworld/README.md). No GPU or disk remains. Preserve all twelve as unattempted. Request limit exhausted despite no GPU use. Hold for explicit capacity-only recovery decision. No change to science or US$6 cumulative ceiling.
+
+### 2026-12-15 · Deployment operator · 31986e1
+
+Richard superseded the ContactWorld request-count limit with sequential capacity-only recovery under unchanged one-session, security, retention, protocol and $6 cumulative boundaries. General policy recorded in AGENTS and GCP workflow. No rebuild or scientific retry.

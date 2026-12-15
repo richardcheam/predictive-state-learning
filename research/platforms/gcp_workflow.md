@@ -32,3 +32,9 @@ For example, CPU analysis can validate input schemas and known aggregates. Train
 The [SmolWAM implementation](smolwam/README.md), [capacity history](smolwam/branching_capacity_strategy.md) and [L4 result](smolwam/branching_l4_result_2026-12-14.md) are worked examples. Their launchers embed project and workload assumptions. Inspect those assumptions before adapting any command. The L4, COS, EGL, Iowa storage, Belgium execution, exact replay checks and prior deadlines are specific to those runs.
 
 Introduce managed orchestration, experiment tracking or warehouse analytics only for a demonstrated requirement. Preserve a portable execution and recovery path. No platform migration, service deployment or spending is authorized by this document.
+
+## Autonomous operational recovery
+
+Within owner-approved scope, diagnose routine faults and continue without repeated confirmation. Use one durable attempt ledger across sessions. Before submitting, reconcile pending operations, workloads, disks and prior cost. Reuse verified digests and object generations. Check regional compatibility, private connectivity, quota, full transfer costs and retention. Leave time and money for the complete run, independent restoration and cleanup. Recompute absolute provider deadlines for each launch.
+
+Serialize requests. Retry automatically only after a confirmed pre-allocation capacity rejection, terminal provider operation and verified absence of residual billable resources. Back off with a bounded delay, vary eligible locations and reassess capacity evidence. Reconcile ambiguous results before proceeding. Stop searching on allocation. Never count a runtime failure as a stockout. Derive search limits from security, budget, resources, retention, execution and explicit owner constraints. Escalate material scientific changes, permission or security limits, and unavoidable cost or technical blockers. This grants no new scientific work.
