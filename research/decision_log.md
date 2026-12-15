@@ -1100,3 +1100,7 @@ Richard accepted the scientific priority at 8dde5dd3a30cf5be59fc4b341e07b4b30fe7
 ### 2026-12-15 · Research collaborator · reduced development proposal
 
 Richard accepted the question at db10fb4dfdec1e6db29fd9a83bcbb018f58c41b0. [Development only](assessments/anygoal_development_scope.md) defers the 540-job panel. Known-sign opportunity and rapid fresh identification take precedence over a retention claim. Both collector policies read true CoG, so reuse only isolated geometry. No scientific activity authorized. Added [four comparators](component_registry.md#experience-across-jobs--15-december-2026) and clarified autonomous capacity recovery with a reproducible attempt record for future authorized workloads. No change to scientific, security or financial permissions.
+
+### 2026-12-15 · Research operator · development freeze
+
+Richard approved 4c15eca. Range extraction complete, fixtures passed. Freeze the six development pairs and four conditions before outcomes. Run once within 60 jobs, 3000 physical commands, two local days and zero spend. No training or evaluation split access.
