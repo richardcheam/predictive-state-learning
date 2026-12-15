@@ -1132,3 +1132,7 @@ From 9395530, started CPU build 870fa4bf-ed43-42b3-8a16-3ca67915ed01. Preserve p
 ### 2026-12-16 · Research operator · Taco packaging recovery
 
 After fc010e9, corrected Kit acceptance on observed import failure. Rejected archive due to independent SHA mismatch. See preparation for both builds and replacement transfer. No allocation.
+
+### 2026-12-16 · Research operator · Policy import
+
+From 50f17e9, private input stream verified. Build two passed simulator imports and failed on pytest. Include pinned upstream dev group. Check build three before proceeding. No VM.
