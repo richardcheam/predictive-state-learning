@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 
-def generate(image):
+def generate(image, q1=False):
     if not re.fullmatch(
         r"us-central1-docker\.pkg\.dev/predictive-state-learning/psl-smolwam/contactworld@sha256:[0-9a-f]{64}",
         image,
@@ -23,6 +23,12 @@ def generate(image):
         1,
     )
     body = body.replace("reserve=1440", "reserve=5340", 1)
+    if q1:
+        body = (
+            body.replace("psl-cw-peg-*", "psl-cw-peg-q1-*")
+            .replace("5340", "1920")
+            .replace("7140", "2640")
+        )
     return (
         before
         + "image="
@@ -42,4 +48,4 @@ publish_bootstrap
 
 
 if __name__ == "__main__":
-    print(generate(sys.argv[1]), end="")
+    print(generate(sys.argv[1], q1=sys.argv[2:] == ["--q1"]), end="")

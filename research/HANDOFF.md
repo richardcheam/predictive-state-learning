@@ -1,6 +1,6 @@
 # Research handoff
 
-**15 December · [Q1 final protocol](platforms/contactworld/qualification.md) for owner review only.** Direction accepted at 009b2c2 as platform qualification. Add retrospective observed endpoint score only. Seal decisions first. Four starts, 16 menu endpoints, seven passes, 868 lane commands and proposed $2.25 ceiling unchanged. PR #18 research/contactworld-system-readiness, S2 accepted at 5d1a44c. Decision-relevant prediction is primary. Physical measurement is a prerequisite. No implementation, allocation, training, P3 selection or merge authorized. [Registry cleanup](platforms/contactworld/registry_cleanup.md) requires separate approval for a shared security change and, if necessary, private image preservation. No billing dependency.
+**15 December · [Q1 implementation](platforms/contactworld/q1_execution.md)** approved at 99f7811. Local checks complete. Before staging, no Q1 allocation. One bounded session authorized, no post-allocation retry. Verify psl-cw-peg-q1-01 state before resuming. No training, P3, registry change or merge.
 
 Before each major scientific decision proactively refresh [current evidence](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update) and the [registry](component_registry.md), including competing releases and contrary findings. Do not wait for failure or owner leads. Record the decision impact. No new direction follows from discovery.
 

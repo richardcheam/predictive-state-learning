@@ -14,6 +14,13 @@ import numpy as np
 
 def restore(root, run, name):
     if not re.fullmatch("psl-cw-peg-[a-z0-9-]+", run) or name not in (
+        "a",
+        "aa",
+        "b",
+        "bb",
+        "c",
+        "d",
+        "guard",
         "planned",
         "preflight",
         "ff",
@@ -100,6 +107,8 @@ def check(folder, arm):
         if i == steps:
             break
         cmd = np.load(folder / f"command{i:02}.npy", allow_pickle=False)
+        if arm in ("a", "aa", "b", "bb", "c", "d", "guard") and i >= 24:
+            continue
         if arm == "zero" or (arm == "preflight" and i):
             assert not cmd.any()
             continue

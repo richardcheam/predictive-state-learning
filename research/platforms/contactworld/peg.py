@@ -180,6 +180,12 @@ def check_match(start, reference):
 
 
 def run(arm):
+    replay = None
+    if arm.startswith("q1-"):
+        from q1_replay import Replay
+
+        replay = Replay(arm[3:], OUT)
+        arm = "ff"
     if arm not in ("preflight", "ff", "pc", "zero"):
         raise ValueError(arm)
     preflight = arm == "preflight"
@@ -214,11 +220,17 @@ def run(arm):
     task = env.envs
     physics(task, "created")
     env.seed(ev.safe_env_seed(42))
+    if replay:
+        replay.ticks(task, "created")
     env.reset()
+    if replay:
+        replay.ticks(task, "reset")
     physics(task, "reset")
     ev.reset_env_to_dataset_state(env, data)
     physics(task, "restore")
     assert task.sdf_tool == "physx"
+    if replay:
+        replay.ticks(task, "restored")
     depth = []
     camera = task.get_camera_image_tensors_dict
 
@@ -264,15 +276,28 @@ def run(arm):
                 check_match(vals, "/reference/pose00.npz")
         np.savez(OUT / f"pose{step:02}.npz", **vals)
         np.savez(OUT / f"sensors{step:02}.npz", **values)
+        if replay:
+            replay.audit(task, step, vals, values, frames[-1], depth[0])
         if step == (1 if preflight else 30):
             break
         t0 = time.monotonic()
         command = np.zeros_like(previous)
         trace = None
-        if planner and (not preflight or step == 0):
+        if replay and step >= 24:
+            command = replay.command(step, vals, data)
+        elif planner and (not preflight or step == 0):
             command, trace = query(planner, inputs(obs, ff), goal, previous)
             timing["plan"].append(time.monotonic() - t0)
             memory("plan")
+        if replay:
+            assert (
+                command.shape == (4, 6)
+                and np.isfinite(command).all()
+                and abs(command).max() <= 1
+            )
+            if step < 24:
+                replay.prefix(step, command, trace)
+            print("dispatch", step, flush=True)
         before = task.progress_buf.clone()
         t0 = time.monotonic()
         obs, _, _, _ = env.step(command.copy())
@@ -295,6 +320,8 @@ def run(arm):
                 OUT / f"plan{step:02}.npz", observed_next=enc.cpu().numpy(), **trace
             )
         print("completed", arm, step + 1, flush=True)
+    if replay:
+        replay.encode(planner, obs, inputs, _numpy_obs_to_tensor)
     if preflight:
         fields = np.stack([np.load(OUT / f"sensors{i:02}.npz")[FF] for i in range(2)])
         assert (
