@@ -1028,3 +1028,7 @@ Preserved failed driver utility lookup and applied the read-only mount correctio
 ### 2026-12-15 · Deployment operator · dbc54fe
 
 EGL ICD passed. Recovered Python 3.8 capture failure before first planner call. Preserve remaining preflight allowance and all 12 scientific cases. See runtime receipts.
+
+### 2026-12-15 · Deployment operator · 0428a8d
+
+Independent preflight recovery passed, readback including four videos, changing tactile fields, costs and command selection. Released once at 09:15 UTC. Verification and cleanup pending.
