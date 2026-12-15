@@ -1096,3 +1096,7 @@ Following acceptance of cfe0d03ff994b0602f30a1db7404b3b87ff31c66 and closure 3e4
 ### 2026-12-15 · Research collaborator · one AnyGoal proposal
 
 Richard accepted the scientific priority at 8dde5dd3a30cf5be59fc4b341e07b4b30fe7db0c. [Source audit and proposal](assessments/anygoal_experience.md) distinguish goal shifts from reuse under unknown dynamics. The CoG setting supports a constrained effective-response question. Stock observations, resets and data alone cannot demonstrate retained experience. Six additional references and a related hidden-physics PushT comparison strengthen the conventional and short-history objections. Recommend only a conditional utility study for review. No execution or P3 authorization. Preserve all prior closures.
+
+### 2026-12-15 · Research collaborator · reduced development proposal
+
+Richard accepted the question at db10fb4dfdec1e6db29fd9a83bcbb018f58c41b0. [Development only](assessments/anygoal_development_scope.md) defers the 540-job panel. Known-sign opportunity and rapid fresh identification take precedence over a retention claim. Both collector policies read true CoG, so reuse only isolated geometry. No scientific activity authorized. Added [four comparators](component_registry.md#experience-across-jobs--15-december-2026) and clarified autonomous capacity recovery with a reproducible attempt record for future authorized workloads. No change to scientific, security or financial permissions.

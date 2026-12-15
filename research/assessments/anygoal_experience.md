@@ -1,5 +1,7 @@
 # Does an earlier push help with a different placement request?
 
+**Scope update · 15 December.** Only the [six-pair CPU proposal](anygoal_development_scope.md) is under consideration. The larger design below is deferred and unapproved.
+
 15 December 2026 · proposal for Richard · no implementation or execution approved
 
 **Conditional go for one utility study, no-go for a learned-method claim.** AnyGoal is the practical starting point. The physical motivation remains errors in both translation and rotation with an unseen asymmetric load. [AP-SysID and C3+ evidence](post_q1_direction.md) motivates the question but supplies neither a verified VIP runtime nor proof of a memory deficit. The stock AnyGoal benchmark cannot answer it. A small extension can ask whether retaining a previous job's **measured action–motion relation** pays for itself when the same object is presented again for a different job. It cannot establish real friction, pressure sensing, lasting physical understanding or a need for a latent architecture.
