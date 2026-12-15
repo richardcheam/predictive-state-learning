@@ -1020,3 +1020,7 @@ Richard superseded the ContactWorld request-count limit with sequential capacity
 ### 2026-12-15 · Deployment operator · 0d5c556
 
 **LIVE ContactWorld** PR #18. Single session consumed, no retry. psl-cw-peg-01 in us-east1-d with psl-cw-us-east1 subnet. DELETE 10:58:23 UTC. LaCie runs/cw-peg-01/private/execution/recovery/us-east1-d. Verify logs, independently restore preflight before release by 09:29:23 UTC. Recover all outputs and verify VM, disk and subnet cleanup. $6 cumulative, $0.51 previously reserved. No merge or training.
+
+### 2026-12-15 · Deployment operator · 2a8bd91
+
+Preserved failed driver utility lookup and applied the read-only mount correction on the same VM. Original timing gates remain in force. See runtime receipts.

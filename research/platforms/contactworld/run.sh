@@ -5,10 +5,10 @@ export LD_LIBRARY_PATH="/opt/driver:$LD_LIBRARY_PATH"
 export VK_ICD_FILENAMES=/tmp/nvidia.json
 echo '{"file_format_version":"1.0.0","ICD":{"library_path":"/opt/driver/libGLX_nvidia.so.0","api_version":"1.3.0"}}' > "$VK_ICD_FILENAMES"
 test -e /opt/driver/libGLX_nvidia.so.0
-nvidia-smi --query-gpu=name,uuid,driver_version,memory.total --format=csv
+/opt/nvidia-bin/nvidia-smi --query-gpu=name,uuid,driver_version,memory.total --format=csv
 vulkaninfo > /out/vulkan.txt
 grep -E 'deviceName\s*=.*NVIDIA L4' /out/vulkan.txt
-uuid=$(nvidia-smi --query-gpu=uuid --format=csv,noheader | sed 's/^GPU-//;s/-//g')
+uuid=$(/opt/nvidia-bin/nvidia-smi --query-gpu=uuid --format=csv,noheader | sed 's/^GPU-//;s/-//g')
 test -n "$uuid"
 sed 's/-//g' /out/vulkan.txt | grep -iE "deviceUUID.*$uuid"
 mkdir -p /tmp/cw/thirdparty

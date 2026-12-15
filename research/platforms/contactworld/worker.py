@@ -62,6 +62,8 @@ def main():
                 "--security-opt=no-new-privileges",
                 "--cap-drop=ALL",
                 "-v",
+                "/var/lib/nvidia/bin:/opt/nvidia-bin:ro",
+                "-v",
                 "/var/lib/nvidia/lib64:/opt/driver:ro",
                 "-v",
                 f"{root}/inputs:/inputs:ro",
