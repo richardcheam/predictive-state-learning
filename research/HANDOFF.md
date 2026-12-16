@@ -2,11 +2,17 @@
 
 **GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
 has local native development plans, live read-only artifact resolution,
-a locally validated Batch CPU fixture and disabled MCP examples. IAP development
-still requires an eligible OS Login identity. Batch CPU qualification is authorized and its API is enabled. Submission
-is blocked by missing worker Batch Agent Reporter. See the
-[qualification checkpoint](platforms/gcp/BATCH_QUALIFICATION.md). The
-existing qualified GCE launchers remain available under their approval gates.
+qualified private Batch CPU execution/cancellation and disabled MCP examples.
+Batch CPU qualification passed and closed (`1216a` TLS stop, `1216c` verified
+success, `1216b` active-task cancellation with ~165 s cancellation-to-terminal
+teardown and ~287 s total duration; ~US$0.012–US$0.015 estimated gross vs
+US$0.10 cap, billed unverified). Job records, VMs, disks, MIGs and templates
+are empty; 339 B of synthetic fixture objects remain in GCS pending cleanup
+approval; raw recovery exports are preserved locally outside git. See the
+[qualification record](platforms/gcp/BATCH_QUALIFICATION.md). IAP development
+still requires an eligible OS Login identity; Batch G4 and Workflows remain
+unqualified and unapproved. The existing qualified GCE launchers remain
+available under their approval gates.
 
 Read [AGENTS.md](../AGENTS.md), [NEXT.md](NEXT.md) and [strategy.md](strategy.md)
 first. Richard owns science, spending, execution and merges. Coding agents

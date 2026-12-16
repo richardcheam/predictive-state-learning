@@ -28,6 +28,10 @@ def test_native_batch_job():
     task = spec["taskGroups"][0]["taskSpec"]
     assert task["maxRetryCount"] == 0
     assert task["maxRunDuration"] == "300s"
+    assert (
+        task["runnables"][0]["environment"]["variables"]["SSL_CERT_FILE"]
+        == "/etc/ssl/certs/ca-certificates.crt"
+    )
     assert spec["allocationPolicy"]["network"]["networkInterfaces"][0][
         "noExternalIpAddress"
     ]
@@ -66,6 +70,10 @@ def test_fixture_receipt(tmp_path, data):
 
 def test_cancellation_fixture_is_bounded():
     task = job("psl-batch-probe-cancel", "1", cancel=True)["taskGroups"][0]["taskSpec"]
+    assert (
+        task["runnables"][0]["environment"]["variables"]["SSL_CERT_FILE"]
+        == "/etc/ssl/certs/ca-certificates.crt"
+    )
     code = task["runnables"][0]["container"]["commands"][-1]
     compile(code, "<batch-cancel>", "exec")
     assert "/started.json" in code and "time.sleep(210)" in code

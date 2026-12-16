@@ -2,11 +2,16 @@
 
 **GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
 has local native development plans, live read-only artifact resolution,
-a locally validated Batch CPU fixture and disabled MCP examples. IAP development
-still requires an eligible OS Login identity. Batch CPU qualification is authorized and its API is enabled. Submission
-is blocked by missing worker Batch Agent Reporter. See the
-[qualification checkpoint](platforms/gcp/BATCH_QUALIFICATION.md). The
-existing qualified GCE launchers remain available under their approval gates.
+qualified private Batch CPU execution/cancellation and disabled MCP examples.
+Batch CPU qualification passed (`psl-batch-probe-1216c` verified; `1216b`
+active-task cancellation measured ~165 s teardown, ~287 s admission-to-terminal;
+all jobs/VMs/disks/MIGs/templates deleted; ~US$0.012–US$0.015 estimated gross
+against US$0.10 ceiling, billed unverified; five tiny synthetic GCS objects
+totaling 339 B await cleanup approval). See the
+[qualification record](platforms/gcp/BATCH_QUALIFICATION.md). Do not repeat
+CPU fixtures. IAP development still requires an eligible OS Login identity;
+Batch G4 and Workflows require separate authorization. The existing qualified
+GCE launchers remain available under their approval gates.
 
 **TaCo deployment complete. P3 unselected.** Both original Vitasoy tasks passed
 the native criterion, 285 commands total. Independent artifact recovery and

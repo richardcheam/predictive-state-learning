@@ -100,11 +100,16 @@ def job(run, generation, *, cancel=False):
                     "computeResource": {"cpuMilli": 1000, "memoryMib": 1024},
                     "runnables": [
                         {
+                            "environment": {
+                                "variables": {
+                                    "SSL_CERT_FILE": "/etc/ssl/certs/ca-certificates.crt"
+                                }
+                            },
                             "container": {
                                 "imageUri": SDK,
                                 "entrypoint": "/usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3",
                                 "commands": ["-c", code],
-                            }
+                            },
                         }
                     ],
                 },

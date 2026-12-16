@@ -2,8 +2,9 @@
 
 Run commands locally from `research/platforms/gcp`. Read [execution modes](../gcp_execution_modes.md).
 The native profiles derive from previously qualified hosts. The development
-wrapper and shared artifact resolver are locally tested. IAP development
-and Batch remain unqualified. Existing experiment launchers are fallbacks.
+wrapper, shared artifact resolver and Batch CPU path are qualified. IAP
+development, Batch G4 and Workflows remain unqualified. Existing experiment
+launchers are fallbacks.
 
 ## Development
 
@@ -161,11 +162,14 @@ verification archive the run receipt and remove only the fixture generations
 with approval. For a live cancellation test use a separate unique synthetic
 job and the same small budget. No persistent controller is required.
 
-The Batch API is enabled. Live submission stopped before staging because
-the worker lacks project-scoped `roles/batch.agentReporter`. Approve only that
-grant first. See the [live checkpoint](BATCH_QUALIFICATION.md) for read-only
-permission evidence and the US$0.10 envelope. Verify submitter permissions
-and the Google-managed Batch service agent before use.
+The Batch CPU qualification passed and closed across private networking,
+`roles/batch.agentReporter`, `SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt`
+for bundled Python HTTPS calls, exact-generation receipt/result verification and
+active-task cancellation (`1216a`/`1216c`/`1216b`). See the
+[qualification record](BATCH_QUALIFICATION.md). Measured cancellation latency on
+`1216b` was ~165 s from `CANCELLATION_IN_PROGRESS` to `CANCELLED` (~287 s from
+admission to terminal), so reserve at least ~3 minutes for teardown in any
+future Workflows or operator supervision and keep independent VM/disk checks.
 
 For the approved cancellation test, render a distinct job and wait for its
 create-only started marker. Then use native cancellation and preserve job/task
