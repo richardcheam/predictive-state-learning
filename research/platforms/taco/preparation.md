@@ -245,3 +245,5 @@ source, E2_HIGHCPU_8 and 4500 s provider timeout. Build
 56aa2d24-8eae-484a-9dc5-2bdc1873cb0b in Iowa. Capped worker estimate US$1.17
 before VAT/FX. The existing one-shot launchd operator awaits publication and
 uses the unchanged Taco path. Private /tmp/psl-taco-vitasoy-03. No migration.
+
+Publication retry succeeded in 40 minutes 17 seconds. Registry image sha256:34cc70014a52b799c10732e515ea7c2c79d7a448f3d2bc912e987ba0ba3adaad, 15800652928 bytes. Retain the verified digest and pinned inputs during active development. Current operator began bounded sequential Iowa Spot requests at 13:47 UTC. Reconcile inventory before any alternate acquisition.
