@@ -35,6 +35,7 @@ def test_bounds(tmp_path):
 
 @pytest.mark.parametrize("bad", [False, True])
 def test_gate(tmp_path, monkeypatch, bad):
+    monkeypatch.setattr(restore, "validate", lambda _: None)
     store = tmp_path / "store"
     store.mkdir()
     for k, v in dict(
@@ -51,6 +52,7 @@ def test_gate(tmp_path, monkeypatch, bad):
         assert "--network=none" in command
         calls.append(command[-1])
         (path / "device.csv").write_text("RTX PRO 6000")
+        (path / "compatibility.log").write_text("System checking result: PASSED")
         (path / "vulkan.txt").write_text("VK_KHR_ray_tracing_pipeline")
 
     monkeypatch.setattr(worker, "execute", execute)
@@ -105,3 +107,81 @@ def test_gate(tmp_path, monkeypatch, bad):
         worker.main()
         assert calls == ["preflight", "0", "1"]
     assert (store / "final.receipt.json").is_file()
+
+
+@pytest.mark.parametrize(
+    "report",
+    [
+        "",
+        "System checking result: FAILED",
+        "System checking result: PASSED\nSystem checking result: FAILED",
+    ],
+)
+def test_checker_rejects_bad_report(tmp_path, report):
+    from taco_preflight import checker
+
+    path = tmp_path / "checker.log"
+    path.write_text(report)
+    with pytest.raises(ValueError):
+        checker(path)
+
+
+def test_nonstepping_hook():
+    import recorder
+
+    if "TACO_CLIENT" not in os.environ:
+        pytest.skip("requires private pinned source")
+    source = Path(os.environ["TACO_CLIENT"]).read_bytes()
+    text = recorder.patch(source, nonstepping=True)
+    assert text.index("trace.response(0, started") < text.index(
+        "env.step(", text.index("trace.response(0, started")
+    )
+
+
+@pytest.mark.parametrize(
+    "event", ["expired", "recovery failed", "complete", "interrupted"]
+)
+def test_supervision_teardown(event):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from supervise_gce import supervise
+
+    resources = {"instances": [{"name": "fixture"}], "disks": [{"name": "fixture"}]}
+
+    def command(argv, **kwargs):
+        if argv[1:4] == ["compute", "instances", "delete"]:
+            resources["instances"].clear()
+            resources["disks"].clear()
+        elif argv[1:2] == ["compute"]:
+            return subprocess.CompletedProcess(argv, 0, json.dumps(resources[argv[2]]))
+        elif argv[0] == "recover":
+            if event == "interrupted":
+                raise KeyboardInterrupt
+            if event == "recovery failed":
+                raise subprocess.CalledProcessError(1, argv)
+        return subprocess.CompletedProcess(argv, 0)
+
+    config = dict(
+        gcloud="gcloud",
+        project="fixture",
+        zone="fixture",
+        instance="fixture",
+        gates=[
+            dict(
+                name="test",
+                expires=0 if event == "expired" else 10,
+                receipt="fixture",
+                recover=["recover"],
+            )
+        ],
+    )
+    if event == "complete":
+        supervise(config, command=command, now=lambda: 1)
+    else:
+        errors = {
+            "expired": TimeoutError,
+            "recovery failed": subprocess.CalledProcessError,
+            "interrupted": KeyboardInterrupt,
+        }
+        with pytest.raises(errors[event]):
+            supervise(config, command=command, now=lambda: 1)
+    assert resources == {"instances": [], "disks": []}

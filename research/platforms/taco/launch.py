@@ -2,11 +2,15 @@
 
 import datetime as dt, json, subprocess as sp, sys, time, hashlib
 from pathlib import Path
+import os
+import re
 from bootstrap import generate
 
 P = "predictive-state-learning"
-RUN = "psl-taco-vitasoy-01"
-BASE = "gs://" + P + "-p1-artifacts/inputs/" + RUN + "/"
+RUN = os.environ.get("TACO_RUN", "psl-taco-vitasoy-01")
+if not re.fullmatch(r"psl-taco-vitasoy-[0-9]{2}", RUN):
+    raise ValueError("Invalid Taco attempt ID")
+BASE = "gs://" + P + "-p1-artifacts/inputs/" + "psl-taco-vitasoy-01/"
 HOST = "cos-125-19216-903-17"
 
 

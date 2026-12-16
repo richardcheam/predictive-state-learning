@@ -106,7 +106,7 @@ def boundary(step, env, obs, poses, terminal=False, truncated=False):
     )
 
 
-def patch(source):
+def patch(source, *, nonstepping=False):
     if (
         hashlib.sha256(source).hexdigest()
         != "2a68a06433890c3a288d3fd547a9e0b8b409c36267e0876b925cffdd84b140f5"
@@ -126,6 +126,13 @@ def patch(source):
         2676: 'trace.save("score", total_steps_taken, streak=success_step_count)',
         2680: 'trace.save("score", total_steps_taken, streak=0)',
     }
+    if nonstepping:
+        hooks[2265] = """if trace.os.environ.get("TACO_NONSTEPPING") == "1":
+                trace.boundary(0, env, obs, snapshot_task_object_poses(env))
+                element, _ = build_observation(first_observation=True)
+                started = trace.request(0, element)
+                trace.response(0, started, np.asarray(client.infer(element)["actions"]))
+                return"""
     for i, stmt in sorted(hooks.items(), reverse=True):
         line = lines[i - 1]
         lines.insert(i - 1, line[: len(line) - len(line.lstrip())] + stmt + "\n")
@@ -138,4 +145,9 @@ if __name__ == "__main__":
     import sys
 
     with Path(sys.argv[2]).open("x") as f:
-        f.write(patch(Path(sys.argv[1]).read_bytes()))
+        f.write(
+            patch(
+                Path(sys.argv[1]).read_bytes(),
+                nonstepping=os.environ.get("TACO_NONSTEPPING") == "1",
+            )
+        )

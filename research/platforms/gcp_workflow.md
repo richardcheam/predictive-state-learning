@@ -44,3 +44,31 @@ Serialize requests. Retry automatically only after a confirmed pre-allocation ca
 A GCP capacity or routine deployment failure is a routing decision within an authorized workload. Continue autonomously across compatible approved zones, regions and provisioning paths. Consider an equivalent authorized local path when it preserves the workload contract. Do not silently switch hardware, provider, data jurisdiction, identity or scientific tolerances. An unavailable zone alone is insufficient reason to suspend work. No paid fallback for a zero-cost CPU workload.
 
 For future automation, use append-only attempt events in portable JSONL alongside the existing run record. Record UTC time, run and unique attempt IDs, parent attempt, protocol and input hashes, candidate route, compatibility and quota evidence, quoted maximum remaining cost including recovery, cumulative spend, deadline, redacted command or config digest, provider operation ID, disposition, evidence URI and cleanup verification. Include skipped options and reasons. Reconcile the last event against actual provider state before resuming. Record the chosen alternative and why scientific parity holds. Never serialize credentials. This is a logging contract, no new service required.
+
+## Independent recovery and prompt teardown
+
+Run the operator monitor as a service outside the interactive shell. On macOS use a
+LaunchAgent with absolute ProgramArguments for Python, supervise_gce.py and its
+private JSON config. Set explicit log paths and PATH for the recovery commands.
+Keep the Mac awake, verify the job with launchctl print, and close the launching
+terminal during a fixture dry run. The job must be live before the guest can
+require operator release. A host logout or power loss can still interrupt the
+monitor. Retain the independent provider DELETE deadline and disk auto-delete.
+
+Configure the project, zone, instance, gcloud binary and ordered gates. Each
+gate specifies a name, exact receipt URI, expiry epoch and recovery argv.
+The recovery command must verify the exact artifact generation and hash,
+validate the substantive verdict and only then publish an expiring release
+when applicable. Configure terminal_receipt and recover_terminal to recover
+a failed workload promptly. The final gate recovers evidence without publishing
+a release. Bound each recovery call and use verified partial bundles if it fails.
+The monitor requests deletion on completion, failure or expiry and checks
+instance and disk inventory. If the API is unavailable, the provider deadline
+remains the backstop. Independently verify resource cleanup afterwards.
+
+For Taco include taco_preflight.py in the supervisor archive. Use a unique
+TACO_RUN for each launch and operator command. Recover preflight and firm using
+restore.py with --release and the pinned task configuration. Only release
+preflight after the original provider lifecycle checks. Recover final and gentle
+evidence before normal deletion. Exercise the service with synthetic receipts
+and teardown before an authorized launch.

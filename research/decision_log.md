@@ -1144,3 +1144,7 @@ From 408df45. Third build passed, private G4 lifecycle verified. Single session 
 ### 2026-12-16 · Research operator · Taco stopped
 
 After ed7facc, checker failed despite process success and operator interruption prevented independent release. No policy execution. Provider preemption after 83 minutes. Verified recovery and cleanup. See [terminal report](platforms/taco/preparation.md). Allocation exhausted.
+
+### 2026-12-16 · Research operator · Taco replacement preparation
+
+From 37848fb, enforce checker verdict, add zero-command checkpoint and sensor qualification and detached operator supervision. Eighteen tests passed locally. No new spend or allocation.

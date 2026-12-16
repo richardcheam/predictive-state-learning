@@ -33,7 +33,7 @@ def generate(image):
     for old, new in [
         (
             "  local reference",
-            """  [[ $run == psl-taco-vitasoy-01 && $mode == gpu ]] || return 1
+            """  [[ $run =~ ^psl-taco-vitasoy-[0-9]{2}$ && $mode == gpu ]] || return 1
   local span=$(( deadline - $(date +%s) ))
   (( span > 2940 && span <= 5340 )) || return 1
   local reference""",

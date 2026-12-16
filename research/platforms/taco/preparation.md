@@ -52,3 +52,33 @@ Future prerequisites only if separately approved: expose driver utility on PATH,
 Five receipt-bound bundles (planned, two partial, preflight, final) independently restored and checked. Bootstrap generation 1797383102839505. Internal scratch and byte-compared LaCie runs/taco-vitasoy-01/session01. Original rejected input tar remains excluded. Verified empty run inventory for instances, disks, snapshots and addresses. Removed 16 exact GCS generations and untagged Taco digest. Rechecked no live matches. Soft deletion charged conservatively.
 
 Estimate at zero credits, pending bills. 83 minutes × $1.78458/h plus 89 rounded build minutes × $0.006/min, $0.05 disk, $0.10 input storage including soft deletion, $0.03 registry and $0.20 operations/logs/small transfers, times 1.32 gives about $4.47 gross. No further allocation authorized.
+
+### Replacement preparation · local only
+
+The prior checker log proves missing bare nvidia-smi and shows a Vulkan-active RTX
+device and headless display warnings. It does not isolate which checks affected
+the aggregate verdict. Expose both PATH and /usr/bin, require one explicit PASSED
+verdict and reject the missing-utility diagnostic. Worker and independent
+operator enforce it. Each preflight opens a fresh native task reset, restores
+the original checkpoint through the server and saves a validated first request,
+response and boundary before any env.step. Tested locally with pinned source and
+mocked lifecycle cases. GPU restore, renderer, actual verdict and sensor response
+remain live checks. Service-manager setup must pass a local smoke test before
+launch. No change to benchmark commands.
+
+Local scratch and LaCie session01 retain pinned configs, manifest, tokenizer,
+build sources, supervisor sources and recovered evidence. No exported runtime
+image is present. Artifact Registry reports no Taco digest. The large LaCie
+archive failed integrity and staging contains partial files. Cloud Storage still
+lists the exact prior input generation under soft deletion. Prefer restoration
+of 1797377425787995 within its retention window, with a new generation and
+verified MD5, size and SHA. Otherwise salvage verified members and reacquire
+only missing or mismatched members. Build once from the last successful source
+if no verified image can be recovered. The corrections are mounted scripts.
+
+At G4 Iowa Spot $1.78458/h, reserve $2.677 for 90 min, $0.30 for one 50 min build,
+$0.05 disk, $0.15 staging, registry and retention, $0.30 recovery transfer and
+$0.20 operations. At 1.32 for VAT and FX this is $4.86 gross zero offset. The
+estimated US$1.53 residual leaves US$3.33 incremental authorization required.
+This is a capped scenario using the previously qualified shape. Reprice before
+commitment. No replacement GPU session or paid preparation authorized here.

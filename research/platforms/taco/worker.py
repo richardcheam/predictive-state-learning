@@ -126,6 +126,10 @@ def main():
             status[arm] = "interrupted"
             try:
                 execute(command, name, path, limit - 75, publish, arm)
+                if not i:
+                    from taco_preflight import checker
+
+                    checker(path / "compatibility.log")
                 if i < 2:
                     record = challenge(path / "challenge.json", name, limit)
                 status[arm] = "completed"
@@ -146,6 +150,7 @@ def main():
                     limit,
                 )
     finally:
+        final = min(final, time.time() + 60)
         summary("final")
 
 
