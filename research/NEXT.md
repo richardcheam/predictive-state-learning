@@ -5,13 +5,17 @@ has local native development plans, live read-only artifact resolution,
 qualified private Batch CPU execution/cancellation and disabled MCP examples.
 Batch CPU qualification passed (`psl-batch-probe-1216c` verified; `1216b`
 active-task cancellation measured ~165 s teardown, ~287 s admission-to-terminal;
-all jobs/VMs/disks/MIGs/templates deleted; ~US$0.012–US$0.015 estimated gross
-against US$0.10 ceiling, billed unverified; five tiny synthetic GCS objects
-totaling 339 B await cleanup approval). See the
+all jobs/VMs/disks/MIGs/templates and all five live synthetic GCS probe
+objects deleted; ~US$0.012–US$0.015 estimated gross against US$0.10 ceiling,
+billed unverified). See the
 [qualification record](platforms/gcp/BATCH_QUALIFICATION.md). Do not repeat
-CPU fixtures. IAP development still requires an eligible OS Login identity;
-Batch G4 and Workflows require separate authorization. The existing qualified
-GCE launchers remain available under their approval gates.
+CPU fixtures. For long-term archival, `rclone v1.76.1` is installed locally and
+`drive.googleapis.com` is enabled in `predictive-state-learning`, pending
+Console OAuth Desktop client setup and separate migration approval per
+[archival policy](platforms/gcp/ARCHIVAL_POLICY.md). IAP development still
+requires an eligible OS Login identity; Batch G4 and Workflows require separate
+authorization. The existing qualified GCE launchers remain available under their
+approval gates.
 
 **TaCo deployment complete. P3 unselected.** Both original Vitasoy tasks passed
 the native criterion, 285 commands total. Independent artifact recovery and

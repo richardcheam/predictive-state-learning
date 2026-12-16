@@ -6,9 +6,12 @@ qualified private Batch CPU execution/cancellation and disabled MCP examples.
 Batch CPU qualification passed and closed (`1216a` TLS stop, `1216c` verified
 success, `1216b` active-task cancellation with ~165 s cancellation-to-terminal
 teardown and ~287 s total duration; ~US$0.012–US$0.015 estimated gross vs
-US$0.10 cap, billed unverified). Job records, VMs, disks, MIGs and templates
-are empty; 339 B of synthetic fixture objects remain in GCS pending cleanup
-approval; raw recovery exports are preserved locally outside git. See the
+US$0.10 cap, billed unverified). Job records, VMs, disks, MIGs, templates and
+all five live synthetic GCS probe objects are cleaned up; raw recovery exports
+are preserved locally outside git. `rclone v1.76.1` is installed locally and
+`drive.googleapis.com` is enabled, pending Console OAuth Desktop client setup
+and separate migration approval per
+[archival policy](platforms/gcp/ARCHIVAL_POLICY.md). See the
 [qualification record](platforms/gcp/BATCH_QUALIFICATION.md). IAP development
 still requires an eligible OS Login identity; Batch G4 and Workflows remain
 unqualified and unapproved. The existing qualified GCE launchers remain

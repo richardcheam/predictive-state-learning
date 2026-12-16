@@ -57,13 +57,17 @@ boot disk, private subnet `psl-p1-iowa` (`noExternalIpAddress: true`), worker
   instances list`, `compute disks list`, `compute instance-groups managed list`,
   `compute instance-templates list`, and pending `compute operations list` are
   all empty (`[]`).
-- **Retained synthetic objects (339 B total, pending owner approval to delete):**
+- **Synthetic probe objects (339 B total, deleted):** After local archival and
+  SHA-256 verification, all five synthetic probe objects were deleted by exact
+  `--if-generation-match` on 16 December 2026:
   `inputs/psl-batch-probe-1216a/fixture.txt#1797435140413834`,
   `inputs/psl-batch-probe-1216c/fixture.txt#1797435348789516`,
   `runs/psl-batch-probe-1216b/started.json#1797435605660126`,
   `runs/psl-batch-probe-1216c/result.json#1797435429497889`, and
   `runs/psl-batch-probe-1216c/receipt.json#1797435429620225` in
-  `gs://predictive-state-learning-p1-artifacts/`.
+  `gs://predictive-state-learning-p1-artifacts/`. Live `inputs/psl-batch-probe-*`
+  and `runs/psl-batch-probe-*` listings matched zero objects (any soft-deleted
+  versions remain governed by the bucket's soft-delete retention policy).
 - **Estimated vs. billed costs (against US$0.10 gross allowance):**
   - *Estimated compute* (`e2-standard-2` Iowa on-demand US$0.06701142/h across
     432.00 s = 0.1200 h VM insert-start-to-delete-end): `1216a` US$0.00214 +
