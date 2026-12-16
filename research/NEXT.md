@@ -1,6 +1,6 @@
 # Next action
 
-**16 December · Taco replacement stopped.** Isaac checker passed and checkpoint arrays restored. OpenPI policy creation failed while chmodding the read-only tokenizer cache. Zero commands. Both cases unattempted. Evidence and cleanup verified. See [replacement terminal report](platforms/taco/preparation.md#replacement-terminal-disposition). Both allocations consumed. No further execution authorized.
+**16 December · Taco engineering campaign authorized.** Additional €25 gross from available credits, sequential allocations, retain verified private inputs and image while active. Exact prior input remains soft-deleted. Local cache correction passed 19 tests. Funding blocker is actual SKU credit coverage or owner authorization for payment-method charges. See [campaign record](platforms/taco/preparation.md#25-engineering-allowance--funding-verification-pending). No active VM or build. No scientific expansion or merge.
 
 [AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
 

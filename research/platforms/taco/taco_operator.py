@@ -18,8 +18,8 @@ def main(root):
     gcloud = shutil.which("gcloud")
     if not gcloud:
         raise RuntimeError("gcloud missing in service environment")
-    if launch.RUN != "psl-taco-vitasoy-02":
-        raise RuntimeError("Incorrect replacement attempt")
+    if int(launch.RUN.rsplit("-", 1)[-1]) < 2:
+        raise RuntimeError("Provide a fresh Taco attempt ID")
     try:
         (root / "operator-started").mkdir()
     except FileExistsError as error:

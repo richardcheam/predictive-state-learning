@@ -72,3 +72,30 @@ restore.py with --release and the pinned task configuration. Only release
 preflight after the original provider lifecycle checks. Recover final and gentle
 evidence before normal deletion. Exercise the service with synthetic receipts
 and teardown before an authorized launch.
+
+## Budgeted engineering campaigns
+
+Record the gross allowance in its authorized currency, any funding condition,
+and whether sequential replacements are approved. Price every admission using
+zero credit offset, actual regional SKUs, VAT, FX, transfer, storage and
+recovery. Reconcile incurred cost and reserve the maximum next workload and
+retention cost before each commitment. Billing alerts are supplementary.
+Provider deletion deadlines, serialized admission and an operator cost ledger
+bound the spend. Do not equate an eligible billing account with credit coverage
+for a specific SKU. When credit funding is required, use account-level scope
+or prior SKU-level credits in Billing Reports or an existing billing export.
+
+During active development retain the same private image by digest and staged
+inputs by exact generations when useful. Record who controls deletion, size,
+daily storage cost and a dated retention deadline. Reserve soft-deleted
+storage charges. Archive compact source and provenance evidence. Delete VMs
+and boot disks as soon as evidence permits. Keep recovery, retries and final
+cleanup independently supervised. Verify the detached identity can write any
+required archive destination before launch. A one-shot operator must reject
+reentry for an already started attempt.
+
+Separate zero-command qualification from the approved task runs. Preserve each
+attempt's disposition and track commands and completed cases cumulatively.
+Stop after the approved cases are captured. A routine runtime correction should
+be mounted or configured against the existing verified runtime when feasible.
+Rebuild only when the image is unavailable or the diagnosed change requires it.

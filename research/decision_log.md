@@ -1160,3 +1160,7 @@ From 02a9523, rebuild and admission passed. One G4 in Iowa b after capacity reje
 ### 2026-12-16 · Research operator · Replacement stopped
 
 After 5036909, compatibility and checkpoint array restore passed. Policy initialization failed on read-only cache. No release or rollout. Operator deleted promptly. Both allocations consumed. Verified archive and cleanup. Local writable copy correction tested without GPU.
+
+### 2026-12-16 · Research operator · Budgeted Taco engineering campaign
+
+From b13d331, owner authorized sequential engineering recovery and €25 gross from credits. Verified account link and restorable input. Credit coverage unresolved at SKU level. Cache validation passed 19 local tests. Updated portable workflow and active-retention rules. No new cloud spend.

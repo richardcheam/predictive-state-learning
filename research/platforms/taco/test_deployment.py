@@ -185,3 +185,30 @@ def test_supervision_teardown(event):
         with pytest.raises(errors[event]):
             supervise(config, command=command, now=lambda: 1)
     assert resources == {"instances": [], "disks": []}
+
+
+def test_private_cache_is_writable_and_input_keeps_bytes(tmp_path):
+    import stat
+
+    staged = tmp_path / "input" / "big_vision" / "paligemma_tokenizer.model"
+    staged.parent.mkdir(parents=True)
+    staged.write_bytes(b"synthetic-tokenizer")
+    staged.chmod(0o444)
+    private_cache = tmp_path / "private"
+    guest = Path(__file__).with_name("guest.sh").read_text()
+    install = guest[
+        guest.index('mkdir -p "$OPENPI_DATA_HOME/big_vision"') : guest.index(
+            "export XLA_PYTHON"
+        )
+    ]
+    install = install.replace("/inputs/cache", str(tmp_path / "input"))
+    subprocess.run(
+        ["bash", "-eu", "-c", install],
+        check=True,
+        env={**os.environ, "OPENPI_DATA_HOME": str(private_cache)},
+    )
+    mounted = private_cache / "big_vision" / staged.name
+    private_cache.chmod(0o777)
+    mounted.chmod(0o666)
+    assert mounted.read_bytes() == staged.read_bytes()
+    assert stat.S_IMODE(staged.stat().st_mode) == 0o444

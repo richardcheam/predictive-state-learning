@@ -151,3 +151,44 @@ Gross incremental estimate US$0.97, including 47.02 build minutes at $0.006/min,
 transfers, with 1.32 VAT/FX factor. Estimated cumulative US$5.44 of US$9.33 at
 zero credit offset, pending billing. Both allocated sessions are consumed.
 No further allocation.
+
+### €25 engineering allowance · funding verification pending
+
+Richard authorized continued Taco engineering, sequential GPU replacements and
+retention of reusable private artifacts during active work. Additional cap €25
+gross from available credits. Keep the two original Vitasoy cases, the
+600-command protocol and 90 billed minutes per allocation. Track task outcomes
+across attempts and preserve failed qualifications. Obtain a scientific decision
+before repeating a completed case or changing the policy or protocol.
+
+Project predictive-state-learning has billing enabled on My Billing Account.
+Owner reports approximately €200 available. CLI confirms the link and gross
+alert but exposes no promotional grant ledger. No billing export is visible in
+the project. Public terms establish continued eligibility for covered usage
+after upgrade. They do not establish this account's coverage for the G4 Spot
+SKU or associated charges. Use prior SKU-level credit offsets in Billing Reports
+or owner approval for charges when coverage is uncertain. No new cloud spend
+during verification.
+
+Private input generation 1797415985641278 is still listed under soft deletion.
+Restore this generation while available and verify size, MD5, generation and
+guest SHA-256. The registry digest was removed after verified recovery. If no
+image is available, submit one build from the retained successful source at
+/tmp/psl-taco-vitasoy-02/runtime3.tar.gz, SHA-256
+752cf5c3e8e02fdd2d2ec082e4af63a0576c28dfa2126d4eae0ca7efc5c8f0e1.
+Reuse the resulting digest across engineering allocations. Mount the current
+supervisor and private tokenizer cache correction. The local fixture copied
+the tokenizer, changed permissions only inside the private cache and preserved
+the original bytes and mode. Nineteen local checks passed.
+
+Plan a 14-day maximum active retention window from restaging, with earlier
+cleanup after verified deployment. Registry image around 14.7 GiB at
+$0.10/GiB-month costs about $0.69 for 14 days. Regional Standard input around
+11.9 GiB at $0.020/GiB-month costs about $0.17 over 14 live days plus seven
+soft-delete days. Reserve €2 gross for build and retained payloads including
+previously soft-deleted objects. Reserve €5 gross per next 90-minute Iowa Spot
+session including disk, transfer and recovery under the last checked $1.78458/h
+rate and conservative tax/FX multiplier. Reprice live before admission and
+reserve the next full session against actual cumulative spend. Keep a single VM,
+provider DELETE deadline, independent operator recovery and an interactive
+or prevalidated service path to LaCie. Do not retain boot disks.
