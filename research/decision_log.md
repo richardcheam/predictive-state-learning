@@ -1172,3 +1172,7 @@ From ec0e532, Richard clarified gross authorization independent of credits. Veri
 ### 2026-12-16 · Research operator · Funded rebuild timeout
 
 After 5ba4d92, build passed construction and timed out publishing digest. No image and no GPU. Preserved verified inputs and build evidence. One-build instruction consumed. Advise targeted larger CPU worker and deadline if separately authorized.
+
+### 2026-12-16 · Research operator · Execution modes
+
+After 2b640cf, continue Taco on existing stack with the previously scoped publication recovery. Separate development from frozen execution. Batch first candidate, Workflows after parity, SkyPilot comparator. No migration or IAM change.

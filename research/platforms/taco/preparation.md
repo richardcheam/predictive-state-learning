@@ -236,3 +236,12 @@ price $0.0156/min gives $1.17 maximum worker cost before VAT/FX and a €1.55
 gross worker reserve. This targets export and registry CPU time and allows
 publication headroom. It requires separate permission to exceed the one-build
 instruction. No scientific or runtime dependency change needed for this retry.
+
+### Publication recovery in progress
+
+Richard requested continuation during the MLOps assessment. Proceeded with the
+specific publication retry proposed after 2b640cf, using identical successful
+source, E2_HIGHCPU_8 and 4500 s provider timeout. Build
+56aa2d24-8eae-484a-9dc5-2bdc1873cb0b in Iowa. Capped worker estimate US$1.17
+before VAT/FX. The existing one-shot launchd operator awaits publication and
+uses the unchanged Taco path. Private /tmp/psl-taco-vitasoy-03. No migration.

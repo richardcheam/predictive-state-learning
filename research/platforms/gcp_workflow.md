@@ -99,3 +99,18 @@ attempt's disposition and track commands and completed cases cumulatively.
 Stop after the approved cases are captured. A routine runtime correction should
 be mounted or configured against the existing verified runtime when feasible.
 Rebuild only when the image is unavailable or the diagnosed change requires it.
+
+## Development and experiment modes
+
+Share the runtime image, model and data manifests, application configuration
+and scientific entry points. Keep private interactive debug resources separate
+from frozen experiment runs. Development permits mounted fixes and restarts
+within the budget and deadline. Experiments preserve frozen provenance,
+qualification, independent release and auditable outcomes. Both modes use
+private networking, bounded lifetime and verified durable evidence.
+
+The [execution-mode assessment](gcp_execution_modes.md) records the source
+audit, reuse decisions and migration gates. Qualify Batch before moving an
+experiment, then Workflows if independent durable orchestration is needed.
+Keep direct Compute Engine as fallback and SkyPilot as a comparator. Discover
+official skills and assess read-only MCP scope before installing integrations.
