@@ -7,7 +7,9 @@ ln -sfn /opt/nvidia-bin/nvidia-smi /usr/bin/nvidia-smi
 export LD_LIBRARY_PATH="/opt/driver:${LD_LIBRARY_PATH:-}"
 export VK_ICD_FILENAMES=/tmp/nvidia.json ACCEPT_EULA=Y PRIVACY_CONSENT=N
 printf '%s\n' '{"file_format_version":"1.0.0","ICD":{"library_path":"/opt/driver/libEGL_nvidia.so.0","api_version":"1.3.0"}}' >"$VK_ICD_FILENAMES"
-export OPENPI_DATA_HOME=/inputs/cache UV_OFFLINE=1 HF_HUB_OFFLINE=1 USE_RELATIVE_MODE=False
+export OPENPI_DATA_HOME=/tmp/openpi-cache UV_OFFLINE=1 HF_HUB_OFFLINE=1 USE_RELATIVE_MODE=False
+# OpenPI chmods the cache during bootstrap. Keep the staged input read-only.
+install -D -m 0644 /inputs/cache/big_vision/paligemma_tokenizer.model   "$OPENPI_DATA_HOME/big_vision/paligemma_tokenizer.model"
 export XLA_PYTHON_CLIENT_MEM_FRACTION=.40 CUDA_VISIBLE_DEVICES=0
 export HDF5_TRAJ_SOURCE_DIR=/tmp/empty
 mkdir -p "$HDF5_TRAJ_SOURCE_DIR"

@@ -115,3 +115,39 @@ us-central1-c rejected for capacity and left no resources. One VM allocated in
 us-central1-b, private lifecycle verified. Provider deletion timestamp
 12:31:22 UTC. Detached operator is supervising exact preflight, firm, gentle and
 final receipts. Do not start a second operator or allocation.
+
+### Replacement terminal disposition
+
+**Engineering qualification failed. Both Vitasoy rollouts unattempted and zero
+environment commands.** Isaac Sim compatibility verdict PASSED at 0.996 s.
+Hardware Vulkan detected RTX PRO 6000, CUDA solve passed, capability 12.0 and
+JAX used GPU 0. Orbax restored 6.5 GiB of checkpoint arrays in 2.35 s. Policy
+construction then failed in the upstream OpenPI download helper because
+get_cache_dir calls chmod on the read-only /inputs/cache. No first policy
+response, Taco sensor qualification, trajectory, video or force result.
+Native reset and execution were gated. This is operational evidence.
+
+Local correction copies the staged tokenizer into the container-private writable
+/tmp/openpi-cache and leaves the checkpoint and staged inputs read-only. Tests
+passed locally. The correction has not run on GPU. Detached supervision recovered
+bootstrap evidence and requested deletion at 11:11:52 UTC. Delete completed
+11:12:20, under ten minutes from insert. launchctl submit had respawned the
+operator on exit. The existing search directory blocked a second insert.
+Removed the service and added an atomic operator-start guard. The detached
+collector hit macOS removable-volume access restrictions. Completed the same
+collection from the interactive context and byte-compared the duplicate.
+For any future authorization, verify removable-volume access under the service
+identity before relying on detached archival.
+
+Five generation-pinned bundles plus bootstrap log, Cloud Build logs, VM
+operations and staging records are in private LaCie
+Research/predictive-state-learning/runs/taco-vitasoy-01/session02. No VM, disk,
+address or snapshot left. Removed the exact live staging and run generations
+and the replacement registry digest. Verified zero matching live objects.
+Soft-deletion retention remains within the storage estimate.
+
+Gross incremental estimate US$0.97, including 47.02 build minutes at $0.006/min,
+9.94 GPU minutes at $1.78458/h and $0.156 for disk, storage, operations and small
+transfers, with 1.32 VAT/FX factor. Estimated cumulative US$5.44 of US$9.33 at
+zero credit offset, pending billing. Both allocated sessions are consumed.
+No further allocation.

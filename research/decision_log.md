@@ -1156,3 +1156,7 @@ From 0dc177a, restored exact input, corrected policy log path and submitted one 
 ### 2026-12-16 · Research operator · Replacement allocation
 
 From 02a9523, rebuild and admission passed. One G4 in Iowa b after capacity rejection in c. Detached supervision active. Provider DELETE 12:31:22 UTC.
+
+### 2026-12-16 · Research operator · Replacement stopped
+
+After 5036909, compatibility and checkpoint array restore passed. Policy initialization failed on read-only cache. No release or rollout. Operator deleted promptly. Both allocations consumed. Verified archive and cleanup. Local writable copy correction tested without GPU.

@@ -20,6 +20,12 @@ def main(root):
         raise RuntimeError("gcloud missing in service environment")
     if launch.RUN != "psl-taco-vitasoy-02":
         raise RuntimeError("Incorrect replacement attempt")
+    try:
+        (root / "operator-started").mkdir()
+    except FileExistsError as error:
+        raise RuntimeError(
+            "Attempt authorization already consumed by an operator"
+        ) from error
     recovery = root / "recovered"
     recovery.mkdir(exist_ok=True)
     subprocess.run(

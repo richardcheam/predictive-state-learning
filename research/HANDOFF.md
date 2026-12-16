@@ -1,6 +1,6 @@
 # Research handoff
 
-**16 December · ACTIVE Taco replacement** psl-taco-vitasoy-02, us-central1-b. Only replacement allocation consumed. Provider DELETE 12:31:22 UTC. Detached operator and recovery job active. Watch /tmp/psl-taco-vitasoy-02 and [preparation](platforms/taco/preparation.md). No second allocation.
+**16 December · Taco replacement stopped.** Isaac checker passed and checkpoint arrays restored. OpenPI policy creation failed while chmodding the read-only tokenizer cache. Zero commands. Both cases unattempted. Evidence and cleanup verified. See [replacement terminal report](platforms/taco/preparation.md#replacement-terminal-disposition). Both allocations consumed. No further execution authorized.
 
 [AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
 
