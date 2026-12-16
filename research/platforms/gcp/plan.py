@@ -1,4 +1,5 @@
 """Render native development VM commands. No submission or mutation."""
+
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
@@ -28,12 +29,18 @@ def artifact(name, now=None):
 
 def check_remote(entry):
     def describe(argv):
-        return json.loads(subprocess.check_output(
-            ["gcloud", *argv, "--project", PROJECT, "--format=json"], timeout=45
-        ))
+        return json.loads(
+            subprocess.check_output(
+                ["gcloud", *argv, "--project", PROJECT, "--format=json"], timeout=45
+            )
+        )
+
     describe(["artifacts", "docker", "images", "describe", entry["image"]])
     obj = describe(["storage", "objects", "describe", entry["input"]])
-    if str(obj["generation"]) != entry["input"].rsplit("#", 1)[1] or int(obj["size"]) != entry["bytes"]:
+    if (
+        str(obj["generation"]) != entry["input"].rsplit("#", 1)[1]
+        or int(obj["size"]) != entry["bytes"]
+    ):
         raise ValueError("Object generation or size differs")
 
 
@@ -43,23 +50,40 @@ def create(profile, zone, name, minutes, now=None):
         raise ValueError("Invalid zone or development instance ID")
     if not 5 <= minutes <= 90:
         raise ValueError("Use a bounded 5–90 minute development window")
-    deadline = (now or datetime.now(timezone.utc)) + timedelta(minutes=minutes-1)
+    deadline = (now or datetime.now(timezone.utc)) + timedelta(minutes=minutes - 1)
     args = [
-        "gcloud", "compute", "instances", "create", name, "--project="+PROJECT,
-        "--zone="+zone, "--machine-type="+host["machine"], "--provisioning-model="+host["provisioning"],
-        "--image=cos-125-19216-903-17", "--image-project=cos-cloud",
-        "--network-interface=subnet=psl-p1-iowa,nic-type="+host["nic"]+",no-address",
-        "--boot-disk-size="+str(host["disk_gb"])+"GB", "--boot-disk-type="+host["disk"],
-        "--boot-disk-auto-delete", "--service-account=psl-worker@"+PROJECT+".iam.gserviceaccount.com",
-        "--scopes=cloud-platform", "--maintenance-policy=TERMINATE", "--no-restart-on-failure",
-        "--termination-time="+deadline.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "--instance-termination-action=DELETE", "--labels=psl-mode=development",
+        "gcloud",
+        "compute",
+        "instances",
+        "create",
+        name,
+        "--project=" + PROJECT,
+        "--zone=" + zone,
+        "--machine-type=" + host["machine"],
+        "--provisioning-model=" + host["provisioning"],
+        "--image=cos-125-19216-903-17",
+        "--image-project=cos-cloud",
+        "--network-interface=subnet=psl-p1-iowa,nic-type="
+        + host["nic"]
+        + ",no-address",
+        "--boot-disk-size=" + str(host["disk_gb"]) + "GB",
+        "--boot-disk-type=" + host["disk"],
+        "--boot-disk-auto-delete",
+        "--service-account=psl-worker@" + PROJECT + ".iam.gserviceaccount.com",
+        "--scopes=cloud-platform",
+        "--maintenance-policy=TERMINATE",
+        "--no-restart-on-failure",
+        "--termination-time=" + deadline.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "--instance-termination-action=DELETE",
+        "--labels=psl-mode=development",
         "--metadata=enable-oslogin=TRUE,block-project-ssh-keys=TRUE,serial-port-enable=FALSE",
-        "--metadata-from-file=startup-script="+str(HERE/"dev_startup.sh"),
+        "--metadata-from-file=startup-script=" + str(HERE / "dev_startup.sh"),
     ]
     if "iops" in host:
-        args += ["--boot-disk-provisioned-iops="+str(host["iops"]),
-                 "--boot-disk-provisioned-throughput="+str(host["throughput"])]
+        args += [
+            "--boot-disk-provisioned-iops=" + str(host["iops"]),
+            "--boot-disk-provisioned-throughput=" + str(host["throughput"]),
+        ]
     return args
 
 

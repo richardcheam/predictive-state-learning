@@ -115,3 +115,92 @@ flags are `--cache-from type=registry,ref=$CACHE_REF` and
 mutable cache ref with lifecycle and dedicated permissions. Never write a
 mutable cache to the shared immutable repository. This publication path is
 prepared and untested. The existing TaCo image and storage are unchanged.
+
+## Batch CPU qualification
+
+Render the runnable and fixture locally. The job uses one task and one
+private CPU VM, no automatic retry, a five-minute task timeout, a fixed
+container digest and an exact-object read/write contract. The task only
+reads a short synthetic string, records its hash, and creates a result and
+receipt. It never imports scientific code or stages TaCo assets.
+
+```sh
+WORK=$(mktemp -d)
+RUN=psl-batch-probe-001
+python3 batch_fixture.py input "$WORK/fixture.txt"
+python3 batch_fixture.py job "$RUN" 123 > "$WORK/example.json"
+python3 -m pytest -q test_workflow.py
+```
+
+**After separate live approval**, use a fresh run ID. Stage the fixture and
+replace the example generation with the actual one:
+
+```sh
+URI="gs://predictive-state-learning-p1-artifacts/inputs/$RUN/fixture.txt"
+gcloud storage cp --if-generation-match=0 "$WORK/fixture.txt" "$URI"
+GEN=$(gcloud storage objects describe "$URI" --format='value(generation)')
+python3 batch_fixture.py job "$RUN" "$GEN" > "$WORK/job.json"
+gcloud batch jobs submit "$RUN" --location=us-central1 --project=predictive-state-learning --config="$WORK/job.json"
+gcloud batch jobs describe "$RUN" --location=us-central1 --project=predictive-state-learning --format='json(status)'
+python3 batch_fixture.py verify "$RUN"
+gcloud batch jobs delete "$RUN" --location=us-central1 --project=predictive-state-learning
+```
+
+Start an independent operator clock before submission. Cancel by deleting the
+job at the 15-minute admission-to-teardown limit, including if queued. Verify
+the terminal job and actual VM/disk inventory using the Batch job UID/labels
+or operation record. Keep the operator available through cleanup. Task
+maxRunDuration bounds the task, with queue time and provisioning separate.
+Retry neither tasks nor submit automatically. On successful independent
+verification archive the run receipt and remove only the fixture generations
+with approval. For a live cancellation test use a separate unique synthetic
+job and the same small budget. No persistent controller is required.
+
+Minimum owner authorization is **Batch API activation**, one CPU fixture
+and one bounded cancellation fixture within a **US$0.10 gross proposed
+reserve**, and uses of the existing private VPC, registry and GCS prefixes.
+Reprice before launch. Enabling Batch creates its Google-managed service
+agent. Check permission for the submitting operator to create/read/delete
+Batch jobs and act as the worker. If absent, authorize only Batch Job Editor
+on this project and Service Account User scoped to the worker or an
+equivalent narrower role. Check the worker's Batch Agent Reporter permissions,
+logging and exact-object access. If absent, authorize only the required grant
+on the existing worker. No IAM changes were made. See
+[Batch prerequisites](https://docs.cloud.google.com/batch/docs/get-started) and
+[private networking](https://docs.cloud.google.com/batch/docs/job-without-external-access).
+
+### G4 qualification hold
+
+Use `hosts.json` and the live TaCo artifact record to draft the single full
+G4 host selection after CPU acceptance. Reuse pinned driver, exact input
+and the existing TaCo zero-command preflight. Verify Batch OS agent
+compatibility, private driver access, NVIDIA device injection and hardware
+Vulkan before policy and sensor checks. Batch's container runtime and
+manual GPU driver path need live validation. Do not copy the CPU job and
+change only the machine type. Keep scientific commands disabled. Require
+separate G4 authorization and a quoted deadline, verified teardown and
+artifact budget after CPU qualification. The existing GCE fallback remains
+available under separate authorization.
+
+## Official agent tools
+
+Discover applicable Google skills at [google/skills](https://github.com/google/skills).
+The verified Google Cloud Developer bundle contains gcloud syntax validation,
+auth/onboarding guidance and official documentation discovery. Use published
+skill instructions across compatible agents, or consult the same primary docs
+directly. The installed Agents CLI is for agent application projects and is
+unnecessary for deterministic fixture execution.
+
+The disabled `mcp.readonly.example.toml` shows remote endpoints for Codex.
+For other agents use the same HTTPS URLs with the client's authenticated MCP
+configuration. Capability is bounded by the identity's IAM grants and exposed
+tools. Restrict to instance/operation inspection, quotas, log queries,
+monitoring reads and object metadata. If the client cannot reliably limit tools,
+keep the entry disabled or use gcloud with a separately scoped read identity.
+Developer Knowledge at `https://developerknowledge.googleapis.com/mcp` is a
+documentation service with separate auth. No credentials were created,
+installed or exported. Use short-lived OAuth and avoid saved service account
+keys. Do not paste credentials into messages or run manifests. Bulk exact
+transfers, submissions and verification stay in deterministic code. See
+[Google Cloud MCP authentication](https://docs.cloud.google.com/mcp/authenticate-mcp)
+and [server catalog](https://docs.cloud.google.com/mcp/supported-products).
