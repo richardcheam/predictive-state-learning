@@ -4,12 +4,20 @@ from pathlib import Path
 
 import pytest
 
-from archive import freeze, restore_check, sha256_file, upload_cmd, verify_cmd
+from archive import (
+    checksum_cmd,
+    freeze,
+    inventory_audit,
+    restore_check,
+    sha256_file,
+    upload_cmd,
+    verify_cmd,
+)
 from batch_fixture import FIXTURE, job, output, run_fixture, sha
-from batch_g4 import g4_preflight_job
+from batch_g4 import g4_preflight_job, gpu_preflight_job
 from check_readiness import evaluate_readiness
 from ledger import append_event, read_events, validate_event
-from plan import HERE, artifact, create, template
+from plan import HERE, artifact, create, estimate_cost, template
 
 
 def test_profiles_and_retention():
@@ -141,6 +149,26 @@ def test_g4_batch_preflight_spec():
     with pytest.raises(ValueError):
         g4_preflight_job("psl-batch-g4-qual-01", duration_seconds=60, now=now)
 
+    l4_spec = gpu_preflight_job(
+        "smolwam-l4",
+        "psl-batch-l4-qual-01",
+        region="europe-west1",
+        zones=["europe-west1-b"],
+        now=now,
+    )
+    assert l4_spec["allocationPolicy"]["instances"][0]["policy"]["machineType"] == "g2-standard-4"
+    assert l4_spec["allocationPolicy"]["location"]["allowedLocations"] == [
+        "zones/europe-west1-b"
+    ]
+    with pytest.raises(ValueError, match="does not belong to region"):
+        gpu_preflight_job(
+            "smolwam-l4",
+            "psl-batch-l4-qual-01",
+            region="europe-west1",
+            zones=["us-central1-b"],
+            now=now,
+        )
+
 
 def test_archive_manifest_and_restore_check(tmp_path):
     src = tmp_path / "src"
@@ -160,16 +188,57 @@ def test_archive_manifest_and_restore_check(tmp_path):
     assert all(".DS_Store" not in line and "._" not in line for line in lines)
 
     up = upload_cmd(src, "lacie/sample", dry_run=True)
-    assert "--immutable" in up and "--checksum" in up and "--dry-run" in up
+    assert (
+        "--immutable" in up
+        and "--checksum" in up
+        and "--drive-skip-gdocs" in up
+        and "--dry-run" in up
+    )
     assert "psl-gdrive:predictive-state-learning/lacie/sample" in up
     chk = verify_cmd(src, "lacie/sample")
     assert chk[:2] == ["rclone", "check"] and "--checksum" in chk
+    csum = checksum_cmd(out / "sample.sha256", "lacie/sample")
+    assert csum[:3] == ["rclone", "checksum", "sha256"]
     with pytest.raises(ValueError):
         upload_cmd(src, "../escape")
     with pytest.raises(ValueError):
         upload_cmd(src, "/abs")
 
     _, expected_a = sha256_file(src / "a.txt")
+    _, expected_b = sha256_file(sub / "b.bin")
+    inv_out = out / "sample.drive_inventory.json"
+    audit_res = inventory_audit(
+        out / "sample.manifest.json",
+        "lacie/sample",
+        inv_out,
+        lister=lambda _uri: [
+            {"Path": "a.txt", "ID": "id1", "Size": 14, "Hashes": {"sha256": expected_a}},
+            {"Path": "nested/b.bin", "ID": "id2", "Size": 10, "Hashes": {"sha256": expected_b}},
+        ],
+    )
+    assert audit_res["file_count"] == 2 and audit_res["verified_sha256"] is True
+    assert json.loads(inv_out.read_text())["files"][0]["id"] == "id1"
+
+    with pytest.raises(ValueError, match="missing_remote_sha256"):
+        inventory_audit(
+            out / "sample.manifest.json",
+            "lacie/sample",
+            lister=lambda _uri: [
+                {"Path": "a.txt", "ID": "id1", "Size": 14, "Hashes": {}},
+                {"Path": "nested/b.bin", "ID": "id2", "Size": 10, "Hashes": {"sha256": expected_b}},
+            ],
+        )
+    with pytest.raises(ValueError, match="duplicate_paths"):
+        inventory_audit(
+            out / "sample.manifest.json",
+            "lacie/sample",
+            lister=lambda _uri: [
+                {"Path": "a.txt", "ID": "id1", "Size": 14, "Hashes": {"sha256": expected_a}},
+                {"Path": "a.txt", "ID": "id2", "Size": 14, "Hashes": {"sha256": expected_a}},
+                {"Path": "nested/b.bin", "ID": "id3", "Size": 10, "Hashes": {"sha256": expected_b}},
+            ],
+        )
+
     verified = restore_check(
         [{"remote_subpath": "lacie/sample/a.txt", "expected_sha256": expected_a}],
         fetcher=lambda _uri, dest: dest.write_bytes(b"hello archive\n"),
@@ -228,12 +297,28 @@ def test_workflows_supervisor_template():
         "googleapis.batch.v1.projects.locations.jobs.get",
         "googleapis.batch.v1.projects.locations.jobs.cancel",
         "googleapis.batch.v1.projects.locations.jobs.delete",
+        "googleapis.storage.v1.objects.get",
+        "max_queue_seconds",
+        "cancel_reason",
         "skip_polling: true",
         "teardown_reserve_seconds",
         "240",
         "maxRetryCount != 0",
     ):
         assert required in text
+
+
+def test_cost_estimator():
+    g4 = estimate_cost("taco-g4", 15)
+    assert g4["credit_offset"] == 0.0
+    assert g4["gross_estimate_usd"] == pytest.approx(0.6206, abs=1e-3)
+    l4 = estimate_cost("smolwam-l4", 15, egress_gib=1.0)
+    assert l4["egress_usd"] == pytest.approx(0.12, abs=1e-6)
+    assert l4["gross_estimate_usd"] > 0.35
+    with pytest.raises(ValueError):
+        estimate_cost("taco-g4", 0)
+    with pytest.raises(ValueError):
+        estimate_cost("unknown", 15)
     try:
         import yaml  # type: ignore
 

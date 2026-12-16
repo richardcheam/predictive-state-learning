@@ -11,6 +11,24 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 PROJECT = "predictive-state-learning"
 
+# Dated Iowa (us-central1) list-rate estimates in USD (zero credit offset).
+# Always reprice against live console/billing SKUs before owner spending approval.
+LIST_RATES_USD = {
+    "taco-g4": {
+        "vm_hourly": 1.80,  # g4-standard-48 Spot (~$0.45 per 15 min)
+        "disk_gb_month": 0.14,  # hyperdisk-balanced capacity + provisioned IOPS/throughput
+    },
+    "smolwam-l4": {
+        "vm_hourly": 0.706832276,  # g2-standard-4 on-demand / DWS fallback
+        "disk_gb_month": 0.10,  # pd-balanced
+    },
+    "e2-standard-2": {
+        "vm_hourly": 0.06701142,  # Iowa on-demand CPU
+        "disk_gb_month": 0.10,  # pd-balanced
+    },
+}
+EGRESS_USD_PER_GIB = 0.12
+
 
 def artifact(name, now=None):
     entry = json.loads((HERE / "artifacts.json").read_text())[name]
@@ -124,6 +142,43 @@ def template(profile, name):
     return args
 
 
+def estimate_cost(
+    profile: str,
+    minutes: int,
+    *,
+    egress_gib: float = 0.0,
+    overhead_factor: float = 1.35,
+) -> dict:
+    if profile not in LIST_RATES_USD:
+        raise ValueError(f"Unsupported cost profile: {profile!r}")
+    if minutes <= 0 or egress_gib < 0 or overhead_factor < 1.0:
+        raise ValueError("Minutes must be > 0, egress_gib >= 0, overhead_factor >= 1.0")
+    hosts = json.loads((HERE / "hosts.json").read_text())
+    disk_gb = hosts[profile]["disk_gb"] if profile in hosts else 30
+    rates = LIST_RATES_USD[profile]
+    hours = minutes / 60.0
+    vm_usd = rates["vm_hourly"] * hours
+    disk_usd = disk_gb * rates["disk_gb_month"] * (hours / (30.0 * 24.0))
+    egress_usd = egress_gib * EGRESS_USD_PER_GIB
+    subtotal = vm_usd + disk_usd + egress_usd
+    gross = subtotal * overhead_factor
+    return {
+        "status": "estimated_list_rate_reprice_before_approval",
+        "credit_offset": 0.0,
+        "profile": profile,
+        "region": "us-central1",
+        "minutes": minutes,
+        "disk_gb": disk_gb,
+        "egress_gib": egress_gib,
+        "overhead_factor": overhead_factor,
+        "vm_usd": round(vm_usd, 6),
+        "disk_usd": round(disk_usd, 6),
+        "egress_usd": round(egress_usd, 6),
+        "subtotal_usd": round(subtotal, 6),
+        "gross_estimate_usd": round(gross, 4),
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -134,6 +189,11 @@ if __name__ == "__main__":
     tmpl = commands.add_parser("template")
     tmpl.add_argument("profile")
     tmpl.add_argument("name")
+    cost = commands.add_parser("cost")
+    cost.add_argument("profile", choices=tuple(LIST_RATES_USD))
+    cost.add_argument("minutes", type=int)
+    cost.add_argument("--egress-gib", type=float, default=0.0)
+    cost.add_argument("--overhead", type=float, default=1.35)
     resolve = commands.add_parser("artifact")
     resolve.add_argument("name")
     resolve.add_argument("--check-remote", action="store_true")
@@ -142,6 +202,18 @@ if __name__ == "__main__":
         print(shlex.join(create(args.profile, args.zone, args.name, args.minutes)))
     elif args.command == "template":
         print(shlex.join(template(args.profile, args.name)))
+    elif args.command == "cost":
+        print(
+            json.dumps(
+                estimate_cost(
+                    args.profile,
+                    args.minutes,
+                    egress_gib=args.egress_gib,
+                    overhead_factor=args.overhead,
+                ),
+                indent=2,
+            )
+        )
     else:
         entry = artifact(args.name)
         if args.check_remote:

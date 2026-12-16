@@ -1,4 +1,4 @@
-"""Operator-side Google Drive archival, checksum verification and restore checks."""
+"""Operator-side Google Drive archival, SHA-256 audit and restore checks."""
 
 import argparse
 import hashlib
@@ -14,6 +14,7 @@ EXCLUDES = (".DS_Store", "._*")
 TRANSFER_FLAGS = (
     "--immutable",
     "--checksum",
+    "--drive-skip-gdocs",
     "--exclude",
     ".DS_Store",
     "--exclude",
@@ -145,6 +146,126 @@ def verify_cmd(src: Path, remote_subpath: str) -> list[str]:
     ]
 
 
+def checksum_cmd(sha256_file: Path, remote_subpath: str) -> list[str]:
+    return [
+        "rclone",
+        "checksum",
+        "sha256",
+        str(sha256_file),
+        remote_uri(remote_subpath),
+        "--fast-list",
+    ]
+
+
+def _default_lsjson(uri: str) -> list[dict]:
+    raw = subprocess.check_output(
+        [
+            "rclone",
+            "lsjson",
+            "-R",
+            "--hash",
+            "--hash-type",
+            "sha256",
+            "--files-only",
+            "--fast-list",
+            uri,
+        ],
+        text=True,
+        timeout=600,
+    )
+    return json.loads(raw)
+
+
+def inventory_audit(
+    manifest_json: Path,
+    remote_subpath: str,
+    out_inventory: Path | None = None,
+    *,
+    lister=None,
+) -> dict:
+    subpath = validate_subpath(remote_subpath)
+    manifest = json.loads(manifest_json.read_text(encoding="utf-8"))
+    expected = {item["path"]: item for item in manifest["files"]}
+    remote_items = (lister or _default_lsjson)(remote_uri(subpath))
+
+    seen_paths: set[str] = set()
+    seen_ids: set[str] = set()
+    dup_paths: list[str] = []
+    dup_ids: list[str] = []
+    missing_sha: list[str] = []
+    mismatched: list[dict] = []
+    inventory_files: list[dict] = []
+
+    for item in remote_items:
+        path = item["Path"]
+        file_id = str(item.get("ID", ""))
+        size = int(item["Size"])
+        hashes = item.get("Hashes") or {}
+        sha = (hashes.get("sha256") or hashes.get("SHA-256") or "").lower()
+
+        if path in seen_paths:
+            dup_paths.append(path)
+        seen_paths.add(path)
+        if file_id:
+            if file_id in seen_ids:
+                dup_ids.append(file_id)
+            seen_ids.add(file_id)
+        if not re.fullmatch(r"[a-f0-9]{64}", sha):
+            missing_sha.append(path)
+
+        exp = expected.get(path)
+        if exp is not None and (size != int(exp["bytes"]) or sha != exp["sha256"].lower()):
+            mismatched.append(
+                {
+                    "path": path,
+                    "expected_bytes": int(exp["bytes"]),
+                    "actual_bytes": size,
+                    "expected_sha256": exp["sha256"].lower(),
+                    "actual_sha256": sha,
+                }
+            )
+        inventory_files.append(
+            {"path": path, "id": file_id, "size": size, "sha256": sha}
+        )
+
+    missing_remote = sorted(set(expected) - seen_paths)
+    extra_remote = sorted(seen_paths - set(expected))
+    if (
+        dup_paths
+        or dup_ids
+        or missing_sha
+        or missing_remote
+        or extra_remote
+        or mismatched
+    ):
+        raise ValueError(
+            json.dumps(
+                {
+                    "remote_subpath": subpath,
+                    "duplicate_paths": dup_paths[:10],
+                    "duplicate_ids": dup_ids[:10],
+                    "missing_remote_sha256": missing_sha[:10],
+                    "missing_remote_paths": missing_remote[:10],
+                    "extra_remote_paths": extra_remote[:10],
+                    "mismatched": mismatched[:10],
+                }
+            )
+        )
+
+    inventory_files.sort(key=lambda entry: entry["path"])
+    result = {
+        "remote_subpath": subpath,
+        "file_count": len(inventory_files),
+        "total_bytes": sum(entry["size"] for entry in inventory_files),
+        "verified_sha256": True,
+        "files": inventory_files,
+    }
+    if out_inventory is not None:
+        out_inventory.parent.mkdir(parents=True, exist_ok=True)
+        out_inventory.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return {k: v for k, v in result.items() if k != "files"}
+
+
 def restore_check(items: list[dict], *, fetcher=None) -> list[dict]:
     def default_fetch(uri: str, dest: Path) -> None:
         subprocess.run(["rclone", "copyto", uri, str(dest)], check=True, timeout=300)
@@ -194,6 +315,15 @@ if __name__ == "__main__":
     p_verify.add_argument("src", type=Path)
     p_verify.add_argument("remote_subpath")
 
+    p_checksum = sub.add_parser("checksum")
+    p_checksum.add_argument("sha256_file", type=Path)
+    p_checksum.add_argument("remote_subpath")
+
+    p_audit = sub.add_parser("audit")
+    p_audit.add_argument("manifest_json", type=Path)
+    p_audit.add_argument("remote_subpath")
+    p_audit.add_argument("out_inventory", nargs="?", type=Path, default=None)
+
     p_restore = sub.add_parser("restore-check")
     p_restore.add_argument("spec_json", type=Path)
 
@@ -206,6 +336,17 @@ if __name__ == "__main__":
         )
     elif args.action == "verify":
         subprocess.run(verify_cmd(args.src, args.remote_subpath), check=True)
+    elif args.action == "checksum":
+        subprocess.run(checksum_cmd(args.sha256_file, args.remote_subpath), check=True)
+    elif args.action == "audit":
+        print(
+            json.dumps(
+                inventory_audit(
+                    args.manifest_json, args.remote_subpath, args.out_inventory
+                ),
+                indent=2,
+            )
+        )
     else:
         spec = json.loads(args.spec_json.read_text(encoding="utf-8"))
         print(json.dumps(restore_check(spec), indent=2))

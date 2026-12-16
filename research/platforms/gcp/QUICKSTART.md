@@ -1,249 +1,125 @@
 # GCP quick start
 
-Run commands locally from `research/platforms/gcp`. Read [execution modes](../gcp_execution_modes.md).
-Use `python3 check_readiness.py --strict` for a read-only check of clean GCP
-inventories, private subnet access, worker identity, enabled/held APIs, live
-TaCo artifact resolution and isolated `psl-gdrive:` state.
-The native profiles derive from previously qualified hosts. The development
-wrapper, shared artifact resolver and Batch CPU path are qualified. IAP
-development, Batch G4 and Workflows remain unqualified. Existing experiment
-launchers are fallbacks.
+Operational guide for `research/platforms/gcp` (agent-independent across Codex,
+Gemini, Claude and local shells). Read [execution modes](../gcp_execution_modes.md),
+[workflow](gcp_workflow.md), [CPU qualification](BATCH_QUALIFICATION.md),
+[GPU plan](BATCH_GPU_QUALIFICATION.md), [Workflows plan](WORKFLOWS_QUALIFICATION.md)
+and [archival policy](ARCHIVAL_POLICY.md).
 
-## Development
+## 1. Readiness and switching coding agents
 
-Validate current region, quota, price, budget and private subnet before
-provisioning. Resolve the live manifest without downloading payloads:
+Run one read-only check before any infrastructure action or session handoff:
 
 ```sh
-python3 plan.py artifact taco --check-remote
-python3 plan.py dev taco-g4 us-central1-b psl-dev-taco 45
-python3 plan.py dev smolwam-l4 us-central1-b psl-dev-smoke 45
+cd research/platforms/gcp
+python3 check_readiness.py --strict
 ```
 
-The planner prints one native create command. It does not execute it. Use
-`python3 plan.py template taco-g4 psl-tmpl-taco-g4-v1` to render the reusable
-Compute Engine instance template command from `hosts.json` + `dev_startup.sh`
-without executing it. Use a fresh instance name and generate the deadline
-immediately before the approved request. Verify provider DELETE time, restart
-policy, auto-delete disk and absence of external IP before connecting:
+Any agent resumes from [NEXT.md](../../NEXT.md), [HANDOFF.md](../../HANDOFF.md)
+and `check_readiness.py --strict` without session-specific state:
+- **Authenticated CLI:** `gcloud` (`predictive-state-learning`), deterministic Python tools (`plan.py`, `batch_fixture.py`, `batch_g4.py`, `archive.py`, `ledger.py`, `check_readiness.py`), and `rclone v1.76.1` (`psl-gdrive:`).
+- **Official skills & MCP:** `google-cloud-developer` plugin (`gcloud`, `finding-google-skills`, `retrieving-developer-knowledge`, `google-cloud-recipe-auth`, `google-cloud-recipe-onboarding`). `developerknowledge.googleapis.com` is disabled (`Forbidden`/HTTP 403); official Compute Engine and Cloud Logging MCP templates remain disabled in [mcp.readonly.example.toml](mcp.readonly.example.toml) (`workflows.googleapis.com` also stays disabled).
+
+## 2. Starting development mode (Compute Engine)
+
+Use `plan.py` to render (never auto-execute) a private COS VM or reusable host template:
+
+```sh
+python3 plan.py dev taco-g4 us-central1-b psl-dev-taco 45
+python3 plan.py dev smolwam-l4 us-central1-b psl-dev-smoke 45
+python3 plan.py template taco-g4 psl-tmpl-taco-g4-v1
+```
+
+Before connecting, verify provider `DELETE` deadline, `--no-restart-on-failure`,
+auto-delete disk and absence of external IP:
 
 ```sh
 gcloud compute instances describe psl-dev-taco --zone=us-central1-b --project=predictive-state-learning --format='json(scheduling,disks,networkInterfaces)'
 gcloud compute ssh psl-dev-taco --zone=us-central1-b --project=predictive-state-learning --tunnel-through-iap
 ```
 
-On the host, create a directory in persistent VM scratch, outside the COS
-read-only root. Copy only reviewed source files into it. Example with a
-local checkout packaged as `editable.tar`:
+Mount editable source under `/var/lib/psl-dev/code` (outside read-only COS root),
+stage pinned inputs via `../smolwam/object_storage.py` (`SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt`),
+and run the pinned container with `--network=none` so processes can be restarted
+inside `psl-debug` (`sudo docker start -ai psl-debug`) within the VM lifetime.
+
+### OS Login status (re-verified 16 December 2026)
+
+Read-only inspection confirmed `enable-oslogin: true` in project metadata, while
+`gcloud compute os-login describe-profile --project=predictive-state-learning`
+returned `{"name": "104500187873672029196"}` with zero POSIX accounts and zero
+SSH keys. The active consumer Gmail identity remains external to standalone
+organization `871385632658` under `iam.allowedPolicyMemberDomains`
+([access diagnosis](../smolwam/gcp_execution_access_2026-12-13.md)). Keep
+headless Compute Engine execution (non-interactive startup script + exact-object
+GCS recovery) as the qualified fallback; owner action to enable interactive IAP
+is supplying an org-eligible Cloud Identity/Workspace user.
+
+## 3. Reusing runtime artifacts
+
+Never rebuild images or re-download datasets when a valid pinned artifact exists:
 
 ```sh
-gcloud compute scp editable.tar psl-dev-taco:/tmp/editable.tar --zone=us-central1-b --project=predictive-state-learning --tunnel-through-iap
+python3 plan.py artifact taco --check-remote
 ```
 
-On the VM:
+Checks expiry (`2026-12-30T11:51:00Z`), `@sha256:` image digest, `#<generation>`
+input pin and remote byte size without downloading bytes.
+
+## 4. Estimating costs
+
+Price every candidate allocation at zero credit offset before requesting approval:
 
 ```sh
-sudo test -f /var/lib/psl-dev/driver-ready
-sudo mkdir -p /var/lib/psl-dev/{code,inputs,out}
-sudo tar --no-same-owner -xf /tmp/editable.tar -C /var/lib/psl-dev/code
-sudo chown -R "$(id -u):$(id -g)" /var/lib/psl-dev/code
-sudo env LD_LIBRARY_PATH=/var/lib/nvidia/lib64 /var/lib/nvidia/bin/nvidia-smi
+python3 plan.py cost taco-g4 15
+python3 plan.py cost smolwam-l4 15 --egress-gib 1.0
 ```
 
-Use the selected artifact record for `IMAGE`, `INPUT_URI` and `INPUT_SHA256`.
-Stage the exact input through the existing trusted SDK and Storage helper,
-never by giving the research container access to the metadata identity.
-For TaCo the archive is an uncompressed tar. The source of
-`object_storage.py` is `../smolwam/object_storage.py`. Copy it to
-`/var/lib/psl-dev/object_storage.py` through IAP before running this host
-command:
+Reprice against live console/billing SKUs immediately before execution approval.
+
+## 5. Preparing an authorized experiment (Batch)
+
+- **CPU path (qualified & closed — do not repeat):** `batch_fixture.py` proved
+  private subnet execution (`psl-batch-probe-1216c`), `roles/batch.agentReporter`,
+  `SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt`, exact-generation verification,
+  and active-task cancellation (`1216b`: ~165.4 s cancellation-to-terminal, ~287.2 s
+  admission-to-terminal). See [BATCH_QUALIFICATION.md](BATCH_QUALIFICATION.md).
+- **GPU preflight path (prepared & locally tested; requires separate approval):**
 
 ```sh
-SDK=gcr.io/google.com/cloudsdktool/google-cloud-cli@sha256:558671688c91ef65a29b78feccc09f33096aa976ff7b47d61c863e355469a583
-sudo docker run --rm --network host -e SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt -v /var/lib/psl-dev:/stage "$SDK" /usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3 /stage/object_storage.py get "$INPUT_URI" /stage/inputs.tar
-printf '%s  %s\n' "$INPUT_SHA256" /var/lib/psl-dev/inputs.tar | sudo sha256sum --check
-sudo tar --no-same-owner -xf /var/lib/psl-dev/inputs.tar -C /var/lib/psl-dev/inputs
-sudo docker pull "$IMAGE"
-sudo docker run --name psl-debug --runtime=nvidia --network=none --hostname=localhost --cap-drop=ALL --security-opt=no-new-privileges -e NVIDIA_VISIBLE_DEVICES=nvidia.com/gpu=all -v /var/lib/nvidia/bin:/opt/nvidia-bin:ro -v /var/lib/nvidia/lib64:/opt/driver:ro -v /var/lib/psl-dev/code:/code -v /var/lib/psl-dev/inputs:/inputs:ro -v /var/lib/psl-dev/out:/out -it "$IMAGE" bash
+python3 batch_g4.py psl-batch-g4-qual-01 --profile taco-g4 --template psl-tmpl-taco-g4-v1 > /tmp/g4-qual.json
+python3 batch_g4.py psl-batch-l4-qual-01 --profile smolwam-l4 > /tmp/l4-qual.json
 ```
 
-The development shell does not start a scientific entry point. Edit mounted
-source and restart a process in the shell or use `sudo docker start -ai
-psl-debug` after exit. For graphics preflight consult the platform guest script.
-Before deleting, recover the required outputs to persistent storage or the
-operator archive and verify hashes. Stage via the trusted exact-object helper
-or copy out through IAP. Verify both inventories after deletion:
+Keep `maxRetryCount: 0`, `TACO_NONSTEPPING=1`, `noExternalIpAddress: true`, and
+use `ledger.py` to record each attempt in append-only JSONL (credentials rejected).
+
+## 6. Submitting, monitoring, recovering, cancelling and cleaning up
+
+Only submit after explicit owner authorization and budget lock:
 
 ```sh
-gcloud compute instances delete psl-dev-taco --zone=us-central1-b --project=predictive-state-learning
-gcloud compute instances list --project=predictive-state-learning --filter='name=psl-dev-taco'
-gcloud compute disks list --project=predictive-state-learning --filter='name=psl-dev-taco'
-```
-
-## OS Login blocker
-
-Prior verified policy restricts IAM to the organization principal set.
-The active consumer Gmail identity is external to OS Login even with
-project and organization administrative roles. The organization-scoped
-`roles/compute.osLoginExternalUser` grant to this identity was rejected by
-domain-restricted sharing. IAP forwarding permission already exists.
-The live profile query returned zero POSIX accounts and zero SSH keys. A fresh
-effective-policy query through the Org Policy API was unavailable because that
-API is disabled. See the [verified historical diagnosis](../smolwam/gcp_execution_access_2026-12-13.md).
-
-Minimum owner action is to identify an existing managed Cloud Identity
-or Google Workspace user **belonging to this project's parent organization
-and allowed by its IAM principal restriction**, if one exists. A Gmail
-account with administrative roles, or a managed user in an unrelated
-organization, is still external for OS Login. Verify the eligible user's
-OS Login profile, instance access and IAP permission with that identity.
-No eligible directory user was verified in the standalone organization.
-If none exists, continue headless. Supporting an external human would require
-an independently authorized organization-level path for the External User role,
-consistent with the effective principal restrictions. No policy change is proposed.
-
-
-## Build and artifact reuse
-
-Treat `artifacts.json` as a dated reference. Use the resolver before building
-or transferring bytes. It checks expiry, pin format, live registry and object
-generation/size. Verify the SHA after transfer. A missing catalog entry is
-insufficient reason to rebuild. Consult the corresponding platform record
-for other archived inputs and check its retention first.
-
-For a **future approved** publication, validate the Docker buildx runner and
-private auth, then use BuildKit's direct digest export. This avoids
-docker-save and recompression. Example from a native amd64 build host:
-
-```sh
-docker buildx build --platform linux/amd64 --metadata-file build-metadata.json --output "type=image,name=$IMAGE_REPO,push-by-digest=true,name-canonical=true,push=true" .
-```
-
-Set `IMAGE_REPO` to an approved private package without tag or digest.
-Recheck the emitted digest in Artifact Registry. Optional registry cache
-flags are `--cache-from type=registry,ref=$CACHE_REF` and
-`--cache-to type=registry,ref=$CACHE_REF,mode=max`. Use a separately approved
-mutable cache ref with lifecycle and dedicated permissions. Never write a
-mutable cache to the shared immutable repository. This publication path is
-prepared and untested. The existing TaCo image and storage are unchanged.
-
-## Batch CPU qualification
-
-Render the runnable and fixture locally. The job uses one task and one
-private CPU VM, no automatic retry, a five-minute task timeout, a fixed
-container digest and an exact-object read/write contract. The task only
-reads a short synthetic string, records its hash, and creates a result and
-receipt. It never imports scientific code or stages TaCo assets.
-
-```sh
-WORK=$(mktemp -d)
-RUN=psl-batch-probe-001
-python3 batch_fixture.py input "$WORK/fixture.txt"
-python3 batch_fixture.py job "$RUN" 123 > "$WORK/example.json"
-python3 -m pytest -q test_workflow.py
-```
-
-**After separate live approval**, use a fresh run ID. Stage the fixture and
-replace the example generation with the actual one:
-
-```sh
-URI="gs://predictive-state-learning-p1-artifacts/inputs/$RUN/fixture.txt"
-gcloud storage cp --if-generation-match=0 "$WORK/fixture.txt" "$URI"
-GEN=$(gcloud storage objects describe "$URI" --format='value(generation)')
-python3 batch_fixture.py job "$RUN" "$GEN" > "$WORK/job.json"
-gcloud batch jobs submit "$RUN" --location=us-central1 --project=predictive-state-learning --config="$WORK/job.json"
+gcloud batch jobs submit "$RUN" --location=us-central1 --project=predictive-state-learning --config=/tmp/job.json
 gcloud batch jobs describe "$RUN" --location=us-central1 --project=predictive-state-learning --format='json(status)'
-python3 batch_fixture.py verify "$RUN"
-gcloud batch jobs delete "$RUN" --location=us-central1 --project=predictive-state-learning
+gcloud logging read "labels.batch_job_id=\"$RUN\"" --project=predictive-state-learning --limit=50
 ```
 
-Start an independent operator clock before submission. Cancel by deleting the
-job at the 15-minute admission-to-teardown limit, including if queued. Verify
-the terminal job and actual VM/disk inventory using the Batch job UID/labels
-or operation record. Keep the operator available through cleanup. Task
-maxRunDuration bounds the task, with queue time and provisioning separate.
-Retry neither tasks nor submit automatically. On successful independent
-verification archive the run receipt and remove only the fixture generations
-with approval. For a live cancellation test use a separate unique synthetic
-job and the same small budget. No persistent controller is required.
+1. **Recover outputs:** Verify exact-generation GCS receipt and SHA-256 (`batch_fixture.py verify "$RUN"` or platform `recovery_gate.py`).
+2. **Cancel on wall-clock limit:** `gcloud batch jobs cancel "$RUN" --location=us-central1 --project=predictive-state-learning`, wait for terminal state (reserve ≥240 s based on measured 165.4 s teardown), export job/task JSON locally outside Git, then `gcloud batch jobs delete`.
+3. **Verify zero residual compute:** Run `python3 check_readiness.py --strict` to confirm `0` instances, disks, MIGs, templates, Batch jobs and pending Compute operations.
+4. **Future durable supervision:** [workflows_batch_supervisor.yaml](workflows_batch_supervisor.yaml) is the draft Cloud Workflows template (`workflows.googleapis.com` disabled; see [WORKFLOWS_QUALIFICATION.md](WORKFLOWS_QUALIFICATION.md)).
 
-The Batch CPU qualification passed and closed across private networking,
-`roles/batch.agentReporter`, `SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt`
-for bundled Python HTTPS calls, exact-generation receipt/result verification and
-active-task cancellation (`1216a`/`1216c`/`1216b`). See the
-[qualification record](BATCH_QUALIFICATION.md). Measured cancellation latency on
-`1216b` was ~165 s from `CANCELLATION_IN_PROGRESS` to `CANCELLED` (~287 s from
-admission to terminal), so reserve at least ~3 minutes for teardown in any
-future Workflows or operator supervision and keep independent VM/disk checks.
+## 7. Archiving completed evidence and recovering interrupted transfers
 
-For the approved cancellation test, render a distinct job and wait for its
-create-only started marker. Then use native cancellation and preserve job/task
-status before deletion:
+Operator-side only (never expose `rclone.conf` or Drive tokens to GCP workers or Git):
 
 ```sh
-CANCEL_RUN=psl-batch-probe-cancel-001
-python3 batch_fixture.py job "$CANCEL_RUN" 1 --cancel-fixture > "$WORK/cancel.json"
-gcloud batch jobs submit "$CANCEL_RUN" --location=us-central1 --project=predictive-state-learning --config="$WORK/cancel.json"
-gcloud storage objects describe "gs://predictive-state-learning-p1-artifacts/runs/$CANCEL_RUN/started.json" --format='value(generation)'
-gcloud batch jobs cancel "$CANCEL_RUN" --location=us-central1 --project=predictive-state-learning
-gcloud batch jobs describe "$CANCEL_RUN" --location=us-central1 --project=predictive-state-learning --format=json > "$WORK/cancel-status.json"
+python3 archive.py freeze my-bundle /path/to/src /tmp/psl-archive-manifests
+python3 archive.py upload /path/to/src my-bundle --dry-run
+python3 archive.py upload /path/to/src my-bundle
+python3 archive.py checksum /tmp/psl-archive-manifests/my-bundle.sha256 my-bundle
+python3 archive.py audit /tmp/psl-archive-manifests/my-bundle.manifest.json my-bundle /tmp/psl-archive-manifests/my-bundle.drive_inventory.json
+python3 archive.py restore-check /tmp/psl-archive-manifests/restore_spec.json
 ```
 
-The marker command must succeed while the task is running. Generation 1 is
-unused by the cancellation-only runnable. If pending, poll within the same
-15-minute budget. Cancel at the budget deadline even if never started and
-record that as an incomplete cancellation test. Wait for terminal state
-before final export, then delete and independently check VM and disk inventory.
-
-### G4 qualification hold
-
-Use `hosts.json` and the live TaCo artifact record to draft the single full
-G4 host selection after CPU acceptance. Reuse pinned driver, exact input
-and the existing TaCo zero-command preflight. `batch_g4.py` renders the
-non-stepping G4 Batch preflight spec (`--template` optional, `maxRetryCount: 0`,
-`TACO_NONSTEPPING=1`, pinned digest and exact input generation) and never
-submits; `ledger.py` validates append-only JSONL attempt logs; and
-`workflows_batch_supervisor.yaml` is a **draft / un-deployed** Cloud Workflows
-supervision template reserving 240 s for Batch teardown (`workflows.googleapis.com`
-remains disabled). Verify Batch OS agent compatibility, private driver access,
-NVIDIA device injection and hardware Vulkan before policy and sensor checks.
-Batch's container runtime and manual GPU driver path need live validation. Do
-not copy the CPU job and change only the machine type. Keep scientific commands
-disabled. Require separate G4 authorization and a quoted deadline, verified
-teardown and artifact budget after CPU qualification. The existing GCE fallback
-remains available under separate authorization.
-
-## Official agent tools
-
-Discover applicable Google skills at [google/skills](https://github.com/google/skills).
-The verified Google Cloud Developer bundle contains gcloud syntax validation,
-auth/onboarding guidance and official documentation discovery. Use published
-skill instructions across compatible agents, or consult the same primary docs
-directly. The installed Agents CLI is for agent application projects and is
-unnecessary for deterministic fixture execution.
-
-The disabled `mcp.readonly.example.toml` shows remote endpoints for Codex.
-For other agents use the same HTTPS URLs with the client's authenticated MCP
-configuration. Capability is bounded by the identity's IAM grants and exposed
-tools. Restrict to instance/operation inspection, quotas, log queries,
-monitoring reads and object metadata. If the client cannot reliably limit tools,
-keep the entry disabled or use gcloud with a separately scoped read identity.
-Developer Knowledge at `https://developerknowledge.googleapis.com/mcp` is a
-documentation service with separate auth. No credentials were created,
-installed or exported. Use short-lived OAuth and avoid saved service account
-keys. Do not paste credentials into messages or run manifests. Bulk exact
-transfers, submissions and verification stay in deterministic code. See
-[Google Cloud MCP authentication](https://docs.cloud.google.com/mcp/authenticate-mcp)
-and [server catalog](https://docs.cloud.google.com/mcp/supported-products).
-
-## Long-term archival
-
-Keep Google Cloud Storage for active workload inputs, outputs and independent
-recovery, and Artifact Registry for reusable runnable images. Google Drive
-(Google AI Pro, 5 TB Google One) is the primary long-term archive destination
-for completed artifacts, permitted datasets, checkpoints, runtime archives,
-videos and evidence, using `archive.py` (one-way resumable `rclone` transfers
-with `--immutable --checksum`, frozen manifests and independent restore checks)
-from an operator host (never exposing personal Drive credentials to experiment
-workers). Keep existing LaCie archives intact until migration and independent
-restore verification complete. See [ARCHIVAL_POLICY.md](ARCHIVAL_POLICY.md).
+If an upload is interrupted, re-run `archive.py upload` (`copy --immutable --drive-skip-gdocs`, never `sync`/`move`/`dedupe`/`delete`), then run `checksum` + `audit` + `restore-check`. If a Testing OAuth refresh token expires (~7 days), run `rclone config reconnect psl-gdrive:` locally using the same Client ID. Keep LaCie and GCS sources untouched until independent restore verification is signed off.

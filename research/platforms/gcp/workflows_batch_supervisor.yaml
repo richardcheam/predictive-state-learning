@@ -4,10 +4,12 @@
 # Bounded Cloud Batch supervisor template:
 # - Rejects non-zero maxRetryCount.
 # - Submits deterministically by job_id (reconciles 409 ALREADY_EXISTS via jobs.get).
-# - Polls until terminal state or deadline, cancels cleanly on deadline, and reserves
-#   at least 240 s for Batch cancellation-to-terminal teardown (measured ~165.4 s on 1216b).
-# - Deletes the Batch job record after preserving status; VM/disk inventory checks and
-#   independent GCS receipt/hash verification remain external to this workflow.
+# - Enforces separate queue deadline (max_queue_seconds) and total wait deadline (max_wait_seconds).
+# - Cancels cleanly on deadline/queue timeout and reserves at least 240 s for Batch
+#   cancellation-to-terminal teardown (measured ~165.4 s on CPU probe 1216b).
+# - Optionally performs a read-only GCS receipt metadata check (googleapis.storage.v1.objects.get)
+#   when receipt_bucket and receipt_object are supplied; full byte/SHA-256 verification and
+#   Compute VM/disk inventory checks remain external to this workflow.
 
 main:
   params: [args]
@@ -18,14 +20,20 @@ main:
           - location: ${args.location}
           - job_id: ${args.job_id}
           - job_body: ${args.job_body}
+          - max_queue_seconds: ${default(map.get(args, "max_queue_seconds"), 300)}
           - max_wait_seconds: ${default(map.get(args, "max_wait_seconds"), 900)}
           - teardown_reserve_seconds: ${default(map.get(args, "teardown_reserve_seconds"), 240)}
           - poll_interval_seconds: ${default(map.get(args, "poll_interval_seconds"), 15)}
+          - receipt_bucket: ${default(map.get(args, "receipt_bucket"), "")}
+          - receipt_object: ${default(map.get(args, "receipt_object"), "")}
           - job_name: ${"projects/" + project + "/locations/" + location + "/jobs/" + job_id}
           - parent: ${"projects/" + project + "/locations/" + location}
           - start_time: ${sys.now()}
+          - queue_deadline: ${start_time + max_queue_seconds}
           - deadline: ${start_time + max_wait_seconds}
           - cancelled_by_deadline: false
+          - cancel_reason: ""
+          - receipt_meta: null
 
     - validate_no_retry:
         switch:
@@ -61,8 +69,14 @@ main:
     - check_terminal_or_deadline:
         switch:
           - condition: ${job_state.status.state in ["SUCCEEDED", "FAILED", "CANCELLED", "DELETION_IN_PROGRESS"]}
-            next: delete_job_record
+            next: maybe_check_receipt
+          - condition: ${job_state.status.state in ["QUEUED", "SCHEDULED"] and sys.now() >= queue_deadline}
+            assign:
+              - cancel_reason: "queue_deadline_exceeded"
+            next: cancel_on_deadline
           - condition: ${sys.now() >= deadline}
+            assign:
+              - cancel_reason: "execution_deadline_exceeded"
             next: cancel_on_deadline
         next: sleep_before_poll
 
@@ -98,9 +112,9 @@ main:
     - check_cancel_terminal:
         switch:
           - condition: ${job_state.status.state in ["SUCCEEDED", "FAILED", "CANCELLED", "DELETION_IN_PROGRESS"]}
-            next: delete_job_record
+            next: maybe_check_receipt
           - condition: ${sys.now() >= cancel_deadline}
-            next: delete_job_record
+            next: maybe_check_receipt
         next: sleep_cancel_poll
 
     - sleep_cancel_poll:
@@ -108,6 +122,27 @@ main:
         args:
           seconds: ${poll_interval_seconds}
         next: poll_cancel_terminal
+
+    - maybe_check_receipt:
+        switch:
+          - condition: ${receipt_bucket != "" and receipt_object != ""}
+            next: get_receipt_metadata
+        next: delete_job_record
+
+    - get_receipt_metadata:
+        try:
+          call: googleapis.storage.v1.objects.get
+          args:
+            bucket: ${receipt_bucket}
+            object: ${receipt_object}
+          result: receipt_meta
+        except:
+          as: receipt_err
+          steps:
+            - record_receipt_missing:
+                assign:
+                  - receipt_meta:
+                      error: ${receipt_err.message}
 
     - delete_job_record:
         try:
@@ -124,7 +159,10 @@ main:
     - finish:
         return:
           job_id: ${job_id}
+          job_uid: ${default(map.get(job_state, "uid"), "")}
           final_state: ${job_state.status.state}
           cancelled_by_deadline: ${cancelled_by_deadline}
+          cancel_reason: ${cancel_reason}
+          receipt_metadata: ${receipt_meta}
           status_events: ${default(map.get(job_state.status, "statusEvents"), [])}
-          reminder: "verify VM/disk inventory and independent GCS receipt outside workflow"
+          takeover_note: "verify VM/disk inventory and independent SHA-256 receipt recovery outside workflow"
