@@ -82,3 +82,5 @@ $0.20 operations. At 1.32 for VAT and FX this is $4.86 gross zero offset. The
 estimated US$1.53 residual leaves US$3.33 incremental authorization required.
 This is a capped scenario using the previously qualified shape. Reprice before
 commitment. No replacement GPU session or paid preparation authorized here.
+
+The macOS launchd fixture finished independently of its submitting shell. All four mocked supervision and teardown cases also passed under launchd. Live GCP operator service configuration remains to be verified before an authorized launch.
