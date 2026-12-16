@@ -41,7 +41,17 @@ def run_fixture(transfer, source, target, folder):
     transfer("put", target + "/receipt.json", receipt)
 
 
-def job(run, generation):
+def wait_for_cancellation(transfer, target, folder):
+    import time
+
+    started = folder / "started.json"
+    started.write_text(json.dumps({"fixture": "psl-batch-cancel-v1", "started": True}))
+    transfer("put", target + "/started.json", started)
+    time.sleep(210)
+    raise RuntimeError("Cancellation window elapsed")
+
+
+def job(run, generation, *, cancel=False):
     if not re.fullmatch(r"psl-batch-probe-[a-z0-9-]{1,34}", run) or not re.fullmatch(
         r"[1-9][0-9]*", generation
     ):
@@ -68,6 +78,16 @@ def job(run, generation):
             f"    run_fixture(transfer, {source!r}, {target!r}, Path(folder))",
         ]
     )
+    if cancel:
+        code = "\n".join(
+            [
+                helper,
+                "import tempfile",
+                inspect.getsource(wait_for_cancellation),
+                "with tempfile.TemporaryDirectory() as folder:",
+                f"    wait_for_cancellation(transfer, {target!r}, Path(folder))",
+            ]
+        )
     return {
         "labels": {"psl-run": run, "psl-mode": "qualification"},
         "taskGroups": [
@@ -164,6 +184,7 @@ if __name__ == "__main__":
     render = sub.add_parser("job")
     render.add_argument("run")
     render.add_argument("generation")
+    render.add_argument("--cancel-fixture", action="store_true")
     recover = sub.add_parser("verify")
     recover.add_argument("run")
     args = parser.parse_args()
@@ -171,6 +192,10 @@ if __name__ == "__main__":
         with args.path.open("xb") as stream:
             stream.write(FIXTURE)
     elif args.action == "job":
-        print(json.dumps(job(args.run, args.generation), indent=2))
+        print(
+            json.dumps(
+                job(args.run, args.generation, cancel=args.cancel_fixture), indent=2
+            )
+        )
     else:
         verify(args.run)

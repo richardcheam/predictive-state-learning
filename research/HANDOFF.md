@@ -3,8 +3,9 @@
 **GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
 has local native development plans, live read-only artifact resolution,
 a locally validated Batch CPU fixture and disabled MCP examples. IAP development
-still requires an eligible OS Login identity. Batch live qualification requires
-API activation, least-privilege checks and explicit CPU spend approval. The
+still requires an eligible OS Login identity. Batch CPU qualification is authorized and its API is enabled. Submission
+is blocked by missing worker Batch Agent Reporter. See the
+[qualification checkpoint](platforms/gcp/BATCH_QUALIFICATION.md). The
 existing qualified GCE launchers remain available under their approval gates.
 
 Read [AGENTS.md](../AGENTS.md), [NEXT.md](NEXT.md) and [strategy.md](strategy.md)

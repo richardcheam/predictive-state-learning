@@ -62,3 +62,12 @@ def test_fixture_receipt(tmp_path, data):
         "generation": "2",
         "sha256": sha(raw),
     }
+
+
+def test_cancellation_fixture_is_bounded():
+    task = job("psl-batch-probe-cancel", "1", cancel=True)["taskGroups"][0]["taskSpec"]
+    code = task["runnables"][0]["container"]["commands"][-1]
+    compile(code, "<batch-cancel>", "exec")
+    assert "/started.json" in code and "time.sleep(210)" in code
+    assert "run_fixture(" not in code
+    assert task["maxRetryCount"] == 0 and task["maxRunDuration"] == "300s"

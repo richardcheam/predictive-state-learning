@@ -1196,3 +1196,7 @@ From 8e74ab4, verified clean synchronized PR #18 and stacked #17/#16, no live VM
 ### 2026-12-16 · Research operator · GCP workflow checkpoint
 
 From 65faf7b, added development host plans, immutable artifact resolution, synthetic private Batch job and disabled MCP examples. Four local tests and Batch v1 schema validation passed. Live TaCo digest and input generation verified without download. No live infrastructure mutation. OS Login remains blocked for the consumer account. See quick start for minimal qualification authorization.
+
+### 2026-12-16 · Research operator · Batch qualification blocked at IAM
+
+From 6b7cc51, enabled the authorized Batch API. Verified private subnet, worker identity and bounded budget. Worker lacks Batch Agent Reporter. No job, fixture upload, VM or disk. Prepared native cancellation fixture and exact minimum grant request. No IAM mutation or G4 qualification.

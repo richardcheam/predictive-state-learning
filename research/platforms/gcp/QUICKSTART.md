@@ -85,13 +85,17 @@ The live profile query returned zero POSIX accounts and zero SSH keys. A fresh
 effective-policy query through the Org Policy API was unavailable because that
 API is disabled. See the [verified historical diagnosis](../smolwam/gcp_execution_access_2026-12-13.md).
 
-Minimum owner action is to identify an existing organization-eligible
-managed account within the allowed principal set, if available. Verify IAP
-TCP forwarding, OS Login profile/key and the already scoped IAP ingress using
-that account. If it lacks permissions, approve only the necessary instance
-or network-scoped grants. If there is no eligible identity, interactive
-development stays blocked. Use the existing headless path. No new IAM binding,
-organization policy exception or external address was applied.
+Minimum owner action is to identify an existing managed Cloud Identity
+or Google Workspace user **belonging to this project's parent organization
+and allowed by its IAM principal restriction**, if one exists. A Gmail
+account with administrative roles, or a managed user in an unrelated
+organization, is still external for OS Login. Verify the eligible user's
+OS Login profile, instance access and IAP permission with that identity.
+No eligible directory user was verified in the standalone organization.
+If none exists, continue headless. Supporting an external human would require
+an independently authorized organization-level path for the External User role,
+consistent with the effective principal restrictions. No policy change is proposed.
+
 
 ## Build and artifact reuse
 
@@ -157,18 +161,30 @@ verification archive the run receipt and remove only the fixture generations
 with approval. For a live cancellation test use a separate unique synthetic
 job and the same small budget. No persistent controller is required.
 
-Minimum owner authorization is **Batch API activation**, one CPU fixture
-and one bounded cancellation fixture within a **US$0.10 gross proposed
-reserve**, and uses of the existing private VPC, registry and GCS prefixes.
-Reprice before launch. Enabling Batch creates its Google-managed service
-agent. Check permission for the submitting operator to create/read/delete
-Batch jobs and act as the worker. If absent, authorize only Batch Job Editor
-on this project and Service Account User scoped to the worker or an
-equivalent narrower role. Check the worker's Batch Agent Reporter permissions,
-logging and exact-object access. If absent, authorize only the required grant
-on the existing worker. No IAM changes were made. See
-[Batch prerequisites](https://docs.cloud.google.com/batch/docs/get-started) and
-[private networking](https://docs.cloud.google.com/batch/docs/job-without-external-access).
+The Batch API is enabled. Live submission stopped before staging because
+the worker lacks project-scoped `roles/batch.agentReporter`. Approve only that
+grant first. See the [live checkpoint](BATCH_QUALIFICATION.md) for read-only
+permission evidence and the US$0.10 envelope. Verify submitter permissions
+and the Google-managed Batch service agent before use.
+
+For the approved cancellation test, render a distinct job and wait for its
+create-only started marker. Then use native cancellation and preserve job/task
+status before deletion:
+
+```sh
+CANCEL_RUN=psl-batch-probe-cancel-001
+python3 batch_fixture.py job "$CANCEL_RUN" 1 --cancel-fixture > "$WORK/cancel.json"
+gcloud batch jobs submit "$CANCEL_RUN" --location=us-central1 --project=predictive-state-learning --config="$WORK/cancel.json"
+gcloud storage objects describe "gs://predictive-state-learning-p1-artifacts/runs/$CANCEL_RUN/started.json" --format='value(generation)'
+gcloud batch jobs cancel "$CANCEL_RUN" --location=us-central1 --project=predictive-state-learning
+gcloud batch jobs describe "$CANCEL_RUN" --location=us-central1 --project=predictive-state-learning --format=json > "$WORK/cancel-status.json"
+```
+
+The marker command must succeed while the task is running. Generation 1 is
+unused by the cancellation-only runnable. If pending, poll within the same
+15-minute budget. Cancel at the budget deadline even if never started and
+record that as an incomplete cancellation test. Wait for terminal state
+before final export, then delete and independently check VM and disk inventory.
 
 ### G4 qualification hold
 
