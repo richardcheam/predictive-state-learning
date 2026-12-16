@@ -1,6 +1,6 @@
 # Research handoff
 
-**16 December · ACTIVE G4 psl-taco-vitasoy-01 us-central1-c**. Only allocation consumed. DELETE 01:54 UTC. See /tmp/psl-taco-vitasoy-01/verified.json and [preparation](platforms/taco/preparation.md). Recover preflight and firm via restore.py with --release after verification. No repeat. $6 cumulative, 600 commands. Never use rejected LaCie verified.tar.
+**16 December · Taco stopped.** Single G4 allocation consumed. Checker FAILED and independent release expired. Zero commands, both cases unattempted. Five bundles restored, cleanup verified. See [terminal report](platforms/taco/preparation.md#16-december--terminal-deployment-failure). No retry, training, P3 or merge. Await Richard.
 
 [AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
 

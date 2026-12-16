@@ -40,3 +40,15 @@ All 542 downloads individually passed. DO NOT USE LaCie verified.tar. Member 2 a
 Replacement input stream passed 542 checks, GCS size 12759736320 and MD5 LH7xdjugeUVTjtKJ/VbOVQ== agree. Generation 1797377425787995, SHA256 d36b708d13f584bcb6b7fbfe80f3c28cf4b0eb16cb611ca2e62d1245c3f393af. Separate 16 MiB LaCie fixture passed. Build 82b3ce2e passed simulation imports then failed on unconditional pytest import at T2-VLA gemma_pytorch.py:3. Build 4cf3c866-247b-40eb-9247-9293e67dacc0 includes upstream frozen dev group (pytest 8.3.5). No GPU yet. 22 + 19 + 50 minutes × $0.006 = $0.546 before tax.
 
 Build 4cf3c866 succeeded 00:23:24 UTC. 15,807,846,842 B taco@sha256:5a05c4c5502412ae10579fb2fd6708a623941ed2065f5c4327addb05c34a4ffa, supervisor generation 1797378852423834 SHA256 7c335d3c2b0d600765219f17e8cfdf3390f8ea3e3be330313a14840a1831333a. $5.91 reserved inclusive. One G4 allocated Iowa c at 00:25 UTC. Lifecycle verified, watchdog starts deletion at 01:52 before provider deadline.
+
+### 16 December · terminal deployment failure
+
+One Spot G4 in us-central1-c, insert 00:25:02 UTC, preempted 01:47:48, operation complete 01:48:00. No retry. Provider DELETE deadline 01:54. The operator session was interrupted before release and only resumed at 09:47. The independent watchdog was not responsible for teardown. No release issued. Bootstrap timed out waiting for the preflight release at minute 40. The allocation remained idle for about 43 additional minutes. Both tasks unattempted, zero commands. No evidence of policy or manipulation performance.
+
+Restored preflight generation 1797381260713408. CUDA solve passed, capability 12.0, JAX GPU 0, Vulkan active, NVIDIA RTX PRO 6000 Blackwell 97887 MiB driver 580.178.04. Isaac checker log reported FAILED despite zero exit. Could not discover nvidia-smi on PATH although /opt/nvidia-bin/nvidia-smi worked. Headless GLFW and display warnings also present. Precise cause of overall verdict unisolated. Worker completed status denotes process exit only. Neither simulation nor checkpoint restoration qualified. No videos, force measurements or motion records.
+
+Future prerequisites only if separately approved: expose driver utility on PATH, fail closed on checker text in both worker and operator, independently supervise recovery before launch and promptly terminate on failed gates or lost operator heartbeat. Never replay a stale release.
+
+Five receipt-bound bundles (planned, two partial, preflight, final) independently restored and checked. Bootstrap generation 1797383102839505. Internal scratch and byte-compared LaCie runs/taco-vitasoy-01/session01. Original rejected input tar remains excluded. Verified empty run inventory for instances, disks, snapshots and addresses. Removed 16 exact GCS generations and untagged Taco digest. Rechecked no live matches. Soft deletion charged conservatively.
+
+Estimate at zero credits, pending bills. 83 minutes × $1.78458/h plus 89 rounded build minutes × $0.006/min, $0.05 disk, $0.10 input storage including soft deletion, $0.03 registry and $0.20 operations/logs/small transfers, times 1.32 gives about $4.47 gross. No further allocation authorized.

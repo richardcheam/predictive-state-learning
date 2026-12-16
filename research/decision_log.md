@@ -1140,3 +1140,7 @@ From 50f17e9, private input stream verified. Build two passed simulator imports 
 ### 2026-12-16 · Research operator · G4 live
 
 From 408df45. Third build passed, private G4 lifecycle verified. Single session consumed. Recover and delete.
+
+### 2026-12-16 · Research operator · Taco stopped
+
+After ed7facc, checker failed despite process success and operator interruption prevented independent release. No policy execution. Provider preemption after 83 minutes. Verified recovery and cleanup. See [terminal report](platforms/taco/preparation.md). Allocation exhausted.
