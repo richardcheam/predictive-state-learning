@@ -23,6 +23,8 @@ force regulation and the causal contribution of tactile input were untested.
 
 ## Runtime and evidence
 
+See the [artifact and offline review inventory](evidence_inventory.md).
+
 Publication build 56aa2d24-8eae-484a-9dc5-2bdc1873cb0b completed in 40m17s.
 The earlier default worker timed out on registry publication. Attempt 03
 verified Isaac compatibility, checkpoint and norm stats, then failed on

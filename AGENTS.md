@@ -93,4 +93,4 @@ Before recommending any architecture, pretrained encoder, learning objective, wo
   - OC01 checkpoints in `~/oc01_stage1_artifacts/`.
 
   The JW01 downloads were deleted; they are public, and their hashes are in `research/experiments/JW01/artifact_sha256.txt`.
-- **Branches on GitHub.** Every PR (#1–#11) is merged except #2, which was closed and superseded by #3. Remote branches are kept only as history. Treat `main` as the only source of truth.
+- **Branches on GitHub.** Treat reviewed main and the synchronized active draft as the authoritative history for their respective scopes. Read [NEXT.md](research/NEXT.md) and [HANDOFF.md](research/HANDOFF.md) for the current stack, exact review pins and live obligations. Confirm against GitHub before edits. Historical authorizations do not reopen completed deployments or permit reuse of spent resource limits.

@@ -1,32 +1,59 @@
-# Research handoff
+# Research handoff · 16 December 2026
 
-**16 December · Taco deployment completed.** Both original Vitasoy tasks succeeded, 285 commands. See [verified result](platforms/taco/result.md). No active VM. Preserve reusable private artifacts through 30 December at latest. [GCP MLOps assessment](platforms/gcp_execution_modes.md) complete. No training, P3 or migration selected.
+Read [AGENTS.md](../AGENTS.md), [NEXT.md](NEXT.md) and [strategy.md](strategy.md)
+first. Richard owns science, spending, execution and merges. Coding agents
+implement approved work and exercise independent judgement. Independent
+scientific review precedes material decisions. The repository and private
+archives are the durable context. No active research execution or new
+expenditure is authorized. P3 remains unselected.
 
-[AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
+## Repository
 
-Before each major scientific decision proactively refresh [current evidence](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update) and the [registry](component_registry.md), including competing releases and contrary findings. Do not wait for failure or owner leads. Record the decision impact. No new direction follows from discovery.
+| Draft | Branch | Base | Verified review boundary |
+|---|---|---|---|
+| [#16](https://github.com/richardcheam/predictive-state-learning/pull/16) | research/cumulative-strategy | main | 1178ed24d533f75fd4d92fdb2c9ffa03b896a706 |
+| [#17](https://github.com/richardcheam/predictive-state-learning/pull/17) | research/physical-knowledge-assessment | #16 branch | 08d5e06c578098cc8d3bb1e7954d89a7eff9467a |
+| [#18](https://github.com/richardcheam/predictive-state-learning/pull/18) | research/contactworld-system-readiness | #17 branch | Use synchronized branch tip. Latest work requires independent review. |
 
-**Review correction · 15 December 2026. Engineering passed. Frozen demonstration gate FAILED (0/4 multimodal).** Both predicates had to hold at boundaries 28, 29 and 30. Insertion on 137 held only at 30 and on 7 at 27, 29 and 30. Both final successes stand. [Offline S2](platforms/contactworld/s2.md) complete. No intervention recommended.
+Main is f359e23297e26c79bf12a385d5a552e3c286d281, verified squash merge of
+#15. All three PRs are open drafts. The active local worktree is
+`/tmp/psl-compression-assessment` on Richard's Mac. Another agent may use a
+regular clone. Fetch, compare local and upstream heads and check the GitHub
+stack before writing. The ZIP records its exact source commit.
 
-**15 December · [ContactWorld completed](platforms/contactworld/deployment.md).** PR #18 research/contactworld-system-readiness. Executed wrapper 0428a8d. All 12 completed, 2/4 multimodal, 1/4 points, 0/4 zero. No causal claim. Session and step allowance exhausted. VM, disk and subnets gone. $1.20 estimated gross pending billing. Preserve private LaCie evidence. 40 live storage objects cleared. Registry deletion blocked by shared immutable tags, no automatic expiry. Resolve security exception before 18 December 06:00 UTC. No visible billing export. See deployment cleanup record. S2 review accepted. No repeat, training, P3 selection or merge.
+## Current evidence and next decisions
 
-PR #18 research/contactworld-system-readiness. Private gallery and figures in LaCie Research/predictive-state-learning/runs/cw-peg-01/private/execution/recovery/us-east1-d/S2/index.html and siblings. No pending compute. Stacked merges still require separate approval.
+- [TaCo result](platforms/taco/result.md) and [artifact inventory](platforms/taco/evidence_inventory.md)
+  cover the two completed Vitasoy rollouts, 285 commands, private recordings
+  and offline recomputation. Neither rerun nor new scientific evaluation is required.
+- [ContactWorld](platforms/contactworld/deployment.md) has a working predictive
+  planner and 12 completed rollouts. The original sustained-insertion gate
+  failed. [S2](platforms/contactworld/s2.md) and [Q1](platforms/contactworld/q1_result.md)
+  preserve the diagnostic review and negative ranking feasibility result.
+  The ContactWorld registry exception requires an owner decision by **18 December
+  06:00 UTC**. See [cleanup procedure](platforms/contactworld/registry_cleanup.md).
+- [AnyGoal development](experiments/anygoal_dev/README.md) closed after negative
+  aggregate feasibility. Pair 5 is descriptive. Keep the 24 evaluation pairs
+  sealed. [Route B](assessments/route_b_qualification.md) was an unexecuted
+  analytical no-go. Route C is inactive.
+- [SmolWAM P1](platforms/smolwam/p1_result_2026-12-13.md) closed with 11/12.
+  [P2-A](assessments/smolwam_p2a_closeout_recommendation.md) captured 24 cases
+  and left recurrence, warning usefulness and intervention efficacy unmeasured.
+  Keep the reviewer package sealed. [Branching screen](assessments/smolwam_branching_closeout_2026-12-14.md)
+  failed its headroom criterion. All candidates achieved 8/8. Predictive ranking
+  and compression remain untested. Earlier investigations remain closed.
+- The [GCP workflow](platforms/gcp_workflow.md) and [execution-mode audit](platforms/gcp_execution_modes.md)
+  describe the development and experiment split, reusable tools and qualification
+  gates. No Batch, Workflows or SkyPilot migration approved.
+- No active VM observed at handoff. TaCo live retained image and data expire
+  **30 December 11:51 UTC** at latest. Verify current state before any
+  generation-specific cleanup. Billing and credits remain separate from results.
 
-Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.
-
-Consult the [dated component registry](component_registry.md) and refresh primary evidence before any component recommendation. Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
-
-Updated 2026-12-14. Read [AGENTS.md](../AGENTS.md) and [NEXT.md](NEXT.md) first.
-
-- **Branch:** `research/contactworld-system-readiness` from reviewed #17 at `08d5e06c578098cc8d3bb1e7954d89a7eff9467a`. Fetch and inspect its remote tip. Assessment only, no jobs or resources started. Preserve both parent PRs and reconcile this documentation-only diff separately after their authorized merges.
-- **Parent assessment:** `research/physical-knowledge-assessment`, draft #17 based on #16 at `1178ed24d533f75fd4d92fdb2c9ffa03b896a706`. Reviewed assessment and design checkpoints `be06ebf` and `e7bd75e`. Fetch and use `git rev-parse origin/research/physical-knowledge-assessment` for the parent review commit. No jobs or cloud changes from this assessment.
-- **Parent:** `research/cumulative-strategy` from `f359e23297e26c79bf12a385d5a552e3c286d281`. PR #15 was squash-merged with the approved tree. This documentation update consolidates the [roadmap, landscape and inventory](strategy.md).
-- **Research:** P1 and P2-A are closed. P3 is unselected. All eight starts completed and were eligible. Native, attenuation and replan-at-eight each succeeded 8/8. Zero discordant outcomes and zero best-fixed oracle gain mean the locked headroom criterion did not pass. The screen is closed as a completed negative feasibility result. The success ceiling and phase-aligned sample bound the inference. Timing is descriptive. Predictive ranking, counterfactual reasoning and decision-preserving compression remain untested.
-- **Execution:** Belgium L4 Spot run `psl-branch-l4-202612141` passed hardware, immutable-input, independent preflight recovery and contact-replay gates. All outcomes were recovered and rechecked. The VM, boot disk and temporary subnet are absent. Estimated cumulative gross cost is US$1.42 at zero offset, pending billing. The one-session authorization is consumed. No external provider commitment or transfer occurred.
-- **Evidence:** [L4 result](platforms/smolwam/branching_l4_result_2026-12-14.md), [earlier capacity and G4 evidence](platforms/smolwam/branching_capacity_result_2026-12-14.md), [frozen protocol](platforms/smolwam/branching_execution.md). LaCie archive `Research/predictive-state-learning/runs/psl-branch-l4-availability-20261214`; see `SHA256SUMS`, the target run's `evidence/` and `episodes/`. Frozen manifest SHA-256 `d09e9286f35d5d41c3c1a99134e95f9f420c3c28f2c9a0c5c1ca8c5fc53ecece`.
-- **Reuse:** Preserve SmolWAM as a working reference controller and retain simulator branching, deterministic replay, automatic evaluation and region-flexible private compute and recovery.
-- **Resume:** Follow the [merge sequence](#merge-sequence) only under separate approvals. Await Richard’s decision. No experiment, implementation or spending is authorized. Preserve the exploratory P2-A evidence, all stockout records and the distinct G4 numerical failure. Do not extend or rerun the screen, tune attenuation, change success criteria, merge or choose P3.
-
+Archive locations are paths on the private LaCie volume. Do not fetch
+scientific payloads into a fresh environment when the existing archive is
+accessible. Use the [decision log](decision_log.md) for historical authorization,
+not to revive spent allocations or canceled protocols. Refresh the
+[component registry](component_registry.md) before the next major scientific decision.
 
 ## Merge sequence
 
@@ -34,4 +61,4 @@ Updated 2026-12-14. Read [AGENTS.md](../AGENTS.md) and [NEXT.md](NEXT.md) first.
 2. On Richard’s explicit #16 approval, fetch, check GitHub head equals the exact approved SHA, current main is its ancestor, and checks and conflicts allow merging. Stop on divergence. Squash only #16 with a head guard. Fetch the resulting main, record the merge SHA and verify its tree equals #16’s approved tree.
 3. Preserve the reviewed #17 tip and tree. Inspect GitHub’s actual base after #16. A squash can leave the old ancestry in the PR diff. Reconcile only the commits after `1178ed24d533f75fd4d92fdb2c9ffa03b896a706` on the verified main if needed, preserving original commits and avoiding a shared branch rewrite without approval. Target main, verify the resulting tree against the preserved #17 tip and check the GitHub diff contains only assessment and continuity changes. Stop on unexpected differences.
 4. Obtain independent verification and Richard’s separate approval of the final #17 head. Repeat head, ancestry, squash and tree checks. Neither documentation merge permits execution.
-5. For #18 preserve the updated documentation tip and tree before changing its base. The original boundary is #17 at `08d5e06c578098cc8d3bb1e7954d89a7eff9467a` (tree `6a806fcf4a5bf20287a0431ad408e4b962be9898`). The independent review covered #18 at `ad0327ebe6d312a1390f515fa872dee1c7aaea45`, before the configuration update. Require the #17 squash tree to equal that boundary tree. With authorization reconcile ancestry by incorporating verified main into the child without rewriting history. Require identical child tree and identical binary diff from original parent to child versus main to reconciled child. Check GitHub base and file list. Repeat independent review, separate exact-head approval, guarded squash and main tree verification for #18. No merge grants deployment permission.
+5. For #18 preserve the updated reviewed tip and tree before changing its base. The original boundary is #17 at `08d5e06c578098cc8d3bb1e7954d89a7eff9467a` (tree `6a806fcf4a5bf20287a0431ad408e4b962be9898`). The independent review covered #18 at `ad0327ebe6d312a1390f515fa872dee1c7aaea45`, before implementation and deployment. The final child requires fresh review. Require the #17 squash tree to equal that boundary tree. With authorization reconcile ancestry by incorporating verified main into the child without rewriting history. Require identical child tree and identical binary diff from original parent to child versus main to reconciled child. Check GitHub base and file list. Repeat independent review, separate exact-head approval, guarded squash and main tree verification for #18. No merge grants deployment permission.

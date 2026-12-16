@@ -1,23 +1,35 @@
-# Next action
+# Next action · 16 December 2026
 
-**16 December · Taco deployment completed.** Both original Vitasoy tasks succeeded, 285 commands. See [verified result](platforms/taco/result.md). No active VM. Preserve reusable private artifacts through 30 December at latest. [GCP MLOps assessment](platforms/gcp_execution_modes.md) complete. No training, P3 or migration selected.
+**TaCo deployment complete. P3 unselected.** Both original Vitasoy tasks passed
+the native criterion, 285 commands total. Independent artifact recovery and
+compute cleanup verified. Use the [result](platforms/taco/result.md) and
+[offline inventory](platforms/taco/evidence_inventory.md). No repeat.
 
-[AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
+## Time-sensitive decisions
 
-Before each major scientific decision proactively refresh [current evidence](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update) and the [registry](component_registry.md), including competing releases and contrary findings. Do not wait for failure or owner leads. Record the decision impact. No new direction follows from discovery.
+1. **18 December 06:00 UTC · ContactWorld registry.** Live tagged digest remains
+   in the shared immutable repository. Richard must decide whether to approve
+   the narrowly scoped [exception](platforms/contactworld/registry_cleanup.md)
+   or explicitly revise the retention disposition. Preserve SmolWAM and TaCo.
+2. **30 December 11:51 UTC · TaCo retention.** Record the expiry decision for
+   the private digest and exact staged objects. Compare live inventory against
+   the [artifact inventory](platforms/taco/evidence_inventory.md) before any
+   cleanup. Keep the verified LaCie archive. No automatic expiry is assumed.
+3. Review draft PR #18 and reconcile the [stack](HANDOFF.md#merge-sequence)
+   only after separate exact-head approvals. #16 and #17 remain draft.
 
-**Review correction · 15 December 2026. Engineering passed. Frozen demonstration gate FAILED (0/4 multimodal).** Both predicates had to hold at boundaries 28, 29 and 30. Insertion on 137 held only at 30 and on 7 at 27, 29 and 30. Both final successes stand. [Offline S2](platforms/contactworld/s2.md) complete. No intervention recommended.
+## Next research decision
 
-**15 December · [ContactWorld completed](platforms/contactworld/deployment.md).** PR #18 research/contactworld-system-readiness. Executed wrapper 0428a8d. All 12 completed, 2/4 multimodal, 1/4 points, 0/4 zero. No causal claim. Session and step allowance exhausted. VM, disk and subnets gone. $1.20 estimated gross pending billing. Preserve private LaCie evidence. 40 live storage objects cleared. Registry deletion blocked by shared immutable tags, no automatic expiry. Resolve security exception before 18 December 06:00 UTC. No visible billing export. See deployment cleanup record. S2 review accepted. No repeat, training, P3 selection or merge.
+Review the two TaCo demonstrations and existing evidence offline. Select a
+consequential physical capability and establish behavioural relevance and
+strong baseline headroom before proposing a new experiment. Use the
+[strategy](strategy.md) and [component registry](component_registry.md).
+P1, P2-A, SmolWAM branching, ContactWorld Q1, Route B and AnyGoal development
+remain closed. The AnyGoal evaluation split and P2-A reviewer package stay sealed.
 
-PR #18 research/contactworld-system-readiness. Private gallery and figures in LaCie Research/predictive-state-learning/runs/cw-peg-01/private/execution/recovery/us-east1-d/S2/index.html and siblings. No pending compute. Stacked merges still require separate approval.
-
-Richard confirmed the [Route B analytical no-go](assessments/route_b_qualification.md) after independent acceptance of `08d5e06`. Its conditional protocol was never executed. No general rejection of persistence or selective revision. Route C inactive. [Round 47](assessments/contactworld_round47.md) remains closed for the delayed-memory requirement.
-
-Consult the [dated component registry](component_registry.md) and refresh primary evidence before any component recommendation. Use the [general GCP workflow](platforms/gcp_workflow.md) for future approved workloads. Derive the execution profile and validation checks afresh for each setup.
-
-Updated 2026-12-14. **P2-A is closed. P3 is unselected.** Richard closed the [SmolWAM action-selection headroom screen](assessments/smolwam_branching_closeout_2026-12-14.md) as a completed negative feasibility result after independent acceptance of `8d0623b07ed7ace3f049251ef2705b3b0eab54c7`. All eight starts were eligible and all three branches succeeded on each start. The primary headroom criterion did not pass. Timing differences remain descriptive within the phase-aligned sample and binary success ceiling. Predictive ranking, counterfactual reasoning and decision-preserving compression remain untested. SmolWAM and the verified branching platform remain available as research references. PR #15 merged as `f359e23` with verified tree equality. Review the [long-term strategy](strategy.md) and await Richard’s next research decision. No new execution or merge is authorized. See [HANDOFF.md](HANDOFF.md).
-
-The [P2-A capture](platforms/smolwam/p2_execution_result_2026-12-13.md) completed 24/24 cases with 19 benchmark successes, five step-limit failures and verified cleanup. The [final close-out](assessments/smolwam_p2a_closeout_recommendation.md) records the completed capture and inconclusive scientific review. Stagnation recurrence, predictive warning usefulness and intervention efficacy remain unmeasured. The capture, [descriptive analysis](assessments/smolwam_p2a_offline_analysis.md), [synthetic qualification](assessments/gemini_qualification/RESULT.md), [sealed reviewer package](assessments/smolwam_p2a_scientific_release.md), [cost reassessment](assessments/smolwam_p2a_review_reassessment.md) and [cumulative literature assessment](assessments/smolwam_prior_art_2026-12-13.md) remain archived.
-
-**P1 is complete.** The [working baseline](platforms/smolwam/p1_result_2026-12-13.md) achieved 11/12 on the LIBERO smoke set. The demonstrations and original evidence remain on LaCie under `runs/psl-p1-smoke-20261213r4`. [BigQuery ingestion](platforms/smolwam/analytics/README.md) verified one run, 12 episodes and 11 successes across a zero-change replay. PR #13 was squash-merged as `436e04a`. The [platform handoff](platforms/smolwam/README.md) links the reproducibility and historical failure records. Round 50 is inactive and earlier investigations remain closed or paused as recorded.
+The [GCP execution-mode recommendation](platforms/gcp_execution_modes.md)
+is accepted as direction for planning. Retain the current Compute Engine
+path. Private interactive access depends on OS Login eligibility. Batch and
+Workflows qualification require separate authorization. No new experiments,
+training, allocation, migration, architectures, security changes or merges
+are part of this handoff. See [HANDOFF.md](HANDOFF.md).
