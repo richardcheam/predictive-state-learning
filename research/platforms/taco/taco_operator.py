@@ -33,10 +33,16 @@ def main(root):
     try:
         launch.launch(root)
     except BaseException:
-        if (root / "allocated.json").exists():
-            zone, _ = json.loads((root / "allocated.json").read_text())
-            launch.call("instances", "delete", launch.RUN, "--zone=" + zone)
-            launch.clean(root)
+        # Insert transport failures can be ambiguous. Inspect the unique attempt ID
+        # before returning and never submit another request on that path.
+        inventory = json.loads(
+            launch.call("instances", "list", "--filter=name=" + launch.RUN).stdout
+        )
+        for instance in inventory:
+            if instance["name"] == launch.RUN:
+                zone = instance["zone"].rsplit("/", 1)[-1]
+                launch.call("instances", "delete", launch.RUN, "--zone=" + zone)
+        launch.clean(root)
         raise
     zone, deadline = json.loads((root / "verified.json").read_text())
     prefix = f"{launch.BASE.split('/inputs/')[0]}/runs/{launch.RUN}"
