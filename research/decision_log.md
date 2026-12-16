@@ -1176,3 +1176,7 @@ After 5ba4d92, build passed construction and timed out publishing digest. No ima
 ### 2026-12-16 · Research operator · Execution modes
 
 After 2b640cf, continue Taco on existing stack with the previously scoped publication recovery. Separate development from frozen execution. Batch first candidate, Workflows after parity, SkyPilot comparator. No migration or IAM change.
+
+### 2026-12-16 · Research operator · Funded Taco live
+
+After 3d643e8, sequential capacity retries led to one private G4 in Iowa b. Verified provider DELETE at 15:21:26 UTC. Existing detached operator owns release and teardown. No additional services enabled.

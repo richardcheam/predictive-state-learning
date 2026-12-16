@@ -1,6 +1,6 @@
 # Next action
 
-**16 December · Taco publication recovery active.** Build 56aa2d24-8eae-484a-9dc5-2bdc1873cb0b, identical source, eight-vCPU worker and 75-minute deadline. Detached operator pending in /tmp/psl-taco-vitasoy-03. €25 gross cap. Keep current runtime path. [MLOps assessment](platforms/gcp_execution_modes.md) is documentation only.
+**16 December · ACTIVE Taco qualification.** Publication passed. psl-taco-vitasoy-03 in us-central1-b, private lifecycle verified, provider DELETE 15:21:26 UTC. Detached operator owns gates. See /tmp/psl-taco-vitasoy-03. No concurrent allocation. Retain the published digest and staged inputs through 30 December at latest.
 
 [AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
 
