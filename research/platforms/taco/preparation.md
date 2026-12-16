@@ -212,3 +212,27 @@ Reserve €2 for packaging and retention and €5 for the first bounded session.
 Retain input, image and bundles through active development or 30 December
 2026 11:51 UTC, whichever comes first. Archive run evidence to LaCie session03
 after independent recovery. No authorized change to policy or task semantics.
+
+### Funded campaign build disposition
+
+Build ddc729ba-8e44-4dfb-bc76-06fc63dfff06 timed out at its 50-minute provider
+limit. Dependency and import checks passed. Docker export took about 12 minutes.
+The final digest publication step timed out after starting registry work.
+Artifact Registry listed no Taco image manifest. The Cloud Build worker and
+local image were disposable. GCE inventory shows no attempt instance or disk.
+The detached operator stopped without a GPU request. No task ran.
+
+Exact restored input and mounted supervisor remain private and verified. Keep
+the recorded 30 December deadline. Logs and receipts are preserved in LaCie
+session03. Estimate about €0.40 gross for 50 minutes on the standard worker,
+plus active storage. Continue to reserve €2 for packaging and retention
+against the €25 ceiling. Account-level credit application remains separately
+unreconciled.
+
+The one rebuild specified by Richard was submitted and timed out. A narrowly
+scoped replacement can use the same validated source and digest-only registry
+path with a 75-minute timeout and e2-highcpu-8 worker. Public Cloud Build
+price $0.0156/min gives $1.17 maximum worker cost before VAT/FX and a €1.55
+gross worker reserve. This targets export and registry CPU time and allows
+publication headroom. It requires separate permission to exceed the one-build
+instruction. No scientific or runtime dependency change needed for this retry.

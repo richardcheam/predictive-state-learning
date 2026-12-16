@@ -1168,3 +1168,7 @@ From b13d331, owner authorized sequential engineering recovery and €25 gross f
 ### 2026-12-16 · Research operator · Funded Taco campaign started
 
 From ec0e532, Richard clarified gross authorization independent of credits. Verified restored inputs and staged mounted cache correction. One rebuild and detached admission pending. No duplicate execution.
+
+### 2026-12-16 · Research operator · Funded rebuild timeout
+
+After 5ba4d92, build passed construction and timed out publishing digest. No image and no GPU. Preserved verified inputs and build evidence. One-build instruction consumed. Advise targeted larger CPU worker and deadline if separately authorized.
