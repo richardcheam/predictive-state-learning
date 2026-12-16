@@ -63,11 +63,18 @@ stack before writing. The ZIP records its exact source commit.
   **30 December 11:51 UTC** at latest. Verify current state before any
   generation-specific cleanup. Billing and credits remain separate from results.
 
-Archive locations are paths on the private LaCie volume. Do not fetch
-scientific payloads into a fresh environment when the existing archive is
-accessible. Use the [decision log](decision_log.md) for historical authorization,
-not to revive spent allocations or canceled protocols. Refresh the
-[component registry](component_registry.md) before the next major scientific decision.
+Google Drive (Google AI Pro, 5 TB Google One) is now the primary long-term
+research archive per [archival policy](platforms/gcp/ARCHIVAL_POLICY.md),
+replacing LaCie as the mandatory destination, while existing historical
+archives remain untouched on the private LaCie volume until separately
+approved migration and independent restore verification complete. Never expose
+personal Drive credentials to experiment workers; retain GCS for active
+workload inputs/outputs/recovery and Artifact Registry for reusable images. Do
+not fetch scientific payloads into a fresh environment when the existing archive
+is accessible. Use the [decision log](decision_log.md) for historical
+authorization, not to revive spent allocations or canceled protocols. Refresh
+the [component registry](component_registry.md) before the next major
+scientific decision.
 
 ## Merge sequence
 

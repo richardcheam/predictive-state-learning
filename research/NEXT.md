@@ -27,7 +27,11 @@ compute cleanup verified. Use the [result](platforms/taco/result.md) and
 2. **30 December 11:51 UTC · TaCo retention.** Record the expiry decision for
    the private digest and exact staged objects. Compare live inventory against
    the [artifact inventory](platforms/taco/evidence_inventory.md) before any
-   cleanup. Keep the verified LaCie archive. No automatic expiry is assumed.
+   cleanup. Keep the verified LaCie archive until Google Drive migration and
+   independent restore verification are approved and complete per
+   [archival policy](platforms/gcp/ARCHIVAL_POLICY.md) (no bulk migration,
+   API activation, paid transfer or source deletion without separate approval).
+   No automatic expiry is assumed.
 3. Review draft PR #18 and reconcile the [stack](HANDOFF.md#merge-sequence)
    only after separate exact-head approvals. #16 and #17 remain draft.
 

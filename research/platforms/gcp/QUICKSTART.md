@@ -225,3 +225,16 @@ keys. Do not paste credentials into messages or run manifests. Bulk exact
 transfers, submissions and verification stay in deterministic code. See
 [Google Cloud MCP authentication](https://docs.cloud.google.com/mcp/authenticate-mcp)
 and [server catalog](https://docs.cloud.google.com/mcp/supported-products).
+
+## Long-term archival
+
+Keep Google Cloud Storage for active workload inputs, outputs and independent
+recovery, and Artifact Registry for reusable runnable images. Google Drive
+(Google AI Pro, 5 TB Google One) is the primary long-term archive destination
+for completed artifacts, permitted datasets, checkpoints, runtime archives,
+videos and evidence, using one-way resumable `rclone` transfers with SHA-256
+and restore verification from an operator host (never exposing personal Drive
+credentials to experiment workers). Keep existing LaCie archives intact until
+migration and independent restore verification complete. See
+[ARCHIVAL_POLICY.md](ARCHIVAL_POLICY.md); no bulk migration, API activation,
+paid transfer or source deletion is authorized without separate approval.

@@ -6,7 +6,7 @@ held behind separate owner authorization.
 
 ## Verified IAM and service-agent state
 
-- `2026-12-16T15:32:03.350Z`: `richardcheam912@gmail.com` added project-scoped
+- `2026-12-16T15:32:03.350Z`: the active project owner identity added project-scoped
   `roles/batch.agentReporter` on
   `psl-worker@predictive-state-learning.iam.gserviceaccount.com` (`SetIamPolicy`).
   No other Batch role was granted to the worker; `roles/logging.logWriter` and

@@ -25,7 +25,7 @@ For example, CPU analysis can validate input schemas and known aggregates. Train
 4. **Checkpoint before launch.** Record the run ID, approved configuration, pending operation, evidence destination and takeover steps in the handoff. Reconcile any earlier operation and check for live resources before creating another. On allocation verify the actual device, identity, network, disk lifecycle and provider deadline. Confirm the remaining window covers qualification, execution and preservation.
 5. **Qualify and observe.** Verify immutable inputs and run the declared checks. For disposable workers, publish a small artifact to durable storage and independently restore and hash it before releasing consequential work. Bind release to the attempt and verified evidence. Use structured progress and failure logs, stall detection and periodic durable uploads. Keep raw records, manifests and checkpoints independent of optional analytics services.
 6. **Handle failure explicitly.** Preserve completed, failed, interrupted and unattempted units. Distinguish a rejected allocation from a running workload. Reconcile ambiguous timeouts against provider state. Allow retries or checkpoint resumption only within the approved protocol and remaining cumulative limits. Prevent duplicate records and repeated scientific trials.
-7. **Close the run.** Verify exact artifact versions and hashes, readability and applicable checkpoint restoration. Preserve irreplaceable results in a verified archive with a secondary copy. Terminate disposable compute promptly after durable recovery, subject to the approved emergency deadline. Verify job, VM, disk, network and retained-resource inventories against the pre-run baseline. Record actual runtime, estimated gross cost and later billing reconciliation separately from immutable observations. Update the report and continuity records.
+7. **Close the run.** Verify exact artifact versions and hashes, readability and applicable checkpoint restoration. Preserve irreplaceable results in a verified archive with a secondary copy; Google Drive (5 TB Google One) is the primary long-term archive destination per [archival policy](gcp/ARCHIVAL_POLICY.md), performed operator-side without exposing personal Drive credentials to workers, while keeping existing LaCie copies until verified migration and restore checks complete. Terminate disposable compute promptly after durable recovery, subject to the approved emergency deadline. Verify job, VM, disk, network and retained-resource inventories against the pre-run baseline. Record actual runtime, estimated gross cost and later billing reconciliation separately from immutable observations. Update the report and continuity records.
 
 ## Reuse boundaries
 
@@ -85,14 +85,7 @@ bound the spend. Do not equate an eligible billing account with credit coverage
 for a specific SKU. When credit funding is required, use account-level scope
 or prior SKU-level credits in Billing Reports or an existing billing export.
 
-During active development retain the same private image by digest and staged
-inputs by exact generations when useful. Record who controls deletion, size,
-daily storage cost and a dated retention deadline. Reserve soft-deleted
-storage charges. Archive compact source and provenance evidence. Delete VMs
-and boot disks as soon as evidence permits. Keep recovery, retries and final
-cleanup independently supervised. Verify the detached identity can write any
-required archive destination before launch. A one-shot operator must reject
-reentry for an already started attempt.
+During active development retain the same private image by digest in Artifact Registry and staged inputs/outputs by exact generations in Google Cloud Storage when useful. Record who controls deletion, size, daily storage cost and a dated retention deadline. Reserve soft-deleted storage charges. Archive compact source and provenance evidence; move completed research artifacts, permitted datasets, checkpoints, runtime archives and videos to the private Google Drive archive per [archival policy](gcp/ARCHIVAL_POLICY.md), verify remote hashes and restore integrity before considering source deletion, and never expose personal Drive credentials to experiment workers. Delete VMs and boot disks as soon as evidence permits. Keep recovery, retries and final cleanup independently supervised. Verify the detached identity can write any required cloud recovery destination before launch. A one-shot operator must reject reentry for an already started attempt.
 
 Separate zero-command qualification from the approved task runs. Preserve each
 attempt's disposition and track commands and completed cases cumulatively.
