@@ -1,6 +1,6 @@
 # Next action
 
-**16 December · Taco engineering campaign authorized.** Additional €25 gross from available credits, sequential allocations, retain verified private inputs and image while active. Exact prior input remains soft-deleted. Local cache correction passed 19 tests. Funding blocker is actual SKU credit coverage or owner authorization for payment-method charges. See [campaign record](platforms/taco/preparation.md#25-engineering-allowance--funding-verification-pending). No active VM or build. No scientific expansion or merge.
+**16 December · Taco engineering campaign active.** €25 additional gross regardless of credit offset. One rebuild ddc729ba-8e44-4dfb-bc76-06fc63dfff06 in Iowa. Inputs restored, tested supervisor staged. Detached psl-taco-vitasoy-03-operator waits for verified image. Check private /tmp/psl-taco-vitasoy-03 and [campaign record](platforms/taco/preparation.md#funded-campaign-launched--16-december). No GPU yet. Retain active artifacts through 30 December at latest.
 
 [AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
 

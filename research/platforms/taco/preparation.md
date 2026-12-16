@@ -192,3 +192,23 @@ rate and conservative tax/FX multiplier. Reprice live before admission and
 reserve the next full session against actual cumulative spend. Keep a single VM,
 provider DELETE deadline, independent operator recovery and an interactive
 or prevalidated service path to LaCie. Do not retain boot disks.
+
+### Funded campaign launched · 16 December
+
+Richard confirmed €25 additional gross regardless of credit offset. Credit
+consumption and actual billing will be reconciled separately. No funding hold.
+Attempt psl-taco-vitasoy-03. Restored prior archive to generation
+1797421845041317. Size and MD5 matched. Guest verifies pinned SHA-256.
+Bundle03 generation 1797421867191744, SHA-256
+ba8074fa2cc1274934935168c53cd4f0c5a03f2391e68512143d44ad5b1df955.
+One rebuild submitted from exact retained source, Iowa build
+ddc729ba-8e44-4dfb-bc76-06fc63dfff06. Nineteen local checks passed.
+
+Detached one-shot launchd job psl-taco-vitasoy-03-operator waits for the build,
+validates admission and drives recovery gates. Private state and logs under
+/tmp/psl-taco-vitasoy-03. Check operator.stdout, operator.stderr, verified.json
+and inventory before any resumption. Never duplicate pending operator or GPU.
+Reserve €2 for packaging and retention and €5 for the first bounded session.
+Retain input, image and bundles through active development or 30 December
+2026 11:51 UTC, whichever comes first. Archive run evidence to LaCie session03
+after independent recovery. No authorized change to policy or task semantics.

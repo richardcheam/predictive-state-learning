@@ -1164,3 +1164,7 @@ After 5036909, compatibility and checkpoint array restore passed. Policy initial
 ### 2026-12-16 · Research operator · Budgeted Taco engineering campaign
 
 From b13d331, owner authorized sequential engineering recovery and €25 gross from credits. Verified account link and restorable input. Credit coverage unresolved at SKU level. Cache validation passed 19 local tests. Updated portable workflow and active-retention rules. No new cloud spend.
+
+### 2026-12-16 · Research operator · Funded Taco campaign started
+
+From ec0e532, Richard clarified gross authorization independent of credits. Verified restored inputs and staged mounted cache correction. One rebuild and detached admission pending. No duplicate execution.
