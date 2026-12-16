@@ -99,3 +99,5 @@ single rebuild from the identical last successful tarball, build
 operator launch. Private scratch /tmp/psl-taco-vitasoy-02. Detached service
 identity authenticated and listed Compute Engine inventory without exposing tokens.
 No replacement GPU requested yet.
+
+Detached launchd job psl-taco-vitasoy-02-operator waits for the build and validates price, subnet and both exact object generations before launch. The final mounted supervisor is bundle02-final.tar.gz generation 1797416102059953, SHA-256 6533ca773ca23568fa7b4b5ace3284f6cd5ab8b8c3f5514c3553ff40d6a32e9f. It corrects the bound on final evidence publication. Inspect operator.stdout, operator.stderr, operator-config.json and verified.json in attempt scratch. Never start a duplicate operator.

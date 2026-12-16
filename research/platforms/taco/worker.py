@@ -56,9 +56,16 @@ def main():
     arms = dict(preflight=40, firm=58, gentle=76)
     status = dict.fromkeys(arms, "unattempted")
 
-    def publish(path, label, deadline=final):
+    def publish(path, label, deadline=None):
         nonlocal remaining
-        rec = stage(path, target, root, label, deadline, max_bytes=remaining)
+        rec = stage(
+            path,
+            target,
+            root,
+            label,
+            final if deadline is None else deadline,
+            max_bytes=remaining,
+        )
         remaining -= rec["bytes"]
         return rec
 
