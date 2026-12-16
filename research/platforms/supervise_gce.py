@@ -30,6 +30,27 @@ def supervise(config, command=subprocess.run, now=time.time, sleep=time.sleep):
             item["name"] == config["instance"] for item in json.loads(result.stdout)
         )
 
+    def recover_gate(gate):
+        receipt = command(
+            [
+                config["gcloud"],
+                "storage",
+                "objects",
+                "describe",
+                gate["receipt"],
+            ],
+            capture_output=True,
+            timeout=15,
+        )
+        if receipt.returncode == 0:
+            command(
+                gate["recover"],
+                check=True,
+                timeout=min(120, max(1, gate["expires"] - now())),
+            )
+            return True
+        return False
+
     try:
         for gate in config["gates"]:
             while True:
@@ -37,6 +58,8 @@ def supervise(config, command=subprocess.run, now=time.time, sleep=time.sleep):
                     raise TimeoutError(gate["name"])
                 if not exists("instances"):
                     raise RuntimeError("VM disappeared")
+                if recover_gate(gate):
+                    break
                 if gate["name"] in ("preflight", "firm") and config.get(
                     "bootstrap_log"
                 ):
@@ -81,26 +104,10 @@ def supervise(config, command=subprocess.run, now=time.time, sleep=time.sleep):
                         timeout=15,
                     )
                     if terminal.returncode == 0:
+                        if recover_gate(gate):
+                            break
                         command(config["recover_terminal"], check=True, timeout=60)
                         raise RuntimeError("Workload terminated before " + gate["name"])
-                receipt = command(
-                    [
-                        config["gcloud"],
-                        "storage",
-                        "objects",
-                        "describe",
-                        gate["receipt"],
-                    ],
-                    capture_output=True,
-                    timeout=15,
-                )
-                if receipt.returncode == 0:
-                    command(
-                        gate["recover"],
-                        check=True,
-                        timeout=min(120, max(1, gate["expires"] - now())),
-                    )
-                    break
                 sleep(5)
     finally:
         if exists("instances"):

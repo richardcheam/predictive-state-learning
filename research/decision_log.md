@@ -1184,3 +1184,7 @@ After 3d643e8, sequential capacity retries led to one private G4 in Iowa b. Veri
 ### 2026-12-16 · Research operator · Policy startup recovery
 
 Attempt 03 verified checkpoint and normalization loading, then failed hostname resolution. No scientific commands. Recovered and verified cleanup. Attempt 04 uses localhost under the existing network-isolated container. Retain the successful build.
+
+### 2026-12-16 · Research operator · Taco demonstration passed
+
+After 0f438f4, attempt 04 passed independent live preflight and both native tasks succeeded. Verified 285 commands and final placement streaks. Recovered both videos and force traces, removed compute and retained reusable artifacts through 30 December. Preserve all failed engineering evidence. No rerun or scientific intervention.

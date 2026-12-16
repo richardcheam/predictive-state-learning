@@ -1,6 +1,6 @@
 # Next action
 
-**16 December · ACTIVE Taco second campaign attempt.** Attempt 03 resolved cache initialization, stopped on isolated hostname lookup and cleaned up. Attempt 04 has same image and inputs with localhost hostname correction. Detached operator state /tmp/psl-taco-vitasoy-04. No concurrent VM. MLOps assessment recorded separately.
+**16 December · Taco deployment completed.** Both original Vitasoy tasks succeeded, 285 commands. See [verified result](platforms/taco/result.md). No active VM. Preserve reusable private artifacts through 30 December at latest. [GCP MLOps assessment](platforms/gcp_execution_modes.md) complete. No training, P3 or migration selected.
 
 [AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
 

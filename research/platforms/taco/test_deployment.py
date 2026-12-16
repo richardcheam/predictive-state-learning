@@ -212,3 +212,48 @@ def test_private_cache_is_writable_and_input_keeps_bytes(tmp_path):
     mounted.chmod(0o666)
     assert mounted.read_bytes() == staged.read_bytes()
     assert stat.S_IMODE(staged.stat().st_mode) == 0o444
+
+
+def test_terminal_receipt_race_recovers_already_published_case():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from supervise_gce import supervise
+
+    probes = []
+    actions = []
+    live = ["fixture"]
+
+    def command(argv, **kwargs):
+        if argv[1:4] == ["compute", "instances", "delete"]:
+            live.clear()
+        elif argv[1:2] == ["compute"]:
+            resources = live if argv[2] == "instances" else []
+            return subprocess.CompletedProcess(
+                argv, 0, json.dumps([{"name": name} for name in resources])
+            )
+        elif argv[:1] == ["recover"]:
+            actions.append(argv[1])
+        elif argv[-1] == "gentle-receipt":
+            probes.append(argv[-1])
+            return subprocess.CompletedProcess(argv, 1 if len(probes) == 1 else 0)
+        return subprocess.CompletedProcess(argv, 0)
+
+    config = dict(
+        gcloud="gcloud",
+        project="fixture",
+        zone="fixture",
+        instance="fixture",
+        terminal_receipt="final-receipt",
+        recover_terminal=["recover", "unexpected"],
+        gates=[
+            dict(
+                name=gate,
+                expires=10,
+                receipt=gate + "-receipt",
+                recover=["recover", gate],
+            )
+            for gate in ("gentle", "final")
+        ],
+    )
+    supervise(config, command=command, now=lambda: 1)
+    assert actions == ["gentle", "final"]
+    assert not live
