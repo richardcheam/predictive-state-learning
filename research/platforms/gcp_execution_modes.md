@@ -61,6 +61,13 @@ Record each allocated attempt even when qualification or recovery fails.
 | Lifetime and retries | Batch exposes task maxRunDuration and maxRetryCount. Set retry count to zero for unique scientific cases. Task timeout does not guarantee artifact upload or bound queue time; alwaysRun cannot outlive the task timeout. Preserve periodic closed uploads, explicit job cancellation and post-terminal VM and disk checks. Demonstrate the actual provisioning-to-deletion bound before adopting. |
 | Workflows | Google's example calls Batch jobs.create, polls jobs.get and deletes the job. Use a deterministic job ID with reconciliation on ambiguous create, bounded polling, an independent run deadline, and a failure path to cancellation and verified cleanup. Workflows persists without the Mac. It does not itself stream large bundles, run simulator checks or establish independence of the verifier. Validate a small receipt and delegate exact byte recovery to a separately scoped verifier before permitting release. Cloud-to-local archival can follow durable cloud recovery. |
 
+Pin the host explicitly in the pilot. Batch defaults to its latest COS image
+for container-only jobs and Debian when other runnable types are present.
+Adding an uploader script can therefore change the default host OS. Size the
+boot disk against the measured image, expanded inputs and peak evidence,
+and test whether the pinned host and Batch agent coexist.
+[Batch OS environments](https://docs.cloud.google.com/batch/docs/vm-os-environment-overview).
+
 Primary sources read directly. [Batch GPUs](https://docs.cloud.google.com/batch/docs/create-run-job-gpus),
 [VM templates](https://docs.cloud.google.com/batch/docs/create-run-job-vm-template),
 [private Batch jobs](https://docs.cloud.google.com/batch/docs/job-without-external-access),
