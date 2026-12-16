@@ -67,6 +67,8 @@ def main(root):
         return args
 
     config["recover_terminal"] = recover("final")
+    config["bootstrap_log"] = prefix + "/bootstrap.log"
+    config["bootstrap_destination"] = str(recovery / "bootstrap.log")
     for name, minute in (
         ("preflight", 40),
         ("firm", 58),

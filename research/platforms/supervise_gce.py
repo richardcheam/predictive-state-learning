@@ -37,6 +37,37 @@ def supervise(config, command=subprocess.run, now=time.time, sleep=time.sleep):
                     raise TimeoutError(gate["name"])
                 if not exists("instances"):
                     raise RuntimeError("VM disappeared")
+                if gate["name"] in ("preflight", "firm") and config.get(
+                    "bootstrap_log"
+                ):
+                    bootstrap = command(
+                        [
+                            config["gcloud"],
+                            "storage",
+                            "objects",
+                            "describe",
+                            config["bootstrap_log"],
+                            "--format=value(generation)",
+                        ],
+                        capture_output=True,
+                        timeout=15,
+                    )
+                    if bootstrap.returncode == 0:
+                        generation = bootstrap.stdout.decode().strip()
+                        if not generation.isdecimal():
+                            raise ValueError("Invalid bootstrap log generation")
+                        command(
+                            [
+                                config["gcloud"],
+                                "storage",
+                                "cp",
+                                config["bootstrap_log"] + "#" + generation,
+                                config["bootstrap_destination"],
+                            ],
+                            check=True,
+                            timeout=45,
+                        )
+                        raise RuntimeError("Bootstrap ended before " + gate["name"])
                 if gate["name"] != "final" and config.get("terminal_receipt"):
                     terminal = command(
                         [
