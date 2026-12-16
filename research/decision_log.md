@@ -1152,3 +1152,7 @@ From 37848fb, enforce checker verdict, add zero-command checkpoint and sensor qu
 ### 2026-12-16 · Research operator · Replacement authorized
 
 From 0dc177a, restored exact input, corrected policy log path and submitted one identical source rebuild. Detached authentication passed. No GPU request.
+
+### 2026-12-16 · Research operator · Replacement allocation
+
+From 02a9523, rebuild and admission passed. One G4 in Iowa b after capacity rejection in c. Detached supervision active. Provider DELETE 12:31:22 UTC.

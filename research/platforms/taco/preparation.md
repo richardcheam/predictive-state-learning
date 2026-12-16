@@ -108,3 +108,10 @@ session02 copy and removes exact attempt generations and the untagged image.
 Check /tmp/psl-taco-vitasoy-02/finalize.stderr and finalized. If the collector
 stops on an evidence error, preserve remote objects and resume read-only
 recovery before removing them. No cloud deletion depends solely on job exit.
+
+Replacement rebuild passed and published 15,800,641,602 bytes,
+taco@sha256:58f4286660420d8d883dd49c663c018ae655e7335959a1643ead647a72fa736d.
+us-central1-c rejected for capacity and left no resources. One VM allocated in
+us-central1-b, private lifecycle verified. Provider deletion timestamp
+12:31:22 UTC. Detached operator is supervising exact preflight, firm, gentle and
+final receipts. Do not start a second operator or allocation.
