@@ -1,6 +1,6 @@
 # Research handoff
 
-**16 December · Taco replacement prepared locally.** Engineering qualification failed on the consumed session. Local checker, zero-command preflight and independent monitor corrections validated on fixtures. See [replacement preparation](platforms/taco/preparation.md#replacement-preparation--local-only). Await replacement authorization and at least $3.33 additional gross allowance. Keep live qualification and original tasks.
+**16 December · Taco replacement staged.** One replacement G4 authorized, $9.33 cumulative. Exact input restored. Build 7a0f50fd-a11f-401c-9853-211eb5a2ff12 in Iowa. After immutable image and budget checks, run the detached Taco operator from private scratch. See [preparation](platforms/taco/preparation.md#replacement-authorization-and-staging). No GPU yet.
 
 [AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
 

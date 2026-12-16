@@ -15,7 +15,7 @@ def checker(path):
 def validate(folder):
     checker(folder / "compatibility.log")
     for task in range(2):
-        evidence = folder / f"task-{task}"
+        evidence = folder / f"task-{task}" / "events"
         expected = {"000-request.npz", "000-response.npz", "000-boundary.npz"}
         actual = {file.name for file in evidence.iterdir()}
         if actual != expected:

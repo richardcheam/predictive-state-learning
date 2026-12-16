@@ -53,9 +53,9 @@ preflight)
   id=$1
   if [[ ${2:-} == qualify ]]; then
     export TACO_NONSTEPPING=1
-    export TACO_CAPTURE=/out/task-$id
-    evidence="$TACO_CAPTURE"
-    mkdir "$evidence"
+    export TACO_CAPTURE=/out/task-$id/events
+    evidence="/out/task-$id"
+    mkdir -p "$TACO_CAPTURE"
   else
     evidence=/out
     export TACO_CAPTURE=/out/events
@@ -66,7 +66,7 @@ preflight)
   /opt/nvidia-bin/nvidia-smi --query-gpu=timestamp,uuid,memory.used,utilization.gpu --format=csv -l 2 >/out/gpu.csv &
   monitor=$!
   cd /opt/T2-VLA
-  .venv/bin/python -u scripts/serve_policy.py --port 8000 policy:checkpoint --policy.config="$M" --policy.dir="$ckpt" >"${evidence}.policy.log" 2>&1 &
+  .venv/bin/python -u scripts/serve_policy.py --port 8000 policy:checkpoint --policy.config="$M" --policy.dir="$ckpt" >"${evidence}/policy.log" 2>&1 &
   server=$!
   trap 'kill "$monitor" "$server" 2>/dev/null || true' EXIT
   for i in {1..300}; do

@@ -1148,3 +1148,7 @@ After ed7facc, checker failed despite process success and operator interruption 
 ### 2026-12-16 · Research operator · Taco replacement preparation
 
 From 37848fb, enforce checker verdict, add zero-command checkpoint and sensor qualification and detached operator supervision. Eighteen tests passed locally. No new spend or allocation.
+
+### 2026-12-16 · Research operator · Replacement authorized
+
+From 0dc177a, restored exact input, corrected policy log path and submitted one identical source rebuild. Detached authentication passed. No GPU request.

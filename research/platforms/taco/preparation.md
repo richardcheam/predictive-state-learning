@@ -84,3 +84,18 @@ This is a capped scenario using the previously qualified shape. Reprice before
 commitment. No replacement GPU session or paid preparation authorized here.
 
 The macOS launchd fixture finished independently of its submitting shell. All four mocked supervision and teardown cases also passed under launchd. Live GCP operator service configuration remains to be verified before an authorized launch.
+
+### Replacement authorization and staging
+
+Richard accepted 0dc177a and authorized one replacement session, US$9.33
+cumulative gross, 90 replacement billed minutes and the same 600 commands.
+Run ID psl-taco-vitasoy-02. Restored input from 1797377425787995 with matching
+size and MD5, generation 1797415985641278. Guest verifies the original SHA-256
+before extraction. Mounted supervisor generation 1797416035692148, SHA-256
+200c393528177162e88b83e596bfec9dc7395714363e5e9ef57239d742b176ba.
+Policy logs are now inside the evidence directory. Submitted the authorized
+single rebuild from the identical last successful tarball, build
+7a0f50fd-a11f-401c-9853-211eb5a2ff12 in us-central1. Check status and digest before
+operator launch. Private scratch /tmp/psl-taco-vitasoy-02. Detached service
+identity authenticated and listed Compute Engine inventory without exposing tokens.
+No replacement GPU requested yet.
