@@ -30,7 +30,7 @@ remain on Google Cloud.
 4. **Consumer quotas & transfer pricing separation:** Google's published 750 GB/day upload quota applies explicitly to Workspace accounts; consumer Google One accounts remain subject to standard Drive API quotas (`tpslimit 8` applied) and unpublished consumer abuse throttles. Uploading existing local/LaCie bytes (~46.5 GiB across 13,281 files) incurs **US$0.00 GCP egress**. Any future export from GCS or Artifact Registry must be quoted separately in GiB (source region e.g. `us-central1` → destination internet at ~US$0.12/GiB, plus retries and tax) before approval.
 5. **Per-bundle licensing, privacy, OCI images & source retention:** Each bundle requires per-bundle license/privacy verification before upload and remains **Private / Restricted** (no link sharing). Sealed boundaries (AnyGoal evaluation split, P2-A reviewer package, E01 held-out manifest) remain intact. Public regenerable datasets (e.g., JW01, hashes in `research/experiments/JW01/artifact_sha256.txt`) are skipped. Any future OCI image archival must preserve raw manifest, config, all layers and original digest and pass runtime restore checks before Artifact Registry deletion. **Do not delete LaCie, local artifacts, or GCS generations on upload success alone.**
 
-## Verified local bundle migration status (in progress for LaCie)
+## Verified migration status (16 December 2026)
 
 | Destination under `psl-gdrive:predictive-state-learning/` | Source | Files | Bytes | Explicit SHA-256 + Drive ID audit |
 |---|---|---:|---:|---|
@@ -38,6 +38,9 @@ remain on Google Cloud.
 | `local/checkpoints_e0/` | `checkpoints_e0` | 15 | 28,004,331 | Verified (`0` diffs; `*.drive_inventory.json` saved) |
 | `local/checkpoints_stage1/` | `checkpoints_stage1` | 19 | 44,306,409 | Verified (`0` diffs; `*.drive_inventory.json` saved) |
 | `local/oc01_stage1_artifacts/` | `~/oc01_stage1_artifacts` | 131 | 1,247,077,389 | Verified (`0` diffs; `*.drive_inventory.json` saved) |
-| `lacie/` | `/Volumes/LaCie/Research/predictive-state-learning` | 13,108 | 45,665,610,854 | Upload in progress (`task-349`); frozen manifest `lacie.sha256` (`09aa519f...`) ready for post-upload `checksum`, `audit`, and `restore-check`. |
+| `lacie/` | `/Volumes/LaCie/Research/predictive-state-learning` | 13,108 | 45,665,610,854 | Verified (`0` diffs; `lacie.drive_inventory.json` saved) |
+| `manifests/` | `/tmp/psl-archive-manifests` | 21 | 8,141,985 | Verified (`0` diffs; `manifests.drive_inventory.json` saved) |
 
-All source files on `/Volumes/LaCie`, `~/oc01_stage1_artifacts`, `checkpoints_*`, GCS, and Artifact Registry remain untouched.
+- **Total archived & verified:** **13,302 files**, **46,993,735,086 bytes** (**43.766 GiB**), `49.364 GiB` used of `5 TiB` (`4.952 TiB` free); **US$0.00 GCP egress**.
+- **Independent restore verification (`archive.py restore-check`):** Restored and byte-matched all 5 authoritative verification files (`taco-vitasoy-01` firm video `defcd0c6...`, gentle video `bd852e89...`, `force-and-motion.png` `98766f9d...`, MLOps-01 `1216c-result.json` `5bc7497c...`, and OC01 `examples_Aonly_s0.npz` `d168c1ac...`).
+- **Source retention:** All source files on `/Volumes/LaCie/Research/predictive-state-learning`, `~/oc01_stage1_artifacts`, `checkpoints_*`, GCS, and Artifact Registry remain **untouched** pending separate owner authorization. LaCie is safe to eject/unplug.

@@ -1,20 +1,23 @@
 # Research handoff · 16 December 2026
 
 **GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
-has local native development plans, live read-only artifact resolution,
-qualified private Batch CPU execution/cancellation and disabled MCP examples.
-Batch CPU qualification passed and closed (`1216a` TLS stop, `1216c` verified
-success, `1216b` active-task cancellation with ~165 s cancellation-to-terminal
-teardown and ~287 s total duration; ~US$0.012–US$0.015 estimated gross vs
-US$0.10 cap, billed unverified). Job records, VMs, disks, MIGs, templates and
-all five live synthetic GCS probe objects are cleaned up; raw recovery exports
-are preserved locally outside git. `rclone v1.76.1` is installed locally and
-`drive.googleapis.com` is enabled, pending Console OAuth Desktop client setup
-and separate migration approval per
-[archival policy](platforms/gcp/ARCHIVAL_POLICY.md). See the
-[qualification record](platforms/gcp/BATCH_QUALIFICATION.md). IAP development
-still requires an eligible OS Login identity; Batch G4 and Workflows remain
-unqualified and unapproved. The existing qualified GCE launchers remain
+covers agent-independent development (`plan.py`), artifact resolution, cost
+estimation (`plan.py cost`), Batch GPU preflight specs (`batch_g4.py`,
+[GPU plan](platforms/gcp/BATCH_GPU_QUALIFICATION.md)), draft Workflows
+supervision (`workflows_batch_supervisor.yaml`,
+[Workflows plan](platforms/gcp/WORKFLOWS_QUALIFICATION.md)), readiness checks
+(`check_readiness.py`), and Drive archival (`archive.py`). Batch CPU
+qualification passed and closed (`1216a` TLS stop, `1216c` verified success,
+`1216b` active-task cancellation with ~165.4 s teardown and ~287.2 s total;
+~US$0.012–US$0.015 estimated gross vs US$0.10 cap, billed unverified;
+[CPU record](platforms/gcp/BATCH_QUALIFICATION.md)). All live Batch jobs,
+VMs, disks, MIGs, templates and synthetic GCS probe objects are cleaned up.
+Google Drive archival (`psl-gdrive:predictive-state-learning/{lacie,local,evidence,manifests}/`)
+is complete and SHA-256 audited (`13,302` files, `43.766 GiB`, `0` diffs,
+`5/5` independent restore checks passed, US$0.00 GCP egress;
+[archival policy](platforms/gcp/ARCHIVAL_POLICY.md)). LaCie and local sources
+remain untouched. IAP OS Login remains blocked for consumer Gmail; Batch GPU and
+Workflows remain unapproved. The existing qualified GCE launchers remain
 available under their approval gates.
 
 Read [AGENTS.md](../AGENTS.md), [NEXT.md](NEXT.md) and [strategy.md](strategy.md)
@@ -66,17 +69,17 @@ stack before writing. The ZIP records its exact source commit.
   **30 December 11:51 UTC** at latest. Verify current state before any
   generation-specific cleanup. Billing and credits remain separate from results.
 
-Google Drive (Google AI Pro, 5 TB Google One) is now the primary long-term
-research archive per [archival policy](platforms/gcp/ARCHIVAL_POLICY.md),
-replacing LaCie as the mandatory destination, while existing historical
-archives remain untouched on the private LaCie volume until separately
-approved migration and independent restore verification complete. Never expose
-personal Drive credentials to experiment workers; retain GCS for active
-workload inputs/outputs/recovery and Artifact Registry for reusable images. Do
-not fetch scientific payloads into a fresh environment when the existing archive
-is accessible. Use the [decision log](decision_log.md) for historical
-authorization, not to revive spent allocations or canceled protocols. Refresh
-the [component registry](component_registry.md) before the next major
+Google Drive (Google AI Pro, 5 TB Google One; `psl-gdrive:predictive-state-learning/`)
+is the verified primary long-term research archive per
+[archival policy](platforms/gcp/ARCHIVAL_POLICY.md) (`13,302` files, `43.766 GiB`,
+SHA-256 audited and restore-checked). Historical copies on the private LaCie
+volume remain untouched until explicit owner cleanup approval. Never expose
+personal Drive credentials (`rclone.conf`) to experiment workers or Git; retain
+GCS for active workload inputs/outputs/recovery and Artifact Registry for
+reusable images. Do not fetch scientific payloads into a fresh environment when
+the existing archive is accessible. Use the [decision log](decision_log.md) for
+historical authorization, not to revive spent allocations or canceled protocols.
+Refresh the [component registry](component_registry.md) before the next major
 scientific decision.
 
 ## Merge sequence
