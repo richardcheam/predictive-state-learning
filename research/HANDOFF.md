@@ -1,6 +1,6 @@
 # Research handoff
 
-**15 December · Taco deployment active.** Richard accepted Isaac Sim / Omniverse terms and approved the G4 route at ad44fc7. No GPU allocated, 600 commands, one session, 90 minutes. Reconcile all build/staging costs against $6. Check Cloud Build tag taco01 and private /tmp/psl-taco-vitasoy-01 before resuming. First build failed on Kit prompt. Second build failed on missing pytest. Check third build 4cf3c866-247b-40eb-9247-9293e67dacc0 in us-central1. Private input stream verified. LaCie verified.tar failed integrity. Never stage it. Verify direct private transfer and recovery media before allocation. See [preparation](platforms/taco/preparation.md). No training, intervention or merge.
+**16 December · ACTIVE G4 psl-taco-vitasoy-01 us-central1-c**. Only allocation consumed. DELETE 01:54 UTC. See /tmp/psl-taco-vitasoy-01/verified.json and [preparation](platforms/taco/preparation.md). Recover preflight and firm via restore.py with --release after verification. No repeat. $6 cumulative, 600 commands. Never use rejected LaCie verified.tar.
 
 [AnyGoal development closed](experiments/anygoal_dev/README.md). Aggregate utility failed, rapid identification 4/12 below veto. Pair 5 experience benefit did not transfer consistently. Approximate known controller lacks block velocities and contact caches. No rerun or expansion. Keep 24 evaluation pairs sealed. Verified private LaCie runs/anygoal-dev-20261215. Q1 and Route B remain closed.
 

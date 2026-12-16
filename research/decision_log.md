@@ -1136,3 +1136,7 @@ After fc010e9, corrected Kit acceptance on observed import failure. Rejected arc
 ### 2026-12-16 · Research operator · Policy import
 
 From 50f17e9, private input stream verified. Build two passed simulator imports and failed on pytest. Include pinned upstream dev group. Check build three before proceeding. No VM.
+
+### 2026-12-16 · Research operator · G4 live
+
+From 408df45. Third build passed, private G4 lifecycle verified. Single session consumed. Recover and delete.
