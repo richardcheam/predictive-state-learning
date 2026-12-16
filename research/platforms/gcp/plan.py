@@ -87,6 +87,43 @@ def create(profile, zone, name, minutes, now=None):
     return args
 
 
+def template(profile, name):
+    host = json.loads((HERE / "hosts.json").read_text())[profile]
+    if not re.fullmatch(r"psl-tmpl-[a-z0-9-]{1,48}", name):
+        raise ValueError("Invalid instance template ID")
+    args = [
+        "gcloud",
+        "compute",
+        "instance-templates",
+        "create",
+        name,
+        "--project=" + PROJECT,
+        "--machine-type=" + host["machine"],
+        "--provisioning-model=" + host["provisioning"],
+        "--image=cos-125-19216-903-17",
+        "--image-project=cos-cloud",
+        "--network-interface=subnet=psl-p1-iowa,nic-type="
+        + host["nic"]
+        + ",no-address",
+        "--boot-disk-size=" + str(host["disk_gb"]) + "GB",
+        "--boot-disk-type=" + host["disk"],
+        "--boot-disk-auto-delete",
+        "--service-account=psl-worker@" + PROJECT + ".iam.gserviceaccount.com",
+        "--scopes=cloud-platform",
+        "--maintenance-policy=TERMINATE",
+        "--no-restart-on-failure",
+        "--labels=psl-profile=" + profile,
+        "--metadata=enable-oslogin=TRUE,block-project-ssh-keys=TRUE,serial-port-enable=FALSE",
+        "--metadata-from-file=startup-script=" + str(HERE / "dev_startup.sh"),
+    ]
+    if "iops" in host:
+        args += [
+            "--boot-disk-provisioned-iops=" + str(host["iops"]),
+            "--boot-disk-provisioned-throughput=" + str(host["throughput"]),
+        ]
+    return args
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -94,12 +131,17 @@ if __name__ == "__main__":
     for field in ("profile", "zone", "name"):
         dev.add_argument(field)
     dev.add_argument("minutes", type=int)
+    tmpl = commands.add_parser("template")
+    tmpl.add_argument("profile")
+    tmpl.add_argument("name")
     resolve = commands.add_parser("artifact")
     resolve.add_argument("name")
     resolve.add_argument("--check-remote", action="store_true")
     args = parser.parse_args()
     if args.command == "dev":
         print(shlex.join(create(args.profile, args.zone, args.name, args.minutes)))
+    elif args.command == "template":
+        print(shlex.join(template(args.profile, args.name)))
     else:
         entry = artifact(args.name)
         if args.check_remote:

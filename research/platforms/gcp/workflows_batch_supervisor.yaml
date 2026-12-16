@@ -1,0 +1,130 @@
+# DRAFT / UNQUALIFIED — workflows.googleapis.com is disabled in predictive-state-learning.
+# Requires separate owner authorization before deployment or execution.
+#
+# Bounded Cloud Batch supervisor template:
+# - Rejects non-zero maxRetryCount.
+# - Submits deterministically by job_id (reconciles 409 ALREADY_EXISTS via jobs.get).
+# - Polls until terminal state or deadline, cancels cleanly on deadline, and reserves
+#   at least 240 s for Batch cancellation-to-terminal teardown (measured ~165.4 s on 1216b).
+# - Deletes the Batch job record after preserving status; VM/disk inventory checks and
+#   independent GCS receipt/hash verification remain external to this workflow.
+
+main:
+  params: [args]
+  steps:
+    - init:
+        assign:
+          - project: ${args.project}
+          - location: ${args.location}
+          - job_id: ${args.job_id}
+          - job_body: ${args.job_body}
+          - max_wait_seconds: ${default(map.get(args, "max_wait_seconds"), 900)}
+          - teardown_reserve_seconds: ${default(map.get(args, "teardown_reserve_seconds"), 240)}
+          - poll_interval_seconds: ${default(map.get(args, "poll_interval_seconds"), 15)}
+          - job_name: ${"projects/" + project + "/locations/" + location + "/jobs/" + job_id}
+          - parent: ${"projects/" + project + "/locations/" + location}
+          - start_time: ${sys.now()}
+          - deadline: ${start_time + max_wait_seconds}
+          - cancelled_by_deadline: false
+
+    - validate_no_retry:
+        switch:
+          - condition: ${job_body.taskGroups[0].taskSpec.maxRetryCount != 0}
+            raise: "Refusing Batch job with non-zero maxRetryCount"
+
+    - submit_job:
+        try:
+          call: googleapis.batch.v1.projects.locations.jobs.create
+          args:
+            parent: ${parent}
+            jobId: ${job_id}
+            body: ${job_body}
+          connector_params:
+            skip_polling: true
+        except:
+          as: e
+          steps:
+            - check_already_exists:
+                switch:
+                  - condition: ${e.code == 409}
+                    next: poll_status
+                next: raise_submit_error
+            - raise_submit_error:
+                raise: ${e}
+
+    - poll_status:
+        call: googleapis.batch.v1.projects.locations.jobs.get
+        args:
+          name: ${job_name}
+        result: job_state
+
+    - check_terminal_or_deadline:
+        switch:
+          - condition: ${job_state.status.state in ["SUCCEEDED", "FAILED", "CANCELLED", "DELETION_IN_PROGRESS"]}
+            next: delete_job_record
+          - condition: ${sys.now() >= deadline}
+            next: cancel_on_deadline
+        next: sleep_before_poll
+
+    - sleep_before_poll:
+        call: sys.sleep
+        args:
+          seconds: ${poll_interval_seconds}
+        next: poll_status
+
+    - cancel_on_deadline:
+        assign:
+          - cancelled_by_deadline: true
+          - cancel_deadline: ${sys.now() + teardown_reserve_seconds}
+        next: invoke_cancel
+
+    - invoke_cancel:
+        try:
+          call: googleapis.batch.v1.projects.locations.jobs.cancel
+          args:
+            name: ${job_name}
+        except:
+          as: cancel_err
+          steps:
+            - ignore_already_terminal_cancel:
+                next: poll_cancel_terminal
+
+    - poll_cancel_terminal:
+        call: googleapis.batch.v1.projects.locations.jobs.get
+        args:
+          name: ${job_name}
+        result: job_state
+
+    - check_cancel_terminal:
+        switch:
+          - condition: ${job_state.status.state in ["SUCCEEDED", "FAILED", "CANCELLED", "DELETION_IN_PROGRESS"]}
+            next: delete_job_record
+          - condition: ${sys.now() >= cancel_deadline}
+            next: delete_job_record
+        next: sleep_cancel_poll
+
+    - sleep_cancel_poll:
+        call: sys.sleep
+        args:
+          seconds: ${poll_interval_seconds}
+        next: poll_cancel_terminal
+
+    - delete_job_record:
+        try:
+          call: googleapis.batch.v1.projects.locations.jobs.delete
+          args:
+            name: ${job_name}
+        except:
+          as: delete_err
+          steps:
+            - record_delete_error:
+                assign:
+                  - delete_warning: ${delete_err.message}
+
+    - finish:
+        return:
+          job_id: ${job_id}
+          final_state: ${job_state.status.state}
+          cancelled_by_deadline: ${cancelled_by_deadline}
+          status_events: ${default(map.get(job_state.status, "statusEvents"), [])}
+          reminder: "verify VM/disk inventory and independent GCS receipt outside workflow"

@@ -1,10 +1,15 @@
 from datetime import datetime, timezone
 import json
+from pathlib import Path
 
 import pytest
 
+from archive import freeze, restore_check, sha256_file, upload_cmd, verify_cmd
 from batch_fixture import FIXTURE, job, output, run_fixture, sha
-from plan import artifact, create
+from batch_g4 import g4_preflight_job
+from check_readiness import evaluate_readiness
+from ledger import append_event, read_events, validate_event
+from plan import HERE, artifact, create, template
 
 
 def test_profiles_and_retention():
@@ -79,3 +84,220 @@ def test_cancellation_fixture_is_bounded():
     assert "/started.json" in code and "time.sleep(210)" in code
     assert "run_fixture(" not in code
     assert task["maxRetryCount"] == 0 and task["maxRunDuration"] == "300s"
+
+
+def test_instance_template_rendering():
+    args = template("taco-g4", "psl-tmpl-taco-g4-v1")
+    assert args[:4] == ["gcloud", "compute", "instance-templates", "create"]
+    assert "psl-tmpl-taco-g4-v1" in args
+    assert any("no-address" in arg for arg in args)
+    assert "--boot-disk-type=hyperdisk-balanced" in args
+    assert "--boot-disk-size=200GB" in args
+    assert "--boot-disk-provisioned-iops=3000" in args
+    assert "--boot-disk-provisioned-throughput=140" in args
+    assert "--boot-disk-auto-delete" in args
+    assert "--no-restart-on-failure" in args
+    assert "--service-account=psl-worker@predictive-state-learning.iam.gserviceaccount.com" in args
+    assert any("enable-oslogin=TRUE" in arg for arg in args)
+    with pytest.raises(ValueError, match="template"):
+        template("taco-g4", "bad-name")
+
+
+def test_g4_batch_preflight_spec():
+    now = datetime(2026, 12, 16, tzinfo=timezone.utc)
+    spec = g4_preflight_job("psl-batch-g4-qual-01", now=now)
+    task = spec["taskGroups"][0]["taskSpec"]
+    env = task["runnables"][0]["environment"]["variables"]
+    assert task["maxRetryCount"] == 0
+    assert task["maxRunDuration"] == "600s"
+    assert env["SSL_CERT_FILE"] == "/etc/ssl/certs/ca-certificates.crt"
+    assert env["TACO_NONSTEPPING"] == "1"
+    assert env["PSL_QUALIFICATION_ONLY"] == "1"
+    assert env["PSL_INPUT_URI"].endswith("#1797421845041317")
+    assert "@sha256:" in task["runnables"][0]["container"]["imageUri"]
+    assert task["runnables"][0]["container"]["commands"] == [
+        "research/platforms/taco/guest.sh",
+        "preflight",
+    ]
+    assert spec["allocationPolicy"]["network"]["networkInterfaces"][0][
+        "noExternalIpAddress"
+    ]
+    assert spec["allocationPolicy"]["instances"][0]["policy"]["machineType"] == "g4-standard-48"
+
+    tmpl_spec = g4_preflight_job(
+        "psl-batch-g4-qual-02", template_name="psl-tmpl-taco-g4-v1", now=now
+    )
+    assert tmpl_spec["allocationPolicy"]["instances"] == [
+        {
+            "instanceTemplate": "projects/predictive-state-learning/global/instanceTemplates/psl-tmpl-taco-g4-v1"
+        }
+    ]
+    with pytest.raises(ValueError, match="expired"):
+        g4_preflight_job(
+            "psl-batch-g4-qual-01", now=datetime(2027, 1, 1, tzinfo=timezone.utc)
+        )
+    with pytest.raises(ValueError):
+        g4_preflight_job("bad-run-id", now=now)
+    with pytest.raises(ValueError):
+        g4_preflight_job("psl-batch-g4-qual-01", duration_seconds=60, now=now)
+
+
+def test_archive_manifest_and_restore_check(tmp_path):
+    src = tmp_path / "src"
+    sub = src / "nested"
+    sub.mkdir(parents=True)
+    (src / "a.txt").write_bytes(b"hello archive\n")
+    (sub / "b.bin").write_bytes(b"0123456789")
+    (src / ".DS_Store").write_bytes(b"junk")
+    (sub / "._b.bin").write_bytes(b"appledouble")
+
+    out = tmp_path / "manifests"
+    summary = freeze("sample", src, out)
+    assert summary["file_count"] == 2
+    assert summary["total_bytes"] == 24
+    lines = (out / "sample.sha256").read_text().splitlines()
+    assert len(lines) == 2
+    assert all(".DS_Store" not in line and "._" not in line for line in lines)
+
+    up = upload_cmd(src, "lacie/sample", dry_run=True)
+    assert "--immutable" in up and "--checksum" in up and "--dry-run" in up
+    assert "psl-gdrive:predictive-state-learning/lacie/sample" in up
+    chk = verify_cmd(src, "lacie/sample")
+    assert chk[:2] == ["rclone", "check"] and "--checksum" in chk
+    with pytest.raises(ValueError):
+        upload_cmd(src, "../escape")
+    with pytest.raises(ValueError):
+        upload_cmd(src, "/abs")
+
+    _, expected_a = sha256_file(src / "a.txt")
+    verified = restore_check(
+        [{"remote_subpath": "lacie/sample/a.txt", "expected_sha256": expected_a}],
+        fetcher=lambda _uri, dest: dest.write_bytes(b"hello archive\n"),
+    )
+    assert verified[0]["verified"] is True
+    with pytest.raises(ValueError, match="mismatch"):
+        restore_check(
+            [{"remote_subpath": "lacie/sample/a.txt", "expected_sha256": expected_a}],
+            fetcher=lambda _uri, dest: dest.write_bytes(b"corrupted"),
+        )
+
+
+def test_attempt_ledger_validation(tmp_path):
+    base_event = {
+        "utc": "2026-12-16T15:35:52Z",
+        "run_id": "psl-batch-probe-1216c",
+        "attempt_id": "attempt-02",
+        "parent_attempt": "attempt-01",
+        "protocol_sha256": "a" * 64,
+        "input_sha256": "b" * 64,
+        "route": "us-central1/batch/e2-standard-2",
+        "quoted_max_usd": 0.10,
+        "cumulative_usd": 0.015,
+        "deadline_utc": "2026-12-16T15:50:52Z",
+        "config_sha256": "c" * 64,
+        "operation_id": "projects/predictive-state-learning/locations/us-central1/jobs/psl-batch-probe-1216c",
+        "disposition": "SUCCEEDED",
+        "evidence_uri": "gs://predictive-state-learning-p1-artifacts/runs/psl-batch-probe-1216c/receipt.json#1797435429620225",
+        "cleanup_verified": True,
+        "skipped_options": [],
+    }
+    ledger_path = tmp_path / "attempts.jsonl"
+    append_event(ledger_path, base_event)
+    assert read_events(ledger_path) == [base_event]
+
+    missing = dict(base_event)
+    missing.pop("cleanup_verified")
+    with pytest.raises(ValueError, match="Missing"):
+        validate_event(missing)
+
+    bad_key = {**base_event, "extra": {"client_secret": "nope"}}
+    with pytest.raises(ValueError, match="Forbidden credential key"):
+        validate_event(bad_key)
+
+    bad_val = {**base_event, "route": "GOCSPX-fakevalue12345"}
+    with pytest.raises(ValueError, match="Forbidden credential/token value"):
+        validate_event(bad_val)
+
+
+def test_workflows_supervisor_template():
+    wf_path = HERE / "workflows_batch_supervisor.yaml"
+    text = wf_path.read_text(encoding="utf-8")
+    for required in (
+        "DRAFT / UNQUALIFIED",
+        "googleapis.batch.v1.projects.locations.jobs.create",
+        "googleapis.batch.v1.projects.locations.jobs.get",
+        "googleapis.batch.v1.projects.locations.jobs.cancel",
+        "googleapis.batch.v1.projects.locations.jobs.delete",
+        "skip_polling: true",
+        "teardown_reserve_seconds",
+        "240",
+        "maxRetryCount != 0",
+    ):
+        assert required in text
+    try:
+        import yaml  # type: ignore
+
+        doc = yaml.safe_load(text)
+        assert "main" in doc and "steps" in doc["main"]
+    except ImportError:
+        pass
+
+
+def test_readiness_checker_offline():
+    now = datetime(2026, 12, 16, tzinfo=timezone.utc)
+
+    def make_runner(instances_payload="[]", worker_disabled=False):
+        def fake_run(argv):
+            cmd = " ".join(argv)
+            if "compute instances list" in cmd:
+                return instances_payload
+            if " list " in cmd and "--format=json" in cmd:
+                return "[]"
+            if "subnets describe" in cmd:
+                return json.dumps({"privateIpGoogleAccess": True})
+            if "service-accounts describe" in cmd:
+                payload = {
+                    "email": "psl-worker@predictive-state-learning.iam.gserviceaccount.com"
+                }
+                if worker_disabled:
+                    payload["disabled"] = True
+                return json.dumps(payload)
+            if "services list" in cmd:
+                return "\n".join(
+                    [
+                        "batch.googleapis.com",
+                        "compute.googleapis.com",
+                        "storage.googleapis.com",
+                        "artifactregistry.googleapis.com",
+                        "logging.googleapis.com",
+                        "drive.googleapis.com",
+                    ]
+                )
+            if argv[:2] == ["rclone", "about"]:
+                return json.dumps({"total": 5497558138880, "free": 5400000000000})
+            if argv[:2] == ["rclone", "lsd"]:
+                return "           0 2026-12-16 22:19:14        -1 predictive-state-learning\n"
+            raise AssertionError(f"Unexpected command: {argv}")
+
+        return fake_run
+
+    ok = evaluate_readiness(
+        run=make_runner("[]"), now=now, skip_remote_artifact=True
+    )
+    assert ok["passed"] is True
+    assert ok["clean_inventories"] is True
+    assert ok["worker_enabled"] is True
+    assert ok["drive_isolated"] is True
+
+    disabled = evaluate_readiness(
+        run=make_runner("[]", worker_disabled=True), now=now, skip_remote_artifact=True
+    )
+    assert disabled["passed"] is False
+    assert disabled["worker_enabled"] is False
+
+    dirty = evaluate_readiness(
+        run=make_runner('[{"name":"stray-vm"}]'), now=now, skip_remote_artifact=True
+    )
+    assert dirty["passed"] is False
+    assert dirty["clean_inventories"] is False
+    assert dirty["inventories"]["instances"] == 1

@@ -1,6 +1,9 @@
 # GCP quick start
 
 Run commands locally from `research/platforms/gcp`. Read [execution modes](../gcp_execution_modes.md).
+Use `python3 check_readiness.py --strict` for a read-only check of clean GCP
+inventories, private subnet access, worker identity, enabled/held APIs, live
+TaCo artifact resolution and isolated `psl-gdrive:` state.
 The native profiles derive from previously qualified hosts. The development
 wrapper, shared artifact resolver and Batch CPU path are qualified. IAP
 development, Batch G4 and Workflows remain unqualified. Existing experiment
@@ -17,10 +20,12 @@ python3 plan.py dev taco-g4 us-central1-b psl-dev-taco 45
 python3 plan.py dev smolwam-l4 us-central1-b psl-dev-smoke 45
 ```
 
-The planner prints one native create command. It does not execute it. Use a
-fresh instance name and generate the deadline immediately before the approved
-request. Verify provider DELETE time, restart policy, auto-delete disk and
-absence of external IP before connecting:
+The planner prints one native create command. It does not execute it. Use
+`python3 plan.py template taco-g4 psl-tmpl-taco-g4-v1` to render the reusable
+Compute Engine instance template command from `hosts.json` + `dev_startup.sh`
+without executing it. Use a fresh instance name and generate the deadline
+immediately before the approved request. Verify provider DELETE time, restart
+policy, auto-delete disk and absence of external IP before connecting:
 
 ```sh
 gcloud compute instances describe psl-dev-taco --zone=us-central1-b --project=predictive-state-learning --format='json(scheduling,disks,networkInterfaces)'
@@ -194,14 +199,19 @@ before final export, then delete and independently check VM and disk inventory.
 
 Use `hosts.json` and the live TaCo artifact record to draft the single full
 G4 host selection after CPU acceptance. Reuse pinned driver, exact input
-and the existing TaCo zero-command preflight. Verify Batch OS agent
-compatibility, private driver access, NVIDIA device injection and hardware
-Vulkan before policy and sensor checks. Batch's container runtime and
-manual GPU driver path need live validation. Do not copy the CPU job and
-change only the machine type. Keep scientific commands disabled. Require
-separate G4 authorization and a quoted deadline, verified teardown and
-artifact budget after CPU qualification. The existing GCE fallback remains
-available under separate authorization.
+and the existing TaCo zero-command preflight. `batch_g4.py` renders the
+non-stepping G4 Batch preflight spec (`--template` optional, `maxRetryCount: 0`,
+`TACO_NONSTEPPING=1`, pinned digest and exact input generation) and never
+submits; `ledger.py` validates append-only JSONL attempt logs; and
+`workflows_batch_supervisor.yaml` is a **draft / un-deployed** Cloud Workflows
+supervision template reserving 240 s for Batch teardown (`workflows.googleapis.com`
+remains disabled). Verify Batch OS agent compatibility, private driver access,
+NVIDIA device injection and hardware Vulkan before policy and sensor checks.
+Batch's container runtime and manual GPU driver path need live validation. Do
+not copy the CPU job and change only the machine type. Keep scientific commands
+disabled. Require separate G4 authorization and a quoted deadline, verified
+teardown and artifact budget after CPU qualification. The existing GCE fallback
+remains available under separate authorization.
 
 ## Official agent tools
 
@@ -232,9 +242,8 @@ Keep Google Cloud Storage for active workload inputs, outputs and independent
 recovery, and Artifact Registry for reusable runnable images. Google Drive
 (Google AI Pro, 5 TB Google One) is the primary long-term archive destination
 for completed artifacts, permitted datasets, checkpoints, runtime archives,
-videos and evidence, using one-way resumable `rclone` transfers with SHA-256
-and restore verification from an operator host (never exposing personal Drive
-credentials to experiment workers). Keep existing LaCie archives intact until
-migration and independent restore verification complete. See
-[ARCHIVAL_POLICY.md](ARCHIVAL_POLICY.md); no bulk migration, API activation,
-paid transfer or source deletion is authorized without separate approval.
+videos and evidence, using `archive.py` (one-way resumable `rclone` transfers
+with `--immutable --checksum`, frozen manifests and independent restore checks)
+from an operator host (never exposing personal Drive credentials to experiment
+workers). Keep existing LaCie archives intact until migration and independent
+restore verification complete. See [ARCHIVAL_POLICY.md](ARCHIVAL_POLICY.md).
