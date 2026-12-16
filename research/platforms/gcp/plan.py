@@ -1,0 +1,83 @@
+"""Render native development VM commands. No submission or mutation."""
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import re
+import shlex
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+PROJECT = "predictive-state-learning"
+
+
+def artifact(name, now=None):
+    entry = json.loads((HERE / "artifacts.json").read_text())[name]
+    now = now or datetime.now(timezone.utc)
+    expiry = datetime.fromisoformat(entry["expires"].replace("Z", "+00:00"))
+    if now >= expiry:
+        raise ValueError("Artifact retention expired")
+    if not (
+        re.fullmatch(r"[a-z0-9./-]+@sha256:[a-f0-9]{64}", entry["image"])
+        and re.fullmatch(r"gs://[a-z0-9._/-]+#[1-9][0-9]*", entry["input"])
+        and re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])
+    ):
+        raise ValueError("Expected digest and exact generation")
+    return entry
+
+
+def check_remote(entry):
+    def describe(argv):
+        return json.loads(subprocess.check_output(
+            ["gcloud", *argv, "--project", PROJECT, "--format=json"], timeout=45
+        ))
+    describe(["artifacts", "docker", "images", "describe", entry["image"]])
+    obj = describe(["storage", "objects", "describe", entry["input"]])
+    if str(obj["generation"]) != entry["input"].rsplit("#", 1)[1] or int(obj["size"]) != entry["bytes"]:
+        raise ValueError("Object generation or size differs")
+
+
+def create(profile, zone, name, minutes, now=None):
+    host = json.loads((HERE / "hosts.json").read_text())[profile]
+    if zone not in host["zones"] or not re.fullmatch(r"psl-dev-[a-z0-9-]{1,48}", name):
+        raise ValueError("Invalid zone or development instance ID")
+    if not 5 <= minutes <= 90:
+        raise ValueError("Use a bounded 5–90 minute development window")
+    deadline = (now or datetime.now(timezone.utc)) + timedelta(minutes=minutes-1)
+    args = [
+        "gcloud", "compute", "instances", "create", name, "--project="+PROJECT,
+        "--zone="+zone, "--machine-type="+host["machine"], "--provisioning-model="+host["provisioning"],
+        "--image=cos-125-19216-903-17", "--image-project=cos-cloud",
+        "--network-interface=subnet=psl-p1-iowa,nic-type="+host["nic"]+",no-address",
+        "--boot-disk-size="+str(host["disk_gb"])+"GB", "--boot-disk-type="+host["disk"],
+        "--boot-disk-auto-delete", "--service-account=psl-worker@"+PROJECT+".iam.gserviceaccount.com",
+        "--scopes=cloud-platform", "--maintenance-policy=TERMINATE", "--no-restart-on-failure",
+        "--termination-time="+deadline.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "--instance-termination-action=DELETE", "--labels=psl-mode=development",
+        "--metadata=enable-oslogin=TRUE,block-project-ssh-keys=TRUE,serial-port-enable=FALSE",
+        "--metadata-from-file=startup-script="+str(HERE/"dev_startup.sh"),
+    ]
+    if "iops" in host:
+        args += ["--boot-disk-provisioned-iops="+str(host["iops"]),
+                 "--boot-disk-provisioned-throughput="+str(host["throughput"])]
+    return args
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    dev = commands.add_parser("dev")
+    for field in ("profile", "zone", "name"):
+        dev.add_argument(field)
+    dev.add_argument("minutes", type=int)
+    resolve = commands.add_parser("artifact")
+    resolve.add_argument("name")
+    resolve.add_argument("--check-remote", action="store_true")
+    args = parser.parse_args()
+    if args.command == "dev":
+        print(shlex.join(create(args.profile, args.zone, args.name, args.minutes)))
+    else:
+        entry = artifact(args.name)
+        if args.check_remote:
+            check_remote(entry)
+        print(json.dumps(entry, indent=2))
