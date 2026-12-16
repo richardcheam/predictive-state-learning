@@ -1180,3 +1180,7 @@ After 2b640cf, continue Taco on existing stack with the previously scoped public
 ### 2026-12-16 · Research operator · Funded Taco live
 
 After 3d643e8, sequential capacity retries led to one private G4 in Iowa b. Verified provider DELETE at 15:21:26 UTC. Existing detached operator owns release and teardown. No additional services enabled.
+
+### 2026-12-16 · Research operator · Policy startup recovery
+
+Attempt 03 verified checkpoint and normalization loading, then failed hostname resolution. No scientific commands. Recovered and verified cleanup. Attempt 04 uses localhost under the existing network-isolated container. Retain the successful build.

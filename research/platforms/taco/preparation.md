@@ -247,3 +247,13 @@ before VAT/FX. The existing one-shot launchd operator awaits publication and
 uses the unchanged Taco path. Private /tmp/psl-taco-vitasoy-03. No migration.
 
 Publication retry succeeded in 40 minutes 17 seconds. Registry image sha256:34cc70014a52b799c10732e515ea7c2c79d7a448f3d2bc912e987ba0ba3adaad, 15800652928 bytes. Retain the verified digest and pinned inputs during active development. Current operator began bounded sequential Iowa Spot requests at 13:47 UTC. Reconcile inventory before any alternate acquisition.
+
+Attempt 03 passed Ubuntu/NVIDIA compatibility and restored arrays and
+normalization with the writable private cache. Upstream policy server then
+failed on socket.gethostbyname(hostname) for startup logging. No commands or
+rollouts. Operator recovered bootstrap evidence and deleted the VM promptly.
+Collected exact receipts and byte-compared archives on LaCie session03.
+Attempt 04 reuses the same immutable image and exact inputs. The mounted
+worker passes hostname localhost inside --network=none, preserving isolation.
+All 19 local checks passed. Reserve €4.10 for prior spend and retention before
+the next €4.86 bounded attempt, within €25. No rebuild or infrastructure migration.

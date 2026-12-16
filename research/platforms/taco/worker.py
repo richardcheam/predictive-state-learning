@@ -112,6 +112,7 @@ def main():
                 "-e",
                 "NVIDIA_VISIBLE_DEVICES=nvidia.com/gpu=all",
                 "--network=none",
+                "--hostname=localhost",
                 "--security-opt=no-new-privileges",
                 "--cap-drop=ALL",
                 "--shm-size=8g",
