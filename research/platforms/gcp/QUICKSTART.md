@@ -39,8 +39,9 @@ On the VM:
 ```sh
 sudo test -f /var/lib/psl-dev/driver-ready
 sudo mkdir -p /var/lib/psl-dev/{code,inputs,out}
-sudo tar -xf /tmp/editable.tar -C /var/lib/psl-dev/code
-sudo /var/lib/nvidia/bin/nvidia-smi
+sudo tar --no-same-owner -xf /tmp/editable.tar -C /var/lib/psl-dev/code
+sudo chown -R "$(id -u):$(id -g)" /var/lib/psl-dev/code
+sudo env LD_LIBRARY_PATH=/var/lib/nvidia/lib64 /var/lib/nvidia/bin/nvidia-smi
 ```
 
 Use the selected artifact record for `IMAGE`, `INPUT_URI` and `INPUT_SHA256`.
@@ -53,7 +54,7 @@ command:
 
 ```sh
 SDK=gcr.io/google.com/cloudsdktool/google-cloud-cli@sha256:558671688c91ef65a29b78feccc09f33096aa976ff7b47d61c863e355469a583
-sudo docker run --rm --network host -v /var/lib/psl-dev:/stage "$SDK" /usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3 /stage/object_storage.py get "$INPUT_URI" /stage/inputs.tar
+sudo docker run --rm --network host -e SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt -v /var/lib/psl-dev:/stage "$SDK" /usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3 /stage/object_storage.py get "$INPUT_URI" /stage/inputs.tar
 printf '%s  %s\n' "$INPUT_SHA256" /var/lib/psl-dev/inputs.tar | sudo sha256sum --check
 sudo tar --no-same-owner -xf /var/lib/psl-dev/inputs.tar -C /var/lib/psl-dev/inputs
 sudo docker pull "$IMAGE"
@@ -80,7 +81,7 @@ The active consumer Gmail identity is external to OS Login even with
 project and organization administrative roles. The organization-scoped
 `roles/compute.osLoginExternalUser` grant to this identity was rejected by
 domain-restricted sharing. IAP forwarding permission already exists.
-The prior profile check found no usable POSIX account. A fresh
+The live profile query returned zero POSIX accounts and zero SSH keys. A fresh
 effective-policy query through the Org Policy API was unavailable because that
 API is disabled. See the [verified historical diagnosis](../smolwam/gcp_execution_access_2026-12-13.md).
 

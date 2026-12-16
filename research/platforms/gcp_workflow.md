@@ -102,6 +102,10 @@ Rebuild only when the image is unavailable or the diagnosed change requires it.
 
 ## Development and experiment modes
 
+Use the [implemented GCP quick start](gcp/QUICKSTART.md) for native development
+plans, artifact resolution, the synthetic Batch fixture and optional agent setup.
+Its status labels distinguish live-verified artifacts from unqualified adapters.
+
 Share the runtime image, model and data manifests, application configuration
 and scientific entry points. Keep private interactive debug resources separate
 from frozen experiment runs. Development permits mounted fixes and restarts

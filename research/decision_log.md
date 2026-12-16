@@ -1192,3 +1192,7 @@ After 0f438f4, attempt 04 passed independent live preflight and both native task
 ### 2026-12-16 · Research operator · Model-independent handoff
 
 From 8e74ab4, verified clean synchronized PR #18 and stacked #17/#16, no live VM, and exact TaCo artifacts and video hashes. Consolidated active records and preserved prior authorization history. ContactWorld shared immutability exception remains pending by 18 December 06:00 UTC. TaCo retention ends 30 December 11:51 UTC at latest. No cloud mutation, new science or merge.
+
+### 2026-12-16 · Research operator · GCP workflow checkpoint
+
+From 65faf7b, added development host plans, immutable artifact resolution, synthetic private Batch job and disabled MCP examples. Four local tests and Batch v1 schema validation passed. Live TaCo digest and input generation verified without download. No live infrastructure mutation. OS Login remains blocked for the consumer account. See quick start for minimal qualification authorization.

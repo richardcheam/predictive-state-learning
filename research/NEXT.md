@@ -1,5 +1,12 @@
 # Next action · 16 December 2026
 
+**GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
+has local native development plans, live read-only artifact resolution,
+a locally validated Batch CPU fixture and disabled MCP examples. IAP development
+still requires an eligible OS Login identity. Batch live qualification requires
+API activation, least-privilege checks and explicit CPU spend approval. The
+existing qualified GCE launchers remain available under their approval gates.
+
 **TaCo deployment complete. P3 unselected.** Both original Vitasoy tasks passed
 the native criterion, 285 commands total. Independent artifact recovery and
 compute cleanup verified. Use the [result](platforms/taco/result.md) and
