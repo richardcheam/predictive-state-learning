@@ -36,7 +36,7 @@ expenditure is authorized. P3 remains unselected.
 | [#16](https://github.com/richardcheam/predictive-state-learning/pull/16) | research/cumulative-strategy | main | 1178ed24d533f75fd4d92fdb2c9ffa03b896a706 |
 | [#17](https://github.com/richardcheam/predictive-state-learning/pull/17) | research/physical-knowledge-assessment | #16 branch | 08d5e06c578098cc8d3bb1e7954d89a7eff9467a |
 | [#18](https://github.com/richardcheam/predictive-state-learning/pull/18) | research/contactworld-system-readiness | #17 branch | c5303a668ebfaef40fc0a40a4a125d265c48c50a (synchronized; latest docs require independent review). |
-| Draft PR (Stage 0) | research/nig-cwm-kill-test | #18 branch | Stage 0 local/CPU qualification (`nig_cwm/`, `tests/test_nig_cwm.py`, `research/experiments/NIG_CWM/`). **$0 cloud spend; PAUSED before Stage 1.** |
+| [#19](https://github.com/richardcheam/predictive-state-learning/pull/19) | research/nig-cwm-kill-test | #18 branch | Stage 0 passed (`$0`); Stage 1 halted at Gate 0 (`GATE0_STOP`, `~3.74 GPU-h`, `check_readiness.py --strict` clean; [stage1_report.md](experiments/NIG_CWM/stage1_report.md)). |
 
 Main is f359e23297e26c79bf12a385d5a552e3c286d281, verified squash merge of
 #15. All three PRs are open drafts. The active local worktree is

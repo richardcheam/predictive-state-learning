@@ -1,0 +1,45 @@
+{
+  "action_mean": [
+    -0.007812755182385445,
+    0.006860560737550259
+  ],
+  "action_std": [
+    0.20824117958545685,
+    0.20649127662181854
+  ],
+  "nominal_whitener_frames": 2735,
+  "cov_eigenvalue_stats": {
+    "min": 1.0263182416382772e-05,
+    "p10": 2.013734375653515e-05,
+    "median": 0.0005674498327115849,
+    "max": 35.55345024123508,
+    "mean": 0.814696952366796,
+    "eff_eps": 0.0407348476183398
+  },
+  "matched_with_target": true,
+  "h5_pix_shape": [
+    224,
+    224,
+    3
+  ],
+  "h5_render_l1_with_target_true": 0.5022521018981934,
+  "h5_render_l1_with_target_false": 2.3318519592285156,
+  "h5_emb_mse_init": 0.0019312313757836818,
+  "h5_emb_mse_goal": 0.000891470632632263,
+  "h5_gt_replay_success": 1.0,
+  "h5_gt_replay_pos_err": 2.6118787200208318e-05,
+  "h5_gt_replay_angle_err": 0.0,
+  "nominal_sim_1step_raw_mse": 0.0025541291804984214,
+  "nominal_sim_5step_raw_mse": 0.006139961536973715,
+  "nominal_h5_1step_raw_mse": 0.0020077915978617966,
+  "nominal_h5_5step_raw_mse": 0.011815710691735148,
+  "nominal_h5_1step_wmse": 0.02930905846878886,
+  "nominal_h5_5step_wmse": 0.1089187040925026,
+  "nominal_closed_loop_success": 0.0,
+  "nominal_h5_replay_cl_success": 0.0,
+  "nominal_h5_replay_rh5_success": 1.0,
+  "nominal_h5_replay_rh5_final_pos_err": 9.322896526383449,
+  "nominal_h5_replay_rh5_final_angle_err": 0.0,
+  "nominal_h5_replay_rh5_cem_cost_start": 55.13826637268066,
+  "nominal_h5_replay_rh5_cem_cost_end": 0.7852779984474182
+}

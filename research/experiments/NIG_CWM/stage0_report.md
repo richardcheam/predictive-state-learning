@@ -58,6 +58,15 @@ Parameter counts: **NIG-CWM `10,308`** vs **ALPaCA `10,464`** vs **Nominal `4,61
 
 Note on Factor 1 diagnostic (`0.744` AUROC in Stage 0): in the synthetic `x`-only probe (`a_b = 0`), episodes whose initial state `b_0 > u_2` hit the hidden wall `b_{t+1} = min(b_t, u_2)` even with zero `b`-action, partially identifying `u_2` in those episodes (`f1_unprobed_b` remains ~19x higher than `f1_probed_x` in mean).
 
+### Pre-Stage-1 Factor 1 Diagnostic (2026-12-17, Seed 0, `epochs=25`)
+Targeted breakdown of the seed-0 `x`-only Factor 1 diagnostic (`AUROC = 0.7495` overall):
+- **No sigmoid gate saturation at `u = 0`:** `sigmoid(mode_gate)` at `u = 0` had mean `0.510` (range `[0.198, 0.806]`) on `a_probe_x` and mean `0.533` (range `[0.205, 0.878]`) on `a_probe_b`.
+- **Clean unprobed wall contact (`b_final + 0.54 > u_2` and `b_0 <= u_2`, `n = 31/100`):** Factor 1 AUROC = **`1.000`** (`f1_b` median `3.951`, mean `3.814` vs. `f1_x` median `0.156`).
+- **Free-space sub-wall action (`b_final + 0.54 <= u_2`, `n = 63/100`):** True transition has zero sensitivity to `u_2` (`b_{t+1} = b_t + 0.6 a_b` independent of `u_2`), so `f1_b` stayed small (`median = 0.453`, `mean = 1.704`, `AUROC = 0.603`).
+- **Already probed during `x`-only context (`b_0 > u_2`, `n = 6/100`):** `b` hit the wall even with `a_b = 0` (`f1_b` median `5.336`, mean `5.973`).
+
+Locked Stage 1 Gate 1 threshold (`>= 0.85` distinguishing unprobed contact-mode counterfactuals from probed free-space transitions) remains unchanged.
+
 ---
 
 ## 4. Stage 1 Readiness, Cost Estimate & Pause Gate

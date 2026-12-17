@@ -1,0 +1,15 @@
+{
+  "oracle_train_init_loss": 3.7619830846786497,
+  "oracle_train_final_loss": 1.6352933526039124,
+  "oracle_cl_success": 0.01,
+  "nominal_cl_success": 0.0,
+  "cwm_cl_success": 0.0,
+  "oracle_cf_mse": 3.5421616817265753,
+  "nominal_cf_mse": 2.2370097832692166,
+  "cwm_cf_mse": 5.4253133032564085,
+  "cl_gain_vs_nominal_pp": 1.0,
+  "cl_gain_vs_cwm_pp": 1.0,
+  "cf_red_vs_nominal": -0.5834359367664366,
+  "cf_red_vs_cwm": 0.3471046769593046,
+  "passed": false
+}

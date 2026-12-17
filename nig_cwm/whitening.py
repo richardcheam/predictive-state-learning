@@ -9,10 +9,17 @@ from torch import Tensor, nn
 class LatentPreWhitener(nn.Module):
     """Affine ZCA whitening transform fitted on nominal training latents."""
 
-    def __init__(self, dim: int, eps_w: float = 1e-5) -> None:
+    def __init__(
+        self,
+        dim: int,
+        eps_w: float = 1e-5,
+        relative_eps: float | None = None,
+    ) -> None:
         super().__init__()
         self.dim = dim
         self.eps_w = eps_w
+        self.relative_eps = relative_eps
+        self.eigenvalue_stats: dict[str, float] = {}
         self.register_buffer("mu_0", torch.zeros(dim))
         self.register_buffer("W_0", torch.eye(dim))
         self.register_buffer("W_0_inv", torch.eye(dim))
@@ -29,7 +36,20 @@ class LatentPreWhitener(nn.Module):
         cov = (centered.T @ centered) / float(x.shape[0] - 1)
         cov = 0.5 * (cov + cov.T)
         evals, evecs = torch.linalg.eigh(cov)
-        evals_reg = evals.clamp(min=0.0) + self.eps_w
+        evals_pos = evals.clamp(min=0.0)
+        eff_eps = float(self.eps_w)
+        if self.relative_eps is not None:
+            eff_eps = max(eff_eps, float(self.relative_eps) * float(evals_pos.mean()))
+        evals_reg = evals_pos + eff_eps
+        sorted_evals = torch.sort(evals_pos).values
+        self.eigenvalue_stats = {
+            "min": float(sorted_evals[0]),
+            "p10": float(torch.quantile(sorted_evals, 0.10)),
+            "median": float(torch.quantile(sorted_evals, 0.50)),
+            "max": float(sorted_evals[-1]),
+            "mean": float(evals_pos.mean()),
+            "eff_eps": float(eff_eps),
+        }
         w0 = (evecs * evals_reg.rsqrt().unsqueeze(0)) @ evecs.T
         w0_inv = (evecs * evals_reg.sqrt().unsqueeze(0)) @ evecs.T
         self.mu_0.copy_(mu.to(dtype=self.mu_0.dtype, device=self.mu_0.device))
