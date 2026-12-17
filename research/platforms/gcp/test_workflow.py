@@ -122,12 +122,16 @@ def test_g4_batch_preflight_spec():
     assert len(runnables) == 3
     stage_r, preflight_r, publish_r = runnables
     assert task["maxRetryCount"] == 0
-    assert task["maxRunDuration"] == "600s"
+    assert task["maxRunDuration"] == "900s"
+    assert len(spec["labels"]["psl-config-sha256-0"]) == 32
+    assert len(spec["labels"]["psl-config-sha256-1"]) == 32
 
     stage_code = stage_r["container"]["commands"][-1]
     compile(stage_code, "<taco-stage>", "exec")
     assert "#1797429822679277" in stage_code
     assert "#1797421845041317" in stage_code
+    assert "bundle_arc.unlink()" in stage_code
+    assert "input_arc.unlink()" in stage_code
     assert (
         stage_r["environment"]["variables"]["SSL_CERT_FILE"]
         == "/etc/ssl/certs/ca-certificates.crt"
@@ -141,8 +145,9 @@ def test_g4_batch_preflight_spec():
     assert env["PSL_BUNDLE_URI"].endswith("#1797429822679277")
     assert "@sha256:" in preflight_r["container"]["imageUri"]
     assert preflight_r["container"]["commands"] == ["/code/guest.sh", "preflight"]
-    assert "--runtime=nvidia" in preflight_r["container"]["options"]
     assert "--network=none" in preflight_r["container"]["options"]
+    assert "--runtime=nvidia" not in preflight_r["container"]["options"]
+    assert spec["allocationPolicy"]["instances"][0]["installGpuDrivers"] is True
     assert "/var/lib/nvidia/bin:/opt/nvidia-bin:ro" in preflight_r["container"]["volumes"]
     assert "/var/lib/nvidia/lib64:/opt/driver:ro" in preflight_r["container"]["volumes"]
     assert any(v.endswith(":/code:ro") for v in preflight_r["container"]["volumes"])
@@ -319,7 +324,8 @@ def test_workflows_supervisor_template():
     wf_path = HERE / "workflows_batch_supervisor.yaml"
     text = wf_path.read_text(encoding="utf-8")
     for required in (
-        "googleapis.batch.v1.projects.locations.jobs.create",
+        "https://batch.googleapis.com/v1/",
+        "jobId: ${job_id}",
         "googleapis.batch.v1.projects.locations.jobs.get",
         "googleapis.batch.v1.projects.locations.jobs.delete",
         "https://batch.googleapis.com/v1/",
@@ -327,13 +333,20 @@ def test_workflows_supervisor_template():
         "call: http.post",
         "type: OAuth2",
         "googleapis.storage.v1.objects.get",
+        "text.url_encode(receipt_object)",
         "max_queue_seconds",
         "cancel_reason",
         "delete_warning",
         "delete_on_terminal",
         "teardown_reserve_seconds",
+        "teardown_confirmed",
+        "verify_duplicate_config",
+        "reconciled_duplicate",
+        "validate_workload_policy",
+        "next: poll_status",
+        "Refusing duplicate job_id with mismatched config_sha256",
         "240",
-        'map.get(job_body.taskGroups[0].taskSpec, "maxRetryCount"), -1) != 0',
+        'default(map.get(task_spec, "maxRetryCount"), -1) != 0',
     ):
         assert required in text
 

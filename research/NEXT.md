@@ -3,33 +3,37 @@
 **GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
 consolidates agent-independent development (`plan.py`), live artifact and
 bundle verification (`plan.py artifact taco --check-remote`), cost estimation
-(`plan.py cost`), Batch GPU preflight specs (`batch_g4.py` 3-runnable
-`taco-g4` staging/preflight/receipt pipeline, [GPU plan](platforms/gcp/BATCH_GPU_QUALIFICATION.md)),
-Cloud Workflows supervision (`workflows_batch_supervisor.yaml`, [Workflows record](platforms/gcp/WORKFLOWS_QUALIFICATION.md)),
-read-only readiness checks (`check_readiness.py`), and Google Drive archival
+(`plan.py cost`), least-privilege IAM ([IAM.md](platforms/gcp/IAM.md)), Batch
+GPU preflight specs (`batch_g4.py`, [GPU record](platforms/gcp/BATCH_GPU_QUALIFICATION.md)),
+Cloud Workflows supervision (`workflows_batch_supervisor.yaml`,
+[Workflows record](platforms/gcp/WORKFLOWS_QUALIFICATION.md)), read-only
+readiness checks (`check_readiness.py --strict`), and Google Drive archival
 (`archive.py`).
-- **Cloud Workflows supervision:** `workflows.googleapis.com` enabled under
-  authorization (`operations/acat.p2-978415941548-378dab50-f569-47dd-a2af-cecdf3b49c64`).
-  Live deployment (`psl-batch-supervisor-qual`) verified server-side YAML
-  compilation (catching missing `jobs.cancel` Batch connector → replaced with
-  authenticated `http.post` `:cancel`), live retry-guard fail-closed
-  rejection (`19ed8c18-...`), and live `403 PERMISSION_DENIED` IAM boundary on
-  `psl-worker` (`397c6c02-...`, `0` Batch jobs created), then deleted cleanly
-  (`check_readiness.py --strict` passed with `0` active instances, disks, MIGs,
-  templates, Batch jobs, pending ops, and Workflows). `$0.00` spent of the
-  US$2.00 authorization ceiling. Live Workflows → Batch submission awaits a
-  dedicated least-privilege Workflow SA; `taco-g4` Batch preflight remains
-  held cleanly at the Step 3 supervision gate (no bypass, `$0.00` spent).
-- **Prior completed GCP foundations (do not repeat):** Batch CPU qualification
-  passed and closed (`1216c` verified; `1216b` cancellation ~165.4 s teardown,
-  ~287.2 s total; ~US$0.012–US$0.015 estimated gross vs US$0.10 cap; [CPU record](platforms/gcp/BATCH_QUALIFICATION.md)).
-  Google Drive archival (`psl-gdrive:predictive-state-learning`) is **complete
-  and verified** across 13,302 files (43.766 GiB, US$0.00 GCP egress, 0 SHA-256
-  diffs, 5/5 restore checks passed; [archival policy](platforms/gcp/ARCHIVAL_POLICY.md));
-  LaCie and local sources remain untouched (LaCie safe to eject). OS Login
-  remains blocked for the consumer Gmail account (`104500187873672029196`, 0
-  POSIX/SSH keys). Existing qualified GCE launchers remain available under
-  their approval gates.
+- **IAM & Cloud Workflows live qualification (PASSED):** Created key-free
+  `psl-workflows@predictive-state-learning.iam.gserviceaccount.com` with
+  project `roles/batch.jobsEditor` + `roles/logging.logWriter`, `psl-worker`-only
+  `roles/iam.serviceAccountUser`, and conditional `runs/*/receipt.json`
+  `roles/storage.objectViewer`. Live supervisor `psl-batch-supervisor-qual`
+  (`000005-e62`) passed policy guardrails (`maxRetryCount != 0`, unauthorized
+  machineType), async disconnect recovery & independent SHA-256 verification
+  (`wfok01`, `5bc7497c...`), `409` duplicate mismatch rejection and match
+  reconciliation, narrow `receipt.json` read + `403` `result.json` block,
+  supervisor-interruption operator takeover (`wfcancel01`, `128.20 s`),
+  non-blocking `http.post` `execution_deadline_exceeded` (`wfcancel02`,
+  `166.20 s`), and `queue_deadline_exceeded` (`g4-qual-01`, `37.27 s`).
+- **Bounded TaCo G4 Batch preflight (`psl-batch-g4-qual-01`):** Admitted to
+  `SCHEDULED`, hit `ZONE_RESOURCE_POOL_EXHAUSTED` (`g4-standard-48` Spot
+  stockout in `us-central1-{b,c,f}`), auto-cancelled at `300 s` queue cutoff
+  with `runDuration: 0s` (`$0.00` GPU/VM spend) and stopped cleanly per policy
+  without repeat GPU allocation or rebuilds. Batch G4 runtime/driver checks
+  remain unverified inside Batch; qualified GCE COS launchers remain available.
+- **Inventory, budget & Drive archive:** `check_readiness.py --strict` passed
+  (`0` instances, disks, MIGs, templates, Batch jobs, pending ops, Workflows).
+  Cumulative estimated gross spend across this assignment ~US$0.03 of US$2.00
+  cap (billed unverified). New qualification evidence (41 files, 172,985 B)
+  audited and restore-checked on `psl-gdrive:predictive-state-learning/evidence/qualification-2026-12-17/`
+  alongside prior 13,302-file migration (LaCie/local untouched). OS Login
+  remains deferred for consumer Gmail (`104500187873672029196`).
 
 **TaCo deployment complete. P3 unselected.** Both original Vitasoy tasks passed
 the native criterion, 285 commands total. Independent artifact recovery and
@@ -39,15 +43,15 @@ compute cleanup verified. Use the [result](platforms/taco/result.md) and
 ## Time-sensitive decisions
 
 1. **18 December 06:00 UTC · ContactWorld registry.** Live tagged digest remains
-   in the shared immutable repository. Richard must decide whether to approve
-   the narrowly scoped [exception](platforms/contactworld/registry_cleanup.md)
-   or explicitly revise the retention disposition. Preserve SmolWAM and TaCo.
-2. **30 December 11:51 UTC · TaCo retention.** Record the expiry decision for
-   the private digest and exact staged objects. Compare live inventory against
-   the [artifact inventory](platforms/taco/evidence_inventory.md) before any
-   cleanup. Both the Google Drive archive (`lacie/runs/taco-vitasoy-01/`) and the
-   untouched LaCie archive are verified; preserve existing sources until
-   explicit owner cleanup approval. No automatic expiry is assumed.
+   in the shared immutable repository. **Recommendation:** approve a bounded
+   14-day retention extension (to **1 January 2027 06:00 UTC**, ~US$0.44 gross at
+   existing $0.95/mo upper estimate) rather than rushing an `immutableTags`
+   toggle window before P3 selection concludes. Preserve `smolwam` and `taco`.
+2. **30 December 11:51 UTC · TaCo retention.** **Recommendation:** extend
+   retention of pinned `taco@sha256:34cc70...`, `inputs.tar#1797421845041317`,
+   and `bundle04.tar.gz#1797429822679277` through active P3 prototyping (review
+   again 28 December) so GCE/Batch GPU work avoids rebuild/restage cost. Keep
+   Google Drive (`lacie/runs/taco-vitasoy-01/`) and untouched LaCie intact.
 3. Review draft PR #18 and reconcile the [stack](HANDOFF.md#merge-sequence)
    only after separate exact-head approvals. #16 and #17 remain draft.
 

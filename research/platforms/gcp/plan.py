@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -49,6 +50,20 @@ def artifact(name, now=None):
         ):
             raise ValueError("Expected exact bundle generation and SHA-256")
     return entry
+
+
+def stamp_config_sha256(spec: dict) -> str:
+    """Attach a deterministic SHA-256 over the non-label Batch job configuration."""
+    canonical = {k: v for k, v in spec.items() if k != "labels"}
+    digest = hashlib.sha256(
+        json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    labels = dict(spec.get("labels") or {})
+    labels.pop("psl-config-sha256", None)
+    labels["psl-config-sha256-0"] = digest[:32]
+    labels["psl-config-sha256-1"] = digest[32:]
+    spec["labels"] = labels
+    return digest
 
 
 def check_remote(entry):

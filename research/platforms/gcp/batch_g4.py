@@ -8,7 +8,7 @@ import re
 import tarfile
 
 from batch_fixture import BUCKET, SDK
-from plan import HERE, PROJECT, artifact
+from plan import HERE, PROJECT, artifact, stamp_config_sha256
 
 SDK_PYTHON = "/usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3"
 SSL_CERT = "/etc/ssl/certs/ca-certificates.crt"
@@ -41,11 +41,13 @@ def _stage_taco_preflight(transfer, bundle_uri, bundle_sha, input_uri, input_sha
         raise ValueError("TaCo bundle SHA-256 mismatch")
     with tarfile.open(bundle_arc, "r:*") as tf:
         tf.extractall(code_dir)
+    bundle_arc.unlink()
     transfer("get", input_uri, input_arc)
     if _sha256_path(input_arc) != input_sha:
         raise ValueError("TaCo inputs SHA-256 mismatch")
     with tarfile.open(input_arc, "r:*") as tf:
         tf.extractall(inputs_dir)
+    input_arc.unlink()
 
 
 def _publish_taco_receipt(transfer, work_root, target_prefix):
@@ -132,10 +134,7 @@ def _taco_g4_runnables(run: str, target_region: str, entry: dict) -> list[dict]:
                 "imageUri": entry["image"],
                 "entrypoint": "/bin/bash",
                 "commands": ["/code/guest.sh", "preflight"],
-                "options": (
-                    "--runtime=nvidia --network=none --hostname=localhost "
-                    "--security-opt=no-new-privileges --cap-drop=ALL --shm-size=8g"
-                ),
+                "options": "--network=none --hostname=localhost --shm-size=8g",
                 "volumes": [
                     "/var/lib/nvidia/bin:/opt/nvidia-bin:ro",
                     "/var/lib/nvidia/lib64:/opt/driver:ro",
@@ -163,7 +162,7 @@ def gpu_preflight_job(
     run: str,
     *,
     template_name: str | None = None,
-    duration_seconds: int = 600,
+    duration_seconds: int = 900,
     region: str | None = None,
     zones: list[str] | None = None,
     now=None,
@@ -222,9 +221,8 @@ def gpu_preflight_job(
             "instanceTemplate": f"projects/{PROJECT}/global/instanceTemplates/{template_name}"
         }
     else:
-        # Requires manual COS driver/CDI verification before live submission.
         instance_spec = {
-            "installGpuDrivers": False,
+            "installGpuDrivers": profile == "taco-g4",
             "policy": {
                 "machineType": host["machine"],
                 "provisioningModel": host["provisioning"],
@@ -232,7 +230,7 @@ def gpu_preflight_job(
             },
         }
 
-    return {
+    spec = {
         "labels": {
             "psl-run": run,
             "psl-mode": f"qualification-{profile}-nonstepping",
@@ -268,13 +266,15 @@ def gpu_preflight_job(
         },
         "logsPolicy": {"destination": "CLOUD_LOGGING"},
     }
+    stamp_config_sha256(spec)
+    return spec
 
 
 def g4_preflight_job(
     run: str,
     *,
     template_name: str | None = None,
-    duration_seconds: int = 600,
+    duration_seconds: int = 900,
     now=None,
 ) -> dict:
     return gpu_preflight_job(
@@ -293,7 +293,7 @@ if __name__ == "__main__":
         "--profile", choices=("taco-g4", "smolwam-l4"), default="taco-g4"
     )
     parser.add_argument("--template", dest="template_name", default=None)
-    parser.add_argument("--duration-seconds", type=int, default=600)
+    parser.add_argument("--duration-seconds", type=int, default=900)
     parser.add_argument("--region", default=None)
     parser.add_argument("--zones", nargs="*", default=None)
     args = parser.parse_args()

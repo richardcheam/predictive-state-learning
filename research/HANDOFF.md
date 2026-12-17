@@ -2,28 +2,28 @@
 
 **GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
 covers agent-independent development (`plan.py`), exact-generation artifact and
-bundle verification (`inputs.tar#1797421845041317` and
-`bundle04.tar.gz#1797429822679277`), cost estimation (`plan.py cost`,
-`taco-g4` 15m repriced at US$0.6206 est. gross), Batch GPU preflight specs
-(`batch_g4.py` 3-runnable staging/preflight/receipt pipeline,
-[GPU plan](platforms/gcp/BATCH_GPU_QUALIFICATION.md)), Cloud Workflows
-supervision (`workflows_batch_supervisor.yaml`,
+bundle verification (`inputs.tar#1797421845041317`, `bundle04.tar.gz#1797429822679277`),
+cost estimation (`plan.py cost`), least-privilege IAM ([IAM.md](platforms/gcp/IAM.md)),
+Batch GPU preflight specs (`batch_g4.py`, [GPU record](platforms/gcp/BATCH_GPU_QUALIFICATION.md)),
+live-qualified Cloud Workflows supervision (`workflows_batch_supervisor.yaml`,
 [Workflows record](platforms/gcp/WORKFLOWS_QUALIFICATION.md)), readiness checks
-(`check_readiness.py --strict` including `workflows`), and Drive archival
-(`archive.py`). Under the US$2.00 authorization (`$0.00` spent), enabled
-`workflows.googleapis.com`, deployed and verified `psl-batch-supervisor-qual`
-(`000001-b97`), proved fail-closed `maxRetryCount` rejection and `403
-PERMISSION_DENIED` IAM boundary on `psl-worker` (zero Batch jobs created), and
-deleted the temporary workflow (`check_readiness.py --strict` clean: `0` active
-VMs, disks, MIGs, templates, Batch jobs, pending ops, and Workflows). Live
-Workflows → Batch supervision awaits a dedicated least-privilege Workflow SA, so
-`taco-g4` Batch preflight remains held cleanly at the Step 3 gate. Batch CPU
-qualification (`1216c` verified, `1216b` cancellation ~165.4 s teardown) and
-Google Drive archival (`psl-gdrive:predictive-state-learning/`, `13,302` files,
-`43.766 GiB`, `0` diffs, `5/5` restore checks, LaCie untouched) are complete and
-closed. IAP OS Login remains blocked for consumer Gmail
-(`104500187873672029196`); existing qualified GCE launchers remain available
-under their approval gates.
+(`check_readiness.py --strict`), and Drive archival (`archive.py`).
+Key-free `psl-workflows` IAM (`roles/batch.jobsEditor`, `roles/logging.logWriter`,
+`psl-worker`-only `roles/iam.serviceAccountUser`, conditional `runs/*/receipt.json`
+`roles/storage.objectViewer`) and live Workflows supervision passed end-to-end
+across policy rejections, async disconnect recovery, `409` config-hash mismatch/match
+reconciliation, negative `403` `result.json` IAM, interruption takeover (`128.20 s`),
+`execution_deadline_exceeded` (`166.20 s`), and `queue_deadline_exceeded` (`37.27 s`).
+The gated bounded `taco-g4` Batch preflight (`psl-batch-g4-qual-01`, `5bbd6abc-...`)
+hit `ZONE_RESOURCE_POOL_EXHAUSTED` (`g4-standard-48` Spot stockout in
+`us-central1-{b,c,f}`) and auto-cancelled cleanly at `300 s` (`$0.00` GPU/VM
+spend, `0` leaked resources); cumulative assignment spend ~US$0.03 est. gross
+of US$2.00 cap. Batch CPU (`1216c`/`1216b`) and Drive archival (`13,302`
+files + `41`-file qualification archive, verified SHA-256, LaCie untouched) are
+closed. OS Login remains deferred for consumer Gmail (`104500187873672029196`);
+qualified headless GCE launchers remain available under their approval gates.
+ContactWorld (`18 Dec 06:00 UTC`) and TaCo (`30 Dec 11:51 UTC`) retention
+extension recommendations are recorded in [NEXT.md](NEXT.md).
 
 Read [AGENTS.md](../AGENTS.md), [NEXT.md](NEXT.md) and [strategy.md](strategy.md)
 first. Richard owns science, spending, execution and merges. Coding agents

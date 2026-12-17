@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 
-from plan import PROJECT, HERE
+from plan import PROJECT, HERE, stamp_config_sha256
 
 BUCKET = f"gs://{PROJECT}-p1-artifacts"
 SDK = "gcr.io/google.com/cloudsdktool/google-cloud-cli@sha256:558671688c91ef65a29b78feccc09f33096aa976ff7b47d61c863e355469a583"
@@ -88,7 +88,7 @@ def job(run, generation, *, cancel=False):
                 f"    wait_for_cancellation(transfer, {target!r}, Path(folder))",
             ]
         )
-    return {
+    spec = {
         "labels": {"psl-run": run, "psl-mode": "qualification"},
         "taskGroups": [
             {
@@ -140,6 +140,8 @@ def job(run, generation, *, cancel=False):
         },
         "logsPolicy": {"destination": "CLOUD_LOGGING"},
     }
+    stamp_config_sha256(spec)
+    return spec
 
 
 def verify(run):
