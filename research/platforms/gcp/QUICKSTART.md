@@ -13,7 +13,8 @@ concrete scientific programme requirement, performing non-stepping qualification
 immediately before authorized GPU execution while reusing existing artifacts.
 
 Operational guide for `research/platforms/gcp` (agent-independent across Codex,
-Gemini, Claude and local shells). Read [execution modes](../gcp_execution_modes.md),
+Gemini, Claude and local shells). Use [CHEATSHEET.md](CHEATSHEET.md) for
+copy-paste operator commands, and read [execution modes](../gcp_execution_modes.md),
 [workflow](gcp_workflow.md), [IAM](IAM.md), [CPU qualification](BATCH_QUALIFICATION.md),
 [GPU record](BATCH_GPU_QUALIFICATION.md), [Workflows record](WORKFLOWS_QUALIFICATION.md)
 and [archival policy](ARCHIVAL_POLICY.md).
