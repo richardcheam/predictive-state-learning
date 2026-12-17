@@ -1,29 +1,26 @@
 # Research handoff · 17 December 2026
 
-**GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
-covers agent-independent development (`plan.py`), exact-generation artifact and
-bundle verification (`inputs.tar#1797421845041317`, `bundle04.tar.gz#1797429822679277`),
-cost estimation (`plan.py cost`), least-privilege IAM ([IAM.md](platforms/gcp/IAM.md)),
-Batch GPU preflight specs (`batch_g4.py`, [GPU record](platforms/gcp/BATCH_GPU_QUALIFICATION.md)),
-live-qualified Cloud Workflows supervision (`workflows_batch_supervisor.yaml`,
-[Workflows record](platforms/gcp/WORKFLOWS_QUALIFICATION.md)), readiness checks
-(`check_readiness.py --strict`), and Drive archival (`archive.py`).
-Key-free `psl-workflows` IAM (`roles/batch.jobsEditor`, `roles/logging.logWriter`,
-`psl-worker`-only `roles/iam.serviceAccountUser`, conditional `runs/*/receipt.json`
-`roles/storage.objectViewer`) and live Workflows supervision passed end-to-end
-across policy rejections, async disconnect recovery, `409` config-hash mismatch/match
-reconciliation, negative `403` `result.json` IAM, interruption takeover (`128.20 s`),
-`execution_deadline_exceeded` (`166.20 s`), and `queue_deadline_exceeded` (`37.27 s`).
-The gated bounded `taco-g4` Batch preflight (`psl-batch-g4-qual-01`, `5bbd6abc-...`)
-hit `ZONE_RESOURCE_POOL_EXHAUSTED` (`g4-standard-48` Spot stockout in
-`us-central1-{b,c,f}`) and auto-cancelled cleanly at `300 s` (`$0.00` GPU/VM
-spend, `0` leaked resources); cumulative assignment spend ~US$0.03 est. gross
-of US$2.00 cap. Batch CPU (`1216c`/`1216b`) and Drive archival (`13,302`
-files + `41`-file qualification archive, verified SHA-256, LaCie untouched) are
-closed. OS Login remains deferred for consumer Gmail (`104500187873672029196`);
-qualified headless GCE launchers remain available under their approval gates.
-ContactWorld (`18 Dec 06:00 UTC`) and TaCo (`30 Dec 11:51 UTC`) retention
-extension recommendations are recorded in [NEXT.md](NEXT.md).
+**Infrastructure freeze & research transition.** Dedicated MLOps development is
+closed; preserve all qualified infrastructure, `psl-workflows` IAM
+([IAM.md](platforms/gcp/IAM.md)), pinned runtime images, staged inputs, and
+Google Drive / LaCie archives. Cloud Workflows supervision
+([workflows_batch_supervisor.yaml](platforms/gcp/workflows_batch_supervisor.yaml),
+[Workflows record](platforms/gcp/WORKFLOWS_QUALIFICATION.md)) and Batch CPU
+(`1216c`/`1216b`) are live-qualified; Batch G4 runtime compatibility is recorded
+as **unverified due to capacity stockout (`ZONE_RESOURCE_POOL_EXHAUSTED`), not
+software failure** ([GPU record](platforms/gcp/BATCH_GPU_QUALIFICATION.md)), and
+must not be repeated solely for an infrastructure checklist. Headless Compute
+Engine (`cos-125-19216-903-17`, `plan.py dev`) remains preserved as the
+qualified GPU fallback; interactive OS Login (`104500187873672029196`) and
+additional infrastructure integrations are deferred. Future authorized GPU
+workloads perform required non-stepping qualification immediately before
+scientific execution, reuse existing artifacts, and resolve routine capacity/engineering
+issues autonomously within budget. Cumulative MLOps final-qualification spend
+was ~US$0.03 est. gross of the US$2.00 cap (`$0.00` VM spend on G4 stockout);
+`check_readiness.py --strict` confirmed `0` active cloud resources. ContactWorld
+(`18 Dec 06:00 UTC`) and TaCo (`30 Dec 11:51 UTC`) retention extensions remain
+pending Richard's explicit approval ([NEXT.md](NEXT.md)); stacked PRs #16, #17
+and #18 are prepared for independent review in draft without merging.
 
 Read [AGENTS.md](../AGENTS.md), [NEXT.md](NEXT.md) and [strategy.md](strategy.md)
 first. Richard owns science, spending, execution and merges. Coding agents

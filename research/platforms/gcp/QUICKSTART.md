@@ -1,5 +1,17 @@
 # GCP quick start
 
+**Infrastructure freeze (17 December 2026):** The dedicated MLOps development
+phase is closed. Preserve all qualified infrastructure, `psl-workflows` IAM,
+pinned runtime images, staged inputs, and Google Drive / LaCie archives.
+Headless Compute Engine (`cos-125-19216-903-17`, `plan.py dev`) remains the
+qualified GPU fallback; Batch G4 runtime compatibility is unverified due to live
+Spot capacity stockout (not software failure) and must not be repeated solely
+to check an infrastructure box. Interactive OS Login and additional
+infrastructure integrations remain deferred; retention extensions remain
+pending Richard's explicit approval. Future infrastructure work must address a
+concrete scientific programme requirement, performing non-stepping qualification
+immediately before authorized GPU execution while reusing existing artifacts.
+
 Operational guide for `research/platforms/gcp` (agent-independent across Codex,
 Gemini, Claude and local shells). Read [execution modes](../gcp_execution_modes.md),
 [workflow](gcp_workflow.md), [IAM](IAM.md), [CPU qualification](BATCH_QUALIFICATION.md),

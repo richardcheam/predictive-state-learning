@@ -1,10 +1,15 @@
 # Cloud Batch GPU qualification record · 17 December 2026
 
-**Status: Bounded `taco-g4` Batch preflight attempted cleanly under Workflows supervision after `wfcancel02` pass; blocked live by `us-central1` `g4-standard-48` Spot capacity stockout (`$0.00` GPU/VM spend, `0` leaked resources).**
+**Status: Infrastructure frozen. Batch G4 runtime compatibility is recorded as unverified due to capacity stockout (`ZONE_RESOURCE_POOL_EXHAUSTED`), not software failure. Do not repeat G4 qualification solely to complete the infrastructure checklist.**
 
 CPU qualification (`psl-batch-probe-1216a`/`1216c`/`1216b`) and Cloud Workflows
 supervision (`wfok01`/`wfcancel01`/`wfcancel02`) passed and closed
 ([CPU record](BATCH_QUALIFICATION.md), [Workflows record](WORKFLOWS_QUALIFICATION.md)).
+Headless Compute Engine (`cos-125-19216-903-17`, `plan.py dev`) remains
+preserved as the qualified GPU fallback. Future authorized GPU workloads must
+run the required non-stepping qualification immediately before scientific
+execution, reuse existing pinned artifacts, and resolve routine capacity and
+engineering issues autonomously within the approved budget.
 
 ## Live `taco-g4` Batch preflight outcome (`psl-batch-g4-qual-01`)
 

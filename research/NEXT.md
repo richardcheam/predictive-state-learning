@@ -1,6 +1,8 @@
 # Next action · 17 December 2026
 
-**GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
+**Infrastructure freeze · research transition.** The dedicated MLOps
+development phase is **closed**; the next substantive assignment comes from the
+scientific research workstream. The [quick start](platforms/gcp/QUICKSTART.md)
 consolidates agent-independent development (`plan.py`), live artifact and
 bundle verification (`plan.py artifact taco --check-remote`), cost estimation
 (`plan.py cost`), least-privilege IAM ([IAM.md](platforms/gcp/IAM.md)), Batch
@@ -9,31 +11,29 @@ Cloud Workflows supervision (`workflows_batch_supervisor.yaml`,
 [Workflows record](platforms/gcp/WORKFLOWS_QUALIFICATION.md)), read-only
 readiness checks (`check_readiness.py --strict`), and Google Drive archival
 (`archive.py`).
-- **IAM & Cloud Workflows live qualification (PASSED):** Created key-free
-  `psl-workflows@predictive-state-learning.iam.gserviceaccount.com` with
-  project `roles/batch.jobsEditor` + `roles/logging.logWriter`, `psl-worker`-only
-  `roles/iam.serviceAccountUser`, and conditional `runs/*/receipt.json`
-  `roles/storage.objectViewer`. Live supervisor `psl-batch-supervisor-qual`
-  (`000005-e62`) passed policy guardrails (`maxRetryCount != 0`, unauthorized
-  machineType), async disconnect recovery & independent SHA-256 verification
-  (`wfok01`, `5bc7497c...`), `409` duplicate mismatch rejection and match
-  reconciliation, narrow `receipt.json` read + `403` `result.json` block,
-  supervisor-interruption operator takeover (`wfcancel01`, `128.20 s`),
-  non-blocking `http.post` `execution_deadline_exceeded` (`wfcancel02`,
-  `166.20 s`), and `queue_deadline_exceeded` (`g4-qual-01`, `37.27 s`).
-- **Bounded TaCo G4 Batch preflight (`psl-batch-g4-qual-01`):** Admitted to
-  `SCHEDULED`, hit `ZONE_RESOURCE_POOL_EXHAUSTED` (`g4-standard-48` Spot
-  stockout in `us-central1-{b,c,f}`), auto-cancelled at `300 s` queue cutoff
-  with `runDuration: 0s` (`$0.00` GPU/VM spend) and stopped cleanly per policy
-  without repeat GPU allocation or rebuilds. Batch G4 runtime/driver checks
-  remain unverified inside Batch; qualified GCE COS launchers remain available.
-- **Inventory, budget & Drive archive:** `check_readiness.py --strict` passed
-  (`0` instances, disks, MIGs, templates, Batch jobs, pending ops, Workflows).
-  Cumulative estimated gross spend across this assignment ~US$0.03 of US$2.00
-  cap (billed unverified). New qualification evidence (41 files, 172,985 B)
-  audited and restore-checked on `psl-gdrive:predictive-state-learning/evidence/qualification-2026-12-17/`
-  alongside prior 13,302-file migration (LaCie/local untouched). OS Login
-  remains deferred for consumer Gmail (`104500187873672029196`).
+- **Frozen GCP & archive baseline (preserve as-is):** Least-privilege
+  `psl-workflows` IAM (`roles/batch.jobsEditor`, `roles/logging.logWriter`,
+  `psl-worker`-only `roles/iam.serviceAccountUser`, conditional
+  `runs/*/receipt.json` `roles/storage.objectViewer`; zero keys), live-qualified
+  Cloud Workflows supervision (`000005-e62`), closed Batch CPU qualification
+  (`1216c`/`1216b`), verified Google Drive archives (`13,302` files /
+  `43.766 GiB` + `41`-file `qualification-2026-12-17` bundle; LaCie/local
+  untouched), and pinned runtime images/inputs remain preserved. `check_readiness.py --strict`
+  verified empty live compute/Batch/Workflows inventories (`0` active instances,
+  disks, MIGs, templates, Batch jobs, pending ops, Workflows).
+- **G4 status, qualified fallback & deferrals:** Batch G4 runtime compatibility
+  is recorded as **unverified due to live `g4-standard-48` Spot capacity stockout
+  (`ZONE_RESOURCE_POOL_EXHAUSTED` in `us-central1-{b,c,f}`), not software failure**
+  (`$0.00` VM spend, `0` leaked resources). Do **not** repeat G4 qualification
+  solely to complete an infrastructure checklist. Headless Compute Engine
+  (`cos-125-19216-903-17`, `plan.py dev`) remains preserved as the qualified GPU
+  fallback; interactive OS Login (`104500187873672029196`) and further
+  infrastructure integrations remain deferred.
+- **Standing rule for future authorized GPU workloads:** Future infrastructure
+  work must arise from a concrete scientific requirement; when GPU execution is
+  authorized, perform the necessary non-stepping qualification immediately
+  before scientific execution, reuse existing artifacts, and autonomously
+  resolve routine capacity and engineering issues within the approved budget.
 
 **TaCo deployment complete. P3 unselected.** Both original Vitasoy tasks passed
 the native criterion, 285 commands total. Independent artifact recovery and
