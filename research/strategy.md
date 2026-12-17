@@ -4,6 +4,12 @@
 
 Develop autonomous systems that can use multimodal perception, predictive representations, persistent physical knowledge and latent-space reasoning to make better physical decisions. The objective survives changes in architecture, training and the state of the art. Robotic manipulation is the current practical setting. A reproducible working system has standalone value. Publication and novelty claims require evidence.
 
+## Literature before decisions
+
+The assistant proposing a direction, platform, protocol freeze, interpretation, intervention or publication owns a proactive freshness check. Start from the registry, independently search current papers and alternative terminology, cited and citing work, revisions, benchmarks and actual releases. Check whether a stronger baseline, a simpler explanation or an already implemented control changes the decision. Owner suggestions are supplementary. Do this before committing to a design, including after successful work. Never use an experimental failure as the trigger required to begin.
+
+Append a dated change record with primary locations and reading depth, implementation pins and rights where known, contrary evidence, what can be reused, what remains untested and what changed or stayed fixed. Bound the work to consequential uncertainties. Hand off unresolved checks rather than reopening the whole field. [Q1 is a worked example](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update).
+
 ## Cumulative research landscape
 
 Maintain these records together. Extend the relevant assessment with dated changes and preserve earlier decisions, negative results and uncertainties.
@@ -29,6 +35,8 @@ Use the [dated component registry](component_registry.md) for version history an
 Prefer validated components where they meet requirements. Record missing capabilities and evidence of compatibility before proposing replacements. Concentrate original work on the unresolved behaviour.
 
 ## Opportunity assessment and roadmap
+
+[15 December · after Q1](assessments/post_q1_direction.md). Prioritize evidence of actual position and orientation errors under variable load and flexible goals. Classical feedback remains a credible sufficient solution. This is a problem ranking only. Retain the prior analytical no-go and all empirical closures.
 
 P1 established a working baseline. [P2-A](assessments/smolwam_p2a_closeout_recommendation.md) closed with descriptive observations and inconclusive scientific review. Recurrence, warning usefulness and intervention efficacy remain unmeasured. The [branching screen](assessments/smolwam_branching_closeout_2026-12-14.md) closed with a negative feasibility result. All eight phase-aligned starts succeeded under every branch. The success ceiling left no evidence of improvement headroom for the frozen alternatives. Timing differences remain descriptive. Predictive ranking, counterfactual reasoning and decision-preserving compression remain untested.
 

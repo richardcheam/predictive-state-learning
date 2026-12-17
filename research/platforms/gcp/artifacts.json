@@ -1,0 +1,15 @@
+{
+  "taco": {
+    "host": "taco-g4",
+    "image": "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/taco@sha256:34cc70014a52b799c10732e515ea7c2c79d7a448f3d2bc912e987ba0ba3adaad",
+    "input": "gs://predictive-state-learning-p1-artifacts/inputs/psl-taco-vitasoy-01/inputs.tar#1797421845041317",
+    "sha256": "d36b708d13f584bcb6b7fbfe80f3c28cf4b0eb16cb611ca2e62d1245c3f393af",
+    "bytes": 12759736320,
+    "bundle": "gs://predictive-state-learning-p1-artifacts/inputs/psl-taco-vitasoy-01/bundle04.tar.gz#1797429822679277",
+    "bundle_sha256": "1afc45eb492af26ea43bc4406fc4760f0a3b0a37c80cfc6143024523642b0b3a",
+    "bundle_bytes": 17512,
+    "expires": "2026-12-30T11:51:00Z",
+    "entrypoint": "research/platforms/taco/guest.sh",
+    "protocol": "research/platforms/taco/deployment.md"
+  }
+}

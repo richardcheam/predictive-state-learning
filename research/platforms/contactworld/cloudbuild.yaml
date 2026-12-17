@@ -1,0 +1,15 @@
+steps:
+- name: gcr.io/cloud-builders/docker
+  args: ['build','--platform=linux/amd64','-t','${_IMAGE}','runtime']
+- name: gcr.io/cloud-builders/docker
+  args: ['run','--rm','--network=none','--cap-drop=ALL','--security-opt=no-new-privileges','-v','/workspace:/workspace:ro','${_IMAGE}','bash','/workspace/check.sh']
+- name: gcr.io/cloud-builders/docker
+  args: ['image','inspect','--format={{.Os}}/{{.Architecture}} {{.Size}}','${_IMAGE}']
+images: ['${_IMAGE}']
+tags: ['cwpeg01']
+substitutions:
+  _IMAGE: us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/contactworld:cwpeg01
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1800s
+serviceAccount: projects/predictive-state-learning/serviceAccounts/psl-build@predictive-state-learning.iam.gserviceaccount.com
