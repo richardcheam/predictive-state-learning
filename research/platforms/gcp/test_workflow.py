@@ -29,7 +29,10 @@ def test_profiles_and_retention():
         assert "--instance-termination-action=DELETE" in args
         assert "--boot-disk-auto-delete" in args
         assert "--no-restart-on-failure" in args
-    assert artifact("taco", now)["input"].endswith("#1797421845041317")
+    entry = artifact("taco", now)
+    assert entry["input"].endswith("#1797421845041317")
+    assert entry["bundle"].endswith("#1797429822679277")
+    assert len(entry["bundle_sha256"]) == 64
     with pytest.raises(ValueError, match="expired"):
         artifact("taco", datetime(2027, 1, 1, tzinfo=timezone.utc))
     with pytest.raises(ValueError):
@@ -115,18 +118,42 @@ def test_g4_batch_preflight_spec():
     now = datetime(2026, 12, 16, tzinfo=timezone.utc)
     spec = g4_preflight_job("psl-batch-g4-qual-01", now=now)
     task = spec["taskGroups"][0]["taskSpec"]
-    env = task["runnables"][0]["environment"]["variables"]
+    runnables = task["runnables"]
+    assert len(runnables) == 3
+    stage_r, preflight_r, publish_r = runnables
     assert task["maxRetryCount"] == 0
     assert task["maxRunDuration"] == "600s"
+
+    stage_code = stage_r["container"]["commands"][-1]
+    compile(stage_code, "<taco-stage>", "exec")
+    assert "#1797429822679277" in stage_code
+    assert "#1797421845041317" in stage_code
+    assert (
+        stage_r["environment"]["variables"]["SSL_CERT_FILE"]
+        == "/etc/ssl/certs/ca-certificates.crt"
+    )
+
+    env = preflight_r["environment"]["variables"]
     assert env["SSL_CERT_FILE"] == "/etc/ssl/certs/ca-certificates.crt"
     assert env["TACO_NONSTEPPING"] == "1"
     assert env["PSL_QUALIFICATION_ONLY"] == "1"
     assert env["PSL_INPUT_URI"].endswith("#1797421845041317")
-    assert "@sha256:" in task["runnables"][0]["container"]["imageUri"]
-    assert task["runnables"][0]["container"]["commands"] == [
-        "research/platforms/taco/guest.sh",
-        "preflight",
-    ]
+    assert env["PSL_BUNDLE_URI"].endswith("#1797429822679277")
+    assert "@sha256:" in preflight_r["container"]["imageUri"]
+    assert preflight_r["container"]["commands"] == ["/code/guest.sh", "preflight"]
+    assert "--runtime=nvidia" in preflight_r["container"]["options"]
+    assert "--network=none" in preflight_r["container"]["options"]
+    assert "/var/lib/nvidia/bin:/opt/nvidia-bin:ro" in preflight_r["container"]["volumes"]
+    assert "/var/lib/nvidia/lib64:/opt/driver:ro" in preflight_r["container"]["volumes"]
+    assert any(v.endswith(":/code:ro") for v in preflight_r["container"]["volumes"])
+    assert any(v.endswith(":/inputs:ro") for v in preflight_r["container"]["volumes"])
+    assert any(v.endswith(":/out") for v in preflight_r["container"]["volumes"])
+
+    assert publish_r["alwaysRun"] is True
+    publish_code = publish_r["container"]["commands"][-1]
+    compile(publish_code, "<taco-publish>", "exec")
+    assert "/runs/psl-batch-g4-qual-01" in publish_code
+
     assert spec["allocationPolicy"]["network"]["networkInterfaces"][0][
         "noExternalIpAddress"
     ]
@@ -292,20 +319,37 @@ def test_workflows_supervisor_template():
     wf_path = HERE / "workflows_batch_supervisor.yaml"
     text = wf_path.read_text(encoding="utf-8")
     for required in (
-        "DRAFT / UNQUALIFIED",
         "googleapis.batch.v1.projects.locations.jobs.create",
         "googleapis.batch.v1.projects.locations.jobs.get",
-        "googleapis.batch.v1.projects.locations.jobs.cancel",
         "googleapis.batch.v1.projects.locations.jobs.delete",
+        "https://batch.googleapis.com/v1/",
+        ":cancel",
+        "call: http.post",
+        "type: OAuth2",
         "googleapis.storage.v1.objects.get",
         "max_queue_seconds",
         "cancel_reason",
-        "skip_polling: true",
+        "delete_warning",
+        "delete_on_terminal",
         "teardown_reserve_seconds",
         "240",
-        "maxRetryCount != 0",
+        'map.get(job_body.taskGroups[0].taskSpec, "maxRetryCount"), -1) != 0',
     ):
         assert required in text
+
+    try:
+        import yaml  # type: ignore
+
+        doc = yaml.safe_load(text)
+        assert "main" in doc and "steps" in doc["main"]
+        for step_map in doc["main"]["steps"]:
+            for step_body in step_map.values():
+                if isinstance(step_body, dict) and "switch" in step_body:
+                    for case in step_body["switch"]:
+                        assert "assign" not in case
+    except ImportError:
+        pass
+    assert "set_queue_deadline_reason:" in text and "set_exec_deadline_reason:" in text
 
 
 def test_cost_estimator():
@@ -319,13 +363,6 @@ def test_cost_estimator():
         estimate_cost("taco-g4", 0)
     with pytest.raises(ValueError):
         estimate_cost("unknown", 15)
-    try:
-        import yaml  # type: ignore
-
-        doc = yaml.safe_load(text)
-        assert "main" in doc and "steps" in doc["main"]
-    except ImportError:
-        pass
 
 
 def test_readiness_checker_offline():
@@ -356,6 +393,7 @@ def test_readiness_checker_offline():
                         "artifactregistry.googleapis.com",
                         "logging.googleapis.com",
                         "drive.googleapis.com",
+                        "workflows.googleapis.com",
                     ]
                 )
             if argv[:2] == ["rclone", "about"]:

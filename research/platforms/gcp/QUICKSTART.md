@@ -17,8 +17,8 @@ python3 check_readiness.py --strict
 
 Any agent resumes from [NEXT.md](../../NEXT.md), [HANDOFF.md](../../HANDOFF.md)
 and `check_readiness.py --strict` without session-specific state:
-- **Authenticated CLI:** `gcloud` (`predictive-state-learning`), deterministic Python tools (`plan.py`, `batch_fixture.py`, `batch_g4.py`, `archive.py`, `ledger.py`, `check_readiness.py`), and `rclone v1.76.1` (`psl-gdrive:`).
-- **Official skills & MCP:** `google-cloud-developer` plugin (`gcloud`, `finding-google-skills`, `retrieving-developer-knowledge`, `google-cloud-recipe-auth`, `google-cloud-recipe-onboarding`). `developerknowledge.googleapis.com` is disabled (`Forbidden`/HTTP 403); official Compute Engine and Cloud Logging MCP templates remain disabled in [mcp.readonly.example.toml](mcp.readonly.example.toml) (`workflows.googleapis.com` also stays disabled).
+- **Authenticated CLI & readiness:** `gcloud` (`predictive-state-learning`), deterministic Python tools (`plan.py`, `batch_fixture.py`, `batch_g4.py`, `archive.py`, `ledger.py`, `check_readiness.py`), and `rclone v1.76.1` (`psl-gdrive:`). `check_readiness.py --strict` verifies zero residual instances, disks, MIGs, instance templates, Batch jobs, pending Compute operations, and deployed Workflows (`us-central1`), plus subnet PGA, `psl-worker`, API states, live TaCo artifact/bundle generations, and Drive isolation.
+- **Official skills & MCP:** `google-cloud-developer` plugin (`gcloud`, `finding-google-skills`, `retrieving-developer-knowledge`, `google-cloud-recipe-auth`, `google-cloud-recipe-onboarding`). `developerknowledge.googleapis.com` stays disabled (`Forbidden`/HTTP 403); official Compute Engine and Cloud Logging MCP templates remain disabled in [mcp.readonly.example.toml](mcp.readonly.example.toml). `workflows.googleapis.com` is enabled in `predictive-state-learning`, with no persistent workflows deployed (`psl-batch-supervisor-qual` deleted after qualification).
 
 ## 2. Starting development mode (Compute Engine)
 
@@ -64,7 +64,8 @@ python3 plan.py artifact taco --check-remote
 ```
 
 Checks expiry (`2026-12-30T11:51:00Z`), `@sha256:` image digest, `#<generation>`
-input pin and remote byte size without downloading bytes.
+pins and remote byte sizes for both `inputs.tar#1797421845041317` and
+`bundle04.tar.gz#1797429822679277` without downloading bytes.
 
 ## 4. Estimating costs
 
@@ -106,8 +107,8 @@ gcloud logging read "labels.batch_job_id=\"$RUN\"" --project=predictive-state-le
 
 1. **Recover outputs:** Verify exact-generation GCS receipt and SHA-256 (`batch_fixture.py verify "$RUN"` or platform `recovery_gate.py`).
 2. **Cancel on wall-clock limit:** `gcloud batch jobs cancel "$RUN" --location=us-central1 --project=predictive-state-learning`, wait for terminal state (reserve ≥240 s based on measured 165.4 s teardown), export job/task JSON locally outside Git, then `gcloud batch jobs delete`.
-3. **Verify zero residual compute:** Run `python3 check_readiness.py --strict` to confirm `0` instances, disks, MIGs, templates, Batch jobs and pending Compute operations.
-4. **Future durable supervision:** [workflows_batch_supervisor.yaml](workflows_batch_supervisor.yaml) is the draft Cloud Workflows template (`workflows.googleapis.com` disabled; see [WORKFLOWS_QUALIFICATION.md](WORKFLOWS_QUALIFICATION.md)).
+3. **Verify zero residual compute:** Run `python3 check_readiness.py --strict` to confirm `0` instances, disks, MIGs, templates, Batch jobs, pending Compute operations and deployed Workflows.
+4. **Cloud Workflows supervision:** [workflows_batch_supervisor.yaml](workflows_batch_supervisor.yaml) passed live Cloud Workflows deployment (`ACTIVE`), retry-guard rejection (`maxRetryCount != 0`), and fail-closed `403 PERMISSION_DENIED` IAM-boundary verification (`workflows.googleapis.com` enabled; temporary workflow deleted). Completing live Batch supervision requires an owner-authorized least-privilege Workflows service account ([WORKFLOWS_QUALIFICATION.md](WORKFLOWS_QUALIFICATION.md)).
 
 ## 7. Archiving completed evidence and recovering interrupted transfers
 

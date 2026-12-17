@@ -1,24 +1,29 @@
-# Research handoff · 16 December 2026
+# Research handoff · 17 December 2026
 
 **GCP workflow checkpoint.** The [quick start](platforms/gcp/QUICKSTART.md)
-covers agent-independent development (`plan.py`), artifact resolution, cost
-estimation (`plan.py cost`), Batch GPU preflight specs (`batch_g4.py`,
-[GPU plan](platforms/gcp/BATCH_GPU_QUALIFICATION.md)), draft Workflows
+covers agent-independent development (`plan.py`), exact-generation artifact and
+bundle verification (`inputs.tar#1797421845041317` and
+`bundle04.tar.gz#1797429822679277`), cost estimation (`plan.py cost`,
+`taco-g4` 15m repriced at US$0.6206 est. gross), Batch GPU preflight specs
+(`batch_g4.py` 3-runnable staging/preflight/receipt pipeline,
+[GPU plan](platforms/gcp/BATCH_GPU_QUALIFICATION.md)), Cloud Workflows
 supervision (`workflows_batch_supervisor.yaml`,
-[Workflows plan](platforms/gcp/WORKFLOWS_QUALIFICATION.md)), readiness checks
-(`check_readiness.py`), and Drive archival (`archive.py`). Batch CPU
-qualification passed and closed (`1216a` TLS stop, `1216c` verified success,
-`1216b` active-task cancellation with ~165.4 s teardown and ~287.2 s total;
-~US$0.012–US$0.015 estimated gross vs US$0.10 cap, billed unverified;
-[CPU record](platforms/gcp/BATCH_QUALIFICATION.md)). All live Batch jobs,
-VMs, disks, MIGs, templates and synthetic GCS probe objects are cleaned up.
-Google Drive archival (`psl-gdrive:predictive-state-learning/{lacie,local,evidence,manifests}/`)
-is complete and SHA-256 audited (`13,302` files, `43.766 GiB`, `0` diffs,
-`5/5` independent restore checks passed, US$0.00 GCP egress;
-[archival policy](platforms/gcp/ARCHIVAL_POLICY.md)). LaCie and local sources
-remain untouched. IAP OS Login remains blocked for consumer Gmail; Batch GPU and
-Workflows remain unapproved. The existing qualified GCE launchers remain
-available under their approval gates.
+[Workflows record](platforms/gcp/WORKFLOWS_QUALIFICATION.md)), readiness checks
+(`check_readiness.py --strict` including `workflows`), and Drive archival
+(`archive.py`). Under the US$2.00 authorization (`$0.00` spent), enabled
+`workflows.googleapis.com`, deployed and verified `psl-batch-supervisor-qual`
+(`000001-b97`), proved fail-closed `maxRetryCount` rejection and `403
+PERMISSION_DENIED` IAM boundary on `psl-worker` (zero Batch jobs created), and
+deleted the temporary workflow (`check_readiness.py --strict` clean: `0` active
+VMs, disks, MIGs, templates, Batch jobs, pending ops, and Workflows). Live
+Workflows → Batch supervision awaits a dedicated least-privilege Workflow SA, so
+`taco-g4` Batch preflight remains held cleanly at the Step 3 gate. Batch CPU
+qualification (`1216c` verified, `1216b` cancellation ~165.4 s teardown) and
+Google Drive archival (`psl-gdrive:predictive-state-learning/`, `13,302` files,
+`43.766 GiB`, `0` diffs, `5/5` restore checks, LaCie untouched) are complete and
+closed. IAP OS Login remains blocked for consumer Gmail
+(`104500187873672029196`); existing qualified GCE launchers remain available
+under their approval gates.
 
 Read [AGENTS.md](../AGENTS.md), [NEXT.md](NEXT.md) and [strategy.md](strategy.md)
 first. Richard owns science, spending, execution and merges. Coding agents

@@ -15,9 +15,9 @@ EXPECTED_ENABLED_APIS = (
     "artifactregistry.googleapis.com",
     "logging.googleapis.com",
     "drive.googleapis.com",
+    "workflows.googleapis.com",
 )
 EXPECTED_HELD_APIS = (
-    "workflows.googleapis.com",
     "developerknowledge.googleapis.com",
 )
 WORKER_SA = f"psl-worker@{PROJECT}.iam.gserviceaccount.com"
@@ -47,6 +47,7 @@ def evaluate_readiness(
         "templates": ["gcloud", "compute", "instance-templates", "list", "--project=" + PROJECT, "--limit=20", "--format=json", "--quiet"],
         "batch_jobs": ["gcloud", "batch", "jobs", "list", "--project=" + PROJECT, "--limit=20", "--format=json", "--quiet"],
         "pending_compute_ops": ["gcloud", "compute", "operations", "list", "--project=" + PROJECT, "--filter=status!=DONE", "--limit=20", "--format=json", "--quiet"],
+        "workflows": ["gcloud", "workflows", "list", "--location=" + SUBNET_REGION, "--project=" + PROJECT, "--limit=20", "--format=json", "--quiet"],
     }
     inventories = {}
     for key, argv in inventory_queries.items():

@@ -1,7 +1,6 @@
-# DRAFT / UNQUALIFIED — workflows.googleapis.com is disabled in predictive-state-learning.
-# Requires separate owner authorization before deployment or execution.
-#
-# Bounded Cloud Batch supervisor template:
+# Bounded Cloud Batch supervisor template (authorized solely for synthetic
+# supervision qualification; live Batch submission requires a dedicated workflow
+# runner service account with roles/batch.jobsEditor and serviceAccountUser).
 # - Rejects non-zero maxRetryCount.
 # - Submits deterministically by job_id (reconciles 409 ALREADY_EXISTS via jobs.get).
 # - Enforces separate queue deadline (max_queue_seconds) and total wait deadline (max_wait_seconds).
@@ -26,6 +25,7 @@ main:
           - poll_interval_seconds: ${default(map.get(args, "poll_interval_seconds"), 15)}
           - receipt_bucket: ${default(map.get(args, "receipt_bucket"), "")}
           - receipt_object: ${default(map.get(args, "receipt_object"), "")}
+          - delete_on_terminal: ${default(map.get(args, "delete_on_terminal"), true)}
           - job_name: ${"projects/" + project + "/locations/" + location + "/jobs/" + job_id}
           - parent: ${"projects/" + project + "/locations/" + location}
           - start_time: ${sys.now()}
@@ -33,22 +33,23 @@ main:
           - deadline: ${start_time + max_wait_seconds}
           - cancelled_by_deadline: false
           - cancel_reason: ""
+          - delete_warning: ""
           - receipt_meta: null
 
     - validate_no_retry:
         switch:
-          - condition: ${job_body.taskGroups[0].taskSpec.maxRetryCount != 0}
+          - condition: ${default(map.get(job_body.taskGroups[0].taskSpec, "maxRetryCount"), -1) != 0}
             raise: "Refusing Batch job with non-zero maxRetryCount"
 
     - submit_job:
         try:
-          call: googleapis.batch.v1.projects.locations.jobs.create
-          args:
-            parent: ${parent}
-            jobId: ${job_id}
-            body: ${job_body}
-          connector_params:
-            skip_polling: true
+          steps:
+            - create_batch_job:
+                call: googleapis.batch.v1.projects.locations.jobs.create
+                args:
+                  parent: ${parent}
+                  jobId: ${job_id}
+                  body: ${job_body}
         except:
           as: e
           steps:
@@ -71,13 +72,9 @@ main:
           - condition: ${job_state.status.state in ["SUCCEEDED", "FAILED", "CANCELLED", "DELETION_IN_PROGRESS"]}
             next: maybe_check_receipt
           - condition: ${job_state.status.state in ["QUEUED", "SCHEDULED"] and sys.now() >= queue_deadline}
-            assign:
-              - cancel_reason: "queue_deadline_exceeded"
-            next: cancel_on_deadline
+            next: set_queue_deadline_reason
           - condition: ${sys.now() >= deadline}
-            assign:
-              - cancel_reason: "execution_deadline_exceeded"
-            next: cancel_on_deadline
+            next: set_exec_deadline_reason
         next: sleep_before_poll
 
     - sleep_before_poll:
@@ -85,6 +82,16 @@ main:
         args:
           seconds: ${poll_interval_seconds}
         next: poll_status
+
+    - set_queue_deadline_reason:
+        assign:
+          - cancel_reason: "queue_deadline_exceeded"
+        next: cancel_on_deadline
+
+    - set_exec_deadline_reason:
+        assign:
+          - cancel_reason: "execution_deadline_exceeded"
+        next: cancel_on_deadline
 
     - cancel_on_deadline:
         assign:
@@ -94,9 +101,14 @@ main:
 
     - invoke_cancel:
         try:
-          call: googleapis.batch.v1.projects.locations.jobs.cancel
-          args:
-            name: ${job_name}
+          steps:
+            - cancel_batch_job:
+                call: http.post
+                args:
+                  url: ${"https://batch.googleapis.com/v1/" + job_name + ":cancel"}
+                  auth:
+                    type: OAuth2
+                  body: {}
         except:
           as: cancel_err
           steps:
@@ -127,15 +139,17 @@ main:
         switch:
           - condition: ${receipt_bucket != "" and receipt_object != ""}
             next: get_receipt_metadata
-        next: delete_job_record
+        next: maybe_delete_job_record
 
     - get_receipt_metadata:
         try:
-          call: googleapis.storage.v1.objects.get
-          args:
-            bucket: ${receipt_bucket}
-            object: ${receipt_object}
-          result: receipt_meta
+          steps:
+            - fetch_receipt_object:
+                call: googleapis.storage.v1.objects.get
+                args:
+                  bucket: ${receipt_bucket}
+                  object: ${receipt_object}
+                result: receipt_meta
         except:
           as: receipt_err
           steps:
@@ -144,11 +158,19 @@ main:
                   - receipt_meta:
                       error: ${receipt_err.message}
 
+    - maybe_delete_job_record:
+        switch:
+          - condition: ${delete_on_terminal and job_state.status.state in ["SUCCEEDED", "FAILED", "CANCELLED"]}
+            next: delete_job_record
+        next: finish
+
     - delete_job_record:
         try:
-          call: googleapis.batch.v1.projects.locations.jobs.delete
-          args:
-            name: ${job_name}
+          steps:
+            - delete_batch_job:
+                call: googleapis.batch.v1.projects.locations.jobs.delete
+                args:
+                  name: ${job_name}
         except:
           as: delete_err
           steps:
@@ -163,6 +185,7 @@ main:
           final_state: ${job_state.status.state}
           cancelled_by_deadline: ${cancelled_by_deadline}
           cancel_reason: ${cancel_reason}
+          delete_warning: ${delete_warning}
           receipt_metadata: ${receipt_meta}
           status_events: ${default(map.get(job_state.status, "statusEvents"), [])}
           takeover_note: "verify VM/disk inventory and independent SHA-256 receipt recovery outside workflow"

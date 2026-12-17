@@ -42,6 +42,12 @@ def artifact(name, now=None):
         and re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])
     ):
         raise ValueError("Expected digest and exact generation")
+    if "bundle" in entry:
+        if not (
+            re.fullmatch(r"gs://[a-z0-9._/-]+#[1-9][0-9]*", entry["bundle"])
+            and re.fullmatch(r"[a-f0-9]{64}", entry.get("bundle_sha256", ""))
+        ):
+            raise ValueError("Expected exact bundle generation and SHA-256")
     return entry
 
 
@@ -49,7 +55,8 @@ def check_remote(entry):
     def describe(argv):
         return json.loads(
             subprocess.check_output(
-                ["gcloud", *argv, "--project", PROJECT, "--format=json"], timeout=45
+                ["gcloud", *argv, "--project", PROJECT, "--format=json", "--quiet"],
+                timeout=45,
             )
         )
 
@@ -60,6 +67,13 @@ def check_remote(entry):
         or int(obj["size"]) != entry["bytes"]
     ):
         raise ValueError("Object generation or size differs")
+    if "bundle" in entry:
+        bundle_obj = describe(["storage", "objects", "describe", entry["bundle"]])
+        if (
+            str(bundle_obj["generation"]) != entry["bundle"].rsplit("#", 1)[1]
+            or int(bundle_obj["size"]) != entry["bundle_bytes"]
+        ):
+            raise ValueError("Bundle generation or size differs")
 
 
 def create(profile, zone, name, minutes, now=None):
