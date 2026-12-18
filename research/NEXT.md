@@ -14,7 +14,7 @@
 
 ## Time-sensitive decisions & next owner gates
 
-1. **18 December 06:00 UTC · ContactWorld registry (URGENT).** **Recommendation:** approve a bounded 14-day retention extension (to **1 January 2027 06:00 UTC**, ~US$0.44 gross) rather than rushing an `immutableTags` toggle window.
+1. **1 January 2027 06:00 UTC · ContactWorld registry (extended by owner 18 Dec).** Live check (`2026-12-18 ~09:45 UTC`) confirmed `contactworld:cwpeg03` (`sha256:d2aecccf...`, `7.54 GB`) intact in `psl-smolwam` with `immutableTags: true`, no `cleanupPolicies`, and zero live ContactWorld objects in GCS. Owner approved a bounded 14-day retention extension to **1 January 2027 06:00 UTC** (~US$0.44 gross); zero cloud changes made.
 2. **30 December 11:51 UTC · TaCo retention.** **Recommendation:** extend retention of pinned `taco@sha256:34cc70...`, `inputs.tar#1797421845041317`, and `bundle04.tar.gz#1797429822679277` (review again 28 December).
 3. Review stacked Draft PRs #16, #17, #18, and #19 (`research/nig-cwm-kill-test`) without merging.
 4. **Scientific direction gate:** Frozen-LeWM PushT Stage 1 is cleanly closed with `GATE0_CONFIRMED_NO_HEADROOM`. Any next step for `NIG-CWM` (e.g., evaluating directly in an environment/backbone with genuine state-transition headroom rather than frozen PushT CLS latents) requires a new owner decision. Closed investigations (E01, WM01, OC01, LP01/02, JW01, P1, P2-A, SmolWAM branching, ContactWorld Q1, Route B, AnyGoal, frozen-LeWM PushT Stage 1) and sealed splits (E01, P2-A, AnyGoal) remain closed/sealed.

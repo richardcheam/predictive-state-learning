@@ -17,3 +17,7 @@
 4. Immediately apply --immutable-tags to the same repository regardless of deletion outcome. Independently confirm true. On restoration failure prioritize emergency restoration in the second terminal and alert Richard. Verify every non-target mapping and repository policy against the snapshot, especially the protected digest. Verify both target digest and tag absent, inspect audit events for intervening writes and record timestamps, actual mutable interval and billing reconciliation separately. No additional image deletion to chase shared-layer accounting.
 
 Maintain the scientific review independently of registry and billing status. This procedure grants no authority to open the window, transfer the image or run Q1.
+
+## 18 December 2026 · Owner-approved 14-day retention extension
+
+Live read-only verification at ~09:45 UTC on 18 December 2026 confirmed `psl-smolwam` retains `immutableTags: true` with no `cleanupPolicies`, `contactworld:cwpeg03` resolves to exact digest `sha256:d2aecccf645a9dcb222c471b9010a5ea9f71f7721aff34e87964d1b529f1419b` (`7,542,934,060` B), `smolwam:2828605` resolves unchanged to `sha256:d8b5b908bd28d7edb3d31fd1a8124d38fc733118a97fe9146b70bcd7cf96f225`, and zero live ContactWorld objects exist in `gs://predictive-state-learning-p1-artifacts/`. By explicit owner approval, retention of `contactworld:cwpeg03` is extended 14 days to **1 January 2027 06:00 UTC** (~US$0.44 gross at the existing $0.95/month upper estimate). Protection remains intact; no deletion or repository setting change is authorized.
