@@ -1,0 +1,31 @@
+{
+  "verdict": "GATE0_NO_HEADROOM_CWM_BENCH",
+  "sim_pytest_exact_sha256": true,
+  "sim_epsilon_sha256_match": true,
+  "sim_pytest_note": "_data[cup]\n  /usr/local/lib/python3.11/site-packages/stable_baselines3/common/save_util.py:165: DeprecationWarning: numpy.core.numeric is deprecated and has been renamed to numpy._core.numeric. The numpy._core namespace contains private NumPy internals and its use is discouraged, as NumPy internals can change without warning in any release. In practice, most real-world usage of numpy.core is to access functionality in the public NumPy API. If that is the case, use the public NumPy API. If not, you are using NumPy internals. If you would still like to access an internal attribute, use numpy._core.numeric._frombuffer.\n    deserialized_object = cloudpickle.loads(base64_object)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n5 passed, 5 deselected, 4 warnings in 9.49s\n",
+  "elapsed_seconds": 590.3334059715271,
+  "tasks": {
+    "hand": {
+      "preflight": {
+        "readout_held_r2": 0.9865702925283791,
+        "f_nom_val_mse": 0.6103680729866028,
+        "disp_scale": 0.7671178579330444,
+        "lam0_blind_r2": 0.19221366512613058,
+        "lam0_cwm_r2": 0.9144024815552358,
+        "lam1_blind_r2": 0.3741475816049463,
+        "lam1_cwm_r2": -0.027320275470592348,
+        "passed": true
+      },
+      "gate0": {
+        "oracle_zero_init_max_diff": 0.0,
+        "oracle_r2": 0.34563424876578364,
+        "blind_r2": 0.20910233747472382,
+        "cwm_r2": -0.44884713913680063,
+        "oracle_r2a_lam1": 0.48877656179112056,
+        "oracle_r2b_sat": 0.20249193574044677,
+        "oracle_gain_pp": 0.13653191129105982,
+        "passed": false
+      }
+    }
+  }
+}

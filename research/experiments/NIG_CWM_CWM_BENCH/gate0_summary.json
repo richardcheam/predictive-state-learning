@@ -1,0 +1,12 @@
+{
+  "hand": {
+    "oracle_zero_init_max_diff": 0.0,
+    "oracle_r2": 0.34563424876578364,
+    "blind_r2": 0.20910233747472382,
+    "cwm_r2": -0.44884713913680063,
+    "oracle_r2a_lam1": 0.48877656179112056,
+    "oracle_r2b_sat": 0.20249193574044677,
+    "oracle_gain_pp": 0.13653191129105982,
+    "passed": false
+  }
+}
