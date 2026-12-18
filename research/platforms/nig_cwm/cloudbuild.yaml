@@ -1,0 +1,42 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '--platform=linux/amd64', '-t', 'nig-cwm:stage1', '.']
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - run
+      - --rm
+      - --network=none
+      - nig-cwm:stage1
+      - python
+      - -c
+      - >
+        import torch, torchvision, stable_worldmodel, stable_pretraining, transformers, pymunk, h5py, hdf5plugin, zstandard;
+        import nig_cwm, nig_cwm.stage1;
+        from nig_cwm.stage1.pusht_shifted import ShiftedPushTEnv;
+        env = ShiftedPushTEnv();
+        _, rgb = env.reset(seed=0);
+        assert rgb.shape == (224, 224, 3);
+        env.close();
+        print('Validated offline Stage 1 container:', torch.__version__, 'CUDA:', torch.version.cuda)
+  - name: gcr.io/cloud-builders/docker
+    args: ['save', '-o', '/workspace/nig-cwm.tar', 'nig-cwm:stage1']
+  - name: gcr.io/cloud-builders/gcloud
+    entrypoint: bash
+    args:
+      - -euc
+      - |
+        curl -fsSL --retry 3 https://github.com/google/go-containerregistry/releases/download/v0.22.1/go-containerregistry_Linux_x86_64.tar.gz -o /tmp/crane.tgz
+        echo '0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0  /tmp/crane.tgz' | sha256sum -c -
+        tar xzf /tmp/crane.tgz -C /tmp crane
+        gcloud auth print-access-token | /tmp/crane auth login -u oauth2accesstoken --password-stdin us-central1-docker.pkg.dev
+        digest=$$(/tmp/crane digest --tarball /workspace/nig-cwm.tar)
+        [[ "$$digest" =~ ^sha256:[0-9a-f]{64}$$ ]]
+        /tmp/crane push /workspace/nig-cwm.tar "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/nig-cwm@$$digest"
+        echo "PUSHED_IMAGE=us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/nig-cwm@$$digest"
+options:
+  logging: CLOUD_LOGGING_ONLY
+  diskSizeGb: 100
+  machineType: E2_HIGHCPU_8
+timeout: 1800s
+serviceAccount: projects/predictive-state-learning/serviceAccounts/psl-build@predictive-state-learning.iam.gserviceaccount.com
+tags: ['nig-cwm-stage1']
