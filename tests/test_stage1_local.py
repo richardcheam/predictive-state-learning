@@ -52,29 +52,52 @@ def _make_wrapper() -> FrozenLeWMWrapper:
 
 def test_stage1_parameter_matching() -> None:
     wrap = _make_wrapper()
-    c_mem = sum(p.numel() for p in LeMemoireAdapter(wrap).parameters() if p.requires_grad)
-    c_nig = sum(p.numel() for p in NIGCWMJEPAAdapter().parameters() if p.requires_grad)
-    c_alp = sum(p.numel() for p in ALPaCAJEPAAdapter().parameters() if p.requires_grad)
-    c_ora = sum(p.numel() for p in OracleJEPAAdapter(wrap).parameters() if p.requires_grad)
+    mem = LeMemoireAdapter(wrap)
+    nig = NIGCWMJEPAAdapter(wrap)
+    alp = ALPaCAJEPAAdapter(wrap)
+    ora = OracleJEPAAdapter(wrap)
+
+    bb_mem = sum(p.numel() for p in mem.backbone_parameters() if p.requires_grad)
+    bb_nig = sum(p.numel() for p in nig.backbone_parameters() if p.requires_grad)
+    bb_alp = sum(p.numel() for p in alp.backbone_parameters() if p.requires_grad)
+    bb_ora = sum(p.numel() for p in ora.backbone_parameters() if p.requires_grad)
+    assert bb_mem > 0 and bb_mem == bb_nig == bb_alp == bb_ora
+
+    c_mem = sum(p.numel() for p in mem.head_parameters() if p.requires_grad)
+    c_nig = sum(p.numel() for p in nig.head_parameters() if p.requires_grad)
+    c_alp = sum(p.numel() for p in alp.head_parameters() if p.requires_grad)
+    c_ora = sum(p.numel() for p in ora.head_parameters() if p.requires_grad)
     assert abs(c_nig - c_mem) / c_mem < 0.05
     assert abs(c_alp - c_mem) / c_mem < 0.05
     assert abs(c_ora - c_mem) / c_mem < 0.05
+    assert all(not p.requires_grad for p in wrap.lewm.encoder.parameters())
 
 
 def test_oracle_zero_init_equals_nominal_p0() -> None:
     torch.manual_seed(0)
     wrap = _make_wrapper()
     ora = OracleJEPAAdapter(wrap)
-    raw_seq = torch.randn(2, 5, 192)
-    a_sc = torch.randn(2, 4, 10)
+    raw_seq = torch.randn(2, 6, 192)
+    a_sc = torch.randn(2, 5, 10)
     act_seq = wrap.encode_scaled_action_block(a_sc)
     h_seq = build_history_features_seq(raw_seq, a_sc)
     c_true = torch.randn(2, 9)
 
-    pred_ora = ora.predict_next_raw(raw_seq[:, :3], act_seq[:, :3], h_seq[:, 2], c_true)
-    pred_nom = wrap.predict_next_raw(raw_seq[:, :3], act_seq[:, :3])
-    max_diff = float((pred_ora - pred_nom).abs().max().item())
-    assert max_diff < 1e-6
+    for mode_train in (False, True):
+        ora.train(mode_train)
+        pred_ora = ora.predict_next_raw(raw_seq[:, :3], act_seq[:, :3], h_seq[:, 2], c_true)
+        pred_nom = wrap.predict_next_raw(raw_seq[:, :3], act_seq[:, :3])
+        assert float((pred_ora - pred_nom).abs().max().item()) < 1e-6
+
+    # One optimization step on Oracle must NOT mutate frozen wrapper predictor weights
+    w_before = wrap.lewm.pred_net.weight.detach().clone()
+    opt = torch.optim.AdamW(ora.parameters(), lr=1e-2)
+    opt.zero_grad()
+    loss, l1, l5 = ora.combined_loss(raw_seq, act_seq, a_sc, h_seq, c_true, t_start=0, rollout_steps=5)
+    assert torch.isfinite(loss) and torch.isfinite(l1) and torch.isfinite(l5)
+    loss.backward()
+    opt.step()
+    assert torch.equal(w_before, wrap.lewm.pred_net.weight.detach())
 
     z_diag = wrap.standardize_diag(raw_seq)
     assert z_diag.shape == raw_seq.shape and torch.isfinite(z_diag).all()
@@ -119,15 +142,18 @@ def test_stage1_adapters_and_cem_planner_smoke() -> None:
     a_cwm = planner.plan_next_block("cwm", cwm, torch.zeros(1, 192), raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0)
     assert a_nom.shape == (5, 2) and a_cwm.shape == (5, 2)
 
-    # NIG-CWM (standard + 2F in-range & OOD fallback)
-    nig = NIGCWMJEPAAdapter(r=8, beta=0.95)
-    raw_seq = torch.randn(2, 5, 192)
-    a_sc = torch.randn(2, 4, 10)
-    raw_nom = torch.randn(2, 4, 192)
+    # NIG-CWM (standard + 2F in-range & OOD fallback + rollout joint loss)
+    nig = NIGCWMJEPAAdapter(wrap, r=8, beta=0.95)
+    raw_seq = torch.randn(2, 7, 192)
+    a_sc = torch.randn(2, 6, 10)
+    act_seq = wrap.encode_scaled_action_block(a_sc)
     h_seq = build_history_features_seq(raw_seq, a_sc)
-    loss_n, st_n, _ = nig.forward_sequence(raw_seq, h_seq, raw_nom)
+    nig.zero_grad()
+    loss_n, st_n, _ = nig.forward_sequence_with_rollout(raw_seq, act_seq, a_sc, h_seq, t_start=1, rollout_steps=5)
     loss_n.backward()
     assert torch.isfinite(loss_n)
+    assert any(p.grad is not None and torch.isfinite(p.grad).all() and p.grad.abs().sum() > 0 for p in nig.backbone_parameters())
+    assert any(p.grad is not None and torch.isfinite(p.grad).all() and p.grad.abs().sum() > 0 for p in nig.head_parameters())
 
     st1 = nig.init_state(1, torch.device("cpu"), torch.float32)
     a_n1 = planner.plan_next_block("nig_cwm", nig, st1, raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0)
@@ -136,10 +162,12 @@ def test_stage1_adapters_and_cem_planner_smoke() -> None:
     assert a_n1.shape == (5, 2) and a_n2.shape == (5, 2) and a_n2_ood.shape == (5, 2)
 
     # ALPaCA
-    alp = ALPaCAJEPAAdapter(r=8, beta=0.95)
-    loss_a, st_a = alp.forward_sequence(raw_seq, h_seq, raw_nom)
+    alp = ALPaCAJEPAAdapter(wrap, r=8, beta=0.95)
+    alp.zero_grad()
+    loss_a, st_a = alp.forward_sequence_with_rollout(raw_seq, act_seq, a_sc, h_seq, t_start=1, rollout_steps=5)
     loss_a.backward()
     assert torch.isfinite(loss_a)
+    assert any(p.grad is not None and p.grad.abs().sum() > 0 for p in alp.backbone_parameters())
     a_alp = planner.plan_next_block("alpaca", alp, alp.init_state(1, torch.device("cpu"), torch.float32), raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0)
     assert a_alp.shape == (5, 2)
 
@@ -175,6 +203,17 @@ def test_relative_whitener_and_inverse_action_scale() -> None:
 
 def test_physics_sampling_regimes() -> None:
     rng = np.random.default_rng(42)
+    saw_joint_stick_wall = False
+    max_gain_seen = 0.0
+    for _ in range(40):
+        p_tr, _ = sample_physics(rng, "train")
+        assert p_tr.action_remap == "none"
+        max_gain_seen = max(max_gain_seen, p_tr.gain_x, p_tr.gain_y)
+        if p_tr.stick_threshold > 0.0 and p_tr.wall_axis != "none":
+            saw_joint_stick_wall = True
+    assert saw_joint_stick_wall
+    assert max_gain_seen > 1.55
+
     for reg in ("nominal", "train", "regime1_mult", "regime2_switch", "regime3_ood", "regime4_midswitch"):
         p1, p2 = sample_physics(rng, reg)
         assert isinstance(p1, PhysicsConfig)

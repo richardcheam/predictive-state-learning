@@ -54,12 +54,12 @@ from nig_cwm.stage1.pusht_shifted import PhysicsConfig, ShiftedPushTEnv, sample_
 class Stage1Config:
     n_whitener_eps: int = 120
     n_nominal_val_eps: int = 20
-    n_nominal_cl_eps: int = 10
+    n_nominal_cl_eps: int = 20
     n_train_eps: int = 1200
     n_val_inrange_eps: int = 50
     n_eval_eps: int = 50
     train_blocks: int = 15
-    eval_blocks: int = 15
+    eval_blocks: int = 10
     cf_context_blocks: int = 6
     action_block: int = 5
     receding_horizon: int = 5
@@ -68,6 +68,7 @@ class Stage1Config:
     epochs: int = 40
     batch_size: int = 64
     lr: float = 1e-3
+    lr_backbone: float = 1e-4
     weight_decay: float = 1e-2
     grad_clip: float = 1.0
     seeds: tuple[int, ...] = (0, 1, 2)
@@ -105,8 +106,8 @@ def fit_whitener_and_verify_nominal(
     h5_path: Path,
     cfg: Stage1Config,
     device: torch.device,
-) -> tuple[FrozenLeWMWrapper, dict[str, Any]]:
-    """Fit action scaler + ZCA whitener on nominal H5 and verify frozen P_0 + sim parity."""
+) -> tuple[FrozenLeWMWrapper, dict[str, Any], list[tuple[np.ndarray, np.ndarray]]]:
+    """Fit action scaler + ZCA whitener on nominal H5, build disjoint reachable-goal pool, and verify P_0 + CEM parity."""
     with h5py.File(h5_path, "r", swmr=True) as f:
         ep_len = f["ep_len"][:]
         ep_off = f["ep_offset"][:]
@@ -183,6 +184,20 @@ def fit_whitener_and_verify_nominal(
                     err_5step.append(float((tmp_wrap.whiten(pred_raw) - z_ep[t + 1]).pow(2).mean()))
                     err_5step_diag.append(float((tmp_wrap.standardize_diag(pred_raw) - d_ep[t + 1]).pow(2).mean()))
                     err_5step_raw.append(float((pred_raw - raw_ep[t + 1]).pow(2).mean()))
+
+        # Disjoint held-out H5 trajectory starts + 5-block expert action snippets for reachable PushT start-goal pairs
+        h5_goal_pool: list[tuple[np.ndarray, np.ndarray]] = []
+        pool_start = n_fit + cfg.n_nominal_val_eps
+        if has_state:
+            for ep in range(pool_start, min(len(ep_len), pool_start + 250)):
+                s, l = int(ep_off[ep]), int(ep_len[ep])
+                if l < (5 * cfg.action_block + 1):
+                    continue
+                st_init = np.asarray(f["state"][s], dtype=np.float64)
+                gt_acts = np.asarray(f["action"][s : s + 5 * cfg.action_block], dtype=np.float32).reshape(
+                    5, cfg.action_block, 2
+                )
+                h5_goal_pool.append((st_init, gt_acts))
 
     def _fit_state_dim(st: np.ndarray, env_dim: int) -> np.ndarray:
         if len(st) == env_dim:
@@ -278,13 +293,15 @@ def fit_whitener_and_verify_nominal(
         probe_info, _ = env.reset(seed=51_000, physics=PhysicsConfig())
         env_dim = len(probe_info["obs"]["state"])
 
-    # Verify nominal closed-loop CEM success on ShiftedPushTEnv using official-parity RH=5
+    # Verify nominal closed-loop CEM success on ShiftedPushTEnv reachable H5-trajectory goals (RH=5)
     planner = UnifiedCEMPlanner(tmp_wrap, CEMConfig())
     nom_adapter = NominalLeWMAdapter(tmp_wrap)
     nom_successes = []
     rh = cfg.receding_horizon
     for i in range(cfg.n_nominal_cl_eps):
-        init_st, goal_st = _make_reachable_episode(env, 50_000 + i, PhysicsConfig(), rollout_blocks=5)
+        init_st, goal_st = _make_reachable_episode(
+            env, 50_000 + i, PhysicsConfig(), rollout_blocks=5, h5_goal_pool=h5_goal_pool
+        )
         succ, _, _ = _run_closed_loop_episode_diag(
             env,
             tmp_wrap,
@@ -294,7 +311,7 @@ def fit_whitener_and_verify_nominal(
             PhysicsConfig(),
             None,
             seed=50_000 + i,
-            n_blocks=10,
+            n_blocks=cfg.eval_blocks,
             receding_horizon=rh,
             init_state=init_st,
             goal_state=goal_st,
@@ -367,7 +384,17 @@ def fit_whitener_and_verify_nominal(
         "nominal_h5_replay_rh5_cem_cost_start": h5_rh5_cost_start,
         "nominal_h5_replay_rh5_cem_cost_end": h5_rh5_cost_end,
     }
-    return tmp_wrap, diag
+    return tmp_wrap, diag, h5_goal_pool
+
+
+def _fit_state_vec(st: np.ndarray, env_dim: int) -> np.ndarray:
+    if len(st) == env_dim:
+        return st.copy()
+    if len(st) > env_dim:
+        return st[:env_dim].copy()
+    out = np.zeros(env_dim, dtype=np.float64)
+    out[: len(st)] = st
+    return out
 
 
 def _make_reachable_episode(
@@ -375,46 +402,89 @@ def _make_reachable_episode(
     seed: int,
     phys: PhysicsConfig,
     mid_phys: PhysicsConfig | None = None,
-    rollout_blocks: int = 6,
+    rollout_blocks: int = 5,
+    h5_goal_pool: list[tuple[np.ndarray, np.ndarray]] | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Generate a guaranteed-reachable, non-trivial (init_state, goal_state) pair."""
+    """Generate an in-distribution reachable (init_state, goal_state) pair under the target physics."""
+    init_state = np.zeros(5, dtype=np.float64)
+    goal_state = np.zeros(5, dtype=np.float64)
+    best_pair: tuple[np.ndarray, np.ndarray] | None = None
+    best_disp = -1.0
+
     for attempt in range(5):
         s_try = seed + attempt * 10_000
         rng = np.random.default_rng(s_try + 333)
-        info0, _ = env.reset(seed=s_try, physics=phys)
+        use_h5 = bool(h5_goal_pool) and (attempt < 3)
+        if use_h5:
+            st_raw, gt_acts = h5_goal_pool[(seed + attempt * 97) % len(h5_goal_pool)]  # type: ignore[index]
+            probe_info, _ = env.reset(seed=s_try, physics=phys)
+            env_dim = len(probe_info["obs"]["state"])
+            st_fit = _fit_state_vec(st_raw, env_dim)
+            info0, _ = env.reset(seed=s_try, physics=phys, state=st_fit)
+        else:
+            info0, _ = env.reset(seed=s_try, physics=phys)
+            gt_acts = None
+
         init_state = info0["obs"]["state"].copy()
+        boost = 1.0 if attempt < 4 else 1.35
         for b in range(rollout_blocks):
             if mid_phys is not None and b == rollout_blocks // 2:
                 env.set_physics(mid_phys)
-            st = env.env._get_obs()
-            to_blk = st[2:4] - st[:2]
-            unit = to_blk / (float(np.linalg.norm(to_blk)) + 1e-6)
-            act2d = np.clip(0.85 * unit + rng.normal(0.0, 0.2, size=2), -1.0, 1.0).astype(np.float32)
-            env.step_block(np.tile(act2d, (env.action_block, 1)))
+            if gt_acts is not None and b < len(gt_acts):
+                env.step_block(gt_acts[b])
+            else:
+                st = env.env._get_obs()
+                to_blk = st[2:4] - st[:2]
+                unit = to_blk / (float(np.linalg.norm(to_blk)) + 1e-6)
+                act2d = np.clip(boost * 0.28 * unit + rng.normal(0.0, 0.08, size=2), -0.48, 0.48).astype(np.float32)
+                env.step_block(np.tile(act2d, (env.action_block, 1)))
         goal_state = env.env._get_obs().copy()
-        # Require non-trivial block displacement (>= 35 px) so t=0 is not already solved
-        if float(np.linalg.norm(goal_state[2:4] - init_state[2:4])) >= 35.0:
+
+        already_solved, _ = env.env.eval_state(goal_state, init_state)
+        disp = float(np.linalg.norm(goal_state[2:4] - init_state[2:4]))
+        ang_d = abs(float(goal_state[4] - init_state[4])) % (2.0 * np.pi)
+        ang_err = min(ang_d, 2.0 * np.pi - ang_d)
+        in_interior = bool(70.0 <= goal_state[2] <= 442.0 and 70.0 <= goal_state[3] <= 442.0)
+        if not already_solved and in_interior and disp > best_disp:
+            best_disp = disp
+            best_pair = (init_state.copy(), goal_state.copy())
+        if (not already_solved) and (disp >= 20.0 or ang_err >= 0.25) and in_interior:
             return init_state, goal_state
-    return init_state, goal_state
+    return best_pair if best_pair is not None else (init_state, goal_state)
 
 
 def _exploratory_block_action(env: ShiftedPushTEnv, rng: np.random.Generator, block_idx: int) -> np.ndarray:
-    """Mixed goal-directed pushing + exploratory random probing (no oracle physics labels)."""
-    if rng.random() < 0.35:
-        return rng.uniform(-1.0, 1.0, size=(env.action_block, 2)).astype(np.float32)
+    """Smooth in-distribution pushing & gentle free-space probes (within ~2.4 sigma of H5 std=0.21)."""
+    p = float(rng.random())
+    if p < 0.25:
+        mean_a = rng.normal(0.0, 0.24, size=(1, 2))
+        arr = mean_a + rng.normal(0.0, 0.05, size=(env.action_block, 2))
+        return np.clip(arr, -0.50, 0.50).astype(np.float32)
+
     st = env.env._get_obs()
     agent_xy = st[:2]
     block_xy = st[2:4]
+    if p < 0.45:
+        # Gentle free-space / away probe matching counterfactual context regime
+        if agent_xy[0] < 90.0 or agent_xy[0] > 422.0 or agent_xy[1] < 90.0 or agent_xy[1] > 422.0:
+            dir_xy = np.array([256.0, 256.0], dtype=np.float32) - agent_xy
+        else:
+            dir_xy = agent_xy - block_xy
+        unit = dir_xy / (float(np.linalg.norm(dir_xy)) + 1e-6)
+        mag = float(rng.uniform(0.18, 0.30))
+        a_single = np.clip(mag * unit + rng.normal(0.0, 0.05, size=2), -0.50, 0.50).astype(np.float32)
+        return np.tile(a_single, (env.action_block, 1))
+
     goal_xy = env.env.goal_state[2:4]
-    # Push from behind the block toward goal_xy with jitter
     push_dir = goal_xy - block_xy
-    norm = float(np.linalg.norm(push_dir)) + 1e-6
-    push_unit = push_dir / norm
+    push_unit = push_dir / (float(np.linalg.norm(push_dir)) + 1e-6)
     behind_pt = block_xy - 55.0 * push_unit
     dist_behind = float(np.linalg.norm(behind_pt - agent_xy))
     target_pt = behind_pt if dist_behind > 35.0 else (block_xy + 45.0 * push_unit)
-    delta = (target_pt - agent_xy) / 100.0 + rng.normal(0.0, 0.25, size=2)
-    a_single = np.clip(delta, -1.0, 1.0).astype(np.float32)
+    to_t = target_pt - agent_xy
+    to_t_unit = to_t / (float(np.linalg.norm(to_t)) + 1e-6)
+    mag = float(rng.uniform(0.22, 0.42))
+    a_single = np.clip(mag * to_t_unit + rng.normal(0.0, 0.08, size=2), -0.50, 0.50).astype(np.float32)
     return np.tile(a_single, (env.action_block, 1))
 
 
@@ -510,9 +580,13 @@ def collect_paired_counterfactuals(
         for b in range(context_blocks):
             if gentle_prefix:
                 st = env.env._get_obs()
-                away_dir = st[:2] - st[2:4]
+                agent_xy = st[:2]
+                if agent_xy[0] < 85.0 or agent_xy[0] > 427.0 or agent_xy[1] < 85.0 or agent_xy[1] > 427.0:
+                    away_dir = np.array([256.0, 256.0], dtype=np.float32) - agent_xy
+                else:
+                    away_dir = agent_xy - st[2:4]
                 away_dir = away_dir / (float(np.linalg.norm(away_dir)) + 1e-6)
-                blk_a = np.tile(np.clip(0.35 * away_dir, -1.0, 1.0).astype(np.float32), (env.action_block, 1))
+                blk_a = np.tile(np.clip(0.20 * away_dir, -0.45, 0.45).astype(np.float32), (env.action_block, 1))
             else:
                 blk_a = _exploratory_block_action(env, rng, b)
             _, rgb_n, _, info = env.step_block(blk_a)
@@ -529,12 +603,12 @@ def collect_paired_counterfactuals(
 
         last_a = raw_acts[-1][0]
         cands_2d = [
-            np.clip(0.95 * unit_to_blk, -1.0, 1.0),  # air -> contact / hard push
-            np.clip(-0.85 * unit_to_blk, -1.0, 1.0),  # contact -> air / pull away
-            np.clip(-last_a, -1.0, 1.0),  # reversed push
-            np.clip(0.25 * unit_to_blk, -1.0, 1.0),  # gentle sub-threshold push
-            np.clip(0.85 * ortho, -1.0, 1.0),  # orthogonal
-            np.clip(-0.85 * ortho, -1.0, 1.0),  # opposite orthogonal
+            np.clip(0.45 * unit_to_blk, -0.48, 0.48),  # air -> contact / push
+            np.clip(-0.40 * unit_to_blk, -0.48, 0.48),  # contact -> air / pull away
+            np.clip(-last_a, -0.45, 0.45),  # reversed push
+            np.clip(0.15 * unit_to_blk, -0.48, 0.48),  # gentle sub-threshold push
+            np.clip(0.40 * ortho, -0.48, 0.48),  # orthogonal
+            np.clip(-0.40 * ortho, -0.48, 0.48),  # opposite orthogonal
         ]
 
         raw_ctx = wrapper.encode_rgb(np.stack(rgbs, axis=0))  # (K+1, 192)
@@ -614,12 +688,19 @@ def _train_oracle(
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed + 101)
     model = OracleJEPAAdapter(wrapper).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    opt = torch.optim.AdamW(
+        [
+            {"params": model.head_parameters(), "lr": cfg.lr},
+            {"params": model.backbone_parameters(), "lr": cfg.lr_backbone},
+        ],
+        weight_decay=cfg.weight_decay,
+    )
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, cfg.epochs))
 
     tr_raw = train_data["raw_emb"].to(device)
     tr_aemb = train_data["a_emb"].to(device)
     tr_asc = train_data["a_scaled"].to(device)
+    tr_hf = train_data["h_feat"].to(device)
     tr_c = train_data["c_true"].to(device)
 
     va_raw = val_data["raw_emb"].to(device)
@@ -644,17 +725,24 @@ def _train_oracle(
         zero_init_diff = float((p_ora - p_nom).abs().max().item())
         assert zero_init_diff < 1e-5, f"Oracle zero-init mismatch: {zero_init_diff}"
 
-    def _eval_val() -> float:
+    def _eval_val() -> tuple[float, float, float]:
         model.eval()
-        v_losses = []
+        v_tot, v_1s, v_5s = [], [], []
         with torch.no_grad():
             for s in range(0, va_raw.shape[0], cfg.batch_size):
                 e = min(s + cfg.batch_size, va_raw.shape[0])
-                v_losses.append(float(model.rollout_loss(va_raw[s:e], va_aemb[s:e], va_asc[s:e], va_c[s:e], t_start=t_val, rollout_steps=5).item()))
-        return float(np.mean(v_losses))
+                lt, l1, l5 = model.combined_loss(
+                    va_raw[s:e], va_aemb[s:e], va_asc[s:e], va_hf[s:e], va_c[s:e], t_start=t_val, rollout_steps=5
+                )
+                v_tot.append(float(lt.item()))
+                v_1s.append(float(l1.item()))
+                v_5s.append(float(l5.item()))
+        return float(np.mean(v_tot)), float(np.mean(v_1s)), float(np.mean(v_5s))
 
-    val_init_loss = _eval_val()
+    val_init_loss, val_init_1step, val_init_5step = _eval_val()
     best_val = val_init_loss
+    best_1step = val_init_1step
+    best_5step = val_init_5step
     best_epoch = 0
     best_state = copy.deepcopy(model.state_dict())
 
@@ -668,7 +756,9 @@ def _train_oracle(
             t_start = int(rng.integers(min(2, max(0, t_steps - 2)), max(3, t_steps - 4)))
             t_start = min(t_start, max(0, t_steps - 1))
             opt.zero_grad(set_to_none=True)
-            loss = model.rollout_loss(tr_raw[idx], tr_aemb[idx], tr_asc[idx], tr_c[idx], t_start=t_start, rollout_steps=5)
+            loss, _, _ = model.combined_loss(
+                tr_raw[idx], tr_aemb[idx], tr_asc[idx], tr_hf[idx], tr_c[idx], t_start=t_start, rollout_steps=5
+            )
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
             opt.step()
@@ -676,9 +766,11 @@ def _train_oracle(
         sched.step()
         epoch_losses.append(float(np.mean(batch_losses)))
         if (ep % 2 == 0) or (ep == cfg.epochs):
-            cur_val = _eval_val()
+            cur_val, cur_1s, cur_5s = _eval_val()
             if cur_val < best_val:
                 best_val = cur_val
+                best_1step = cur_1s
+                best_5step = cur_5s
                 best_epoch = ep
                 best_state = copy.deepcopy(model.state_dict())
 
@@ -688,11 +780,16 @@ def _train_oracle(
     model.train_final_loss = epoch_losses[-1] if epoch_losses else float("nan")
     model.val_init_loss = val_init_loss
     model.val_best_loss = best_val
+    model.val_init_1step = val_init_1step
+    model.val_best_1step = best_1step
+    model.val_init_5step = val_init_5step
+    model.val_best_5step = best_5step
     model.best_epoch = best_epoch
     return model.eval()
 
 
 def _train_nig_cwm(
+    wrapper: FrozenLeWMWrapper,
     train_data: dict[str, Tensor],
     val_data: dict[str, Tensor],
     cfg: Stage1Config,
@@ -700,24 +797,37 @@ def _train_nig_cwm(
     device: torch.device,
 ) -> NIGCWMJEPAAdapter:
     torch.manual_seed(seed)
-    model = NIGCWMJEPAAdapter(r=cfg.r, beta=cfg.beta).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    rng = np.random.default_rng(seed + 202)
+    model = NIGCWMJEPAAdapter(wrapper, r=cfg.r, beta=cfg.beta).to(device)
+    opt = torch.optim.AdamW(
+        [
+            {"params": model.head_parameters(), "lr": cfg.lr},
+            {"params": model.backbone_parameters(), "lr": cfg.lr_backbone},
+        ],
+        weight_decay=cfg.weight_decay,
+    )
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, cfg.epochs))
 
     raw = train_data["raw_emb"].to(device)
+    aemb = train_data["a_emb"].to(device)
+    asc = train_data["a_scaled"].to(device)
     hf = train_data["h_feat"].to(device)
-    rnom = train_data["raw_nom"].to(device)
+
     v_raw = val_data["raw_emb"].to(device)
+    v_aemb = val_data["a_emb"].to(device)
+    v_asc = val_data["a_scaled"].to(device)
     v_hf = val_data["h_feat"].to(device)
-    v_rnom = val_data["raw_nom"].to(device)
-    n = raw.shape[0]
+    n, t_steps = aemb.shape[0], aemb.shape[1]
+    t_val = min(2, max(0, t_steps - 2))
 
     def _eval_val() -> float:
         model.eval()
         vals = []
         for s in range(0, v_raw.shape[0], cfg.batch_size):
             e = min(s + cfg.batch_size, v_raw.shape[0])
-            loss_v, _, _ = model.forward_sequence(v_raw[s:e], v_hf[s:e], v_rnom[s:e])
+            loss_v, _, _ = model.forward_sequence_with_rollout(
+                v_raw[s:e], v_aemb[s:e], v_asc[s:e], v_hf[s:e], t_start=t_val, rollout_steps=5
+            )
             vals.append(float(loss_v.detach().item()))
         return float(np.mean(vals))
 
@@ -728,8 +838,12 @@ def _train_nig_cwm(
         perm = torch.randperm(n, device=device)
         for s in range(0, n, cfg.batch_size):
             idx = perm[s : s + cfg.batch_size]
+            t_start = int(rng.integers(min(2, max(0, t_steps - 2)), max(3, t_steps - 4)))
+            t_start = min(t_start, max(0, t_steps - 1))
             opt.zero_grad(set_to_none=True)
-            loss, _, _ = model.forward_sequence(raw[idx], hf[idx], rnom[idx])
+            loss, _, _ = model.forward_sequence_with_rollout(
+                raw[idx], aemb[idx], asc[idx], hf[idx], t_start=t_start, rollout_steps=5
+            )
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
             opt.step()
@@ -744,6 +858,7 @@ def _train_nig_cwm(
 
 
 def _train_alpaca(
+    wrapper: FrozenLeWMWrapper,
     train_data: dict[str, Tensor],
     val_data: dict[str, Tensor],
     cfg: Stage1Config,
@@ -751,17 +866,28 @@ def _train_alpaca(
     device: torch.device,
 ) -> ALPaCAJEPAAdapter:
     torch.manual_seed(seed)
-    model = ALPaCAJEPAAdapter(r=cfg.r, beta=cfg.beta).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    rng = np.random.default_rng(seed + 303)
+    model = ALPaCAJEPAAdapter(wrapper, r=cfg.r, beta=cfg.beta).to(device)
+    opt = torch.optim.AdamW(
+        [
+            {"params": model.head_parameters(), "lr": cfg.lr},
+            {"params": model.backbone_parameters(), "lr": cfg.lr_backbone},
+        ],
+        weight_decay=cfg.weight_decay,
+    )
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, cfg.epochs))
 
     raw = train_data["raw_emb"].to(device)
+    aemb = train_data["a_emb"].to(device)
+    asc = train_data["a_scaled"].to(device)
     hf = train_data["h_feat"].to(device)
-    rnom = train_data["raw_nom"].to(device)
+
     v_raw = val_data["raw_emb"].to(device)
+    v_aemb = val_data["a_emb"].to(device)
+    v_asc = val_data["a_scaled"].to(device)
     v_hf = val_data["h_feat"].to(device)
-    v_rnom = val_data["raw_nom"].to(device)
-    n = raw.shape[0]
+    n, t_steps = aemb.shape[0], aemb.shape[1]
+    t_val = min(2, max(0, t_steps - 2))
 
     def _eval_val() -> float:
         model.eval()
@@ -769,7 +895,9 @@ def _train_alpaca(
         with torch.no_grad():
             for s in range(0, v_raw.shape[0], cfg.batch_size):
                 e = min(s + cfg.batch_size, v_raw.shape[0])
-                loss_v, _ = model.forward_sequence(v_raw[s:e], v_hf[s:e], v_rnom[s:e])
+                loss_v, _ = model.forward_sequence_with_rollout(
+                    v_raw[s:e], v_aemb[s:e], v_asc[s:e], v_hf[s:e], t_start=t_val, rollout_steps=5
+                )
                 vals.append(float(loss_v.item()))
         return float(np.mean(vals))
 
@@ -780,8 +908,12 @@ def _train_alpaca(
         perm = torch.randperm(n, device=device)
         for s in range(0, n, cfg.batch_size):
             idx = perm[s : s + cfg.batch_size]
+            t_start = int(rng.integers(min(2, max(0, t_steps - 2)), max(3, t_steps - 4)))
+            t_start = min(t_start, max(0, t_steps - 1))
             opt.zero_grad(set_to_none=True)
-            loss, _ = model.forward_sequence(raw[idx], hf[idx], rnom[idx])
+            loss, _ = model.forward_sequence_with_rollout(
+                raw[idx], aemb[idx], asc[idx], hf[idx], t_start=t_start, rollout_steps=5
+            )
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
             opt.step()
@@ -807,7 +939,13 @@ def _train_lememoire(
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed + 999)
     model = LeMemoireAdapter(wrapper).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    opt = torch.optim.AdamW(
+        [
+            {"params": model.head_parameters(), "lr": cfg.lr},
+            {"params": model.backbone_parameters(), "lr": cfg.lr_backbone},
+        ],
+        weight_decay=cfg.weight_decay,
+    )
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, cfg.epochs))
 
     raw_emb = train_data["raw_emb"].to(device)  # (N, T+1, 192)
@@ -989,11 +1127,10 @@ def _run_closed_loop_episode_diag(
         a_sc = wrapper.scale_action_block(blk_t)  # (1, 10)
         a_emb = wrapper.encode_action_block(blk_t).squeeze(0)
 
-        # Online update using actual observed transition in raw space (zero oracle labels for non-oracle)
+        # Online update using actual observed transition (zero oracle labels for non-oracle)
         raw_in = torch.stack(raw_hist[-hs:], dim=0).unsqueeze(0)
         act_in = torch.stack((act_emb_hist + [a_emb])[-hs:], dim=0).unsqueeze(0)
         t_m = min(hs, raw_in.shape[1], act_in.shape[1])
-        raw_nom_next = wrapper.predict_next_raw(raw_in[:, -t_m:], act_in[:, -t_m:])
         h_feat = build_history_features_step(
             [r.unsqueeze(0) for r in raw_hist],
             [a.unsqueeze(0) for a in a_sc_hist],
@@ -1001,8 +1138,10 @@ def _run_closed_loop_episode_diag(
         )
 
         if arm == "cwm":
+            raw_nom_next = wrapper.predict_next_raw(raw_in[:, -t_m:], act_in[:, -t_m:])
             state_obj = raw_next.unsqueeze(0) - raw_nom_next
         elif arm == "lememoire":
+            raw_nom_next = wrapper.predict_next_raw(raw_in[:, -t_m:], act_in[:, -t_m:])
             surprise = raw_next - raw_nom_next.squeeze(0)
             row = torch.cat([raw_hist[-1], a_emb, raw_next, surprise], dim=-1).view(1, 1, -1)
             mem_rows = torch.cat([state_obj[0], row], dim=1)
@@ -1010,9 +1149,12 @@ def _run_closed_loop_episode_diag(
             state_obj = (mem_rows, mem_mask)
         elif arm == "alpaca":
             with torch.no_grad():
-                state_obj, _ = adapter.step(state_obj, h_feat, raw_nom_next, raw_next.unsqueeze(0))
+                raw_base_next = adapter.backbone.forward_raw(raw_in[:, -t_m:], act_in[:, -t_m:])
+                state_obj, _ = adapter.step(state_obj, h_feat, raw_base_next, raw_next.unsqueeze(0))
         elif arm in ("nig_cwm", "nig_cwm_2f"):
-            state_obj, _, _ = adapter.step(state_obj, h_feat, raw_nom_next, raw_next.unsqueeze(0))
+            with torch.no_grad():
+                raw_base_next = adapter.backbone.forward_raw(raw_in[:, -t_m:], act_in[:, -t_m:])
+            state_obj, _, _ = adapter.step(state_obj, h_feat, raw_base_next, raw_next.unsqueeze(0))
 
         raw_hist.append(raw_next)
         act_emb_hist.append(a_emb)
@@ -1093,9 +1235,12 @@ def _eval_counterfactuals(
                 e_hat = adapter.read_memory(mem_rows, mem_mask)
         elif arm == "alpaca":
             with torch.no_grad():
-                _, st = adapter.forward_sequence(raw_ctx, h_ctx, raw_nom_ctx)
+                raw_base_ctx = adapter.backbone.forward_seq_raw(raw_ctx, a_emb_ctx)
+                _, st = adapter.forward_sequence(raw_ctx, h_ctx, raw_base_ctx)
         elif arm == "nig_cwm":
-            _, st, _ = adapter.forward_sequence(raw_ctx, h_ctx, raw_nom_ctx)
+            with torch.no_grad():
+                raw_base_ctx = adapter.backbone.forward_seq_raw(raw_ctx, a_emb_ctx)
+            _, st, _ = adapter.forward_sequence(raw_ctx, h_ctx, raw_base_ctx)
         elif arm == "oracle":
             with torch.no_grad():
                 e_oracle = adapter.cond_offset(c_true)
@@ -1120,11 +1265,13 @@ def _eval_counterfactuals(
                     raw_cf = adapter.predict_next_raw(raw_in[:, -t_m:], act_in[:, -t_m:], e_hat).squeeze(0)
             elif arm == "alpaca":
                 with torch.no_grad():
-                    raw_cf, _, f2 = adapter.counterfactual_certificate(st, h_br, raw_nom)
+                    raw_base_cf = adapter.backbone.forward_raw(raw_in[:, -t_m:], act_in[:, -t_m:])
+                    raw_cf, _, f2 = adapter.counterfactual_certificate(st, h_br, raw_base_cf)
                     raw_cf = raw_cf.squeeze(0)
             elif arm == "nig_cwm":
                 with torch.no_grad():
-                    raw_cf, f1, f2 = adapter.counterfactual_certificate(st, h_br, raw_nom)
+                    raw_base_cf = adapter.backbone.forward_raw(raw_in[:, -t_m:], act_in[:, -t_m:])
+                    raw_cf, f1, f2 = adapter.counterfactual_certificate(st, h_br, raw_base_cf)
                     raw_cf = raw_cf.squeeze(0)
                 if br["unprobed_contact"]:
                     f1_unprobed_contact.append(float(f1.item()))
@@ -1160,11 +1307,14 @@ def _eval_counterfactuals(
     }
 
 
-def _eval_f2_episodes(wrapper, model, raw_eps: Tensor, h_eps: Tensor, raw_nom_eps: Tensor, device: torch.device) -> list[float]:
+def _eval_f2_episodes(wrapper, model, raw_eps: Tensor, h_eps: Tensor, act_eps: Tensor, device: torch.device) -> list[float]:
     vals = []
     for i in range(raw_eps.shape[0]):
         if isinstance(model, NIGCWMJEPAAdapter):
-            _, st, _ = model.forward_sequence(raw_eps[i : i + 1].to(device), h_eps[i : i + 1].to(device), raw_nom_eps[i : i + 1].to(device))
+            with torch.no_grad():
+                _, st, _ = model.forward_sequence(
+                    raw_eps[i : i + 1].to(device), h_eps[i : i + 1].to(device), act_emb_seq=act_eps[i : i + 1].to(device)
+                )
             vals.append(float((st.s / (st.nu - 2.0).clamp(min=1e-3)).item()))
         else:
             vals.append(float(model.sigma_sq.item()))
@@ -1188,15 +1338,15 @@ def run_stage1(
 
     h5_path = decompress_h5_zst(h5_zst_path, h5_zst_path.with_suffix(""))
     lewm_model = load_frozen_lewm(weights_path, config_path, expected_weights_sha256=LEWM_WEIGHTS_SHA256, device=device)
-    wrapper, nom_diag = fit_whitener_and_verify_nominal(lewm_model, h5_path, cfg, device)
+    wrapper, nom_diag, h5_goal_pool = fit_whitener_and_verify_nominal(lewm_model, h5_path, cfg, device)
+    nom_diag["h5_goal_pool_size"] = len(h5_goal_pool)
     print("Preflight nominal diagnostics:", json.dumps(nom_diag, indent=2), flush=True)
     (out_dir / "preflight_diagnostics.json").write_text(json.dumps(nom_diag, indent=2) + "\n")
 
     if cfg.enable_preflight_fail_fast:
         raw_mse_bad = nom_diag["nominal_h5_1step_raw_mse"] > 0.05
-        cl_rh5 = nom_diag.get("nominal_h5_replay_rh5_success")
         cl_sim = nom_diag["nominal_closed_loop_success"]
-        cl_bad = (cl_sim < 0.40) and (cl_rh5 is None or cl_rh5 < 0.50)
+        cl_bad = cl_sim < 0.70
         if raw_mse_bad or cl_bad:
             res = {
                 "verdict": "PREFLIGHT_FAIL",
@@ -1206,7 +1356,7 @@ def run_stage1(
                     "nominal_h5_1step_raw_mse": nom_diag["nominal_h5_1step_raw_mse"],
                     "nominal_h5_1step_wmse": nom_diag["nominal_h5_1step_wmse"],
                     "nominal_closed_loop_success": cl_sim,
-                    "nominal_h5_replay_rh5_success": cl_rh5,
+                    "nominal_h5_replay_rh5_success": nom_diag.get("nominal_h5_replay_rh5_success"),
                 },
                 "elapsed_seconds": time.time() - t0,
                 "nominal_diagnostics": nom_diag,
@@ -1230,7 +1380,9 @@ def run_stage1(
         for ep in range(cfg.n_eval_eps):
             sd = 40_000 + r_idx * 1_000 + ep
             p1, p2 = sample_physics(rng_r, reg)
-            init_st, goal_st = _make_reachable_episode(env, sd, p1, p2, rollout_blocks=r_blocks)
+            init_st, goal_st = _make_reachable_episode(
+                env, sd, p1, p2, rollout_blocks=r_blocks, h5_goal_pool=h5_goal_pool
+            )
             specs.append((sd, p1, p2, init_st, goal_st))
         regime_specs[reg] = specs
 
@@ -1315,13 +1467,25 @@ def run_stage1(
         "oracle_train_final_loss": float(getattr(oracle_s0, "train_final_loss", float("nan"))),
         "oracle_val_init_loss": float(getattr(oracle_s0, "val_init_loss", float("nan"))),
         "oracle_val_best_loss": float(getattr(oracle_s0, "val_best_loss", float("nan"))),
+        "oracle_val_init_1step": float(getattr(oracle_s0, "val_init_1step", float("nan"))),
+        "oracle_val_best_1step": float(getattr(oracle_s0, "val_best_1step", float("nan"))),
+        "oracle_val_init_5step": float(getattr(oracle_s0, "val_init_5step", float("nan"))),
+        "oracle_val_best_5step": float(getattr(oracle_s0, "val_best_5step", float("nan"))),
         "oracle_best_epoch": int(getattr(oracle_s0, "best_epoch", -1)),
         "oracle_cl_success": ora_cl_mean,
         "nominal_cl_success": nom_cl_mean,
         "cwm_cl_success": cwm_cl_mean,
+        "oracle_cl_success_r1": float(np.mean(gate0_cl["oracle"]["regime1_mult"])),
+        "nominal_cl_success_r1": float(np.mean(gate0_cl["nominal"]["regime1_mult"])),
+        "oracle_cl_success_r2": float(np.mean(gate0_cl["oracle"]["regime2_switch"])),
+        "nominal_cl_success_r2": float(np.mean(gate0_cl["nominal"]["regime2_switch"])),
         "oracle_cf_mse_raw": ora_cf_mean,
         "nominal_cf_mse_raw": nom_cf_mean,
         "cwm_cf_mse_raw": cwm_cf_mean,
+        "oracle_cf_mse_raw_r1": float(gate0_cf["oracle"]["regime1_mult"]["mean_mse"]),
+        "nominal_cf_mse_raw_r1": float(gate0_cf["nominal"]["regime1_mult"]["mean_mse"]),
+        "oracle_cf_mse_raw_r2": float(gate0_cf["oracle"]["regime2_switch"]["mean_mse"]),
+        "nominal_cf_mse_raw_r2": float(gate0_cf["nominal"]["regime2_switch"]["mean_mse"]),
         "oracle_cf_mse_diag": ora_cf_diag,
         "nominal_cf_mse_diag": nom_cf_diag,
         "cwm_cf_mse_diag": cwm_cf_diag,
@@ -1372,19 +1536,19 @@ def run_stage1(
 
     for seed in cfg.seeds:
         print(f"Training seed {seed}...", flush=True)
-        nig = _train_nig_cwm(train_data, val_data, cfg, seed, device)
-        alp = _train_alpaca(train_data, val_data, cfg, seed, device)
+        nig = _train_nig_cwm(wrapper, train_data, val_data, cfg, seed, device)
+        alp = _train_alpaca(wrapper, train_data, val_data, cfg, seed, device)
         mem = _train_lememoire(wrapper, train_data, val_data, cfg, seed, device)
         ora = oracle_s0 if seed == 0 else _train_oracle(wrapper, train_data, val_data, cfg, seed, device)
 
-        val_f2 = _eval_f2_episodes(wrapper, nig, val_inrange["raw_emb"], val_inrange["h_feat"], val_inrange["raw_nom"], device)
+        val_f2 = _eval_f2_episodes(wrapper, nig, val_inrange["raw_emb"], val_inrange["h_feat"], val_inrange["a_emb"], device)
         tau_ood = float(np.percentile(val_f2, 99.0))
 
         # Gate 1: F2 OOD separation (R3 vs R1) & F1 contact separation
-        f2_r1 = _eval_f2_episodes(wrapper, nig, r1_ood_data["raw_emb"], r1_ood_data["h_feat"], r1_ood_data["raw_nom"], device)
-        f2_r3 = _eval_f2_episodes(wrapper, nig, r3_data["raw_emb"], r3_data["h_feat"], r3_data["raw_nom"], device)
-        f2_alp_r1 = _eval_f2_episodes(wrapper, alp, r1_ood_data["raw_emb"], r1_ood_data["h_feat"], r1_ood_data["raw_nom"], device)
-        f2_alp_r3 = _eval_f2_episodes(wrapper, alp, r3_data["raw_emb"], r3_data["h_feat"], r3_data["raw_nom"], device)
+        f2_r1 = _eval_f2_episodes(wrapper, nig, r1_ood_data["raw_emb"], r1_ood_data["h_feat"], r1_ood_data["a_emb"], device)
+        f2_r3 = _eval_f2_episodes(wrapper, nig, r3_data["raw_emb"], r3_data["h_feat"], r3_data["a_emb"], device)
+        f2_alp_r1 = _eval_f2_episodes(wrapper, alp, r1_ood_data["raw_emb"], r1_ood_data["h_feat"], r1_ood_data["a_emb"], device)
+        f2_alp_r3 = _eval_f2_episodes(wrapper, alp, r3_data["raw_emb"], r3_data["h_feat"], r3_data["a_emb"], device)
         f2_r1_all.extend(f2_r1)
         f2_r3_all.extend(f2_r3)
         f2_alp_r1_all.extend(f2_alp_r1)
@@ -1405,7 +1569,7 @@ def run_stage1(
 
         # Gate 3: Closed-loop across all 4 regimes (official RH=5)
         for reg, specs in regime_specs.items():
-            reg_blocks = 20 if reg == "regime4_midswitch" else cfg.eval_blocks
+            reg_blocks = 16 if reg == "regime4_midswitch" else cfg.eval_blocks
             for arm_name, adp in [
                 ("nominal", nom_adapter),
                 ("cwm", cwm_adapter),
@@ -1527,10 +1691,14 @@ def run_stage1(
         "elapsed_seconds": time.time() - t0,
         "device": str(device),
         "param_counts": {
-            "nig_cwm": sum(p.numel() for p in NIGCWMJEPAAdapter().parameters()),
-            "alpaca": sum(p.numel() for p in ALPaCAJEPAAdapter().parameters()),
+            "nig_cwm": sum(p.numel() for p in NIGCWMJEPAAdapter(wrapper).parameters()),
+            "alpaca": sum(p.numel() for p in ALPaCAJEPAAdapter(wrapper).parameters()),
             "lememoire": sum(p.numel() for p in LeMemoireAdapter(wrapper).parameters()),
             "oracle": sum(p.numel() for p in OracleJEPAAdapter(wrapper).parameters()),
+            "head_nig_cwm": sum(p.numel() for p in NIGCWMJEPAAdapter(wrapper).head_parameters()),
+            "head_alpaca": sum(p.numel() for p in ALPaCAJEPAAdapter(wrapper).head_parameters()),
+            "head_lememoire": sum(p.numel() for p in LeMemoireAdapter(wrapper).head_parameters()),
+            "head_oracle": sum(p.numel() for p in OracleJEPAAdapter(wrapper).head_parameters()),
         },
         "nominal_diagnostics": nom_diag,
         "alpaca_r1_sanity": {

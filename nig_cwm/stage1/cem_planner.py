@@ -109,18 +109,18 @@ class UnifiedCEMPlanner:
             elif arm == "cwm":
                 next_raw = self.wrapper.predict_next_raw(raw_in, act_in) + last_res
             elif arm == "lememoire":
-                next_raw = self.wrapper.predict_next_raw(raw_in, act_in, cond_add=e_hat)
+                next_raw = adapter.backbone.forward_raw(raw_in, act_in, cond_add=e_hat)
             elif arm == "oracle":
                 h_feat = build_history_features_step(emb_buf, a_sc_buf, a_cur)
-                next_raw = self.wrapper.predict_next_raw(raw_in, act_in, cond_add=e_oracle) + adapter.head(h_feat, c_true)
+                next_raw = adapter.backbone.forward_raw(raw_in, act_in, cond_add=e_oracle) + adapter.head(h_feat, c_true)
             elif arm == "alpaca":
-                raw_nom = self.wrapper.predict_next_raw(raw_in, act_in)
+                raw_base = adapter.backbone.forward_raw(raw_in, act_in)
                 h_feat = build_history_features_step(emb_buf, a_sc_buf, a_cur)
                 hn = adapter.norm(h_feat)
                 B_h = adapter.basis_net(hn).view(S, adapter.z_dim, adapter.r)
-                next_raw = raw_nom + adapter.f_res(hn) + (B_h @ u_hat.unsqueeze(-1)).squeeze(-1)
+                next_raw = raw_base + adapter.f_res(hn) + (B_h @ u_hat.unsqueeze(-1)).squeeze(-1)
             elif arm in ("nig_cwm", "nig_cwm_2f"):
-                raw_nom = self.wrapper.predict_next_raw(raw_in, act_in)
+                raw_base = adapter.backbone.forward_raw(raw_in, act_in)
                 h_feat = build_history_features_step(emb_buf, a_sc_buf, a_cur)
                 if arm == "nig_cwm_2f" and h == 0:
                     _, f1_first_step, _ = adapter.counterfactual_certificate(
@@ -132,9 +132,9 @@ class UnifiedCEMPlanner:
                             s=state_obj.s.expand(S),
                         ),
                         h_feat,
-                        raw_nom,
+                        raw_base,
                     )
-                next_raw = raw_nom + adapter.head(h_feat, u_hat)
+                next_raw = raw_base + adapter.head(h_feat, u_hat)
             else:
                 raise ValueError(f"Unknown arm: {arm}")
             emb_buf.append(next_raw)

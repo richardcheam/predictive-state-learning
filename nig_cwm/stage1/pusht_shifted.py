@@ -54,15 +54,16 @@ def sample_physics(rng: np.random.Generator, regime: str) -> tuple[PhysicsConfig
 
     if regime == "train":
         # Multi-world training distribution covering mass/friction/gain/drag + stick-slip + hidden wall
-        kind = int(rng.integers(0, 3))
-        gain_x = float(rng.uniform(0.55, 1.55))
-        gain_y = float(rng.uniform(0.55, 1.55))
+        # kind: 0 = mult/contact only, 1 = stick-slip only, 2 = hidden wall only, 3 = BOTH stick-slip + wall (R2 support)
+        kind = int(rng.integers(0, 4))
+        gain_x = float(rng.uniform(0.50, 1.65))
+        gain_y = float(rng.uniform(0.50, 1.65))
         mass_scale = float(rng.uniform(0.5, 2.5))
         cog_x = float(rng.uniform(-22.0, 22.0))
-        friction = float(rng.uniform(0.0, 1.5))
+        friction = float(rng.uniform(0.0, 1.6))
         drag = float(rng.uniform(0.0, 3.0))
-        stick = float(rng.uniform(0.15, 0.55)) if kind == 1 else 0.0
-        if kind == 2:
+        stick = float(rng.uniform(0.15, 0.60)) if kind in (1, 3) else 0.0
+        if kind in (2, 3):
             wall_axis = str(rng.choice(["x_max", "x_min", "y_max", "y_min"]))
             wall_pos = float(rng.uniform(270.0, 360.0)) if wall_axis.endswith("max") else float(rng.uniform(150.0, 240.0))
         else:
