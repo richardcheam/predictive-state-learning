@@ -1,0 +1,10 @@
+{
+  "probe_val_r2": 0.9937116346819135,
+  "probe_val_rmse_mgdl": 5.837600231170654,
+  "latent_std_mean": 0.9042044878005981,
+  "p0_meal_60g_delta_bg_h6": -29.493057250976562,
+  "nominal_cl_tir_pct": 93.58904109589042,
+  "nominal_cl_hypo_pct": 2.904109589041096,
+  "nominal_cl_lbgi": 0.6483757757088449,
+  "rss_gb": 0.1288299560546875
+}
