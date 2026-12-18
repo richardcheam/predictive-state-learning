@@ -1,0 +1,60 @@
+{
+  "run_id": "psl-ap-wm-probe-05",
+  "zone": "asia-east1-a",
+  "exit_code": 0,
+  "elapsed_seconds": 4366,
+  "gpu_name": "NVIDIA L4",
+  "image": "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/ap-wm-data@sha256:8d0e2146f312edbfc0197363e744084ce8137e29681c4f77a5f26dd1df06d0b9",
+  "code_gcs": "gs://predictive-state-learning-p1-artifacts/inputs/psl-ap-wm/ap_wm_code_v3.tar.gz#1797623313537489",
+  "code_sha256": "3c3ab411f8f2ac7b269ca650da78f0b338d3b97a4a8646dbc36786a3fd28a305",
+  "files": {
+    "apwm_bundle.tar.gz": {
+      "bytes": 1495734,
+      "sha256": "a7aecf96b6e689994c98203d2152294e5e8caf5e0663204f5a17947be4280d6e"
+    },
+    "ap_wm_results.json": {
+      "bytes": 8699,
+      "sha256": "9474bdecb1aaa964e41cf8a4f719e6d909ce6833e78d4bf7ac0538140061cd26"
+    },
+    "baseline_parity.json": {
+      "bytes": 560,
+      "sha256": "66cd6dc2739b1a229c1fd651ecc972c2405efca5c2c29974fac624e51add92bf"
+    },
+    "bootstrap.log": {
+      "bytes": 26365,
+      "sha256": "3e2041db5eaa87e6368273175fe85b49ee6d38f5b875ace4c9280805b03d5ff3"
+    },
+    "features_cache.npz": {
+      "bytes": 1230461,
+      "sha256": "fed8251c1e5cbe443e6a815944723787cffd8e2ae1e524c43247a4bc660716c6"
+    },
+    "inputs_manifest.json": {
+      "bytes": 581,
+      "sha256": "7b1c9970270c451226a8d7e7c1cf7714e28f6e586f3f395d9417adcfbf88b6fd"
+    },
+    "plots/clamped_rollout_curve.png": {
+      "bytes": 117685,
+      "sha256": "35205b84bbfb82fe5305522e190f8e11ac56d6239e952bbe563c0aa117545764"
+    },
+    "plots/ood_roc.png": {
+      "bytes": 81001,
+      "sha256": "10ee5a23241ac2e1dcf5d33f6ab5f9a04c212531d45027346e34701d3d0360f5"
+    },
+    "plots/quotient_param_r2.png": {
+      "bytes": 93417,
+      "sha256": "d0125700ca4085b73863b5f5dc05c3fc6a9e635c152d218c3b558aa9e29906ab"
+    },
+    "runtime.log": {
+      "bytes": 1300,
+      "sha256": "d41c54267f911ed9d6c500077f1ce78df0601ba75c4cf9f2d14b72b58cc756fb"
+    },
+    "test1_quotient.json": {
+      "bytes": 1123,
+      "sha256": "48425ad8fd2749bf56e658299953f239759bd28fcec8c513386bcbe6db2eef4f"
+    },
+    "test2_clamping.json": {
+      "bytes": 5894,
+      "sha256": "328b10fc3ed942393428ce53913687bcf3d7ae9f2749fb5355669f0d82ccebfe"
+    }
+  }
+}

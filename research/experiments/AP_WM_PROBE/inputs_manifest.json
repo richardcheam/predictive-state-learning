@@ -1,0 +1,19 @@
+{
+  "walrus_repo": "polymathic-ai/walrus",
+  "walrus_revision": "f8fd578e7d8a15d2e510d32d5952b9eddc37548c",
+  "n_trajectories": 89,
+  "files": {
+    "extended_config.yaml": {
+      "bytes": 8037,
+      "sha256": "0f18b7079e976f63e93380e6d8ebdb9cbf807efa5df3dc3b955a9f2f9ce341b4"
+    },
+    "walrus.safetensors": {
+      "bytes": 5144892644,
+      "sha256": "8d96dc428879c51a9d979f3d855cf2843ebb3e29790190fab34226db8aeec194"
+    },
+    "well_test_clips.h5": {
+      "bytes": 2940928638,
+      "sha256": "6f60fb7b8bec95c8a2c738f112784d64cb6a8399be94cee74e65c2c35b2aa229"
+    }
+  }
+}
