@@ -23,6 +23,7 @@ class LatentPreWhitener(nn.Module):
         self.register_buffer("mu_0", torch.zeros(dim))
         self.register_buffer("W_0", torch.eye(dim))
         self.register_buffer("W_0_inv", torch.eye(dim))
+        self.register_buffer("diag_inv_std", torch.ones(dim))
         self.register_buffer("fitted", torch.tensor(False, dtype=torch.bool))
 
     @torch.no_grad()
@@ -33,6 +34,8 @@ class LatentPreWhitener(nn.Module):
             raise ValueError("Need at least 2 nominal samples to fit whitening.")
         mu = x.mean(dim=0)
         centered = x - mu
+        diag_var = centered.pow(2).mean(dim=0)
+        diag_inv_std = (diag_var + 1e-2).rsqrt()
         cov = (centered.T @ centered) / float(x.shape[0] - 1)
         cov = 0.5 * (cov + cov.T)
         evals, evecs = torch.linalg.eigh(cov)
@@ -55,8 +58,13 @@ class LatentPreWhitener(nn.Module):
         self.mu_0.copy_(mu.to(dtype=self.mu_0.dtype, device=self.mu_0.device))
         self.W_0.copy_(w0.to(dtype=self.W_0.dtype, device=self.W_0.device))
         self.W_0_inv.copy_(w0_inv.to(dtype=self.W_0_inv.dtype, device=self.W_0_inv.device))
+        self.diag_inv_std.copy_(diag_inv_std.to(dtype=self.diag_inv_std.dtype, device=self.diag_inv_std.device))
         self.fitted.fill_(True)
         return self
+
+    def standardize_diag(self, x: Tensor) -> Tensor:
+        """Normalize raw encoder latents (..., d) by marginal standard deviation."""
+        return (x - self.mu_0) * self.diag_inv_std
 
     def transform(self, x: Tensor) -> Tensor:
         """Map raw encoder latents (..., d) to whitened latents z_t."""

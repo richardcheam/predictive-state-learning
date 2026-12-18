@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
@@ -12,9 +10,31 @@ from torch.func import functional_call, jacfwd, vmap
 from nig_cwm.baselines import ALPaCAState
 from nig_cwm.model import FilterState
 
+HISTORY_FEAT_DIM = 192 * 3 + 10 * 2  # 596: [raw_k, dz1_k, dz2_k, a_k, a_{k-1}]
+
+
+def build_history_features_seq(raw_seq: Tensor, a_scaled_seq: Tensor) -> Tensor:
+    """Build 3-frame velocity/history features (B, T, 596) from raw_seq (B, T+1, 192) & a_scaled_seq (B, T, 10)."""
+    t_steps = a_scaled_seq.shape[1]
+    raw_k = raw_seq[:, :t_steps]
+    raw_km1 = torch.cat([raw_seq[:, :1], raw_seq[:, : t_steps - 1]], dim=1)
+    dz1 = raw_k - raw_km1
+    dz2 = torch.cat([torch.zeros_like(dz1[:, :1]), dz1[:, : t_steps - 1]], dim=1)
+    a_prev = torch.cat([torch.zeros_like(a_scaled_seq[:, :1]), a_scaled_seq[:, : t_steps - 1]], dim=1)
+    return torch.cat([raw_k, dz1, dz2, a_scaled_seq, a_prev], dim=-1)
+
+
+def build_history_features_step(emb_buf: list[Tensor], a_sc_buf: list[Tensor], a_cur: Tensor) -> Tensor:
+    """Build single-step 3-frame history features (B, 596) from rollout/online buffers."""
+    raw_k = emb_buf[-1]
+    dz1 = (raw_k - emb_buf[-2]) if len(emb_buf) >= 2 else torch.zeros_like(raw_k)
+    dz2 = (emb_buf[-2] - emb_buf[-3]) if len(emb_buf) >= 3 else torch.zeros_like(raw_k)
+    a_prev = a_sc_buf[-1] if len(a_sc_buf) >= 1 else torch.zeros_like(a_cur)
+    return torch.cat([raw_k, dz1, dz2, a_cur, a_prev], dim=-1)
+
 
 class NominalLeWMAdapter(nn.Module):
-    """Unadapted frozen LeWM predictor in whitened latent space."""
+    """Unadapted frozen LeWM predictor in native raw embedding space."""
 
     def __init__(self, wrapper) -> None:
         super().__init__()
@@ -22,24 +42,24 @@ class NominalLeWMAdapter(nn.Module):
 
     @torch.no_grad()
     def predict_next(self, raw_emb_hist: Tensor, act_emb_hist: Tensor) -> Tensor:
-        return self.wrapper.predict_next_whitened(raw_emb_hist, act_emb_hist)
+        return self.wrapper.predict_next_raw(raw_emb_hist, act_emb_hist)
 
 
 class CWMAdapter(nn.Module):
-    """Counterfactual World Model (arXiv:2611.24778) additive residual transfer."""
+    """Counterfactual World Model (arXiv:2611.24778) additive residual transfer in raw space."""
 
     def __init__(self, wrapper) -> None:
         super().__init__()
         self.__dict__["wrapper"] = wrapper
 
     @torch.no_grad()
-    def compute_residual(self, z_obs: Tensor, z_nom: Tensor) -> Tensor:
-        return z_obs - z_nom
+    def compute_residual(self, raw_obs: Tensor, raw_nom: Tensor) -> Tensor:
+        return raw_obs - raw_nom
 
     @torch.no_grad()
     def predict_next(self, raw_emb_hist: Tensor, act_emb_hist: Tensor, last_residual: Tensor) -> Tensor:
-        z_nom = self.wrapper.predict_next_whitened(raw_emb_hist, act_emb_hist)
-        return z_nom + last_residual
+        raw_nom = self.wrapper.predict_next_raw(raw_emb_hist, act_emb_hist)
+        return raw_nom + last_residual
 
 
 class LeMemoireAdapter(nn.Module):
@@ -49,7 +69,7 @@ class LeMemoireAdapter(nn.Module):
         super().__init__()
         self.__dict__["wrapper"] = wrapper
         self.embed_dim = embed_dim
-        row_dim = 4 * embed_dim  # (z_i, a_emb_i, z_{i+1}, surprise_i)
+        row_dim = 4 * embed_dim  # (raw_i, a_emb_i, raw_{i+1}, surprise_i)
         self.row_mlp = nn.Sequential(
             nn.Linear(row_dim, 256),
             nn.SiLU(),
@@ -113,7 +133,6 @@ class LeMemoireAdapter(nn.Module):
             t = t_start + s
             act_lo = max(0, t + 1 - hs)
             act_hist = act_emb_seq[:, act_lo : t + 1]
-            # Pad action window to match emb_buf length if needed
             emb_hist = torch.stack(emb_buf[-act_hist.shape[1] :], dim=1)
             pred_raw = self.predict_next_raw(emb_hist, act_hist, e_hat)
             step_losses.append(F.mse_loss(pred_raw, raw_emb_seq[:, t + 1]))
@@ -124,61 +143,74 @@ class LeMemoireAdapter(nn.Module):
 
 
 class _ResidualDeltaHead(nn.Module):
-    """Nominal residual f_res(z, a) + u-gated nonlinear residual Delta_phi(z, a, u)."""
+    """3-frame-history LayerNorm residual f_res(h) + u-gated nonlinear Delta_phi(h, u)."""
 
-    def __init__(self, z_dim: int, a_dim: int, r: int, hidden_dim: int) -> None:
+    def __init__(
+        self,
+        h_dim: int,
+        z_dim: int,
+        r: int,
+        hidden_dim: int,
+        *,
+        zero_init_delta: bool = False,
+    ) -> None:
         super().__init__()
+        self.norm = nn.LayerNorm(h_dim)
         self.f_res = nn.Sequential(
-            nn.Linear(z_dim + a_dim, hidden_dim),
+            nn.Linear(h_dim, hidden_dim),
             nn.SiLU(),
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.SiLU(),
+            nn.Dropout(0.1),
             nn.Linear(hidden_dim, z_dim),
         )
         nn.init.zeros_(self.f_res[-1].weight)
         nn.init.zeros_(self.f_res[-1].bias)
 
-        in_u = z_dim + a_dim + r
+        in_u = h_dim + r
         self.res_in = nn.Linear(in_u, hidden_dim)
         self.mode_gate = nn.Linear(in_u, hidden_dim)
         self.res_mid = nn.Linear(hidden_dim + r, hidden_dim)
         self.res_out = nn.Linear(hidden_dim, z_dim, bias=False)
+        if zero_init_delta:
+            nn.init.zeros_(self.res_out.weight)
+        else:
+            nn.init.normal_(self.res_out.weight, mean=0.0, std=1e-2)
 
-    def nominal_res(self, z: Tensor, a: Tensor) -> Tensor:
-        return self.f_res(torch.cat([z, a], dim=-1))
+    def nominal_res(self, h: Tensor) -> Tensor:
+        return self.f_res(self.norm(h))
 
-    def _delta_raw(self, z: Tensor, a: Tensor, u: Tensor) -> Tensor:
-        zau = torch.cat([z, a, u], dim=-1)
-        h = F.silu(self.res_in(zau))
-        gate = torch.sigmoid(self.mode_gate(zau))
-        return self.res_out(gate * F.silu(self.res_mid(torch.cat([h, u], dim=-1))))
+    def _delta_raw(self, h: Tensor, u: Tensor) -> Tensor:
+        hn = self.norm(h)
+        hu = torch.cat([hn, u], dim=-1)
+        feat = F.silu(self.res_in(hu))
+        gate = torch.sigmoid(self.mode_gate(hu))
+        return self.res_out(gate * F.silu(self.res_mid(torch.cat([feat, u], dim=-1))))
 
-    def delta(self, z: Tensor, a: Tensor, u: Tensor) -> Tensor:
-        return self._delta_raw(z, a, u) - self._delta_raw(z, a, torch.zeros_like(u))
+    def delta(self, h: Tensor, u: Tensor) -> Tensor:
+        return self._delta_raw(h, u) - self._delta_raw(h, torch.zeros_like(u))
 
-    def forward(self, z: Tensor, a: Tensor, u: Tensor, *, raw_delta: bool = False) -> Tensor:
-        return self._delta_raw(z, a, u) if raw_delta else self.nominal_res(z, a) + self.delta(z, a, u)
+    def forward(self, h: Tensor, u: Tensor, *, raw_delta: bool = False) -> Tensor:
+        return self._delta_raw(h, u) if raw_delta else self.nominal_res(h) + self.delta(h, u)
 
 
 class NIGCWMJEPAAdapter(nn.Module):
-    """Frozen-LeWM NIG-CWM residual adapter (O(r^3) discounted filter + L_NIG-EB)."""
+    """Frozen-LeWM NIG-CWM residual adapter (O(r^3) discounted filter + L_NIG-EB in raw space)."""
 
     def __init__(
         self,
         z_dim: int = 192,
-        a_dim: int = 10,
+        h_dim: int = HISTORY_FEAT_DIM,
         r: int = 8,
-        hidden_dim: int = 248,
+        hidden_dim: int = 164,
         beta: float = 0.95,
         nu_0: float | None = None,
         jitter: float = 1e-6,
     ) -> None:
         super().__init__()
-        self.z_dim, self.a_dim, self.r, self.beta, self.jitter = z_dim, a_dim, r, beta, jitter
+        self.z_dim, self.h_dim, self.r, self.beta, self.jitter = z_dim, h_dim, r, beta, jitter
         self.nu_0 = float(z_dim + 2) if nu_0 is None else float(nu_0)
-        self.head = _ResidualDeltaHead(z_dim, a_dim, r, hidden_dim)
+        self.head = _ResidualDeltaHead(h_dim, z_dim, r, hidden_dim, zero_init_delta=False)
         self.raw_gamma = nn.Parameter(torch.tensor(0.0))
-        self.raw_s0 = nn.Parameter(torch.tensor(0.0))
+        self.raw_s0 = nn.Parameter(torch.tensor(1.76))
 
     @property
     def gamma(self) -> Tensor:
@@ -202,26 +234,25 @@ class NIGCWMJEPAAdapter(nn.Module):
         eye = torch.eye(self.r, device=mat.device, dtype=mat.dtype)
         return torch.linalg.cholesky(0.5 * (mat + mat.mT) + self.jitter * eye)
 
-    def compute_jacobian(self, z: Tensor, a: Tensor, u: Tensor) -> Tensor:
+    def compute_jacobian(self, h_feat: Tensor, u: Tensor) -> Tensor:
         params = dict(self.head.named_parameters())
-        fn = lambda zi, ai, ui: functional_call(self.head, params, (zi, ai, ui), {"raw_delta": True})
-        return vmap(jacfwd(fn, argnums=2))(z, a, u)
+        fn = lambda hi, ui: functional_call(self.head, params, (hi, ui), {"raw_delta": True})
+        return vmap(jacfwd(fn, argnums=1))(h_feat, u)
 
     def step(
         self,
         state: FilterState,
-        z_k: Tensor,
-        a_k: Tensor,
-        z_nom_next: Tensor,
-        z_next: Tensor,
+        h_feat: Tensor,
+        raw_nom_next: Tensor,
+        raw_next: Tensor,
     ) -> tuple[FilterState, Tensor, dict[str, Tensor]]:
-        eye = torch.eye(self.r, device=z_k.device, dtype=z_k.dtype)
+        eye = torch.eye(self.r, device=h_feat.device, dtype=h_feat.dtype)
         Lambda_tilde = self.beta * state.Lambda + (1.0 - self.beta) * self.gamma * eye
         L_tilde = self._cholesky(Lambda_tilde)
         u_tilde = torch.cholesky_solve((self.beta * state.h).unsqueeze(-1), L_tilde).squeeze(-1)
-        pred_res = self.head(z_k, a_k, u_tilde)
-        e_k = (z_next - z_nom_next) - pred_res
-        J_k = self.compute_jacobian(z_k, a_k, u_tilde)
+        pred_res = self.head(h_feat, u_tilde)
+        e_k = (raw_next - raw_nom_next) - pred_res
+        J_k = self.compute_jacobian(h_feat, u_tilde)
         JtJ = J_k.mT @ J_k
         Lambda_k = Lambda_tilde + JtJ
         L_k = self._cholesky(Lambda_k)
@@ -242,11 +273,13 @@ class NIGCWMJEPAAdapter(nn.Module):
         new_state = FilterState(u_hat=u_hat_k, h=h_k, Lambda=Lambda_k, nu=nu_k, s=s_k)
         return new_state, step_loss, {"q_k": q_k, "sigma_hat_sq": sigma_hat_sq, "j_norm": J_k.norm(dim=(-2, -1))}
 
-    def forward_sequence(self, z_seq: Tensor, a_seq: Tensor, z_nom_seq: Tensor) -> tuple[Tensor, FilterState, dict[str, Tensor]]:
-        state = self.init_state(z_seq.shape[0], z_seq.device, z_seq.dtype)
+    def forward_sequence(
+        self, raw_seq: Tensor, h_seq: Tensor, raw_nom_seq: Tensor
+    ) -> tuple[Tensor, FilterState, dict[str, Tensor]]:
+        state = self.init_state(raw_seq.shape[0], raw_seq.device, raw_seq.dtype)
         losses, sigmas, j_norms = [], [], []
-        for k in range(a_seq.shape[1]):
-            state, step_loss, info = self.step(state, z_seq[:, k], a_seq[:, k], z_nom_seq[:, k], z_seq[:, k + 1])
+        for k in range(h_seq.shape[1]):
+            state, step_loss, info = self.step(state, h_seq[:, k], raw_nom_seq[:, k], raw_seq[:, k + 1])
             losses.append(step_loss)
             sigmas.append(info["sigma_hat_sq"])
             j_norms.append(info["j_norm"])
@@ -256,49 +289,47 @@ class NIGCWMJEPAAdapter(nn.Module):
     def counterfactual_certificate(
         self,
         state: FilterState,
-        z_t: Tensor,
-        a_prime: Tensor,
-        z_nom_next: Tensor,
+        h_feat: Tensor,
+        raw_nom_next: Tensor,
     ) -> tuple[Tensor, Tensor, Tensor]:
-        z_cf = z_nom_next + self.head(z_t, a_prime, state.u_hat)
-        J_ap = self.compute_jacobian(z_t, a_prime, state.u_hat)
+        raw_cf = raw_nom_next + self.head(h_feat, state.u_hat)
+        J_ap = self.compute_jacobian(h_feat, state.u_hat)
         L_k = self._cholesky(state.Lambda)
         V = torch.linalg.solve_triangular(L_k, J_ap.mT, upper=False)
         F1 = V.pow(2).sum(dim=(-2, -1))
         F2 = state.s / (state.nu - 2.0).clamp(min=1e-3)
-        return z_cf, F1, F2
+        return raw_cf, F1, F2
 
 
 class ALPaCAJEPAAdapter(nn.Module):
-    """Parameter-matched ALPaCA-JEPA + Forgetting (linear in u, Gaussian EB NLL)."""
+    """Parameter-matched ALPaCA-JEPA + Forgetting (linear in u, 3-frame history, raw space)."""
 
     def __init__(
         self,
         z_dim: int = 192,
-        a_dim: int = 10,
+        h_dim: int = HISTORY_FEAT_DIM,
         r: int = 8,
-        hidden_dim: int = 168,
+        hidden_dim: int = 131,
         beta: float = 0.95,
         jitter: float = 1e-6,
     ) -> None:
         super().__init__()
-        self.z_dim, self.a_dim, self.r, self.beta, self.jitter = z_dim, a_dim, r, beta, jitter
+        self.z_dim, self.h_dim, self.r, self.beta, self.jitter = z_dim, h_dim, r, beta, jitter
+        self.norm = nn.LayerNorm(h_dim)
         self.f_res = nn.Sequential(
-            nn.Linear(z_dim + a_dim, hidden_dim),
-            nn.SiLU(),
-            nn.Linear(hidden_dim, hidden_dim),
+            nn.Linear(h_dim, hidden_dim),
             nn.SiLU(),
             nn.Linear(hidden_dim, z_dim),
         )
         nn.init.zeros_(self.f_res[-1].weight)
         nn.init.zeros_(self.f_res[-1].bias)
         self.basis_net = nn.Sequential(
-            nn.Linear(z_dim + a_dim, hidden_dim),
+            nn.Linear(h_dim, hidden_dim),
             nn.SiLU(),
             nn.Linear(hidden_dim, z_dim * r),
         )
         self.raw_gamma = nn.Parameter(torch.tensor(0.0))
-        self.raw_sigma_sq = nn.Parameter(torch.tensor(0.0))
+        self.raw_sigma_sq = nn.Parameter(torch.tensor(-4.6))
 
     @property
     def gamma(self) -> Tensor:
@@ -320,24 +351,24 @@ class ALPaCAJEPAAdapter(nn.Module):
         eye = torch.eye(self.r, device=mat.device, dtype=mat.dtype)
         return torch.linalg.cholesky(0.5 * (mat + mat.mT) + self.jitter * eye)
 
-    def basis(self, z: Tensor, a: Tensor) -> Tensor:
-        return self.basis_net(torch.cat([z, a], dim=-1)).view(*z.shape[:-1], self.z_dim, self.r)
+    def basis(self, h_feat: Tensor) -> Tensor:
+        return self.basis_net(self.norm(h_feat)).view(*h_feat.shape[:-1], self.z_dim, self.r)
 
     def step(
         self,
         state: ALPaCAState,
-        z_k: Tensor,
-        a_k: Tensor,
-        z_nom_next: Tensor,
-        z_next: Tensor,
+        h_feat: Tensor,
+        raw_nom_next: Tensor,
+        raw_next: Tensor,
     ) -> tuple[ALPaCAState, Tensor]:
-        eye = torch.eye(self.r, device=z_k.device, dtype=z_k.dtype)
+        eye = torch.eye(self.r, device=h_feat.device, dtype=h_feat.dtype)
         Lambda_tilde = self.beta * state.Lambda + (1.0 - self.beta) * self.gamma * eye
         L_tilde = self._cholesky(Lambda_tilde)
         u_tilde = torch.cholesky_solve((self.beta * state.h).unsqueeze(-1), L_tilde).squeeze(-1)
-        B_k = self.basis(z_k, a_k)
-        f_r = self.f_res(torch.cat([z_k, a_k], dim=-1))
-        e_k = (z_next - z_nom_next) - (f_r + (B_k @ u_tilde.unsqueeze(-1)).squeeze(-1))
+        hn = self.norm(h_feat)
+        B_k = self.basis_net(hn).view(*h_feat.shape[:-1], self.z_dim, self.r)
+        f_r = self.f_res(hn)
+        e_k = (raw_next - raw_nom_next) - (f_r + (B_k @ u_tilde.unsqueeze(-1)).squeeze(-1))
         BtB = B_k.mT @ B_k
         Lambda_k = Lambda_tilde + BtB
         L_k = self._cholesky(Lambda_k)
@@ -352,43 +383,101 @@ class ALPaCAJEPAAdapter(nn.Module):
         step_loss = 0.5 * (logdet_diff + self.z_dim * self.sigma_sq.log() + q_k / self.sigma_sq)
         return ALPaCAState(u_hat=u_hat_k, h=h_k, Lambda=Lambda_k), step_loss
 
-    def forward_sequence(self, z_seq: Tensor, a_seq: Tensor, z_nom_seq: Tensor) -> tuple[Tensor, ALPaCAState]:
-        state = self.init_state(z_seq.shape[0], z_seq.device, z_seq.dtype)
+    def forward_sequence(
+        self, raw_seq: Tensor, h_seq: Tensor, raw_nom_seq: Tensor
+    ) -> tuple[Tensor, ALPaCAState]:
+        state = self.init_state(raw_seq.shape[0], raw_seq.device, raw_seq.dtype)
         losses = []
-        for k in range(a_seq.shape[1]):
-            state, step_loss = self.step(state, z_seq[:, k], a_seq[:, k], z_nom_seq[:, k], z_seq[:, k + 1])
+        for k in range(h_seq.shape[1]):
+            state, step_loss = self.step(state, h_seq[:, k], raw_nom_seq[:, k], raw_seq[:, k + 1])
             losses.append(step_loss)
         return torch.stack(losses, dim=1).sum(dim=1).mean(), state
 
     def counterfactual_certificate(
         self,
         state: ALPaCAState,
-        z_t: Tensor,
-        a_prime: Tensor,
-        z_nom_next: Tensor,
+        h_feat: Tensor,
+        raw_nom_next: Tensor,
     ) -> tuple[Tensor, Tensor, Tensor]:
-        B_ap = self.basis(z_t, a_prime)
-        f_r = self.f_res(torch.cat([z_t, a_prime], dim=-1))
-        z_cf = z_nom_next + f_r + (B_ap @ state.u_hat.unsqueeze(-1)).squeeze(-1)
+        hn = self.norm(h_feat)
+        B_ap = self.basis_net(hn).view(*h_feat.shape[:-1], self.z_dim, self.r)
+        f_r = self.f_res(hn)
+        raw_cf = raw_nom_next + f_r + (B_ap @ state.u_hat.unsqueeze(-1)).squeeze(-1)
         L_k = self._cholesky(state.Lambda)
         V = torch.linalg.solve_triangular(L_k, B_ap.mT, upper=False)
         F1 = V.pow(2).sum(dim=(-2, -1))
-        F2 = self.sigma_sq.expand(z_t.shape[0])
-        return z_cf, F1, F2
+        F2 = self.sigma_sq.expand(h_feat.shape[0])
+        return raw_cf, F1, F2
 
 
 class OracleJEPAAdapter(nn.Module):
-    """Privileged ground-truth physics conditioned predictor (diagnostic headroom only)."""
+    """Privileged P_0-anchored physics-conditioned predictor (zero-init at P_0, diagnostic only)."""
 
-    def __init__(self, z_dim: int = 192, a_dim: int = 10, c_dim: int = 9, hidden_dim: int = 248) -> None:
+    def __init__(
+        self,
+        wrapper,
+        z_dim: int = 192,
+        h_dim: int = HISTORY_FEAT_DIM,
+        c_dim: int = 9,
+        hidden_dim: int = 132,
+    ) -> None:
         super().__init__()
-        self.head = _ResidualDeltaHead(z_dim, a_dim, c_dim, hidden_dim)
+        self.__dict__["wrapper"] = wrapper
+        self.cond_mlp = nn.Sequential(
+            nn.Linear(c_dim, 192),
+            nn.SiLU(),
+            nn.Linear(192, 192),
+            nn.SiLU(),
+            nn.Linear(192, z_dim),
+        )
+        # Strictly zero-initialized conditioning so Oracle(step 0) === P_0 identically
+        nn.init.zeros_(self.cond_mlp[-1].weight)
+        nn.init.zeros_(self.cond_mlp[-1].bias)
+        self.head = _ResidualDeltaHead(h_dim, z_dim, c_dim, hidden_dim, zero_init_delta=True)
 
-    def predict_next(self, z_t: Tensor, a_t: Tensor, c_true: Tensor, z_nom_next: Tensor) -> Tensor:
-        return z_nom_next + self.head(z_t, a_t, c_true)
+    def cond_offset(self, c_true: Tensor) -> Tensor:
+        return self.cond_mlp(c_true)
 
-    def forward_sequence(self, z_seq: Tensor, a_seq: Tensor, c_true: Tensor, z_nom_seq: Tensor) -> Tensor:
-        preds = [
-            self.predict_next(z_seq[:, k], a_seq[:, k], c_true, z_nom_seq[:, k]) for k in range(a_seq.shape[1])
-        ]
-        return F.mse_loss(torch.stack(preds, dim=1), z_seq[:, 1:])
+    def predict_next_raw(
+        self,
+        raw_emb_hist: Tensor,
+        act_emb_hist: Tensor,
+        h_feat: Tensor,
+        c_true: Tensor,
+        *,
+        cond_add: Tensor | None = None,
+    ) -> Tensor:
+        e_c = self.cond_offset(c_true) if cond_add is None else cond_add
+        raw_p0 = self.wrapper.forward_predictor_raw(raw_emb_hist, act_emb_hist, cond_add=e_c)
+        return raw_p0 + self.head(h_feat, c_true)
+
+    def rollout_loss(
+        self,
+        raw_emb_seq: Tensor,
+        act_emb_seq: Tensor,
+        a_scaled_seq: Tensor,
+        c_true: Tensor,
+        t_start: int,
+        rollout_steps: int = 5,
+    ) -> Tensor:
+        """Next-step + 5-step autoregressive rollout raw MSE loss anchored on frozen P_0."""
+        e_c = self.cond_offset(c_true)
+        hs = self.wrapper.history_size
+        emb_buf = list(raw_emb_seq[:, : t_start + 1].unbind(dim=1))
+        a_sc_buf = list(a_scaled_seq[:, :t_start].unbind(dim=1))
+        step_losses = []
+        max_steps = min(rollout_steps, act_emb_seq.shape[1] - t_start)
+        for s in range(max_steps):
+            t = t_start + s
+            act_lo = max(0, t + 1 - hs)
+            act_hist = act_emb_seq[:, act_lo : t + 1]
+            emb_hist = torch.stack(emb_buf[-act_hist.shape[1] :], dim=1)
+            a_cur = a_scaled_seq[:, t]
+            h_feat = build_history_features_step(emb_buf, a_sc_buf, a_cur)
+            pred_raw = self.predict_next_raw(emb_hist, act_hist, h_feat, c_true, cond_add=e_c)
+            step_losses.append(F.mse_loss(pred_raw, raw_emb_seq[:, t + 1]))
+            emb_buf.append(pred_raw)
+            a_sc_buf.append(a_cur)
+        next_step_loss = step_losses[0]
+        rollout_loss = torch.stack(step_losses).mean()
+        return 0.5 * (next_step_loss + rollout_loss)

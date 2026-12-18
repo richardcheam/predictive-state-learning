@@ -16,6 +16,7 @@ from nig_cwm.stage1.models import (
     NIGCWMJEPAAdapter,
     NominalLeWMAdapter,
     OracleJEPAAdapter,
+    build_history_features_step,
 )
 
 
@@ -47,6 +48,7 @@ class UnifiedCEMPlanner:
         state_obj: Any,
         raw_hist: Tensor,
         act_emb_hist: Tensor,
+        a_sc_hist: Tensor,
         raw_goal: Tensor,
         cand_scaled_actions: Tensor,
         *,
@@ -64,9 +66,10 @@ class UnifiedCEMPlanner:
         cand_scaled_10d = cand_scaled_actions
 
         # History buffers expanded across S samples
-        # raw_hist has shape (1, T_hist, 192), act_emb_hist has shape (1, T_hist-1, 192)
+        # raw_hist: (1, T_hist, 192), act_emb_hist: (1, T_hist-1, 192), a_sc_hist: (1, T_hist-1, 10)
         emb_buf = [raw_hist[0, i].unsqueeze(0).expand(S, -1) for i in range(raw_hist.shape[1])]
         act_buf = [act_emb_hist[0, i].unsqueeze(0).expand(S, -1) for i in range(act_emb_hist.shape[1])]
+        a_sc_buf = [a_sc_hist[0, i].unsqueeze(0).expand(S, -1) for i in range(a_sc_hist.shape[1])]
 
         if arm == "lememoire":
             mem_rows, mem_mask = state_obj
@@ -78,70 +81,64 @@ class UnifiedCEMPlanner:
             if arm == "nig_cwm_2f" and tau_ood is not None:
                 f2_val = float((state_obj.s / (state_obj.nu - 2.0).clamp(min=1e-3)).item())
                 if f2_val > tau_ood:
-                    # OOD misspecification abstention: conservative CWM fallback using latest observed residual
+                    # OOD misspecification abstention: conservative raw-space CWM fallback
                     if len(emb_buf) >= 2 and len(act_buf) >= 1:
                         t_prev = min(hs, len(emb_buf) - 1, len(act_buf))
                         prev_raw_in = torch.stack(emb_buf[-1 - t_prev : -1], dim=1)[:1]
                         prev_act_in = torch.stack(act_buf[-t_prev:], dim=1)[:1]
-                        z_prev_nom = self.wrapper.predict_next_whitened(prev_raw_in, prev_act_in)
-                        z_obs_last = self.wrapper.whiten(emb_buf[-1][:1])
-                        last_res = (z_obs_last - z_prev_nom).expand(S, -1)
+                        raw_prev_nom = self.wrapper.predict_next_raw(prev_raw_in, prev_act_in)
+                        raw_obs_last = emb_buf[-1][:1]
+                        last_res = (raw_obs_last - raw_prev_nom).expand(S, -1)
                     else:
                         last_res = torch.zeros(S, self.wrapper.embed_dim, device=device)
                     arm = "cwm"
         elif arm == "oracle":
             c_true = state_obj.expand(S, -1)
+            e_oracle = adapter.cond_offset(c_true)
 
         f1_first_step = torch.zeros(S, device=device)
         for h in range(H):
+            a_cur = cand_scaled_10d[:, h]
             act_buf.append(cand_act_emb[:, h])
-            # P_0 uses up to hs frames and hs actions
             t_use = min(hs, len(emb_buf), len(act_buf))
             raw_in = torch.stack(emb_buf[-t_use:], dim=1)
             act_in = torch.stack(act_buf[-t_use:], dim=1)
 
-            if arm == "lememoire":
+            if arm == "nominal":
+                next_raw = self.wrapper.predict_next_raw(raw_in, act_in)
+            elif arm == "cwm":
+                next_raw = self.wrapper.predict_next_raw(raw_in, act_in) + last_res
+            elif arm == "lememoire":
                 next_raw = self.wrapper.predict_next_raw(raw_in, act_in, cond_add=e_hat)
-                next_z = self.wrapper.whiten(next_raw)
+            elif arm == "oracle":
+                h_feat = build_history_features_step(emb_buf, a_sc_buf, a_cur)
+                next_raw = self.wrapper.predict_next_raw(raw_in, act_in, cond_add=e_oracle) + adapter.head(h_feat, c_true)
+            elif arm == "alpaca":
+                raw_nom = self.wrapper.predict_next_raw(raw_in, act_in)
+                h_feat = build_history_features_step(emb_buf, a_sc_buf, a_cur)
+                hn = adapter.norm(h_feat)
+                B_h = adapter.basis_net(hn).view(S, adapter.z_dim, adapter.r)
+                next_raw = raw_nom + adapter.f_res(hn) + (B_h @ u_hat.unsqueeze(-1)).squeeze(-1)
+            elif arm in ("nig_cwm", "nig_cwm_2f"):
+                raw_nom = self.wrapper.predict_next_raw(raw_in, act_in)
+                h_feat = build_history_features_step(emb_buf, a_sc_buf, a_cur)
+                if arm == "nig_cwm_2f" and h == 0:
+                    _, f1_first_step, _ = adapter.counterfactual_certificate(
+                        type(state_obj)(
+                            u_hat=u_hat,
+                            h=state_obj.h.expand(S, -1),
+                            Lambda=state_obj.Lambda.expand(S, -1, -1),
+                            nu=state_obj.nu.expand(S),
+                            s=state_obj.s.expand(S),
+                        ),
+                        h_feat,
+                        raw_nom,
+                    )
+                next_raw = raw_nom + adapter.head(h_feat, u_hat)
             else:
-                z_cur = self.wrapper.whiten(emb_buf[-1])
-                z_nom_next = self.wrapper.predict_next_whitened(raw_in, act_in)
-                if arm == "nominal":
-                    next_z = z_nom_next
-                    next_raw = self.wrapper.unwhiten(next_z)
-                elif arm == "cwm":
-                    next_z = z_nom_next + last_res
-                    next_raw = self.wrapper.unwhiten(next_z)
-                elif arm == "alpaca":
-                    a_sc = cand_scaled_10d[:, h]
-                    f_r = adapter.f_res(torch.cat([z_cur, a_sc], dim=-1))
-                    B_h = adapter.basis(z_cur, a_sc)
-                    next_z = z_nom_next + f_r + (B_h @ u_hat.unsqueeze(-1)).squeeze(-1)
-                    next_raw = self.wrapper.unwhiten(next_z)
-                elif arm in ("nig_cwm", "nig_cwm_2f"):
-                    a_sc = cand_scaled_10d[:, h]
-                    if arm == "nig_cwm_2f" and h == 0:
-                        _, f1_first_step, _ = adapter.counterfactual_certificate(
-                            type(state_obj)(
-                                u_hat=u_hat,
-                                h=state_obj.h.expand(S, -1),
-                                Lambda=state_obj.Lambda.expand(S, -1, -1),
-                                nu=state_obj.nu.expand(S),
-                                s=state_obj.s.expand(S),
-                            ),
-                            z_cur,
-                            a_sc,
-                            z_nom_next,
-                        )
-                    next_z = z_nom_next + adapter.head(z_cur, a_sc, u_hat)
-                    next_raw = self.wrapper.unwhiten(next_z)
-                elif arm == "oracle":
-                    a_sc = cand_scaled_10d[:, h]
-                    next_z = z_nom_next + adapter.head(z_cur, a_sc, c_true)
-                    next_raw = self.wrapper.unwhiten(next_z)
-                else:
-                    raise ValueError(f"Unknown arm: {arm}")
+                raise ValueError(f"Unknown arm: {arm}")
             emb_buf.append(next_raw)
+            a_sc_buf.append(a_cur)
 
         cost = (emb_buf[-1] - raw_goal).pow(2).sum(dim=-1)
         if arm == "nig_cwm_2f":
@@ -156,6 +153,7 @@ class UnifiedCEMPlanner:
         state_obj: Any,
         raw_hist: Tensor,
         act_emb_hist: Tensor,
+        a_sc_hist: Tensor,
         raw_goal: Tensor,
         rng_seed: int,
         *,
@@ -189,7 +187,7 @@ class UnifiedCEMPlanner:
             samples = mean.unsqueeze(0) + std.unsqueeze(0) * eps
             samples[0] = mean
             costs = self._rollout_cost(
-                arm, adapter, state_obj, raw_hist, act_emb_hist, raw_goal, samples, tau_ood=tau_ood
+                arm, adapter, state_obj, raw_hist, act_emb_hist, a_sc_hist, raw_goal, samples, tau_ood=tau_ood
             )
             best_now = float(costs.min().item())
             if step_idx == 0:
@@ -213,6 +211,7 @@ class UnifiedCEMPlanner:
         state_obj: Any,
         raw_hist: Tensor,
         act_emb_hist: Tensor,
+        a_sc_hist: Tensor,
         raw_goal: Tensor,
         rng_seed: int,
         *,
@@ -226,6 +225,7 @@ class UnifiedCEMPlanner:
             state_obj,
             raw_hist,
             act_emb_hist,
+            a_sc_hist,
             raw_goal,
             rng_seed,
             tau_ood=tau_ood,

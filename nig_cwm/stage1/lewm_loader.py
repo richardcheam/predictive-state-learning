@@ -305,6 +305,9 @@ class FrozenLeWMWrapper(nn.Module):
     def unwhiten(self, z: Tensor) -> Tensor:
         return self.whitener.unwhiten(z)
 
+    def standardize_diag(self, raw_emb: Tensor) -> Tensor:
+        return self.whitener.standardize_diag(raw_emb)
+
     def scale_action_block(self, raw_actions: Tensor) -> Tensor:
         """Standardize (..., action_block, 2) or (..., 10) raw actions into scaled 10-D block."""
         if raw_actions.shape[-1] == 2 and raw_actions.shape[-2] == self.action_block:

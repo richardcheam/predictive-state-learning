@@ -20,6 +20,7 @@ from nig_cwm.stage1.models import (
     NIGCWMJEPAAdapter,
     NominalLeWMAdapter,
     OracleJEPAAdapter,
+    build_history_features_seq,
 )
 from nig_cwm.stage1.pusht_shifted import PhysicsConfig, sample_physics
 from nig_cwm.whitening import LatentPreWhitener
@@ -54,10 +55,29 @@ def test_stage1_parameter_matching() -> None:
     c_mem = sum(p.numel() for p in LeMemoireAdapter(wrap).parameters() if p.requires_grad)
     c_nig = sum(p.numel() for p in NIGCWMJEPAAdapter().parameters() if p.requires_grad)
     c_alp = sum(p.numel() for p in ALPaCAJEPAAdapter().parameters() if p.requires_grad)
-    c_ora = sum(p.numel() for p in OracleJEPAAdapter().parameters() if p.requires_grad)
+    c_ora = sum(p.numel() for p in OracleJEPAAdapter(wrap).parameters() if p.requires_grad)
     assert abs(c_nig - c_mem) / c_mem < 0.05
     assert abs(c_alp - c_mem) / c_mem < 0.05
     assert abs(c_ora - c_mem) / c_mem < 0.05
+
+
+def test_oracle_zero_init_equals_nominal_p0() -> None:
+    torch.manual_seed(0)
+    wrap = _make_wrapper()
+    ora = OracleJEPAAdapter(wrap)
+    raw_seq = torch.randn(2, 5, 192)
+    a_sc = torch.randn(2, 4, 10)
+    act_seq = wrap.encode_scaled_action_block(a_sc)
+    h_seq = build_history_features_seq(raw_seq, a_sc)
+    c_true = torch.randn(2, 9)
+
+    pred_ora = ora.predict_next_raw(raw_seq[:, :3], act_seq[:, :3], h_seq[:, 2], c_true)
+    pred_nom = wrap.predict_next_raw(raw_seq[:, :3], act_seq[:, :3])
+    max_diff = float((pred_ora - pred_nom).abs().max().item())
+    assert max_diff < 1e-6
+
+    z_diag = wrap.standardize_diag(raw_seq)
+    assert z_diag.shape == raw_seq.shape and torch.isfinite(z_diag).all()
 
 
 def test_lememoire_zero_init_and_empty_memory() -> None:
@@ -89,45 +109,47 @@ def test_stage1_adapters_and_cem_planner_smoke() -> None:
 
     raw_hist = torch.randn(1, 3, 192)
     act_hist = torch.randn(1, 2, 192)
+    a_sc_hist = torch.randn(1, 2, 10)
     raw_goal = torch.randn(1, 192)
 
     # Nominal & CWM
     nom = NominalLeWMAdapter(wrap)
     cwm = CWMAdapter(wrap)
-    a_nom = planner.plan_next_block("nominal", nom, None, raw_hist, act_hist, raw_goal, rng_seed=0)
-    a_cwm = planner.plan_next_block("cwm", cwm, torch.zeros(1, 192), raw_hist, act_hist, raw_goal, rng_seed=0)
+    a_nom = planner.plan_next_block("nominal", nom, None, raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0)
+    a_cwm = planner.plan_next_block("cwm", cwm, torch.zeros(1, 192), raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0)
     assert a_nom.shape == (5, 2) and a_cwm.shape == (5, 2)
 
     # NIG-CWM (standard + 2F in-range & OOD fallback)
     nig = NIGCWMJEPAAdapter(r=8, beta=0.95)
-    z_seq = torch.randn(2, 5, 192)
+    raw_seq = torch.randn(2, 5, 192)
     a_sc = torch.randn(2, 4, 10)
-    z_nom = torch.randn(2, 4, 192)
-    loss_n, st_n, _ = nig.forward_sequence(z_seq, a_sc, z_nom)
+    raw_nom = torch.randn(2, 4, 192)
+    h_seq = build_history_features_seq(raw_seq, a_sc)
+    loss_n, st_n, _ = nig.forward_sequence(raw_seq, h_seq, raw_nom)
     loss_n.backward()
     assert torch.isfinite(loss_n)
 
     st1 = nig.init_state(1, torch.device("cpu"), torch.float32)
-    a_n1 = planner.plan_next_block("nig_cwm", nig, st1, raw_hist, act_hist, raw_goal, rng_seed=0)
-    a_n2 = planner.plan_next_block("nig_cwm_2f", nig, st1, raw_hist, act_hist, raw_goal, rng_seed=0, tau_ood=100.0)
-    a_n2_ood = planner.plan_next_block("nig_cwm_2f", nig, st1, raw_hist, act_hist, raw_goal, rng_seed=0, tau_ood=1e-6)
+    a_n1 = planner.plan_next_block("nig_cwm", nig, st1, raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0)
+    a_n2 = planner.plan_next_block("nig_cwm_2f", nig, st1, raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0, tau_ood=100.0)
+    a_n2_ood = planner.plan_next_block("nig_cwm_2f", nig, st1, raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0, tau_ood=1e-6)
     assert a_n1.shape == (5, 2) and a_n2.shape == (5, 2) and a_n2_ood.shape == (5, 2)
 
     # ALPaCA
     alp = ALPaCAJEPAAdapter(r=8, beta=0.95)
-    loss_a, st_a = alp.forward_sequence(z_seq, a_sc, z_nom)
+    loss_a, st_a = alp.forward_sequence(raw_seq, h_seq, raw_nom)
     loss_a.backward()
     assert torch.isfinite(loss_a)
-    a_alp = planner.plan_next_block("alpaca", alp, alp.init_state(1, torch.device("cpu"), torch.float32), raw_hist, act_hist, raw_goal, rng_seed=0)
+    a_alp = planner.plan_next_block("alpaca", alp, alp.init_state(1, torch.device("cpu"), torch.float32), raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0)
     assert a_alp.shape == (5, 2)
 
     # plan_sequence warm-start & PhysicsConfig nominal friction == 0.0
-    seq_blocks, seq_mean = planner.plan_sequence("nominal", nom, None, raw_hist, act_hist, raw_goal, rng_seed=0)
+    seq_blocks, seq_mean = planner.plan_sequence("nominal", nom, None, raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=0)
     assert seq_blocks.shape == (planner.cfg.horizon, 5, 2)
     assert seq_mean.shape == (planner.cfg.horizon, 10)
     assert "init_cost" in planner.last_plan_stats and "final_cost" in planner.last_plan_stats
     seq_blocks2, _ = planner.plan_sequence(
-        "nominal", nom, None, raw_hist, act_hist, raw_goal, rng_seed=1, init_mean=seq_mean[1:]
+        "nominal", nom, None, raw_hist, act_hist, a_sc_hist, raw_goal, rng_seed=1, init_mean=seq_mean[1:]
     )
     assert seq_blocks2.shape == (planner.cfg.horizon, 5, 2)
     assert PhysicsConfig().block_friction == 0.0
@@ -285,7 +307,7 @@ def test_stage1_end_to_end_mock_pipeline(tmp_path: Path, monkeypatch) -> None:
     )
     out_dir = tmp_path / "out"
     res = rs1.run_stage1(weights_path, config_path, zst_path, out_dir, cfg=small_cfg)
-    assert res["verdict"] in ("GATE0_STOP", "KILL", "PASS")
+    assert res["verdict"] in ("GATE0_CONFIRMED_NO_HEADROOM", "KILL", "PASS")
     assert (out_dir / "preflight_diagnostics.json").is_file()
     assert (out_dir / "stage1_results.json").is_file()
     assert (out_dir / "gate0_summary.json").is_file()

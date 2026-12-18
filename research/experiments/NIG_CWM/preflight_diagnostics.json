@@ -33,13 +33,14 @@
   "nominal_sim_5step_raw_mse": 0.006139961536973715,
   "nominal_h5_1step_raw_mse": 0.0020077915978617966,
   "nominal_h5_5step_raw_mse": 0.011815710691735148,
+  "nominal_h5_1step_diag_mse": 0.002890471846330911,
+  "nominal_h5_5step_diag_mse": 0.015528020868077873,
   "nominal_h5_1step_wmse": 0.02930905846878886,
   "nominal_h5_5step_wmse": 0.1089187040925026,
   "nominal_closed_loop_success": 0.0,
-  "nominal_h5_replay_cl_success": 0.0,
   "nominal_h5_replay_rh5_success": 1.0,
-  "nominal_h5_replay_rh5_final_pos_err": 9.322896526383449,
+  "nominal_h5_replay_rh5_final_pos_err": 9.620559648952996,
   "nominal_h5_replay_rh5_final_angle_err": 0.0,
-  "nominal_h5_replay_rh5_cem_cost_start": 55.13826637268066,
-  "nominal_h5_replay_rh5_cem_cost_end": 0.7852779984474182
+  "nominal_h5_replay_rh5_cem_cost_start": 54.773864364624025,
+  "nominal_h5_replay_rh5_cem_cost_end": 0.8096043646335602
 }
