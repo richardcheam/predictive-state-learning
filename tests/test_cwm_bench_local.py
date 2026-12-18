@@ -18,6 +18,8 @@ from nig_cwm.cwm_bench.models import (
     NIGCWMCWMAdapter,
     OracleCWMAdapter,
     PhysicalReadoutHead,
+    apply_readout_transport,
+    apply_residual_transport,
 )
 from nig_cwm.cwm_bench.run_step_b import StepBConfig, run_step_b
 
@@ -89,6 +91,27 @@ def test_cwm_transport_and_disturbance_laws() -> None:
     pi_cf = cwm.predict_cf_readout(z_t, a_f, z_obs, a_q)
     assert torch.allclose(z_cf[:, 0], z_obs, atol=1e-6)
     assert torch.allclose(pi_cf[:, 0], ro(z_obs), atol=1e-5)
+
+    # Zero-u_hat / zero-init anchored Oracle and anchored NIG-CWM must equal Additive CWM identically
+    ora = OracleCWMAdapter(f_nom, c_dim=3, hidden_dim=32)
+    nig = NIGCWMCWMAdapter(f_nom, r=4, hidden_dim=32)
+    with torch.no_grad():
+        za = z_t.unsqueeze(1).expand(5, 4, 16).reshape(20, 16)
+        aq = a_q.reshape(20, 2)
+        c_rep = torch.randn(20, 3)
+        raw_ora = ora.predict_next(za, aq, c_rep).reshape(5, 4, 16)
+        st0 = nig.init_state(20, z_t.device, z_t.dtype)
+        raw_nig, _, _ = nig.counterfactual_certificate(st0, za, aq, compute_f1=False)
+        raw_nig = raw_nig.reshape(5, 4, 16)
+        raw_nom = f_nom(za, aq).reshape(5, 4, 16)
+        assert float((apply_residual_transport(z_obs, raw_ora) - apply_residual_transport(z_obs, raw_nom)).abs().max().item()) == 0.0
+        assert float((apply_readout_transport(ro, z_obs, raw_ora) - apply_readout_transport(ro, z_obs, raw_nom)).abs().max().item()) == 0.0
+        assert float((apply_residual_transport(z_obs, raw_nig) - apply_residual_transport(z_obs, raw_nom)).abs().max().item()) == 0.0
+        assert float((apply_readout_transport(ro, z_obs, raw_nig) - apply_readout_transport(ro, z_obs, raw_nom)).abs().max().item()) == 0.0
+        assert float((apply_residual_transport(z_obs, raw_ora) - z_cf).abs().max().item()) < 1e-5
+        assert float((apply_readout_transport(ro, z_obs, raw_ora) - pi_cf).abs().max().item()) < 1e-5
+        assert float((apply_residual_transport(z_obs, raw_nig) - z_cf).abs().max().item()) < 1e-5
+        assert float((apply_readout_transport(ro, z_obs, raw_nig) - pi_cf).abs().max().item()) < 1e-5
 
     direction = np.array([1.0, -1.0])
     a_s = np.array([0.3, -0.2])

@@ -208,10 +208,10 @@ def encode_frames_dinov2s(encoder: Any, frames_uint8: np.ndarray, batch_size: in
     return torch.cat(outs, dim=0)
 
 
-def sample_training_event(rng: np.random.Generator) -> DisturbanceEvent:
+def sample_training_event(rng: np.random.Generator, *, include_none: bool = True) -> DisturbanceEvent:
     """Draw persistent episode disturbance across CWM dial + R2b saturation (ZERO R3 faults!)."""
     p = float(rng.random())
-    if p < 0.10:
+    if include_none and p < 0.10:
         return DisturbanceEvent(eps=0.0, lam=0.0, saturate=False, kind="none", driver=0.0)
     driver = float(rng.standard_normal())
     eps = float(np.tanh(driver))
@@ -226,13 +226,17 @@ def collect_unlabeled_episodes(
     n_episodes: int,
     episode_len: int = 10,
     seed_base: int = 2800000000,
+    *,
+    include_none: bool = True,
+    encode_chunk_eps: int = 256,
 ) -> dict[str, torch.Tensor]:
     """Collect multi-episode persistent (alpha=0) factual trajectories T=episode_len after 2 warm-up steps."""
     phys_list, act_list, c_list = [], [], []
     all_frames = []
+    z_chunks = []
     for ep in range(n_episodes):
         ep_rng = np.random.default_rng(np.random.SeedSequence([seed_base, ep, 901]))
-        ev = sample_training_event(ep_rng)
+        ev = sample_training_event(ep_rng, include_none=include_none)
         state = env.reset(seed_base + ep)
         # 2 warm-up steps under same episode disturbance so episodes match CWM anchor state support
         for t in range(2):
@@ -255,8 +259,12 @@ def collect_unlabeled_episodes(
         act_list.append(np.stack(ep_acts, axis=0))
         c_list.append(np.array([ev.eps, ev.lam, 1.0 if ev.saturate else 0.0], dtype=np.float32))
 
-    frames_cat = np.concatenate(all_frames, axis=0)  # (N*(T+1), H, W, 3)
-    z_flat = encode_frames_dinov2s(encoder, frames_cat, batch_size=128)
+        if len(all_frames) >= encode_chunk_eps or ep == n_episodes - 1:
+            frames_cat = np.concatenate(all_frames, axis=0)
+            z_chunks.append(encode_frames_dinov2s(encoder, frames_cat, batch_size=128))
+            all_frames.clear()
+
+    z_flat = torch.cat(z_chunks, dim=0)
     z_all = z_flat.reshape(n_episodes, episode_len + 1, -1)
     return {
         "z": z_all,
@@ -567,57 +575,66 @@ def _cem_plan_retry(
     iterations: int = 4,
     tau_ood: float | None = None,
     alpha_f1: float = 0.0,
+    last_obs: tuple[torch.Tensor, torch.Tensor] | None = None,
 ) -> np.ndarray:
-    """Exact CWM replan.json CEM planner unified across Blind, CWM, ALPaCA, LeMémoire, NIG-CWM, Oracle."""
+    """Exact CWM replan.json CEM planner with residual readout anchoring on retry attempts >= 2."""
     device = z_start.device
     z_rep = z_start.unsqueeze(0).expand(population, -1)
 
-    # Check Factor 2 OOD abstention for nig_cwm_2f -> fall back safely to nominal f_nom
+    # Check Factor 2 OOD abstention for nig_cwm_2f -> fall back safely to unanchored nominal f_nom
     use_nom_only = False
     if arm == "nig_cwm_2f" and tau_ood is not None and state_obj is not None:
         f2 = float((state_obj.s / (state_obj.nu - 2.0).clamp(min=1e-3)).item())
         if f2 > tau_ood:
             use_nom_only = True
 
-    def _eval_candidates(cand: torch.Tensor) -> torch.Tensor:
+    def _predict_pi_single_or_batch(
+        z_in: torch.Tensor, a_in: torch.Tensor, *, need_f1: bool = False
+    ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        bs = a_in.shape[0]
         if arm == "blind" or use_nom_only:
-            pred_z = f_nom(z_rep, cand)
-            pred_pi = readout(pred_z)
-        elif arm == "cwm":
-            # Readout transport residual in state_obj (1, p)
-            pred_pi = readout(f_nom(z_rep, cand)) + state_obj
-        elif arm == "lememoire":
-            e_hat = state_obj.expand(population, -1)
-            pred_pi = readout(adapter.predict_next(z_rep, cand, e_hat))
-        elif arm == "oracle":
-            c_t = state_obj.expand(population, -1)
-            pred_pi = readout(adapter.predict_next(z_rep, cand, c_t))
-        elif arm == "alpaca":
+            return readout(f_nom(z_in, a_in)), None
+        if arm == "cwm":
+            return readout(f_nom(z_in, a_in)), None
+        if arm == "lememoire":
+            return readout(adapter.predict_next(z_in, a_in, state_obj.expand(bs, -1))), None
+        if arm == "oracle":
+            return readout(adapter.predict_next(z_in, a_in, state_obj.expand(bs, -1))), None
+        if arm == "alpaca":
             st_b = type(state_obj)(
-                u_hat=state_obj.u_hat.expand(population, -1),
-                h=state_obj.h.expand(population, -1),
-                Lambda=state_obj.Lambda.expand(population, -1, -1),
+                u_hat=state_obj.u_hat.expand(bs, -1),
+                h=state_obj.h.expand(bs, -1),
+                Lambda=state_obj.Lambda.expand(bs, -1, -1),
             )
-            z_cf, _, _ = adapter.counterfactual_certificate(st_b, z_rep, cand, compute_f1=False)
-            pred_pi = readout(z_cf)
-        elif arm in ("nig_cwm", "nig_cwm_2f"):
+            z_cf, _, _ = adapter.counterfactual_certificate(st_b, z_in, a_in, compute_f1=False)
+            return readout(z_cf), None
+        if arm in ("nig_cwm", "nig_cwm_2f"):
             st_b = type(state_obj)(
-                u_hat=state_obj.u_hat.expand(population, -1),
-                h=state_obj.h.expand(population, -1),
-                Lambda=state_obj.Lambda.expand(population, -1, -1),
-                nu=state_obj.nu.expand(population),
-                s=state_obj.s.expand(population),
+                u_hat=state_obj.u_hat.expand(bs, -1),
+                h=state_obj.h.expand(bs, -1),
+                Lambda=state_obj.Lambda.expand(bs, -1, -1),
+                nu=state_obj.nu.expand(bs),
+                s=state_obj.s.expand(bs),
             )
-            need_f1 = (arm == "nig_cwm_2f") and (alpha_f1 > 0.0)
-            z_cf, f1, _ = adapter.counterfactual_certificate(st_b, z_rep, cand, compute_f1=need_f1)
-            pred_pi = readout(z_cf)
-            cost = (((pred_pi - goal_t) / sigma_t) ** 2).sum(-1)
-            if need_f1:
-                cost = cost + alpha_f1 * f1.clamp(max=20.0)
-            return cost
-        else:
-            raise ValueError(f"Unknown Retry arm: {arm}")
-        return (((pred_pi - goal_t) / sigma_t) ** 2).sum(-1)
+            z_cf, f1, _ = adapter.counterfactual_certificate(st_b, z_in, a_in, compute_f1=need_f1)
+            return readout(z_cf), f1
+        raise ValueError(f"Unknown Retry arm: {arm}")
+
+    anchor_offset = torch.zeros(1, goal_t.shape[-1], device=device, dtype=z_start.dtype)
+    if (last_obs is not None) and (not use_nom_only) and (arm != "blind"):
+        cmd_prev_t, z_out_prev_t = last_obs
+        pi_obs_prev = readout(z_out_prev_t.unsqueeze(0))
+        pi_pred_prev, _ = _predict_pi_single_or_batch(z_start.unsqueeze(0), cmd_prev_t, need_f1=False)
+        anchor_offset = pi_obs_prev - pi_pred_prev
+
+    def _eval_candidates(cand: torch.Tensor) -> torch.Tensor:
+        need_f1 = (arm == "nig_cwm_2f") and (not use_nom_only) and (alpha_f1 > 0.0)
+        pred_pi, f1 = _predict_pi_single_or_batch(z_rep, cand, need_f1=need_f1)
+        pred_pi = pred_pi + anchor_offset
+        cost = (((pred_pi - goal_t) / sigma_t) ** 2).sum(-1)
+        if need_f1 and (f1 is not None):
+            cost = cost + alpha_f1 * f1.clamp(max=20.0)
+        return cost
 
     best_cost, best = float("inf"), None
     mean, std = None, None
@@ -715,6 +732,7 @@ def evaluate_same_event_retry(
                 state_obj = None
 
             arm_d = []
+            last_obs: tuple[torch.Tensor, torch.Tensor] | None = None
             for k in range(retry_attempts):
                 env.reset(ep_seed)
                 for wa in warm_acts:
@@ -737,6 +755,7 @@ def evaluate_same_event_retry(
                     gen,
                     tau_ood=tau_ood,
                     alpha_f1=alpha_f1,
+                    last_obs=last_obs,
                 )
                 y_state = env.step(cmd, ev_attempts[k])
                 y_p = env.target_primary(y_state)
@@ -747,6 +766,7 @@ def evaluate_same_event_retry(
                 if k + 1 < retry_attempts:
                     z_out = encode_frames_dinov2s(encoder, env.render()[None], batch_size=1)[0].to(device)
                     cmd_t = torch.as_tensor(cmd, dtype=torch.float32, device=device).unsqueeze(0)
+                    last_obs = (cmd_t, z_out)
                     z_st_b = z_start.unsqueeze(0)
                     z_out_b = z_out.unsqueeze(0)
                     with torch.no_grad():

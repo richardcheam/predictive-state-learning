@@ -40,6 +40,8 @@ from nig_cwm.cwm_bench.models import (
     NIGCWMCWMAdapter,
     OracleCWMAdapter,
     PhysicalReadoutHead,
+    apply_readout_transport,
+    apply_residual_transport,
 )
 from nig_cwm.synthetic_witness import compute_auroc, paired_bootstrap_ci
 
@@ -48,8 +50,8 @@ from nig_cwm.synthetic_witness import compute_auroc, paired_bootstrap_ci
 class StepBConfig:
     tasks: tuple[str, ...] = ("hand", "cup")
     seeds: tuple[int, ...] = (0, 1, 2)
-    n_train_eps: int = 900
-    train_ep_len: int = 10
+    n_train_eps: int = 4000
+    train_ep_len: int = 6
     n_cf_parents: int = 48
     n_cf_draws: int = 4
     n_cf_queries: int = 4
@@ -60,10 +62,10 @@ class StepBConfig:
     retry_attempts: int = 3
     retry_tolerance: float = 0.2
     alpha_f1: float = 0.05
-    f_nom_steps: int = 2400
-    readout_steps: int = 2400
-    epochs_adapt: int = 24
-    batch_size: int = 96
+    f_nom_steps: int = 8000
+    readout_steps: int = 4000
+    epochs_adapt: int = 30
+    batch_size: int = 128
     lr_adapt: float = 1e-3
     weight_decay: float = 1e-2
     grad_clip: float = 1.0
@@ -130,8 +132,9 @@ def fit_blind_and_readout(
     disp_scale = float((z1_tr - z0_tr).pow(2).mean().sqrt().clamp(min=1e-4).item())
 
     torch.manual_seed(seed)
+    f_hidden = 1024 if z_dim >= 64 else 128
     f_nom = BlindFactualPredictor(
-        z_dim=z_dim, a_dim=a_dim, hidden_dim=512, action_limit=action_limit, z_mean=z_mean, z_std=z_std, disp_scale=disp_scale
+        z_dim=z_dim, a_dim=a_dim, hidden_dim=f_hidden, action_limit=action_limit, z_mean=z_mean, z_std=z_std, disp_scale=disp_scale
     ).to(device)
     opt_f = torch.optim.AdamW(f_nom.parameters(), lr=3e-4, weight_decay=1e-3)
     sched_f = torch.optim.lr_scheduler.CosineAnnealingLR(opt_f, T_max=max(1, cfg.f_nom_steps))
@@ -528,12 +531,14 @@ def evaluate_cf_population_arms(
                     pred_pi = cwm_adp.predict_cf_readout(z_anchor, a_fact, z_obs_next, qa_c).cpu().numpy()
                 elif arm == "oracle":
                     c_rep = c_f.unsqueeze(1).expand(m_draws, n_k, c_f.shape[-1]).reshape(m_draws * n_k, -1)
-                    pred_z = adapters["oracle"].predict_next(za_rep, qa_flat, c_rep, z_base_next=zb_q).reshape(m_draws, n_k, d)
-                    pred_pi = readout(pred_z).cpu().numpy()
+                    raw_pred_z = adapters["oracle"].predict_next(za_rep, qa_flat, c_rep, z_base_next=zb_q).reshape(m_draws, n_k, d)
+                    pred_z = apply_residual_transport(z_obs_next, raw_pred_z)
+                    pred_pi = apply_readout_transport(readout, z_obs_next, raw_pred_z).cpu().numpy()
                 elif arm == "lememoire":
                     e_rep = states_at_k[k_val].unsqueeze(1).expand(m_draws, n_k, d).reshape(m_draws * n_k, d)
-                    pred_z = adapters["lememoire"].predict_next(za_rep, qa_flat, e_rep, z_base_next=zb_q).reshape(m_draws, n_k, d)
-                    pred_pi = readout(pred_z).cpu().numpy()
+                    raw_pred_z = adapters["lememoire"].predict_next(za_rep, qa_flat, e_rep, z_base_next=zb_q).reshape(m_draws, n_k, d)
+                    pred_z = apply_residual_transport(z_obs_next, raw_pred_z)
+                    pred_pi = apply_readout_transport(readout, z_obs_next, raw_pred_z).cpu().numpy()
                 elif arm == "alpaca":
                     st_k = states_at_k[k_val]
                     st_rep = type(st_k)(
@@ -541,9 +546,10 @@ def evaluate_cf_population_arms(
                         h=st_k.h.unsqueeze(1).expand(m_draws, n_k, -1).reshape(m_draws * n_k, -1),
                         Lambda=st_k.Lambda.unsqueeze(1).expand(m_draws, n_k, -1, -1).reshape(m_draws * n_k, st_k.u_hat.shape[-1], -1),
                     )
-                    pz_flat, _, _ = adapters["alpaca"].counterfactual_certificate(st_rep, za_rep, qa_flat, z_base_query=zb_q, compute_f1=False)
-                    pred_z = pz_flat.reshape(m_draws, n_k, d)
-                    pred_pi = readout(pred_z).cpu().numpy()
+                    raw_pz_flat, _, _ = adapters["alpaca"].counterfactual_certificate(st_rep, za_rep, qa_flat, z_base_query=zb_q, compute_f1=False)
+                    raw_pred_z = raw_pz_flat.reshape(m_draws, n_k, d)
+                    pred_z = apply_residual_transport(z_obs_next, raw_pred_z)
+                    pred_pi = apply_readout_transport(readout, z_obs_next, raw_pred_z).cpu().numpy()
                 elif arm == "nig_cwm":
                     st_k = states_at_k[k_val]
                     r_dim = st_k.u_hat.shape[-1]
@@ -554,9 +560,10 @@ def evaluate_cf_population_arms(
                         nu=st_k.nu.unsqueeze(1).expand(m_draws, n_k).reshape(m_draws * n_k),
                         s=st_k.s.unsqueeze(1).expand(m_draws, n_k).reshape(m_draws * n_k),
                     )
-                    pz_flat, _, _ = adapters["nig_cwm"].counterfactual_certificate(st_rep, za_rep, qa_flat, z_base_query=zb_q, compute_f1=False)
-                    pred_z = pz_flat.reshape(m_draws, n_k, d)
-                    pred_pi = readout(pred_z).cpu().numpy()
+                    raw_pz_flat, _, _ = adapters["nig_cwm"].counterfactual_certificate(st_rep, za_rep, qa_flat, z_base_query=zb_q, compute_f1=False)
+                    raw_pred_z = raw_pz_flat.reshape(m_draws, n_k, d)
+                    pred_z = apply_residual_transport(z_obs_next, raw_pred_z)
+                    pred_pi = apply_readout_transport(readout, z_obs_next, raw_pred_z).cpu().numpy()
                 else:
                     raise ValueError(arm)
 
@@ -839,7 +846,9 @@ def run_step_b(
                     env, encoder, "r2b_sat", n_parents=cfg.n_cf_parents, n_draws=cfg.n_cf_draws, n_queries=cfg.n_cf_queries, ctx_steps=cfg.ctx_steps, seed_base=3009400000 + seed_off
                 )
 
+            print(f"[{tk}] Data collected ({time.time() - t_tk:.0f}s elapsed)", flush=True)
             f_nom, readout, fit_stats = fit_blind_and_readout(train_data, env.action_limit, cfg, device=device, seed=0)
+            print(f"[{tk}] Blind/Readout fitted ({time.time() - t_tk:.0f}s elapsed): readout_r2={fit_stats['readout_held_r2']:.4f}", flush=True)
             cwm_adp = CWMTransportAdapter(f_nom, readout)
 
             # Preflight Parity at k=1 on lambda=0.0 vs lambda=1.0
@@ -919,11 +928,18 @@ def run_step_b(
                 pop_f1 = collect_f1_calibration_population(env, encoder, n_episodes=cfg.n_f1_eps, seed_base=3099000000 + seed_off)
                 sigma = compute_coordinate_sigma(env, seed_base=3109000999 + seed_off)
 
-            # Collect in-range episodes for R1-R2 F2 evaluation
-            inrange_ep = {
-                "z": torch.cat([pop_lam0["ctx_z"].reshape(-1, max(cfg.ctx_steps) + 1, f_nom.z_dim)[:40], pop_lam1["ctx_z"].reshape(-1, max(cfg.ctx_steps) + 1, f_nom.z_dim)[:40]], dim=0),
-                "actions": torch.cat([pop_lam0["ctx_actions"].reshape(-1, max(cfg.ctx_steps), f_nom.a_dim)[:40], pop_lam1["ctx_actions"].reshape(-1, max(cfg.ctx_steps), f_nom.a_dim)[:40]], dim=0),
-            }
+            # Dedicated length-matched R1+R2 episodes for F2 OOD AUROC evaluation
+            if mock_bundle is not None:
+                inrange_ep = mock_bundle["val_inrange"][tk]
+            else:
+                inrange_ep = collect_unlabeled_episodes(
+                    env,
+                    encoder,
+                    n_episodes=cfg.n_r3_eps,
+                    episode_len=cfg.train_ep_len,
+                    seed_base=3010100000 + seed_off,
+                    include_none=False,
+                )
 
             # 3-Seed sweep
             arms_cf = ("blind", "cwm", "alpaca", "lememoire", "nig_cwm", "oracle")

@@ -13,6 +13,20 @@ from nig_cwm.baselines import ALPaCAState
 from nig_cwm.model import FilterState
 
 
+class _PreLNResBlock(nn.Module):
+    """Pre-LayerNorm width-matched MLP block matching CWM predictor architecture."""
+
+    def __init__(self, dim: int) -> None:
+        super().__init__()
+        self.ln = nn.LayerNorm(dim)
+        self.fc1 = nn.Linear(dim, dim)
+        self.fc2 = nn.Linear(dim, dim)
+
+    def forward(self, x: Tensor) -> Tensor:
+        h = F.silu(self.fc1(self.ln(x)))
+        return x + self.fc2(h)
+
+
 class BlindFactualPredictor(nn.Module):
     """Nominal CWM factual world model f_phi(z_t, a_t) -> z_{t+1} in raw DINOv2-S space (zero ZCA)."""
 
@@ -20,7 +34,7 @@ class BlindFactualPredictor(nn.Module):
         self,
         z_dim: int = 384,
         a_dim: int = 2,
-        hidden_dim: int = 512,
+        hidden_dim: int = 1024,
         action_limit: float = 1.0,
         z_mean: Tensor | None = None,
         z_std: Tensor | None = None,
@@ -35,10 +49,9 @@ class BlindFactualPredictor(nn.Module):
         self.register_buffer("disp_scale", torch.tensor(float(max(disp_scale, 1e-4)), dtype=torch.float32))
         self.net = nn.Sequential(
             nn.Linear(z_dim + a_dim, hidden_dim),
+            _PreLNResBlock(hidden_dim),
+            _PreLNResBlock(hidden_dim),
             nn.LayerNorm(hidden_dim),
-            nn.SiLU(),
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.SiLU(),
             nn.Linear(hidden_dim, z_dim),
         )
 
@@ -88,6 +101,25 @@ class PhysicalReadoutHead(nn.Module):
     def forward(self, z: Tensor) -> Tensor:
         zn = (z - self.xm.to(device=z.device, dtype=z.dtype)) / self.xs.to(device=z.device, dtype=z.dtype)
         return self.net(zn) * self.ys.to(device=z.device, dtype=z.dtype) + self.ym.to(device=z.device, dtype=z.dtype)
+
+
+def apply_residual_transport(z_obs_next: Tensor, pred_z: Tensor) -> Tensor:
+    """Apply CWM residual_transport: z_{t+1}^{obs} + (g(z_t, a') - g(z_t, a_factual)).
+
+    z_obs_next: (..., d); pred_z: (..., K, d) with index 0 equal to g(z_t, a_factual).
+    """
+    return z_obs_next.unsqueeze(-2) + (pred_z - pred_z[..., :1, :])
+
+
+def apply_readout_transport(
+    readout: PhysicalReadoutHead,
+    z_obs_next: Tensor,
+    pred_z: Tensor,
+) -> Tensor:
+    """Apply CWM readout_transport: pi(z_{t+1}^{obs}) + (pi(g(z_t, a')) - pi(g(z_t, a_factual)))."""
+    pi_obs = readout(z_obs_next)
+    pi_pred = readout(pred_z)
+    return pi_obs.unsqueeze(-2) + (pi_pred - pi_pred[..., :1, :])
 
 
 class CWMTransportAdapter(nn.Module):
