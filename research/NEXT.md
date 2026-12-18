@@ -42,11 +42,10 @@ compute cleanup verified. Use the [result](platforms/taco/result.md) and
 
 ## Time-sensitive decisions
 
-1. **18 December 06:00 UTC · ContactWorld registry.** Live tagged digest remains
-   in the shared immutable repository. **Recommendation:** approve a bounded
-   14-day retention extension (to **1 January 2027 06:00 UTC**, ~US$0.44 gross at
-   existing $0.95/mo upper estimate) rather than rushing an `immutableTags`
-   toggle window before P3 selection concludes. Preserve `smolwam` and `taco`.
+1. **1 January 2027 06:00 UTC · ContactWorld registry.** Extended 14 days
+   by owner approval on 18 Dec (~US$0.44 gross at existing $0.95/mo upper
+   estimate) while preserving `smolwam` and `taco`. Do not purge before expiry
+   without fresh owner instruction.
 2. **30 December 11:51 UTC · TaCo retention.** **Recommendation:** extend
    retention of pinned `taco@sha256:34cc70...`, `inputs.tar#1797421845041317`,
    and `bundle04.tar.gz#1797429822679277` through active P3 prototyping (review
@@ -54,6 +53,12 @@ compute cleanup verified. Use the [result](platforms/taco/result.md) and
    Google Drive (`lacie/runs/taco-vitasoy-01/`) and untouched LaCie intact.
 3. Review draft PR #18 and reconcile the [stack](HANDOFF.md#merge-sequence)
    only after separate exact-head approvals. #16 and #17 remain draft.
+
+## Closed Choice 2 Probe (`AP_WM_PROBE`) · 18 December 2026
+
+- Executed frozen Choice 2 **Fixed AP-WM Probe** on branch `research/ap-wm-probe` (isolated from PR #19 `NIG-CWM`) over `galilai-group/platonic-reasoner-physics @ 34197024`, `polymathic-ai/walrus @ f8fd578e`, and compact `The Well` test splits (`psl-ap-wm-probe-05`, `NVIDIA L4`, `exit=0`).
+- **Pre-Registered Verdict: `KILL`.** Gate 2 failed (`ctx4 H=5` Spearman `rho = +0.017`, `95% CI [-0.600, +0.633]` vs `> +0.50`; clamping at `theta_true` nearly tripled `H=5` L1 error `0.0299 -> 0.0880`) and Gate 3 failed (clamped OOD AUROC `0.333` / `0.556` vs `1.000` raw Platonic cosine distance). Gate 1 cleared the discrete top-5 bar (`+30.08 pp`, `R^2 -103.78% -> -73.70%`) but degraded continuous linear embedding readout (`86.31% -> 61.99%`). See [AP_WM_PROBE report](experiments/AP_WM_PROBE/report.md).
+- Cumulative L4 compute across runs `01`–`05` totaled `2.463 GPU-h` (`$2.40 USD` gross at `1.35x`, `<= $3.50` / `<= 3.0 GPU-h` cap). VM and temp subnet torn down cleanly; `check_readiness.py --strict` confirmed zero leaks. Do not re-tune or reopen `AP_WM_PROBE`.
 
 ## Next research decision
 

@@ -17,10 +17,7 @@ workloads perform required non-stepping qualification immediately before
 scientific execution, reuse existing artifacts, and resolve routine capacity/engineering
 issues autonomously within budget. Cumulative MLOps final-qualification spend
 was ~US$0.03 est. gross of the US$2.00 cap (`$0.00` VM spend on G4 stockout);
-`check_readiness.py --strict` confirmed `0` active cloud resources. ContactWorld
-(`18 Dec 06:00 UTC`) and TaCo (`30 Dec 11:51 UTC`) retention extensions remain
-pending Richard's explicit approval ([NEXT.md](NEXT.md)); stacked PRs #16, #17
-and #18 are prepared for independent review in draft without merging.
+`check_readiness.py --strict` confirmed `0` active cloud resources. ContactWorld retention extended to **1 January 2027 06:00 UTC** (owner approved 18 Dec); TaCo retention (**30 Dec 11:51 UTC**) remains active ([NEXT.md](NEXT.md)). Stacked PRs #16, #17, and #18 (plus isolated `research/ap-wm-probe` draft) remain draft without merging.
 
 Read [AGENTS.md](../AGENTS.md), [NEXT.md](NEXT.md) and [strategy.md](strategy.md)
 first. Richard owns science, spending, execution and merges. Coding agents
@@ -45,6 +42,7 @@ stack before writing. The ZIP records its exact source commit.
 
 ## Current evidence and next decisions
 
+- [AP_WM_PROBE](experiments/AP_WM_PROBE/report.md) (`research/ap-wm-probe`, isolated from PR #19): frozen Choice 2 kill-test across `polymathic-ai/walrus @ f8fd578e`, `galilai-group/platonic-reasoner-physics @ 34197024`, and `The Well` test splits returned **`KILL`** under pre-registered gates (`ctx4 H=5` Spearman `rho = +0.017` vs `> +0.50`; clamped OOD AUROC `0.333` / `0.556` vs `1.000` raw cosine; Gate 1 top-5 `+30.08 pp` while linear readout fell `-24.32 pp` `86.31% -> 61.99%`). Cumulative L4 spend `2.463 GPU-h` / `$2.40` gross; `check_readiness.py --strict` passed with zero leaks.
 - [TaCo result](platforms/taco/result.md) and [artifact inventory](platforms/taco/evidence_inventory.md)
   cover the two completed Vitasoy rollouts, 285 commands, private recordings
   and offline recomputation. Neither rerun nor new scientific evaluation is required.
@@ -52,8 +50,7 @@ stack before writing. The ZIP records its exact source commit.
   planner and 12 completed rollouts. The original sustained-insertion gate
   failed. [S2](platforms/contactworld/s2.md) and [Q1](platforms/contactworld/q1_result.md)
   preserve the diagnostic review and negative ranking feasibility result.
-  The ContactWorld registry exception requires an owner decision by **18 December
-  06:00 UTC**. See [cleanup procedure](platforms/contactworld/registry_cleanup.md).
+  The ContactWorld registry extension has been approved through **1 January 2027 06:00 UTC**. See [cleanup procedure](platforms/contactworld/registry_cleanup.md).
 - [AnyGoal development](experiments/anygoal_dev/README.md) closed after negative
   aggregate feasibility. Pair 5 is descriptive. Keep the 24 evaluation pairs
   sealed. [Route B](assessments/route_b_qualification.md) was an unexecuted
