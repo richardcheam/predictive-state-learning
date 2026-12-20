@@ -1,0 +1,45 @@
+{
+  "verdict": "GATE0_NO_HEADROOM_SIMGLUCOSE",
+  "elapsed_seconds": 1379.5208761692047,
+  "peak_rss_gb": 0.25726318359375,
+  "preflight": {
+    "probe_val_r2": 0.9937116346819135,
+    "probe_val_rmse_mgdl": 5.837600231170654,
+    "latent_std_mean": 0.9042044878005981,
+    "p0_meal_60g_delta_bg_h6": -29.493057250976562,
+    "nominal_cl_tir_pct": 93.58904109589042,
+    "nominal_cl_hypo_pct": 2.904109589041096,
+    "nominal_cl_lbgi": 0.6483757757088449,
+    "rss_gb": 0.1288299560546875
+  },
+  "gate0": {
+    "oracle_zero_init_max_diff": 0.0,
+    "oracle_val_init_1step": 0.06053544953465462,
+    "oracle_val_best_1step": 0.040207114070653915,
+    "oracle_val_init_5step": 0.1792507916688919,
+    "oracle_val_best_5step": 0.07509871572256088,
+    "oracle_best_epoch": 24,
+    "oracle_tir_pct": 75.61643835616438,
+    "nominal_tir_pct": 69.13698630136986,
+    "cwm_tir_pct": 64.06849315068493,
+    "oracle_hypo_pct": 7.643835616438356,
+    "nominal_hypo_pct": 14.835616438356164,
+    "cwm_hypo_pct": 16.041095890410958,
+    "oracle_lbgi": 14.938395944343437,
+    "nominal_lbgi": 24.653934945770306,
+    "cwm_lbgi": 21.203589123158228,
+    "oracle_cf_mse_raw": 0.5005267069581896,
+    "nominal_cf_mse_raw": 0.5057543269451708,
+    "cwm_cf_mse_raw": 0.9157992747472599,
+    "cf_red_raw_vs_nominal": 0.010336283267326175,
+    "cf_red_raw_vs_cwm": 0.45345369803189267,
+    "tir_gain_vs_nom_pp": 6.479452054794521,
+    "tir_gain_vs_cwm_pp": 11.54794520547945,
+    "ci_raw_nom_minus_ora": {
+      "mean": 0.005227619986981153,
+      "ci_low": -0.04901001379685476,
+      "ci_high": 0.060177657394553496
+    },
+    "passed": false
+  }
+}

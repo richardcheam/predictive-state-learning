@@ -1,0 +1,146 @@
+{
+  "config": {
+    "n_nominal_eps": 100,
+    "n_train_eps": 400,
+    "n_test_eps": 100,
+    "ep_len": 20,
+    "context_len": 15,
+    "noise_std": 0.015,
+    "r": 4,
+    "hidden_dim": 64,
+    "alpaca_hidden_dim": 67,
+    "beta": 0.95,
+    "epochs": 40,
+    "batch_size": 64,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "param_counts": {
+    "nig_cwm": 10308,
+    "alpaca": 10464,
+    "nominal": 4610
+  },
+  "aggregate": {
+    "mse_nig_mean": 0.0025845164238238283,
+    "mse_alpaca_mean": 0.010973478028378168,
+    "mse_nominal_mean": 0.011262599531974449,
+    "rel_reduction_vs_alpaca": 0.7644760925259894,
+    "rel_reduction_vs_nominal": 0.7705222123465899,
+    "paired_diff_alpaca_minus_nig": {
+      "mean": 0.00838896160455434,
+      "ci_low": 0.007420383502495347,
+      "ci_high": 0.009566300910660935
+    },
+    "paired_diff_nominal_minus_nig": {
+      "mean": 0.008678083108150622,
+      "ci_low": 0.007704279760467785,
+      "ci_high": 0.00984528916103791
+    },
+    "auroc_f2_nig_mean": 1.0,
+    "auroc_f2_nig_min": 1.0,
+    "auroc_f2_alpaca_mean": 0.5,
+    "auroc_f1_mean": 0.7441666666666666,
+    "max_j_norm_across_seeds": 5.477400302886963
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "param_counts": {
+        "nig_cwm": 10308,
+        "alpaca": 10464,
+        "nominal": 4610
+      },
+      "train": {
+        "nig_initial_loss": 29.87482534136091,
+        "nig_final_loss": -21.681177139282227,
+        "nig_final_j_norm_mean": 1.738022310393197,
+        "nig_max_j_norm_ever": 5.477400302886963,
+        "nig_final_gamma": 0.5884828567504883,
+        "nig_final_s0": 0.33530193567276,
+        "alpaca_initial_loss": -4.590277229036603,
+        "alpaca_final_loss": -19.81407492501395,
+        "nominal_final_loss": 0.010474894594933306
+      },
+      "eval": {
+        "mse_nig_mean": 0.0031421248751622244,
+        "mse_alpaca_mean": 0.012255842033016506,
+        "mse_nominal_mean": 0.012876645583091388,
+        "auroc_f2_nig": 1.0,
+        "auroc_f2_alpaca": 0.5,
+        "f2_in_mean": 0.009221263229846954,
+        "f2_ood_mean": 0.2991999387741089,
+        "auroc_f1_unprobed_vs_probed": 0.7747,
+        "f1_probed_x_mean": 0.16564776003360748,
+        "f1_unprobed_b_mean": 3.744539499282837
+      }
+    },
+    {
+      "seed": 1,
+      "param_counts": {
+        "nig_cwm": 10308,
+        "alpaca": 10464,
+        "nominal": 4610
+      },
+      "train": {
+        "nig_initial_loss": 22.69167287009103,
+        "nig_final_loss": -22.119824818202428,
+        "nig_final_j_norm_mean": 0.9625444412231445,
+        "nig_max_j_norm_ever": 3.9818832874298096,
+        "nig_final_gamma": 0.5749365091323853,
+        "nig_final_s0": 0.3439927101135254,
+        "alpaca_initial_loss": -4.732795340674264,
+        "alpaca_final_loss": -19.84510258265904,
+        "nominal_final_loss": 0.01000686561954873
+      },
+      "eval": {
+        "mse_nig_mean": 0.0027997801922290933,
+        "mse_alpaca_mean": 0.010757392445888171,
+        "mse_nominal_mean": 0.011256724811959771,
+        "auroc_f2_nig": 1.0,
+        "auroc_f2_alpaca": 0.5,
+        "f2_in_mean": 0.009096893481910229,
+        "f2_ood_mean": 0.2647976577281952,
+        "auroc_f1_unprobed_vs_probed": 0.6979,
+        "f1_probed_x_mean": 0.19208580255508423,
+        "f1_unprobed_b_mean": 3.0309925079345703
+      }
+    },
+    {
+      "seed": 2,
+      "param_counts": {
+        "nig_cwm": 10308,
+        "alpaca": 10464,
+        "nominal": 4610
+      },
+      "train": {
+        "nig_initial_loss": 29.199492863246373,
+        "nig_final_loss": -22.686214719499862,
+        "nig_final_j_norm_mean": 1.057213647024972,
+        "nig_max_j_norm_ever": 4.321340560913086,
+        "nig_final_gamma": 0.6322157979011536,
+        "nig_final_s0": 0.3311211168766022,
+        "alpaca_initial_loss": -5.027879851205008,
+        "alpaca_final_loss": -19.775544575282506,
+        "nominal_final_loss": 0.010475399903953075
+      },
+      "eval": {
+        "mse_nig_mean": 0.0018116442040801673,
+        "mse_alpaca_mean": 0.009907199606229823,
+        "mse_nominal_mean": 0.00965442820087219,
+        "auroc_f2_nig": 1.0,
+        "auroc_f2_alpaca": 0.5,
+        "f2_in_mean": 0.008972183801233768,
+        "f2_ood_mean": 0.27197733521461487,
+        "auroc_f1_unprobed_vs_probed": 0.7599,
+        "f1_probed_x_mean": 0.20044635236263275,
+        "f1_unprobed_b_mean": 4.0736985206604
+      }
+    }
+  ]
+}

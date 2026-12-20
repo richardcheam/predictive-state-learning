@@ -1,72 +1,21 @@
-# Next action · 17 December 2026
+# Next action · 18 December 2026
 
-**Infrastructure freeze · research transition.** The dedicated MLOps
-development phase is **closed**; the next substantive assignment comes from the
-scientific research workstream. The [quick start](platforms/gcp/QUICKSTART.md)
-consolidates agent-independent development (`plan.py`), live artifact and
-bundle verification (`plan.py artifact taco --check-remote`), cost estimation
-(`plan.py cost`), least-privilege IAM ([IAM.md](platforms/gcp/IAM.md)), Batch
-GPU preflight specs (`batch_g4.py`, [GPU record](platforms/gcp/BATCH_GPU_QUALIFICATION.md)),
-Cloud Workflows supervision (`workflows_batch_supervisor.yaml`,
-[Workflows record](platforms/gcp/WORKFLOWS_QUALIFICATION.md)), read-only
-readiness checks (`check_readiness.py --strict`), and Google Drive archival
-(`archive.py`).
-- **Frozen GCP & archive baseline (preserve as-is):** Least-privilege
-  `psl-workflows` IAM (`roles/batch.jobsEditor`, `roles/logging.logWriter`,
-  `psl-worker`-only `roles/iam.serviceAccountUser`, conditional
-  `runs/*/receipt.json` `roles/storage.objectViewer`; zero keys), live-qualified
-  Cloud Workflows supervision (`000005-e62`), closed Batch CPU qualification
-  (`1216c`/`1216b`), verified Google Drive archives (`13,302` files /
-  `43.766 GiB` + `41`-file `qualification-2026-12-17` bundle; LaCie/local
-  untouched), and pinned runtime images/inputs remain preserved. `check_readiness.py --strict`
-  verified empty live compute/Batch/Workflows inventories (`0` active instances,
-  disks, MIGs, templates, Batch jobs, pending ops, Workflows).
-- **G4 status, qualified fallback & deferrals:** Batch G4 runtime compatibility
-  is recorded as **unverified due to live `g4-standard-48` Spot capacity stockout
-  (`ZONE_RESOURCE_POOL_EXHAUSTED` in `us-central1-{b,c,f}`), not software failure**
-  (`$0.00` VM spend, `0` leaked resources). Do **not** repeat G4 qualification
-  solely to complete an infrastructure checklist. Headless Compute Engine
-  (`cos-125-19216-903-17`, `plan.py dev`) remains preserved as the qualified GPU
-  fallback; interactive OS Login (`104500187873672029196`) and further
-  infrastructure integrations remain deferred.
-- **Standing rule for future authorized GPU workloads:** Future infrastructure
-  work must arise from a concrete scientific requirement; when GPU execution is
-  authorized, perform the necessary non-stepping qualification immediately
-  before scientific execution, reuse existing artifacts, and autonomously
-  resolve routine capacity and engineering issues within the approved budget.
+**Step B (`galilai-group/counterfactual-WM @ 5c84bba`, `HandReach` + `DINOv2-S`) stopped permanently at Gate 0 after the final residual-anchored repair (`stepb-04`, `GATE0_NO_HEADROOM_CWM_BENCH`, cumulative `2.70 GPU-h` / `$2.63` computed VM+disk gross, `check_readiness.py --strict` clean); `NIG-CWM` is retired across `PushT`, `simglucose` (Step A), and `CWM_BENCH` (Step B); zero active cloud compute or GPU spend authorized.**
 
-**TaCo deployment complete. P3 unselected.** Both original Vitasoy tasks passed
-the native criterion, 285 commands total. Independent artifact recovery and
-compute cleanup verified. Use the [result](platforms/taco/result.md) and
-[offline inventory](platforms/taco/evidence_inventory.md). No repeat.
+- **Step B (`counterfactual-WM`) Final Repaired Outcome ([report.md](experiments/NIG_CWM_CWM_BENCH/report.md), branch `research/nig-cwm-kill-test`, [Draft PR #19](https://github.com/richardcheam/predictive-state-learning/pull/19)):**
+  - **Preflight Parity PASSED (`stepb-04`, `4,000` eps `T = 6`, 2-block width-`1024` pre-LN `f_nom`, `asia-east1-a`, `MUJOCO_GL=egl`):** `pytest -m sim tests/test_sims.py -k "hand or cup"` (`5 passed in 9.34s`, `sim_pytest_exact_sha256 = true`); `PhysicalReadoutHead` held-out **`R² = 0.9885`** (`f_nom_val_mse = 0.4970`); `lambda = 0.0` `CWM` **`95.39%`** vs `Blind` `20.73%` (`+74.66 pp`); `lambda = 1.0` `CWM` **`11.31%`** vs `Blind` `44.87%` (`-33.56 pp`).
+  - **Gate 0 Verdict (`GATE0_NO_HEADROOM_CWM_BENCH`, `NIG-CWM` Retired on `CWM_BENCH`):** Applying uniform `residual_transport` / `readout_transport` anchoring lifted privileged `Oracle` (`oracle_zero_init_max_diff = 0.0`) from `48.88%` (`stepb-03`) to **`66.90%`** on pure multiplicative `r2a_lam1`, yet `Oracle` scored **`10.11%`** on nonlinear saturation `r2b_sat` -> combined `Regime 2` mean **`38.50%`** vs `Blind` **`23.77%`** (`+14.74 pp < +25.0 pp` Gate 0 bar) and `CWM` **`-37.12%`**. Stopped permanently (`exit_code = 0`) before `Ball-in-Cup` (`cup`) and Gates 1–3 per the frozen finality rule.
+  - **Cumulative Step B Spend & Teardown:** `stepb-01` (`96m`, `$1.5568`), `stepb-02` (`22m`, `$0.3568`), `stepb-03` (`17m`, `$0.2757`), `stepb-04` (`27m`, `$0.4378`, script `1,498s` / `run_step_b` `1,159.8s`) = **`162 min` (`2.70 GPU-h` / `<= 10.0` cap), `$2.6271` computed `us-central1` list-rate VM+disk gross (`plan.py cost`, plus cross-region AR pulls and `~20.8 min` Cloud Build `e2-highcpu-8`, pending Cloud Billing reconciliation)**. All temporary VMs and subnets deleted (`2026-12-18T16:49:50Z`); `check_readiness.py --strict` returned `"passed": true`.
+- **Prior Step A (`simglucose`, [report.md](experiments/NIG_CWM_SIMGLUCOSE/report.md)) & Frozen-LeWM PushT (`run-08`, [stage1_report.md](experiments/NIG_CWM/stage1_report.md)):** Both remain permanently closed at Gate 0 (`GATE0_NO_HEADROOM_SIMGLUCOSE` at `$0.00`; `GATE0_CONFIRMED_NO_HEADROOM` at `~5.08 GPU-h` / `~$4.16` est.).
+- **Local tests:** `python3 -m pytest --noconftest tests/test_nig_cwm.py tests/test_stage1_local.py tests/test_simglucose_nig_cwm.py tests/test_cwm_bench_local.py -v` (`23 passed`) and `python3 -m pytest research/platforms/gcp/test_workflow.py` (`12 passed`).
 
-## Time-sensitive decisions
+## Preserved GCP & archive baseline (unchanged)
 
-1. **18 December 06:00 UTC · ContactWorld registry.** Live tagged digest remains
-   in the shared immutable repository. **Recommendation:** approve a bounded
-   14-day retention extension (to **1 January 2027 06:00 UTC**, ~US$0.44 gross at
-   existing $0.95/mo upper estimate) rather than rushing an `immutableTags`
-   toggle window before P3 selection concludes. Preserve `smolwam` and `taco`.
-2. **30 December 11:51 UTC · TaCo retention.** **Recommendation:** extend
-   retention of pinned `taco@sha256:34cc70...`, `inputs.tar#1797421845041317`,
-   and `bundle04.tar.gz#1797429822679277` through active P3 prototyping (review
-   again 28 December) so GCE/Batch GPU work avoids rebuild/restage cost. Keep
-   Google Drive (`lacie/runs/taco-vitasoy-01/`) and untouched LaCie intact.
-3. Review draft PR #18 and reconcile the [stack](HANDOFF.md#merge-sequence)
-   only after separate exact-head approvals. #16 and #17 remain draft.
+- **Frozen GCP & archive baseline:** Least-privilege `psl-workflows` IAM, live-qualified Cloud Workflows supervision (`000005-e62`), closed Batch CPU qualification (`1216c`/`1216b`), verified Google Drive archives (`13,302` files / `43.766 GiB` + `41`-file `qualification-2026-12-17` bundle; LaCie/local untouched), pinned TaCo/SmolWAM artifacts, and verified GCS outputs (`.../psl-nig-cwm-stage1-06..08/`, `.../psl-nig-cwm-stepb-03/`, `.../psl-nig-cwm-stepb-04/`) remain preserved (`0` active compute).
 
-## Next research decision
+## Time-sensitive decisions & next owner gates
 
-Review the two TaCo demonstrations and existing evidence offline. Select a
-consequential physical capability and establish behavioural relevance and
-strong baseline headroom before proposing a new experiment. Use the
-[strategy](strategy.md) and [component registry](component_registry.md).
-P1, P2-A, SmolWAM branching, ContactWorld Q1, Route B and AnyGoal development
-remain closed. The AnyGoal evaluation split and P2-A reviewer package stay sealed.
-
-The [GCP execution-mode recommendation](platforms/gcp_execution_modes.md)
-is accepted as direction for planning. Retain the current Compute Engine
-path. Private interactive access depends on OS Login eligibility. Batch and
-Workflows qualification require separate authorization. No new experiments,
-training, allocation, migration, architectures, security changes or merges
-are part of this handoff. See [HANDOFF.md](HANDOFF.md).
+1. **1 January 2027 06:00 UTC · ContactWorld registry (extended by owner 18 Dec).** Live check (`2026-12-18 ~09:45 UTC`) confirmed `contactworld:cwpeg03` (`sha256:d2aecccf...`, `7.54 GB`) intact in `psl-smolwam` with `immutableTags: true`, no `cleanupPolicies`, and zero live ContactWorld objects in GCS. Owner approved a bounded 14-day retention extension to **1 January 2027 06:00 UTC** (~US$0.44 gross); zero cloud changes made.
+2. **30 December 11:51 UTC · TaCo retention.** **Recommendation:** extend retention of pinned `taco@sha256:34cc70...`, `inputs.tar#1797421845041317`, and `bundle04.tar.gz#1797429822679277` (review again 28 December).
+3. Review stacked Draft PRs #16, #17, #18, and #19 (`research/nig-cwm-kill-test`) without merging.
+4. **Scientific direction gate:** Across all frozen Gate 0 headroom checks (`LeWM` PushT `GATE0_CONFIRMED_NO_HEADROOM`, `simglucose` `GATE0_NO_HEADROOM_SIMGLUCOSE`, and `counterfactual-WM` `HandReach` `stepb-04` `GATE0_NO_HEADROOM_CWM_BENCH`), `NIG-CWM` / frozen-representation residual adapters are retired per the locked Gate 0 finality rule. Any new research line requires explicit owner authorization. Closed investigations (E01, WM01, OC01, LP01/02, JW01, P1, P2-A, SmolWAM branching, ContactWorld Q1, Route B, AnyGoal, frozen-LeWM PushT Stage 1, NIG-CWM Step A/B) and sealed splits (E01, P2-A, AnyGoal) remain closed/sealed.
