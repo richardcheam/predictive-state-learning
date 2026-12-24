@@ -66,3 +66,76 @@ Before authorizing any Stage 2 GPU inference or fine-tuning, run 3 strictly loca
 ## 4. Parked / Out-of-Scope Notes (Strictly Separated from Stage 2)
 - **Compact Edge / Sim-to-Real Control (`INTACT-Zero` and related edge control notes):** Parked outside `OmniPro` / Stage 2; requires separate benchmark/environment scoping and owner authorization.
 - **Biology-JEPA / Cross-Domain Transfer References:** Parked outside `OmniPro` / Stage 2; must not be conflated with streaming VLM state-revision hypotheses or used to justify GPU spend on this branch.
+
+
+---
+
+## 5. Offline `QC-PSR` Schema Examples & Zero-GPU Proxy Dry-Run (`-04` Logs, `$0.00` Spend)
+
+### 5.1 Concrete `<= 256`-Token Typed State Examples (External System Timestamps)
+
+**Example A — `cumulative_counting::mKuvkN87Whk::187` (`t_gt = 188.0s`; Raw emitted `"11"` vs GT `3`):**
+```json
+{
+  "sample_id": "cumulative_counting::mKuvkN87Whk::187",
+  "task_mode": "count_cum",
+  "predicate": "judo throw lands on red crash mat",
+  "t_ext_sec": 188,
+  "current_value": 3,
+  "last_confirmed_t": 188,
+  "evidence_ledger": [
+    {"t_ext": 91, "event": "throw_land_red_mat", "status": "confirmed"},
+    {"t_ext": 121, "event": "throw_land_red_mat", "status": "confirmed"},
+    {"t_ext": 188, "event": "throw_land_red_mat", "status": "confirmed"}
+  ],
+  "retraction_log": [
+    {"t_ext": 81, "raw_emit": "1", "reason": "grip_demo_no_throw_landing"},
+    {"t_ext": 137, "raw_emit": "7", "reason": "standing_instruction_retracted"},
+    {"t_ext": 178, "raw_emit": "10", "reason": "arm_grip_demo_retracted"}
+  ]
+}
+```
+*(148 whitespace/JSON tokens `<= 256`; replaces 10 pre-188s false-positive count increments and corrupted `[6s-12s]` `PHCM` timestamps with external `t_ext`.)*
+
+**Example B — `explicit_target_grounding::PnU1PlgQaUY::75` (`t_gt = 180.0s`; Raw emitted `"bottom-left"` 31x vs GT `"center"`):**
+```json
+{
+  "sample_id": "explicit_target_grounding::PnU1PlgQaUY::75",
+  "task_mode": "target_ground",
+  "predicate": "watch number in bottom-left changes to '01' -> locate Cobra logo on seconds hand",
+  "t_ext_sec": 180,
+  "current_value": "center",
+  "last_confirmed_t": 180,
+  "evidence_ledger": [
+    {"t_ext": 180, "trigger": "corner_digit==01", "target_pos": "center", "status": "confirmed"}
+  ],
+  "retraction_log": [
+    {"t_ext": 57, "raw_emit": "bottom-left", "reason": "digit_not_01_and_query_position_echo"},
+    {"t_ext": 171, "raw_emit": "bottom-left", "reason": "duplicate_pre_trigger_chatter"}
+  ]
+}
+```
+*(126 tokens `<= 256`; separates trigger-region `"bottom-left"` from target-region `"center"`.)*
+
+---
+
+### 5.2 Zero-GPU Replay / Ablation Table (`-04` Logs, `2,000` Paired Video-Bootstrap Replicates vs. `F1_cd6s`)
+
+Executed via `python3 -m omnipro_autopsy.stage2_qcpsr_mock` (full JSON in [qcpsr_mock_metrics.json](qcpsr_mock_metrics.json)):
+
+| Policy (`$0.00` Replay) | `B1+B2` (`n=34`) Emits / TimeR / TimeF1 / ContAcc / **JointF1 (Δ vs `F1_cd6s`)** | `B1+B2` Counting ContAcc / **JointF1** | `B1+B2` `180s+` (`14` GTs) `tp_content / tp_time` / TimeR / **ContAcc** / **JointF1** | Kill Bar Verdict |
+|---|---|---|---|---|
+| **Raw `OneStreamer-4B`** | `389` / `62.5%` / `24.7%` / `45.0%` / `11.1% (-4.4 pp [-6.6, -2.4])` | `13.8%` / `4.1%` | `2 / 10` / `71.4%` / `20.0%` / `4.4%` | Reference |
+| **`F1_cd6s`** *(Mandatory Baseline)* | `238` / **`59.4%`** / **`34.1%`** / **`45.6%`** / **`15.6% (+0.0 pp)`** | `15.4%` / `6.1%` | **`2 / 10`** / **`71.4%`** / **`20.0%`** / **`7.4%`** | **Baseline** |
+| **`QC-PSR-Mock` (`cd6s` + Ledger Re-Index + Sem-Dedup)** | `175` / `45.8%` (`-13.5 pp`) / `32.5%` / `40.9%` / `13.3% (-2.3 pp [-8.1, +3.7])` | `26.9%` / `10.6%` (`+4.5 pp`) | **`2 / 8`** / `57.1%` / `25.0%` / `8.9%` | **FAIL** (`JointF1 < 15.6%`, `tp_content == 2`, `TimeR < 59.4%`) |
+| **`QC-PSR-Mock-Confirm2`** (`2`-hit `<= 4s` retraction) | `82` / `16.7%` (`-42.7 pp`) / `18.0%` / `62.5%` / `11.2% (-4.3 pp [-17.5, +7.3])` | `54.5%` / `15.0%` | `4 / 5` / `35.7%` / `80.0%` / `25.0%` | **FAIL** (catastrophic `-42.7 pp` `TimeR` collapse) |
+| **`Oracle Content-Repair on F1_cd6s`** *(Headroom Upper Bound)* | `238` / `59.4%` / `34.1%` / `100.0%` / **`34.1% (+18.6 pp [+11.2, +26.9])`** | `100.0%` / **`39.4%`** | **`10 / 10`** / `71.4%` / **`100.0%`** / **`37.0%`** | Diagnostic (`+18.6 pp` headroom confirmed) |
+
+---
+
+### 5.3 Falsification Audit: Why a Text-Only / Rule-Based Proxy Cannot Move `180s+` `tp_content` Above `2`
+
+The dry-run **confirms real headroom** (`+18.6 pp` `Joint F1` and `180s+` `tp_content` `2 -> 10` on fixed `F1_cd6s` timestamps), **AND** proves that a stateless/text-only rule-based `QC-PSR` mock **fails the kill bar** (`13.3%` vs `15.6%` `Joint F1`; `180s+` `tp_content` stays at **`2`**, with `25.0% = 2/8` being denominator shrinkage). Inspecting all `8` `right_time_wrong_content` failures at `180s+` identifies the exact **missing information** unavailable to any text-only proxy:
+1. **Unverified Pre-180s Visual False Positives (`5/8` failures: `mKuvkN87Whk` x4, `x08xZ_FT_mI` x1):** `OneStreamer-4B` emitted `7–19` non-refractory false counts *before* `180s` (e.g., `81s, 87s, 93s, 122s, 137s, 146s, 178s` on `mKuvkN87Whk`). Once those frames are evicted from the sliding visual window, a text-only ledger cannot distinguish a real judo throw from a standing grip demo—so ledger re-indexing still emits `8` instead of `3` at `188s`.
+2. **Unrecorded Missed Visual Events (`1/8`: `40by4TniPds`):** `OneStreamer-4B` under-counted (`2` vs `4` rooms) while `PHCM` looped verbatim on the kitchen; evicted visual frames cannot be recovered from prose.
+3. **Query-Conditioned Visual/Spatial Grounding Calibration (`2/8`: `PnU1PlgQaUY`, `TTnnYgoi2FA`):** `OneStreamer-4B` echoed `"bottom-left"` from the query instead of reading `"center"` from the frame (`PnU1PlgQaUY`), and misclassified `"garden path"` as `"boat"` (`TTnnYgoi2FA`). Fixing these requires **query-conditioned visual verification at frame time `I_t`** (before pixel eviction), not post-hoc text filtering.

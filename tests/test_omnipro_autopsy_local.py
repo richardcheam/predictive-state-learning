@@ -328,3 +328,24 @@ def test_offline_pregate_filters_are_strictly_causal():
     # t=5.0s has end=8.0 > 6.0 (strictly causal -> no_phcm_yet); t=10.0s matches mountain; t=12.0s has mountain in Q
     assert [e["t_sec"] for e in kept] == [10.0, 12.0]
     assert stats["no_phcm_yet"] == 1
+
+
+
+def test_stage2_qcpsr_mock_ledger_reindexes_and_dedups_causally():
+    from omnipro_autopsy.stage2_qcpsr_mock import filter_qcpsr_mock_ledger
+
+    emits = [
+        {"t_sec": 10.0, "raw": "5"},
+        {"t_sec": 12.0, "raw": "6"},
+        {"t_sec": 20.0, "raw": "11"},
+    ]
+    out = filter_qcpsr_mock_ledger(emits, "cumulative_counting", cooldown_sec=6.0, confirm_hits=1)
+    assert [(e["t_sec"], e["parsed"]["count"]) for e in out] == [(10.0, 1), (20.0, 2)]
+
+    sem = [
+        {"t_sec": 57.0, "raw": "Position: bottom-left"},
+        {"t_sec": 70.0, "raw": "Position: bottom-left"},
+        {"t_sec": 180.0, "raw": "Position: center"},
+    ]
+    out_sem = filter_qcpsr_mock_ledger(sem, "explicit_target_grounding", cooldown_sec=6.0, confirm_hits=1)
+    assert [e["t_sec"] for e in out_sem] == [57.0, 180.0]
