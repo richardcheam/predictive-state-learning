@@ -1,4 +1,12 @@
-# Research handoff · 17 December 2026
+# Research handoff · 24 December 2026
+
+**Active branch:** `research/omnipro-streaming-autopsy` (branched from PR #18 `c5303a668ebfaef40fc0a40a4a125d265c48c50a`; Draft PR #21 open).
+**Operational state:** Clean-room **OmniPro + OneStreamer-4B + V-JEPA 2.1 + Audio-JEPA** autopsy and zero-GPU offline falsification pre-gate are **COMPLETE** ([report](experiments/OMNIPRO_AUTOPSY/report.md), [GCS receipts](experiments/OMNIPRO_AUTOPSY/gcs_artifacts.json), [pre-gate metrics](experiments/OMNIPRO_AUTOPSY/offline_pregate_metrics.json)). Mandatory baseline for any future Stage 2 proposal is **`OneStreamer-4B + F1_cd6s`** (`15.6%` Joint F1, `34.1%` Time F1, `45.6%` ContAcc, `59.4%` Time R on `B1+B2`; `180s+` ContAcc `2/10 = 20.0%`); unconditioned JEPA surprise/shift, `F1`, `F2`, and `F3` are **FALSIFIED / CLOSED**. Zero active cloud compute (`0` GCE instances, `0` disks, ONLY `psl-p1-iowa` in `psl-p1-vpc`). Option 1 Microscope top-up (`-07` + `-08`, strictly `us-central1-a`, `$0.00` egress) spent `0.472 GPU-h` / `$0.4703` computed gross (`<= 0.50 GPU-h` / `<= $0.80` cap); cumulative Stage 1 spent `2.96 GPU-h` / `$2.9027` computed gross. Retention gates preserved: ContactWorld (**1 Jan 2027 06:00 UTC**), TaCo (**30 Dec 2026 11:51 UTC**), OmniPro AR images (**7 Jan 2027 00:00 UTC**). Closed workstreams untouched: `SPACE` (`$0.00`), PR #19 (`NIG-CWM`), PR #20 (`AP-WM`), sealed splits (`E01`, `P2-A`, `AnyGoal`). No active cloud execution or spend authorized; local `rclone` `psl-gdrive:` OAuth token expired (`invalid_grant`) and requires operator refresh before Drive archival.
+
+**Pre-Stage-2 Checklist (docs only — no GPU/code authorized):**
+- (a) Offline/zero-GPU falsification pre-gate must pass before any Stage 2 run or spend.
+- (b) Any Stage 2 candidate must report `Δ tp_content` (real numerator gain `> 2` at `180s+`, not denominator shrinkage) and paired video-bootstrap 95% CIs vs. `OneStreamer-4B + F1_cd6s` (`15.6%` Joint F1, `59.4%` Time R floor).
+- (c) Compact edge/sim-to-real control notes (e.g., `INTACT-Zero`) and biology-JEPA transfer references remain parked outside PR #21.
 
 **Infrastructure freeze & research transition.** Dedicated MLOps development is
 closed; preserve all qualified infrastructure, `psl-workflows` IAM
