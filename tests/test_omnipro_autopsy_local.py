@@ -425,3 +425,41 @@ def test_stage2_qc_nrg_non_retracting_ledger_and_early_stop():
     ev_nrg_ok = [{"tp_time": 10, "tp_content": 16, "fp": 5, "fn": 5, "content_scored": 10, "num_gt": 15, "num_emits": 15}]
     assert check_nrg_early_stop_at_16(ev_nrg_bad, ev_cd)[0] is True
     assert check_nrg_early_stop_at_16(ev_nrg_ok, ev_cd)[0] is False
+
+
+
+def test_stage2_qc_nrg_hardened_parser_against_all_24_real_nonstrict_traces():
+    import json
+    from pathlib import Path
+    from omnipro_autopsy.stage2_qc_nrg import parse_nrg_json
+
+    nrg_path = Path("research/experiments/STAGE2_QC_NRG/qc_nrg_results.json")
+    data = json.loads(nrg_path.read_text(encoding="utf-8"))
+    n_checked = 0
+    for rec in data.values():
+        task = rec["task"]
+        for tr in rec["qc_nrg_trace"]:
+            if not tr.get("vlm_called"):
+                continue
+            rg = tr["regrounder"]
+            if rg["parse_ok"]:
+                continue
+            n_checked += 1
+            parsed = parse_nrg_json(rg["raw_regrounder"], task)
+            assert parsed["parse_ok"] is False
+            if task == "explicit_target_grounding":
+                assert parsed["parse_mode"] == "prose_fallback"
+                assert parsed["position"] in {
+                    "top-left", "top-center", "top-right",
+                    "center-left", "center", "center-right",
+                    "bottom-left", "bottom-center", "bottom-right",
+                }
+            elif task == "dedup_counting":
+                assert parsed["parse_mode"] == "repaired_json"
+                assert parsed["new_event"] is True
+                assert "migrants" in parsed["event"]
+    assert n_checked == 24
+
+    # Also verify fenced JSON parses strictly
+    fenced = parse_nrg_json('```json\n{"position": "center-left"}\n```', "explicit_target_grounding")
+    assert fenced["parse_ok"] is True and fenced["parse_mode"] == "strict_json" and fenced["position"] == "center-left"
