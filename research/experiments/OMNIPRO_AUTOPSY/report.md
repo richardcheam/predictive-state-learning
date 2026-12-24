@@ -120,3 +120,44 @@ All 20 concrete failure traces (`10` `B1/B2`, `5` `B2 >= 180s`, `5` `B3 audio+so
 1. **Autopsy Verdict on Unconditioned Surprise Gating:** **NEGATIVE / NULL.** Frozen `V-JEPA 2.1` predictive surprise (`0.5100` AUROC on `OneStreamer-4B` misses; `0.5126` GT-vs-FA AUROC) is **not** a viable standalone trigger or false-alarm veto for instruction-conditioned streaming proactive assistants on `OmniPro`.
 2. **Observed Bottleneck:** The observed failure of `OneStreamer-4B` (`11.1%` Joint F1, `4.4%` at `180s+`, `84.6%` false-alarm rate, `0.000 </Summary>/min`, `66.7%` error even when `PHCM` contains the GT keyword) is a **query-conditioned persistent state-tracking, counting, and calibrated abstention problem**, not a generic pixel/latent anomaly-detection problem.
 3. **Closure:** This clean-room autopsy is complete. No new method, training, or cloud spend is proposed or authorized without explicit owner direction.
+
+
+---
+
+## 7. Post-Autopsy Triage, Guardrails & Offline Stage 2 Falsification Spec
+
+### 7.1 Concrete Trace Triage (6 Representative Traces from `failure_cases_20.json`)
+
+| `sample_id` | Task | `t_gt` | `emit_count` (GTs) | `phcm_tail_excerpt` | `failure_class` | `vjepa_surprise` z @ `t_gt` (peak `±3s`) | `pix_diff` z @ `t_gt` (peak `±3s`) |
+|---|---|---:|---:|---|---|---:|---:|
+| `cumulative_counting::IquGEf1w-Us::119` | `cumulative_counting` | `48.0s` | `47` (`5`) | `[42–48s] [36s-48s] A man is shown on a laptop, looking at a YouTube video of Joe Hart dancing.` | `false_alarm_burst` | `-0.328` (`-0.324`) | `-0.327` (`+2.678`) |
+| `dedup_counting::0kpiM7TWDZY::6` | `dedup_counting` | `1.0s` | `15` (`4`) | `*(none before 1.0s; emitted "1" late at 6.0s)*` | `false_alarm_burst` | `0.000` (`+1.065`) | `0.000` (`+1.476`) |
+| `semantic_condition_alert::MnnT5w7Uey8::293` | `semantic_condition_alert` | `130.0s` | `7` (`6`) | `[102–108s] [0s-108s] ...montage of snowboarders performing various tricks and jumps on a snowy mountain.` *(GT keywords `mountain`/`snowboarder`/`jump` present; missed)* | `read_or_revision_failure` | `+0.699` (`+0.699`) | `+0.381` (`+1.725`) |
+| `explicit_target_grounding::PnU1PlgQaUY::75` | `explicit_target_grounding` | `180.0s` | `31` (`1`) | `[174–180s] [8s-18s] The scene transitions to a close-up of a watch dial... 'BAUME & MERCIER'` *(GT keywords `watch`/`hand` present; wrong position `bottom-left` vs `center`)* | `read_or_revision_failure` | `+1.816` (`+1.816`) | `+0.309` (`+0.495`) |
+| `cumulative_counting::mKuvkN87Whk::187` | `cumulative_counting` | `188.0s` | `25` (`6`) | `[174–180s] [6s-12s] The instructor demonstrates a grip on the student's arm...` *(emitted count `"11"` vs GT `3` at `188.0s`)* | `horizon_content_decay` | `+0.510` (`+0.510`) | `-0.085` (`+2.040`) |
+| `dedup_counting::40by4TniPds::37` | `dedup_counting` | `198.0s` | `2` (`4`) | `[186–192s] [30s-60s] The boy and girl are in the kitchen. The boy is holding a glass bowl...` *(verbatim repetition loop; emitted `"2"` vs GT `4` at `200.0s`)* | `horizon_content_decay` | `+2.755` (`+2.755`) | `+2.068` (`+2.068`) |
+
+*Additional qualitative observation:* Across all three `180s+` traces (`PnU1PlgQaUY`, `mKuvkN87Whk`, `40by4TniPds`), `PHCM` not only failed to emit any `</Summary>` compression (`0.000/min`), its self-generated bracketed timestamps drifted/wrapped back to early-video intervals (`[8s-18s]`, `[6s-12s]`, `[30s-60s]`) while repeating prior captions verbatim.
+
+---
+
+### 7.2 PR #21 Guardrails & Scope Hygiene
+- **Explicit Null-Result Lock:** Unconditioned frozen `V-JEPA 2.1` predictive surprise (`0.5197` AUROC on `B1+B2`, `0.5100` on `OneStreamer-4B` misses, `0.5126` GT vs false-alarm), `V-JEPA 2.1` encoder shift (`0.5293`), and `Audio-JEPA` shift (`0.5645` on `B3_audio_sound`, CI spans `0.50` and `0.00` delta vs `aud_rms`) are **explicitly NOT proposed** as a proactive trigger gate, false-alarm veto, or Stage 2 architecture.
+- **Small-Sample Caution (`B2_long_180s` Audio Reading):** The `audio_jepa_shift` AUROC of `0.5762 [0.5287, 0.6366]` on `B2_long_180s` (`n_v = 10` videos, `239` positive seconds) is recorded strictly as an **underpowered small-sample anomaly**, not a breakthrough or actionable audio-gating signal.
+- **Parked / Out-of-Scope Separation:** Compact edge/sim-to-real control references (e.g., `INTACT-Zero`) and biology-JEPA transfer references remain **parked and strictly out of scope** for this `OmniPro` streaming autopsy branch (`research/omnipro-streaming-autopsy`). They must not be conflated with `OmniPro` proactive VLM findings or used to motivate Stage 2 changes here.
+
+---
+
+### 7.3 Offline Falsification Spec for Any Future Stage 2 Proposal (Zero-GPU Pre-Gate; Text Only)
+
+Before proposing or training any new middle-core objective, memory architecture, or Stage 2 GPU run, any candidate hypothesis **must first clear a zero-GPU ($0.00) offline falsification check on the existing verified `-04` logs** (`onestreamer_results.json#1797648143149084` + `phcm_traces.json#1797648145299113`):
+
+1. **Zero-GPU Trivial Post-Processing Baselines (Computed Directly on `-04` Emissions):**
+   - **Temporal Cooldown / Refractory Gating:** Suppress consecutive `OneStreamer-4B` emissions within `Δt ∈ {3s, 5s, 10s}` of a prior emission (or require `≥ 2` consecutive non-silence ticks before emitting) to test how much of the `84.6%` false-alarm rate is trivial burst chatter vs. semantic confusion.
+   - **Monotonicity & Deduplication Consistency Filter (Counting Tasks):** On `cumulative_counting` / `dedup_counting`, enforce a strictly causal non-decreasing integer/state filter (suppress duplicate or backward-jumping count emissions) and re-score with exact `OmniPro` `metrics/online/scorer.py`.
+   - **Instruction-Conditioned `PHCM` Text-Support Check:** Flag/abstain on emissions whose content contradicts or lacks support in the causal `PHCM` window `[0, t_emit]` (testing whether simple read-time consistency filtering recovers `Joint F1` without changing weights).
+2. **Pre-Registered Bar to Justify Any Stage 2 Architecture Proposal:**
+   - Report paired `Time F1`, `Content Acc`, and `Joint F1` (overall `B1+B2`, `180s+`, and per-task) with 95% video-bootstrap CIs comparing raw `OneStreamer-4B` (`11.1%` Joint F1, `4.4%` at `180s+`) against the strongest zero-GPU post-processing baseline above.
+   - **Falsification / Stop Rule:**
+     - If trivial cooldown / monotonicity post-processing already captures the majority of the `Time F1` gain while **`Content Acc` at `180s+` (`15.4%`) remains flat**, then **timing-gate architectures are falsified** and any future Stage 2 proposal must explicitly target **query-conditioned persistent state/count tracking and memory revision** (not trigger gating).
+     - No Stage 2 training or GPU spend may be proposed unless the target failure mode remains clearly unclosed **after** subtracting the strongest zero-GPU `-04` post-processing baseline.
