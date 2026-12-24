@@ -168,3 +168,33 @@ The dry-run **confirms real headroom** (`+18.6 pp` `Joint F1` and `180s+` `tp_co
   - **MUST** preserve **`B1+B2` `Time R >= 59.4%`** (no recall collapse), **AND**
   - **MUST** report exact added parameter count (`0`), peak VRAM delta (GB), and per-tick / per-candidate latency overhead (ms).
 - **KILL Verdict:** If `QC-FSV` fails **any** criterion above, declare zero-training frame-time verification **FALSIFIED** without post-hoc prompt/threshold tuning, archive exact GCS SHA-256 receipts, and close Stage 2 cleanly.
+
+
+---
+
+## 7. Executed Stage 2 `QC-FSV` Results & Verdict (`psl-qc-fsv-01`, `0.167 GPU-h`, `$0.1784` Computed Gross)
+
+### 7.1 Execution, Cost & Artifact Receipts
+- **Run:** `psl-qc-fsv-01` (`us-central1-a`, `SPOT g2-standard-4`, `1x NVIDIA L4`, `$0.00` egress, reusing `omnipro-autopsy-data@sha256:28d1453e...` and `onestreamer_results.json#1797648143149084`).
+- **Compute & Cost:** **`602s = 10.0 min = 0.167 GPU-h`** (`<= 0.50 GPU-h` cap); computed gross list-rate (`plan.py cost smolwam-l4 11`, `1.35x` overhead, zero credits) = **`$0.1784 USD`** (`<= $0.80` cap; actual SPOT rate lower).
+- **Zero-Leak Verification:** `psl-qc-fsv-01` deleted immediately; `0` active GCE instances, `0` active disks, `0` Batch jobs (`us-central1`), ONLY `psl-p1-iowa` in `psl-p1-vpc` (`check_readiness.py` blocked only on known expired local `rclone` OAuth token `psl-gdrive: invalid_grant`).
+- **Authoritative GCS Exact-Generation URIs & Verified SHA-256s:**
+  - `gs://predictive-state-learning-p1-artifacts/runs/psl-qc-fsv-01/receipt.json#1798080336391151` (`1,653 B`)
+  - `gs://predictive-state-learning-p1-artifacts/runs/psl-qc-fsv-01/qc_fsv_metrics.json#1798080337036986` (`sha256: b503f412f08ee1ab1a88d698af4a12b7e0959c0e027dfb66df019a167bf04ac0`)
+  - `gs://predictive-state-learning-p1-artifacts/runs/psl-qc-fsv-01/qc_fsv_results.json#1798080337694638` (`sha256: 0a91c514c51a1bd7cce3560e0b65a12207cba18dbc0fedd1cb0707244dc4f7ef`)
+  - `gs://predictive-state-learning-p1-artifacts/runs/psl-qc-fsv-01/runtime.log#1798080338359004` (`sha256: 26b85f640d262678edef06a0bcc6df64f84c3894af34954df15d01d59aee80dd`)
+- **Overhead Accounting:** `0` added parameters, `8.40 GB` peak VRAM, `100.0%` (`116/116`) valid JSON parse rate, `874.0 ms` mean (`1,461.9 ms` p95) latency per candidate window.
+
+### 7.2 Results vs. `OneStreamer-4B + F1_cd6s` (Early-Stopped at `16/34` Videos per Locked Rule)
+
+| Slice (`n` Evaluated Before Early-Stop) | Policy | Emits | `tp_time` / `tp_content` | **Time R (Δ vs `F1_cd6s`)** | Time F1 | **ContAcc (Δ)** | **Joint F1 (Δ [95% CI])** |
+|---|---|---:|---|---:|---:|---:|---|
+| **`B1_visual_only` (`n=16`, `45` GTs)** | `OneStreamer-4B + F1_cd6s` | `116` | `27` / `13` | **`60.0%`** | `33.5%` | `48.1%` | `16.2%` |
+| **`B1_visual_only` (`n=16`, `45` GTs)** | **`QC-FSV` (`confirmed=52`, `retracted=64`)** | `52` | `20` / **`15`** | **`44.4%` (`-15.6 pp [-29.6, -4.3]`)** | `41.2%` | **`75.0%` (`+26.9 pp`)** | **`30.9%` (`+14.8 pp [-4.3, +32.5]`)** |
+| **`B1` Counting (`n=4`, `21` GTs)** | `OneStreamer-4B + F1_cd6s` | `44` | `12` / `2` | `57.1%` | `36.9%` | `16.7%` | `6.1%` |
+| **`B1` Counting (`n=4`, `21` GTs)** | **`QC-FSV`** | `11` | `7` / **`6`** | `33.3%` (`-23.8 pp [-45.5, -5.3]`) | `43.8%` | **`85.7%` (`+69.1 pp [0.0, +91.7]`)** | **`37.5%` (`+31.4 pp [0.0, +71.1]`)** |
+
+### 7.3 Explicit Verdict: **`KILL`** (No Post-Hoc Tuning)
+- **Locked Early-Stop Triggered:** At `16/34` videos, `QC-FSV` dropped `Time R` by **`-15.6 pp`** (`60.0% -> 44.4%`), exceeding the locked `> 10 pp` early-stop threshold (`EARLY_STOP_TIME_R_COLLAPSE`) and failing the `Time R >= 59.4%` floor; `B2_long_180s` (`180s+`) was therefore not evaluated (`tp_content = 0` at `180s+`) and the `16`-video `Δ Joint F1` 95% CI (`[-4.3, +32.5]`) spanned `0`.
+- **Faithful Verdict:** Zero-training `QC-FSV` with binary `confirmed: true/false` retraction is declared **FALSIFIED / KILLED** without post-hoc tuning.
+- **Diagnostic Note (Observed, Not Tuned):** Even though binary retraction over-pruned `55.2%` (`64/116`) of candidates and collapsed recall, query-conditioned frame-time re-grounding + external-timestamp ledger counting **increased real `tp_content` (`13 -> 15` overall; `2 -> 6` on counting)**, lifting `ContAcc` (`48.1% -> 75.0%`; counting `16.7% -> 85.7%`) and `Joint F1` (`16.2% -> 30.9%`; counting `6.1% -> 37.5%`). No follow-up run is authorized without explicit owner approval.

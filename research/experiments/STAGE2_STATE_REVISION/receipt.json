@@ -1,0 +1,44 @@
+{
+  "run_id": "psl-qc-fsv-01",
+  "zone": "us-central1-a",
+  "exit_code": 0,
+  "elapsed_seconds": 602,
+  "gpu_name": "NVIDIA L4",
+  "image": "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/omnipro-autopsy-data@sha256:28d1453e5e6562517c6b18b9f9d703f7573ee683672b19cd7ea32b38da30921c",
+  "code_gcs": "gs://predictive-state-learning-p1-artifacts/inputs/psl-omnipro/omnipro_autopsy_code_stage2_v1.tar.gz#1798079685366861",
+  "code_sha256": "d46f3c4f7ad2c2cf161101723deaa8abe7f26cde2bc696e10583c26411127371",
+  "files": {
+    "qc_fsv_bundle.tar.gz": {
+      "bytes": 33430,
+      "sha256": "2d3012a1155571ad626919e7d3c4954f1d35b5c23d4e7b0b285b8a52d79fae4b"
+    },
+    "bootstrap.log": {
+      "bytes": 31969,
+      "sha256": "36ae7aea52f43707bfb0cbbfe93236a5d617c6178ff218a47f218d62cf631590"
+    },
+    "ckpt_qc_fsv_01.json": {
+      "bytes": 3287,
+      "sha256": "c8483e22d169ef2ee6a83a8c54b12a0e6b560b3747add70bdc7f11999f52266a"
+    },
+    "ckpt_qc_fsv_08.json": {
+      "bytes": 47985,
+      "sha256": "0a73260f8ab62c7b9c5d85ffb8dadd1c1b74873e4b516b13e8cae0e12b2f05b0"
+    },
+    "ckpt_qc_fsv_16.json": {
+      "bytes": 102841,
+      "sha256": "0a91c514c51a1bd7cce3560e0b65a12207cba18dbc0fedd1cb0707244dc4f7ef"
+    },
+    "qc_fsv_metrics.json": {
+      "bytes": 4647,
+      "sha256": "b503f412f08ee1ab1a88d698af4a12b7e0959c0e027dfb66df019a167bf04ac0"
+    },
+    "qc_fsv_results.json": {
+      "bytes": 102841,
+      "sha256": "0a91c514c51a1bd7cce3560e0b65a12207cba18dbc0fedd1cb0707244dc4f7ef"
+    },
+    "runtime.log": {
+      "bytes": 6226,
+      "sha256": "26b85f640d262678edef06a0bcc6df64f84c3894af34954df15d01d59aee80dd"
+    }
+  }
+}

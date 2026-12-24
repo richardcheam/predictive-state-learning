@@ -349,3 +349,45 @@ def test_stage2_qcpsr_mock_ledger_reindexes_and_dedups_causally():
     ]
     out_sem = filter_qcpsr_mock_ledger(sem, "explicit_target_grounding", cooldown_sec=6.0, confirm_hits=1)
     assert [e["t_sec"] for e in out_sem] == [57.0, 180.0]
+
+
+
+def test_stage2_qc_fsv_ledger_parser_and_early_stop():
+    from omnipro_autopsy.stage2_qc_fsv import (
+        apply_verifier_decision,
+        build_verification_prompt,
+        check_early_stop_at_16,
+        parse_verifier_json,
+        serialize_bounded_ledger,
+    )
+
+    state = {
+        "task_mode": "cumulative_counting",
+        "t_ext_sec": 188,
+        "current_value": 2,
+        "last_confirmed_t": 121,
+        "evidence_ledger": [{"t_ext": i * 10, "event": f"throw number {i} on red mat"} for i in range(15)],
+        "retraction_log": [],
+    }
+    ser = serialize_bounded_ledger(state, max_tokens=200)
+    assert len(ser.split()) <= 200
+    prompt = build_verification_prompt("cumulative_counting", "Count judo throws", 188.0, state)
+    assert "t=188s" in prompt and "Count judo throws" in prompt
+
+    dec_ok = parse_verifier_json('{"confirmed": true, "event": "third throw lands"}', "cumulative_counting")
+    assert dec_ok["confirmed"] is True and dec_ok["parse_ok"] is True
+    em = apply_verifier_decision("cumulative_counting", 188.0, {"t_sec": 188.0, "raw": "11"}, dec_ok, state)
+    assert em is not None and em["raw"] == "3" and state["current_value"] == 3
+
+    dec_no = parse_verifier_json('{"confirmed": false, "event": "just gripping"}', "cumulative_counting")
+    em_no = apply_verifier_decision("cumulative_counting", 195.0, {"t_sec": 195.0, "raw": "12"}, dec_no, state)
+    assert em_no is None and state["current_value"] == 3 and len(state["retraction_log"]) == 1
+
+    dec_pos = parse_verifier_json('{"confirmed": true, "position": "center"}', "explicit_target_grounding")
+    assert dec_pos["confirmed"] is True and dec_pos["position"] == "center"
+
+    # Early-stop triggers iff Time R drop > 10 pp
+    base_ev = [{"tp_time": 6, "tp_content": 3, "fp": 4, "fn": 4, "content_scored": 6, "num_gt": 10, "num_emits": 10}]
+    bad_ev = [{"tp_time": 4, "tp_content": 3, "fp": 2, "fn": 6, "content_scored": 4, "num_gt": 10, "num_emits": 6}]
+    abort, stats = check_early_stop_at_16(bad_ev, base_ev, max_recall_drop=0.10)
+    assert abort is True and stats["time_recall_drop"] > 0.10
