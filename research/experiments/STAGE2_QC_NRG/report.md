@@ -42,3 +42,14 @@
 - **`180s+` `tp_content > 2`:** **PASSED (`2 -> 4`, `+2` real numerator gain with `0` denominator shrinkage; `ContAcc 20.0% -> 40.0%`, `Joint F1 7.4% -> 14.8%`)**.
 - **`B1+B2` `Joint F1 > 15.6%` with 95% Paired CI `> 0`:** Point gain **`+4.8 pp` (`15.6% -> 20.4%`, `tp_content 26 -> 34`)**, but 95% paired CI **`[-0.63 pp, +11.11 pp]`** crosses zero by `0.63 pp` -> **STRICT `KILL` (no post-hoc tuning)**.
 - **Takeaway:** Non-retracting frame-time re-grounding + external-timestamp ledger (`QC-NRG`) cleanly eliminated `QC-FSV`'s recall collapse (`Δ Time R == 0.0 pp`), doubled `180s+` `tp_content` (`2 -> 4`), and lifted `B1+B2` `Joint F1` by `+4.8 pp` (`+9.1 pp` on counting) at `0` added parameters—but fell `0.63 pp` short of statistical significance on the `n=34` paired bootstrap CI. No further GPU spend is authorized without explicit owner direction.
+
+
+---
+
+## 4. Zero-GPU Parse/Fallback Audit (`qc_nrg_results.json`) & PR #24 Closeout Readiness
+- **Strict JSON Misses:** **`24/192` (`12.5%`)** VLM calls missed strict JSON: **`23/49`** on `explicit_target_grounding` (model answered in natural prose e.g. `"The given object is located in the center of the image"`, parsed by the region regex), **`1/21`** on `dedup_counting` (unquoted value), and **`0/68`** `cumulative_counting`, **`0/29`** `snapshot_counting`, **`0/25`** `realtime_state_monitor` (`100%` strict JSON).
+- **Attribution of `tp_content` Gains (Strict JSON vs. Fallback):**
+  - **Overall `B1+B2` (`26 -> 34`, `+8` net):** `11` `wrong -> right` fixes (**`10` strict JSON**, **`1` fallback-parsed**) vs. `3` `right -> wrong` regressions (`3` strict JSON, `0` fallback).
+  - **Counting (`4 -> 10`, `+6` net):** **`7/7` (`100%`)** of `wrong -> right` fixes came from **strict JSON (`0` fallback)** vs. `1` regression (`x08xZ_FT_mI::229` `20 -> 2`, `mKuvkN87Whk::187` `4 -> 1`, `aEf3bR9cvHM::245` `4 -> 2`, `oBvw8UmeeHs::196` `3,6,7,8 -> 2,3,4,5`).
+  - **`180s+` Horizon (`2 -> 4`, `+2` net, `0` regressions):** **`1/2`** (`cumulative_counting::x08xZ_FT_mI::229` @ `228s`, `20 -> 2`) came from **strict JSON**, and **`1/2`** (`explicit_target_grounding::PnU1PlgQaUY::75` @ `180s`, `bottom-left -> center`) came from **fallback region-regex extraction** on prose output.
+- **Closeout Readiness:** `QC-NRG` remains explicitly **`KILLED`** (zero post-hoc tuning); Draft PR #24 is clean, verified (`21/21` local tests, `0` leaked GCP compute resources, TaCo `30 Dec` & ContactWorld `1 Jan 2027` untouched, edge/sim-to-real and biology-JEPA transfer parked outside), and ready for exact-head merge as a closed `KILL` record upon owner approval.
