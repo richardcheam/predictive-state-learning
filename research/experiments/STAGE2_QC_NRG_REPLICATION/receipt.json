@@ -1,0 +1,62 @@
+{
+  "run_id": "psl-qc-nrg-rep-03",
+  "zone": "us-central1-b",
+  "exit_code": 0,
+  "elapsed_seconds": 4056,
+  "gpu_name": "NVIDIA L4",
+  "image": "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/omnipro-autopsy-data@sha256:28d1453e5e6562517c6b18b9f9d703f7573ee683672b19cd7ea32b38da30921c",
+  "code_gcs": "gs://predictive-state-learning-p1-artifacts/inputs/psl-qc-nrg-rep100/omnipro_autopsy_code_rep100_v2.tar.gz#1798111762469036",
+  "code_sha256": "de4ed2dc694693628213d1acf2839d846ead4cf49e591019507f64586395ebff",
+  "videos_gcs": "gs://predictive-state-learning-p1-artifacts/inputs/psl-qc-nrg-rep100/videos_n100.tar#1798110395671341",
+  "videos_sha256": "975e055f50d4d64885d39d65081e794d0d6e7480cb2f33915267762cdc144c36",
+  "files": {
+    "rep100_bundle.tar.gz": {
+      "bytes": 360115,
+      "sha256": "1869c29e084b48c48e38b8ba67ad091cc160275ac98cff7747e9e063353134ac"
+    },
+    "block_ckpts/onestreamer_results.json": {
+      "bytes": 114682,
+      "sha256": "f0546cdfead3fe62e32138f9b5df0567db47f6fadb25f800b356ba469824284e"
+    },
+    "block_ckpts/phcm_traces.json": {
+      "bytes": 183123,
+      "sha256": "cd981c9fb02949876b630bd078ba5b3d7f167bc7d67d7e9eaf93f7d375b481f1"
+    },
+    "bootstrap.log": {
+      "bytes": 41953,
+      "sha256": "48624b85739464c78b55ba7281d33ce9b11d135702097b255d2c705d72e80392"
+    },
+    "ckpt_nrg_rep_020.json": {
+      "bytes": 282384,
+      "sha256": "20d99053200c15309af38fc1a9a422640f3115359e1df8ed983bb42d49542a5f"
+    },
+    "ckpt_nrg_rep_030.json": {
+      "bytes": 433302,
+      "sha256": "81431f506b5fff965128749131fd6446ecf6c7ce5f54cef3715fcf84801026e7"
+    },
+    "ckpt_nrg_rep_040.json": {
+      "bytes": 572379,
+      "sha256": "37ec14d8512d9d0869dbe5023f190d7e4872ddf03a10bbe18285b69db6f37a95"
+    },
+    "ckpt_nrg_rep_050.json": {
+      "bytes": 711532,
+      "sha256": "db4f2ddf04f855147f49004abc522d48db0c128aaaa11846e111ca1455ee109f"
+    },
+    "rep100_cd6s_results.json": {
+      "bytes": 160940,
+      "sha256": "75bfc749819f10549f2b70e04c84486214c3a6c4cf723d7b12a381cc2c3d2ae5"
+    },
+    "rep100_metrics.json": {
+      "bytes": 10890,
+      "sha256": "008792e9e6359c010dd531d5712afde4ba1c887c3eb1ca8f6cb73ae2cc4e4417"
+    },
+    "rep100_nrg_results.json": {
+      "bytes": 321798,
+      "sha256": "42444271fc4b7113a68f3dc5072eceba8f21373588ff0f7a27062917ebdb2998"
+    },
+    "runtime.log": {
+      "bytes": 15055,
+      "sha256": "98d4a3ff8d72e6904fefbc02485ab75a6a63d9beaaba46c204894d81152b00a7"
+    }
+  }
+}

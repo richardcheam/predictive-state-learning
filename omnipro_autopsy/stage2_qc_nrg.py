@@ -46,6 +46,7 @@ def build_nrg_prompt(task: str, question: str, t_sec: float, state: dict[str, An
             f"User task: {question}\n"
             f"Current verified ledger: {ledger_json}\n"
             f"Inspect ONLY these 3 frames. Did a NEW target event occur right now? {distinct_note}\n"
+            f'Output ONLY valid JSON with no prose. Example: {{"new_event": true, "event": "person enters kitchen"}}\n'
             f'Reply ONLY with strict JSON: {{"new_event": true or false, "event": "3-6 word description"}}'
         )
     if task == "explicit_target_grounding":
@@ -55,6 +56,7 @@ def build_nrg_prompt(task: str, question: str, t_sec: float, state: dict[str, An
             f"Inspect ONLY these 3 frames. Where is the REQUESTED TARGET OBJECT located in the frame? "
             f"Do NOT confuse any region mentioned in the trigger condition with the target object's actual location. "
             f"Choose ONE exact region: {', '.join(_REGIONS)}.\n"
+            f'Output ONLY valid JSON with no prose. Example: {{"position": "center"}}\n'
             f'Reply ONLY with strict JSON: {{"position": "<region>"}}'
         )
     if task == "realtime_state_monitor":
@@ -76,38 +78,75 @@ def build_nrg_prompt(task: str, question: str, t_sec: float, state: dict[str, An
 
 
 def parse_nrg_json(raw_text: str, task: str) -> dict[str, Any]:
-    """Parse strict JSON from frozen OneStreamer-4B non-retracting re-grounder."""
+    """Parse strict JSON from frozen OneStreamer-4B non-retracting re-grounder with hardened repair/fallback."""
     txt = (raw_text or "").strip()
-    m = re.search(r"\{.*\}", txt, flags=re.DOTALL)
+    # Strip optional markdown code fences
+    fence = re.search(r"```(?:json)?\s*(.*?)\s*```", txt, flags=re.DOTALL | re.IGNORECASE)
+    cleaned = fence.group(1).strip() if fence else txt
+
+    m = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
     obj: dict[str, Any] = {}
     parse_ok = False
+    parse_mode = "unparsed"
     if m:
+        brace_txt = m.group(0)
         try:
-            loaded = json.loads(m.group(0))
+            loaded = json.loads(brace_txt)
             if isinstance(loaded, dict):
                 obj = loaded
                 parse_ok = True
+                parse_mode = "strict_json"
         except Exception:
-            parse_ok = False
+            # Repair common malformed pattern: {"new_event": true, unquoted description...}
+            rep = re.match(
+                r'^\{\s*"(?:new_event|confirmed)"\s*:\s*(true|false)\s*,\s*(?:"event"\s*:\s*)?([^}"]+?)\s*\}$',
+                brace_txt,
+                flags=re.IGNORECASE | re.DOTALL,
+            )
+            if rep:
+                obj = {
+                    "new_event": rep.group(1).lower() == "true",
+                    "event": rep.group(2).strip().strip("'\""),
+                }
+                parse_mode = "repaired_json"
 
-    out: dict[str, Any] = {"parse_ok": parse_ok, "raw_regrounder": txt}
+    out: dict[str, Any] = {"parse_ok": parse_ok, "parse_mode": parse_mode, "raw_regrounder": txt}
     if task in MONOTONIC_COUNT_TASKS:
         if "new_event" in obj:
             ne = bool(obj["new_event"]) if isinstance(obj["new_event"], bool) else str(obj["new_event"]).lower() == "true"
         elif "confirmed" in obj:
             ne = bool(obj["confirmed"]) if isinstance(obj["confirmed"], bool) else str(obj["confirmed"]).lower() == "true"
         else:
-            low = txt.lower()
+            low = cleaned.lower()
             ne = bool(re.search(r'"new_event"\s*:\s*true|^\s*yes\b', low))
+            if parse_mode == "unparsed" and re.search(r'"new_event"\s*:\s*(?:true|false)|\b(?:yes|no)\b', low):
+                out["parse_mode"] = "prose_fallback"
         out["new_event"] = ne
         out["event"] = str(obj.get("event") or "verified_event")[:60]
     elif task == "explicit_target_grounding":
-        pos_raw = str(obj.get("position") or txt).lower()
+        pos_src = str(obj.get("position") or "").lower().strip()
         found_pos = None
-        for r in sorted(_REGIONS, key=len, reverse=True):
-            if r in pos_raw:
-                found_pos = r
-                break
+        if pos_src:
+            for r in sorted(_REGIONS, key=len, reverse=True):
+                if re.search(rf"\b{re.escape(r)}\b", pos_src):
+                    found_pos = r
+                    break
+        if found_pos is None:
+            low = cleaned.lower()
+            # Prefer explicit spatial-location prose phrasing before general scan
+            loc_m = re.search(
+                r"(?:located\s+in\s+the|in\s+the|position\s*:\s*)\s*(top-left|top-center|top-right|center-left|center-right|bottom-left|bottom-center|bottom-right|center)\b",
+                low,
+            )
+            if loc_m:
+                found_pos = loc_m.group(1)
+            else:
+                for r in sorted(_REGIONS, key=len, reverse=True):
+                    if re.search(rf"\b{re.escape(r)}\b", low):
+                        found_pos = r
+                        break
+            if found_pos is not None and not parse_ok:
+                out["parse_mode"] = "prose_fallback"
         out["position"] = found_pos
     elif task == "realtime_state_monitor":
         st = str(obj.get("state") or "").strip().strip("'\"")
@@ -115,8 +154,10 @@ def parse_nrg_json(raw_text: str, task: str) -> dict[str, Any]:
     elif task == "snapshot_counting":
         c_val = obj.get("count")
         if c_val is None:
-            cm = re.search(r"-?\d+", txt)
+            cm = re.search(r"-?\d+", cleaned)
             c_val = int(cm.group(0)) if cm else None
+            if c_val is not None and not parse_ok:
+                out["parse_mode"] = "prose_fallback"
         else:
             try:
                 c_val = int(c_val)
