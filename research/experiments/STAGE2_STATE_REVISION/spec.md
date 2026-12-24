@@ -139,3 +139,32 @@ The dry-run **confirms real headroom** (`+18.6 pp` `Joint F1` and `180s+` `tp_co
 1. **Unverified Pre-180s Visual False Positives (`5/8` failures: `mKuvkN87Whk` x4, `x08xZ_FT_mI` x1):** `OneStreamer-4B` emitted `7–19` non-refractory false counts *before* `180s` (e.g., `81s, 87s, 93s, 122s, 137s, 146s, 178s` on `mKuvkN87Whk`). Once those frames are evicted from the sliding visual window, a text-only ledger cannot distinguish a real judo throw from a standing grip demo—so ledger re-indexing still emits `8` instead of `3` at `188s`.
 2. **Unrecorded Missed Visual Events (`1/8`: `40by4TniPds`):** `OneStreamer-4B` under-counted (`2` vs `4` rooms) while `PHCM` looped verbatim on the kitchen; evicted visual frames cannot be recovered from prose.
 3. **Query-Conditioned Visual/Spatial Grounding Calibration (`2/8`: `PnU1PlgQaUY`, `TTnnYgoi2FA`):** `OneStreamer-4B` echoed `"bottom-left"` from the query instead of reading `"center"` from the frame (`PnU1PlgQaUY`), and misclassified `"garden path"` as `"boat"` (`TTnnYgoi2FA`). Fixing these requires **query-conditioned visual verification at frame time `I_t`** (before pixel eviction), not post-hoc text filtering.
+
+
+---
+
+## 6. Falsification Status & Minimal Stage 2 GPU Proposal (NO Launch Authorized)
+
+### 6.1 Formal Falsification Update (Locked)
+- **FALSIFIED:** Text-only / rule-based `QC-PSR` mocks (`QC-PSR-Mock`: `13.3%` Joint F1, `45.8%` Time R, `180s+` `tp_content = 2/8`; and `QC-PSR-Mock-Confirm2`: `11.2%` Joint F1, `16.7%` Time R) are **explicitly FALSIFIED** against `OneStreamer-4B + F1_cd6s` (`15.6%` Joint F1, `59.4%` Time R, `180s+` `tp_content = 2/10`).
+- **Headroom & Root-Cause Proof:** The **`+18.6 pp` Oracle Content-Repair headroom** (`34.1%` Joint F1, `180s+` `tp_content = 10/10` on fixed `F1_cd6s` timestamps) proves the surviving bottleneck is **query-conditioned frame-time visual verification/grounding (`I_t`) prior to pixel eviction + anti-loop counting state**, not post-hoc text filtering.
+
+### 6.2 Minimal, Bounded Single-Hypothesis Stage 2 GPU Proposal (`QC-FSV`: Query-Conditioned Frame-Time State Verification)
+- **Single Hypothesis Tested:** Replacing blind `PHCM` prose at the `238` `F1_cd6s` candidate timestamps across `B1+B2` (`n = 34` visual videos) with a **zero-training, query-conditioned frame-time visual verification pass (`I_{t-2:t}` + `Q` + bounded `<= 256`-token external-timestamp ledger `S_{t-1}`)** using the already-staged frozen `OneStreamer-4B` checkpoint (`0` added parameters, `0` fine-tuning) will:
+  1. Reject pre-`180s` false-positive counting events *before* pixel eviction so the causal ledger tracks true counts (anti-loop counting state), and
+  2. Re-ground spatial/state predicates directly on `I_{t-2:t}` (eliminating query-position echoing such as `PnU1PlgQaUY`'s `"bottom-left"` vs `"center"`).
+- **Cloud Profile & Hard Caps (Strictly `us-central1` ONLY — Zero Cross-Region Pull):**
+  - **Compute:** `smolwam-l4` (`1x NVIDIA L4`, `g2-standard-4`, `SPOT` preferred with `STANDARD` fallback **strictly in `us-central1-{a,b,c}` on `psl-p1-iowa`**; **ABORT immediately at `$0.00`** rather than any cross-region AR/GCS pull).
+  - **Reused Staged Image & Inputs:** Existing `us-central1` Artifact Registry image `omnipro-autopsy-data@sha256:28d1453e...` (`$0.00` egress, zero rebuild) + recovered `-04` `onestreamer_results.json#1797648143149084`.
+  - **Hard Resource Cap:** **`<= 0.50 GPU-h` (`<= 30 min`)** and **`<= $0.80 USD` computed gross** (`plan.py cost smolwam-l4 30` = **`$0.4865` gross**, `1.35x` overhead, zero credits; expected runtime `~15 min` = `6 min` bootstrap + `~8 min` GPU verification across `238` candidate windows).
+  - **Auto-Teardown & Checkpointing:** `--termination-time=+35M --instance-termination-action=DELETE`, `--soft-limit-min 22`, flushing & uploading `ckpt_qc_fsv_{08,16,24,34}.json` to GCS every `8` videos, followed by immediate teardown + zero-leak verification (`0` instances, `0` disks, ONLY `psl-p1-iowa`).
+  - **Protected Assets Untouched:** ContactWorld (`1 Jan 2027 06:00 UTC`), TaCo (`30 Dec 2026 11:51 UTC`), PR #19, PR #20, PR #21, and sealed splits (`E01`, `P2-A`, `AnyGoal`) remain completely untouched.
+
+### 6.3 Explicit Early-Stop & Hard Kill Rule (Zero Post-Hoc Tuning)
+- **Mid-Run Early-Stop Diagnostic (at `16/34` videos checkpoint):** Log interim `Joint F1` and `Time R` vs `F1_cd6s`; abort remaining videos if `Time R` drops `> 10 pp` below `F1_cd6s` on the first `16` videos.
+- **Final Hard Kill Bar on `B1+B2` (`n = 34`, `2,000` paired video-bootstrap replicates vs. `OneStreamer-4B + F1_cd6s`):**
+  - **MUST** achieve `B1+B2` **`Joint F1 > 15.6%`** (95% paired `Δ` CI strictly `> 0`), **AND**
+  - **MUST** achieve `180s+` **`tp_content > 2`** (real numerator gain over `2/10 = 20.0%`, not denominator shrinkage), **AND**
+  - **MUST** preserve **`B1+B2` `Time R >= 59.4%`** (no recall collapse), **AND**
+  - **MUST** report exact added parameter count (`0`), peak VRAM delta (GB), and per-tick / per-candidate latency overhead (ms).
+- **KILL Verdict:** If `QC-FSV` fails **any** criterion above, declare zero-training frame-time verification **FALSIFIED** without post-hoc prompt/threshold tuning, archive exact GCS SHA-256 receipts, and close Stage 2 cleanly.
