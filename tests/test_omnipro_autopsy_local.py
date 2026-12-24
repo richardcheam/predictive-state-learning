@@ -293,3 +293,38 @@ def test_two_stage_control_gate_skips_silent_items() -> None:
     assert res == ["</Silence>", "</Response> active event", "</Standby>"]
     assert calls == [(3, 1), (1, 32)]
 
+
+
+
+def test_offline_pregate_filters_are_strictly_causal():
+    from omnipro_autopsy.offline_pregate import (
+        filter_f1_cooldown,
+        filter_f2_monotonic_count,
+        filter_f3_phcm_keyword_support,
+    )
+
+    emits = [
+        {"t_sec": 2.0, "raw": "1"},
+        {"t_sec": 4.0, "raw": "1"},
+        {"t_sec": 9.0, "raw": "2"},
+        {"t_sec": 12.0, "raw": "1"},
+        {"t_sec": 20.0, "raw": "3"},
+    ]
+    cd6 = filter_f1_cooldown(emits, 6.0)
+    assert [e["t_sec"] for e in cd6] == [2.0, 9.0, 20.0]
+
+    mono = filter_f2_monotonic_count(emits, "cumulative_counting")
+    assert [e["t_sec"] for e in mono] == [2.0, 9.0, 20.0]
+
+    phcm = [{"start": 0.0, "end": 8.0, "text": "A snowboarder jumps on a snowy mountain."}]
+    sem_emits = [
+        {"t_sec": 5.0, "raw": "Snowboarder on mountain"},
+        {"t_sec": 10.0, "raw": "Snowboarder on mountain"},
+        {"t_sec": 12.0, "raw": "Car driving on highway"},
+    ]
+    kept, stats = filter_f3_phcm_keyword_support(
+        sem_emits, "semantic_condition_alert", "Alert when mountain appears", phcm, semantic_only=True
+    )
+    # t=5.0s has end=8.0 > 6.0 (strictly causal -> no_phcm_yet); t=10.0s matches mountain; t=12.0s has mountain in Q
+    assert [e["t_sec"] for e in kept] == [10.0, 12.0]
+    assert stats["no_phcm_yet"] == 1

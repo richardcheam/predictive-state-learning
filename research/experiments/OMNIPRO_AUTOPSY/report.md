@@ -161,3 +161,29 @@ Before proposing or training any new middle-core objective, memory architecture,
    - **Falsification / Stop Rule:**
      - If trivial cooldown / monotonicity post-processing already captures the majority of the `Time F1` gain while **`Content Acc` at `180s+` (`15.4%`) remains flat**, then **timing-gate architectures are falsified** and any future Stage 2 proposal must explicitly target **query-conditioned persistent state/count tracking and memory revision** (not trigger gating).
      - No Stage 2 training or GPU spend may be proposed unless the target failure mode remains clearly unclosed **after** subtracting the strongest zero-GPU `-04` post-processing baseline.
+
+
+### 7.4 Executed Offline Falsification Pre-Gate Results (`-04` Logs, `$0.00` Spend, `2,000` Video-Bootstrap Replicates)
+
+Executed via `python3 -m omnipro_autopsy.offline_pregate` on recovered `-04` logs (`onestreamer_results.json#1797648143149084` + `phcm_traces.json#1797648145299113`; full JSON in [offline_pregate_metrics.json](offline_pregate_metrics.json)):
+
+| Policy | `B1_visual_only` (`n=24`) TimeR / ContAcc / **JointF1 [95% CI]** | `B2_long_180s` (`n=10`) TimeR / ContAcc / **JointF1 [95% CI]** | `B1+B2` (`n=34`) Emits / TimeR / TimeF1 / ContAcc / **JointF1 (Δ vs Raw)** | `B1+B2` `180s+` ContAcc / **JointF1** |
+|---|---|---|---|---|
+| **Raw `OneStreamer-4B`** | `67.2%` / `51.2%` / **`13.4% [7.4, 23.1]`** | `54.3%` / `31.6%` / **`7.0% [0.0, 21.3]`** | `389` / `62.5%` / `24.7%` / `45.0%` / **`11.1% (+0.0 pp)`** | `20.0%` / **`4.4%`** |
+| **`F1` (`cd=3s`)** | `67.2%` / `51.2%` / `13.9% [7.8, 23.7]` | `54.3%` / `31.6%` / `7.7% [0.0, 22.4]` | `362` / `62.5%` / `26.2%` / `45.0%` / `11.8% (+0.7 pp [+0.3, +1.1])` | `20.0%` / `5.3%` |
+| **`F1` (`cd=6s`)** *(strongest non-collapsing)* | `62.3%` / `52.6%` / **`18.4% [10.3, 30.2]`** | `54.3%` / `31.6%` / **`10.3% [0.0, 26.5]`** | `238` / `59.4%` (`-3.1 pp`) / **`34.1%`** / `45.6%` / **`15.6% (+4.4 pp [+2.4, +6.6])`** | `20.0%` / **`7.4%`** |
+| **`F1` (`cd=10s`)** | `49.2%` / `56.7%` / `19.5% [11.8, 30.1]` | `48.6%` / `35.3%` / `12.2% [0.0, 30.4]` | `176` / `49.0%` (`-13.5 pp`) / `34.6%` / `48.9%` / `16.9% (+5.8 pp [+2.5, +9.0])` | `25.0%` / `9.3%` |
+| **`F1` (`cd=15s`)** | `45.9%` / `57.1%` / `20.9% [12.8, 30.7]` | `37.1%` / `46.2%` / `14.0% [0.0, 33.3]` | `143` / `42.7%` (`-19.8 pp`) / `34.3%` / `53.7%` / `18.4% (+7.3 pp [+3.7, +11.0])` | `28.6%` / `11.4%` |
+| **`F2` (Causal Counting Monotonicity)** | `67.2%` / `51.2%` / `13.4% [7.4, 23.1]` | `54.3%` / `31.6%` / `7.0% [0.0, 21.3]` | `389` (`0` filtered) / `62.5%` / `24.7%` / `45.0%` / **`11.1% (+0.0 pp)`** | `20.0%` / `4.4%` |
+| **`F1 + F2`** (`3s/6s/10s/15s`) | Identical to `F1` (`F2` drops `0/154` counting emits) | Identical to `F1` | Identical to `F1` (`OneStreamer-4B` already increments hallucinated counts monotonically) | Identical to `F1` |
+| **`F3` (`PHCM` Keyword-Support, All)** | `31.1%` / `36.8%` / **`6.4% [2.9, 11.9]`** | `22.9%` / `50.0%` / **`6.0% [0.0, 22.2]`** | `255` (`181/573` abstained, `73` no-PHCM-yet) / `28.1%` (`-34.4 pp`) / `15.4%` / `40.7%` / **`6.3% (-4.9 pp [-10.4, -0.6])`** | `40.0%` / `5.6%` |
+| **`F3` (`PHCM` Keyword-Support, Semantic-Only)** | `47.5%` / `34.5%` / **`7.6% [3.6, 13.7]`** | `48.6%` / `23.5%` / **`4.8% [0.0, 17.0]`** | `334` (`70/573` abstained, `38` no-PHCM-yet) / `47.9%` (`-14.6 pp`) / `21.4%` / `30.4%` / **`6.5% (-4.6 pp [-9.4, -1.3])`** | `20.0%` / `4.4%` |
+
+- **6 Triaged Failure Traces Check:** **`0/6`** triaged failures are resolved to `TP_joint` by any filter (`F1`, `F2`, `F1+F2`, `F3`) without collapsing Time Recall:
+  - `IquGEf1w-Us` (`false_alarm_burst`): `F1_cd6s..15s` reduces emits `47 -> 22/14/9`, but collapses `TimeR` `100% -> 60%/40%/20%` while `ContAcc` stays `0.0%` (`JointF1 = 0.0%`).
+  - `0kpiM7TWDZY` (`false_alarm_burst`), `PnU1PlgQaUY` (`read_or_revision_failure`), `mKuvkN87Whk` (`horizon_content_decay`), `40by4TniPds` (`horizon_content_decay`): all remain at `JointF1 = 0.0%` across every policy (`F1_cd10s/15s` also cuts `mKuvkN87Whk` `TimeR` `100% -> 66.7%/33.3%`).
+  - `MnnT5w7Uey8` (`read_or_revision_failure`, `130s`): target GT stays `missed_trigger` under all policies; `F3` collapses sample `TimeR` from `33.3% -> 0.0%`.
+
+#### Stage 2 Middle-Core Pass / Kill Verdict
+- **KILL — Timing-Gate / Cooldown-Style / `PHCM`-Keyword-Abstention Middle-Core Proposals:** A trivial zero-GPU `6s` refractory cooldown (`F1_cd6s`) already captures `+9.4 pp` `Time F1` (`24.7% -> 34.1%`) and `+4.4 pp` `Joint F1` (`11.1% -> 15.6%`) on `B1+B2` (`+14.8 pp` `Time F1` at `180s+`) with only `-3.1 pp` `TimeR` cost, whereas `F2` drops `0` emits and `F3` degrades `Joint F1` by `-4.6` to `-4.9 pp`. Do **not** spend GPU compute training a learned timing/abstention gate.
+- **CONDITIONAL PASS (Unclosed Bottleneck Only) — Query-Conditioned Persistent State / Count Tracking & Memory Revision:** Even after subtracting `OneStreamer-4B + F1_cd6s`, content accuracy remains flat (`45.6%` overall `B1+B2`, `20.0%` at `180s+`, `15.4%` on counting) and `0/6` triaged failures are fixed. Any future Stage 2 middle-core proposal must (1) target **query-conditioned persistent state/count tracking and memory revision** (not trigger gating), and (2) beat **`OneStreamer-4B + F1_cd6s` (`15.6%` Joint F1, `34.1%` Time F1, `45.6%` ContAcc on `B1+B2`)** rather than raw `OneStreamer-4B` (`11.1%`).
