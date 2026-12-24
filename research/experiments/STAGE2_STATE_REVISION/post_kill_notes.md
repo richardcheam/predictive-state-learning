@@ -6,7 +6,9 @@
 
 ---
 
-## 1. Exact Zero-GPU Accounting Split (`qc_fsv_results.json`, `n=16` `B1_visual_only`, `116` `F1_cd6s` Candidates)
+## 1. Exact Zero-GPU Accounting Split (`qc_fsv_results.json` — Early-Stopped `B1_visual_only` Slice, `n=16`, Not Full `B1+B2`)
+
+*Scope note:* These counts cover **only the early-stopped `16/34` `B1_visual_only` slice** (`45` GTs, `116` `F1_cd6s` candidates; `0` `B2_long_180s` / `180s+` videos evaluated) and do **not** represent full `B1+B2`.
 
 | Component | Exact Breakdown | Observed Metric Effect |
 |---|---|---|
@@ -24,7 +26,12 @@
    - Include a **paired non-retracting control** (guaranteeing `Δ Time R == 0.0 pp` vs. `OneStreamer-4B + F1_cd6s` `59.4%` floor by construction),
    - Beat `OneStreamer-4B + F1_cd6s` on `B1+B2` (`Joint F1 > 15.6%` with 95% paired video-bootstrap `Δ` CI `> 0`) **AND** `180s+` `tp_content > 2` (real numerator gain over `2/10 = 20.0%`),
    - Report exact added parameter count, peak VRAM delta, and per-candidate latency overhead (`ms`).
-3. **Parked / Out-of-Scope Separation:** Compact edge/sim-to-real control notes (`INTACT-Zero`) and biology-JEPA transfer references remain **strictly parked outside** this `OmniPro` / Stage 2 workstream.
+3. **Minimal Paired-Control Proposal (Docs Only — NO Launch Authorized): "No-Retraction Re-Grounding Check" (`QC-NRG`):**
+   - **Mechanism & Candidate Count:** Kept-candidate frame-time re-grounding + external-timestamp ledger **ONLY** (`0` retractions -> `Δ Time R == 0.0 pp` guaranteed by construction) over all **`238` `F1_cd6s` candidates across full `B1+B2` (`n = 34`, including all `14` `180s+` GTs)** vs. `OneStreamer-4B + F1_cd6s` (`0` added params, `0` training).
+   - **Cloud & Hard Cap:** Strictly `us-central1-{a,b,c}` on `psl-p1-iowa` (`SPOT g2-standard-4`, reusing `omnipro-autopsy-data@sha256:28d1453e...`, `$0.00` egress; ABORT immediately rather than any cross-region pull), **`<= 0.35 GPU-h` (`<= 21 min`) / `<= $0.50 USD` gross** (expected `~10–12 min` wall-clock; `--termination-time=+25M --instance-termination-action=DELETE`, GCS checkpoints every `8` videos).
+   - **Early-Stop & Kill Rule:** Early-stop at `16/34` videos if `Δ tp_content <= 0` vs. `F1_cd6s` (`<= 13`); **KILL** on full `B1+B2` if `Joint F1 <= 15.6%` (95% paired CI must be `> 0`) or `180s+` `tp_content <= 2`.
+   - **Closeout Option:** If no further `OmniPro` GPU spend is desired, **merge Draft PR #23 as final Stage 2 closeout documentation** and close the `OmniPro` workstream cleanly.
+4. **Parked / Out-of-Scope Separation:** Compact edge/sim-to-real control notes (`INTACT-Zero`) and biology-JEPA transfer references remain **strictly parked outside** this `OmniPro` / Stage 2 workstream.
 
 ---
 
