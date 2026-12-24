@@ -463,3 +463,39 @@ def test_stage2_qc_nrg_hardened_parser_against_all_24_real_nonstrict_traces():
     # Also verify fenced JSON parses strictly
     fenced = parse_nrg_json('```json\n{"position": "center-left"}\n```', "explicit_target_grounding")
     assert fenced["parse_ok"] is True and fenced["parse_mode"] == "strict_json" and fenced["position"] == "center-left"
+
+
+
+def test_stage2_rep100_disjoint_manifest_early_stop_and_strict_ablation():
+    import json
+    from pathlib import Path
+    from omnipro_autopsy.stage2_qc_nrg_rep100 import (
+        build_strict_json_only_results,
+        check_rep100_early_stop_at_50,
+    )
+
+    pilot = json.loads(Path("research/experiments/OMNIPRO_AUTOPSY/slice_manifest.json").read_text())
+    rep = json.loads(Path("research/experiments/STAGE2_QC_NRG_REPLICATION/slice_manifest_n100.json").read_text())
+    pilot_vids = {s["video_id"] for s in pilot["samples"]}
+    rep_vids = {s["video_id"] for s in rep["samples"]}
+    assert len(rep["samples"]) == 100 and len(rep_vids) == 100
+    assert len(pilot_vids & rep_vids) == 0
+
+    cd = [{"tp_time": 20, "tp_content": 10, "fp": 30, "fn": 10, "content_scored": 20, "num_gt": 30, "num_emits": 50}]
+    nrg_low = [{"tp_time": 20, "tp_content": 10, "fp": 30, "fn": 10, "content_scored": 20, "num_gt": 30, "num_emits": 50}]
+    nrg_hi = [{"tp_time": 20, "tp_content": 15, "fp": 30, "fn": 10, "content_scored": 20, "num_gt": 30, "num_emits": 50}]
+    assert check_rep100_early_stop_at_50(nrg_low, cd)[0] is True
+    assert check_rep100_early_stop_at_50(nrg_hi, cd)[0] is False
+
+    nrg_res = {
+        "s1": {
+            "predictions": [{"t_sec": 10.0, "raw": "Position: center"}, {"t_sec": 20.0, "raw": "Position: top-left"}],
+            "qc_nrg_trace": [
+                {"vlm_called": True, "regrounder": {"parse_mode": "strict_json"}},
+                {"vlm_called": True, "regrounder": {"parse_mode": "prose_fallback"}},
+            ],
+        }
+    }
+    cd_res = {"s1": {"predictions": [{"t_sec": 10.0, "raw": "Position: bottom-left"}, {"t_sec": 20.0, "raw": "Position: bottom-right"}]}}
+    st = build_strict_json_only_results(nrg_res, cd_res)
+    assert [e["raw"] for e in st["s1"]["predictions"]] == ["Position: center", "Position: bottom-right"]

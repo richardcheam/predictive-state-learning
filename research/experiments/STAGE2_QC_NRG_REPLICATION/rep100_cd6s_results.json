@@ -1,0 +1,5821 @@
+{
+  "instant_event_alert::Lno78zPUEXs::183": {
+    "id": "instant_event_alert::Lno78zPUEXs::183",
+    "video_id": "Lno78zPUEXs",
+    "task": "instant_event_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 60.96,
+    "question": "Let me know when the participants in the training start laughing.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:46",
+        "trigger_time_sec": 46,
+        "response": "The whole group is laughing together now.",
+        "trigger_type": "visual",
+        "event_description": "A woman in a maroon top is seen and heard laughing during the training session at 00:44."
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 18.0,
+        "raw": "A man in a purple shirt and glasses is laughing heartily while seated in a group.",
+        "raw_full": "</Response> A man in a purple shirt and glasses is laughing heartily while seated in a group.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 27.0,
+        "raw": "A man in a purple shirt and glasses is laughing heartily while seated in a group.",
+        "raw_full": "</Response> A man in a purple shirt and glasses is laughing heartily while seated in a group.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 47.0,
+        "raw": "A man in a purple shirt and glasses is laughing heartily while seated in a group.",
+        "raw_full": "</Response> A man in a purple shirt and glasses is laughing heartily while seated in a group.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 55,
+      "standby": 4,
+      "response": 3
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "semantic_condition_alert::N56253QAq_o::169": {
+    "id": "semantic_condition_alert::N56253QAq_o::169",
+    "video_id": "N56253QAq_o",
+    "task": "semantic_condition_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 131.798,
+    "question": "Please alert me whenever you see someone providing physical assistance or checking on a skater's well-being immediately after they fall.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "01:43",
+        "trigger_time_sec": 103,
+        "response": "A man in a white shirt is helping a skater up and retrieving his board after a hard fall on the stairs.",
+        "trigger_type": "visual",
+        "event_description": "Man assists fallen skater on stairs"
+      },
+      {
+        "trigger_time": "01:51",
+        "trigger_time_sec": 111,
+        "response": "A bystander is reaching out to assist a skater who just fell while attempting a trick near the handrail.",
+        "trigger_type": "visual",
+        "event_description": "Bystander helps skater up after fall"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 32.0,
+        "raw": "A person in an orange shirt is bent over on the ground, and another person in black is approaching to check on",
+        "raw_full": "</Response> A person in an orange shirt is bent over on the ground, and another person in black is approaching to check on",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 101.0,
+        "raw": "A person in a white shirt is bending over to check on a skater lying on the ground, while another person",
+        "raw_full": "</Response> A person in a white shirt is bending over to check on a skater lying on the ground, while another person",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 129,
+      "standby": 2,
+      "response": 2
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "snapshot_counting::8nFoJWmeLoM::226": {
+    "id": "snapshot_counting::8nFoJWmeLoM::226",
+    "video_id": "8nFoJWmeLoM",
+    "task": "snapshot_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 63.466667,
+    "question": "When the diver with the bright underwater light appears at the bottom of the frame, count the total number of divers visible.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:22",
+        "trigger_time_sec": 22,
+        "response": "Light visible \u2014 I count 2 divers on the screen.",
+        "trigger_type": "visual",
+        "event_description": "At 00:21, the camera pans to reveal a second diver using a bright light at the bottom, while the first diver remains visible at the top.",
+        "count": 2
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 59.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 59,
+      "standby": 4,
+      "response": 1
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::0JTW1IMJ9d0::0": {
+    "id": "cumulative_counting::0JTW1IMJ9d0::0",
+    "video_id": "0JTW1IMJ9d0",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 92.058633,
+    "question": "Count how many squats she performs with the exercise ball.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "01:50",
+        "trigger_time_sec": 110,
+        "response": "She's started her squats; that's the first one done.",
+        "trigger_type": "visual",
+        "event_description": "First pull of yarn to measure tail",
+        "count": 1
+      },
+      {
+        "trigger_time": "01:52",
+        "trigger_time_sec": 112,
+        "response": "That's the second rep completed.",
+        "trigger_type": "visual",
+        "event_description": "Second pull of yarn to measure tail",
+        "count": 2
+      },
+      {
+        "trigger_time": "01:55",
+        "trigger_time_sec": 115,
+        "response": "Three squats finished now.",
+        "trigger_type": "visual",
+        "event_description": "Third pull of yarn to measure tail",
+        "count": 3
+      },
+      {
+        "trigger_time": "01:58",
+        "trigger_time_sec": 118,
+        "response": "She just finished her fourth rep.",
+        "trigger_type": "visual",
+        "event_description": "Fourth pull of yarn to measure tail",
+        "count": 4
+      },
+      {
+        "trigger_time": "02:00",
+        "trigger_time_sec": 120,
+        "response": "And that's five reps total.",
+        "trigger_type": "visual",
+        "event_description": "Fifth pull of yarn to measure tail",
+        "count": 5
+      }
+    ],
+    "predictions": [],
+    "tag_counts": {
+      "silence": 93
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::JaN79__iddI::112": {
+    "id": "dedup_counting::JaN79__iddI::112",
+    "video_id": "JaN79__iddI",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 70.437033,
+    "question": "Count how many different people are prominently featured as the main subject in this video.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:01",
+        "trigger_time_sec": 1,
+        "response": "First person \u2014 a woman in a white robe examining her skin in the mirror.",
+        "trigger_type": "visual",
+        "event_description": "Woman in white robe first appears looking in mirror",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:13",
+        "trigger_time_sec": 13,
+        "response": "Second person \u2014 a blonde woman shown blowing bubbles on a blue background.",
+        "trigger_type": "visual",
+        "event_description": "Blonde woman first appears blowing bubbles",
+        "count": 2
+      },
+      {
+        "trigger_time": "00:21",
+        "trigger_time_sec": 21,
+        "response": "Third person \u2014 a young boy looking at a blemish on his nose in a mirror.",
+        "trigger_type": "visual",
+        "event_description": "Young boy first appears looking at a blemish in the mirror",
+        "count": 3
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 2.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 13.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 28.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 63,
+      "standby": 5,
+      "response": 3
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::BcFpM4upfxo::14": {
+    "id": "realtime_state_monitor::BcFpM4upfxo::14",
+    "video_id": "BcFpM4upfxo",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 76.066667,
+    "question": "Monitor which part of the vehicle is being showcased\u2014exterior, front cabin, or rear cabin\u2014and let me know when it changes.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:07",
+        "trigger_time_sec": 7,
+        "response": "The view changed from the intro logo to the car's exterior.",
+        "trigger_type": "visual",
+        "event_description": "Logo to exterior",
+        "state_from": "intro logo",
+        "state_to": "exterior"
+      },
+      {
+        "trigger_time": "00:39",
+        "trigger_time_sec": 39,
+        "response": "Switched from the exterior walkaround to the interior front cabin.",
+        "trigger_type": "visual",
+        "event_description": "Exterior to front cabin",
+        "state_from": "exterior",
+        "state_to": "front cabin"
+      },
+      {
+        "trigger_time": "00:52",
+        "trigger_time_sec": 52,
+        "response": "Now showing the rear cabin seating area.",
+        "trigger_type": "visual",
+        "event_description": "Front cabin to rear cabin",
+        "state_from": "front cabin",
+        "state_to": "rear cabin"
+      },
+      {
+        "trigger_time": "00:59",
+        "trigger_time_sec": 59,
+        "response": "Focus moved back to the front cabin's dashboard and console.",
+        "trigger_type": "visual",
+        "event_description": "Rear cabin to front cabin",
+        "state_from": "rear cabin",
+        "state_to": "front cabin"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 8.0,
+        "raw": "exterior",
+        "raw_full": "</Response> exterior",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "exterior",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 54.0,
+        "raw": "rear cabin",
+        "raw_full": "</Response> rear cabin",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "rear cabin",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 62.0,
+        "raw": "front cabin",
+        "raw_full": "</Response> front cabin",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "front cabin",
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 57,
+      "standby": 17,
+      "response": 3
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "instant_event_alert::IWquNO7pJ_Q::84": {
+    "id": "instant_event_alert::IWquNO7pJ_Q::84",
+    "video_id": "IWquNO7pJ_Q",
+    "task": "instant_event_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 267.51725,
+    "question": "Let me know when the artisan starts hammering.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "02:47",
+        "trigger_time_sec": 167,
+        "response": "The artisan is hammering now \u2014 sounds like they're shaping some metal.",
+        "trigger_type": "visual",
+        "event_description": "An artisan strikes a metal stamp with a hammer at 02:47."
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 62.0,
+        "raw": "The artisan is hammering a piece of metal.",
+        "raw_full": "</Response> The artisan is hammering a piece of metal.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 132.0,
+        "raw": "The artisan is hammering a piece of metal.",
+        "raw_full": "</Response> The artisan is hammering a piece of metal.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 141.0,
+        "raw": "The artisan is hammering a piece of metal.",
+        "raw_full": "</Response> The artisan is hammering a piece of metal.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 160.0,
+        "raw": "The artisan is hammering a piece of metal.",
+        "raw_full": "</Response> The artisan is hammering a piece of metal.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 167.0,
+        "raw": "The artisan is hammering a piece of metal.",
+        "raw_full": "</Response> The artisan is hammering a piece of metal.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 174.0,
+        "raw": "The artisan is hammering a piece of metal.",
+        "raw_full": "</Response> The artisan is hammering a piece of metal.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 183.0,
+        "raw": "The artisan is hammering a piece of metal.",
+        "raw_full": "</Response> The artisan is hammering a piece of metal.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 247,
+      "standby": 11,
+      "response": 11
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "instant_event_alert::KFpK0Z8FVyI::213": {
+    "id": "instant_event_alert::KFpK0Z8FVyI::213",
+    "video_id": "KFpK0Z8FVyI",
+    "task": "instant_event_alert",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 280.833333,
+    "question": "Let me know when the big fountain show starts outside.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "03:31",
+        "trigger_time_sec": 211,
+        "response": "The fountain show is starting now! Look at those water jets shooting up.",
+        "trigger_type": "visual",
+        "event_description": "The Dubai Fountain show begins with water jets shooting up at 03:31"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 31.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 79.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 114.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 127.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 139.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 153.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 162.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 171.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 177.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 184.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 198.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 205.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 212.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 218.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 224.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 235.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 242.0,
+        "raw": "The big fountain show is starting outside.",
+        "raw_full": "</Response> The big fountain show is starting outside.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 230,
+      "standby": 26,
+      "response": 26
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "snapshot_counting::Uy4viSMpQBA::111": {
+    "id": "snapshot_counting::Uy4viSMpQBA::111",
+    "video_id": "Uy4viSMpQBA",
+    "task": "snapshot_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 308.0,
+    "question": "When the camera reveals the river seating area, count how many watermelon-themed chairs are there.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "03:32",
+        "trigger_time_sec": 212,
+        "response": "Seating area revealed \u2014 I count 4 watermelon-themed chairs.",
+        "trigger_type": "visual",
+        "event_description": "The camera pans to show the river seating area at 03:32, revealing 4 watermelon-themed chairs.",
+        "count": 4
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 42.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 69.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 76.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 94.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 107.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 133.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 139.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 149.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 204.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 213.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 219.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 225.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 232.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 238.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 245.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 255.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 263.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 302.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 308.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 228,
+      "standby": 51,
+      "response": 30
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::cVsCAgSOHJw::252": {
+    "id": "cumulative_counting::cVsCAgSOHJw::252",
+    "video_id": "cVsCAgSOHJw",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 352.0517,
+    "question": "Count how many full-screen question cards appear on the screen during the interview.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "02:36",
+        "trigger_time_sec": 156,
+        "response": "The first question card just appeared, asking how he would describe the Leica community.",
+        "trigger_type": "visual",
+        "event_description": "First question card appears",
+        "count": 1
+      },
+      {
+        "trigger_time": "03:20",
+        "trigger_time_sec": 200,
+        "response": "That's the second question card, inquiring about the role of LHSA in the community.",
+        "trigger_type": "visual",
+        "event_description": "Second question card appears",
+        "count": 2
+      },
+      {
+        "trigger_time": "03:56",
+        "trigger_time_sec": 236,
+        "response": "The third question card is now visible, asking about Leica's relationship with Panasonic.",
+        "trigger_type": "visual",
+        "event_description": "Third question card appears",
+        "count": 3
+      },
+      {
+        "trigger_time": "04:55",
+        "trigger_time_sec": 295,
+        "response": "Here is the fourth question card, asking for final thoughts about Leica and its customers.",
+        "trigger_type": "visual",
+        "event_description": "Fourth question card appears",
+        "count": 4
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 11.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 156.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 201.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 236.0,
+        "raw": "6",
+        "raw_full": "</Response> 6",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 6,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 281.0,
+        "raw": "8",
+        "raw_full": "</Response> 8",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 8,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 293.0,
+        "raw": "9",
+        "raw_full": "</Response> 9",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 9,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 300.0,
+        "raw": "12",
+        "raw_full": "</Response> 12",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 12,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 321,
+      "standby": 20,
+      "response": 12
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "semantic_condition_alert::pvSVznXAbug::210": {
+    "id": "semantic_condition_alert::pvSVznXAbug::210",
+    "video_id": "pvSVznXAbug",
+    "task": "semantic_condition_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 120.9,
+    "question": "Alert me whenever you see a group of people performing an organized, synchronized fitness or wellness routine.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:18",
+        "trigger_time_sec": 18,
+        "response": "The group of runners is performing a synchronized warm-up routine, doing squats and stretches together in the square.",
+        "trigger_type": "visual",
+        "event_description": "Group of men performing synchronized squats and stretches during warm-up"
+      },
+      {
+        "trigger_time": "01:34",
+        "trigger_time_sec": 94,
+        "response": "A large group of elderly people in yellow shirts is practicing Tai Chi movements in perfect synchronization in the park.",
+        "trigger_type": "visual",
+        "event_description": "Large group of elderly people practicing Tai Chi in unison"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 13.0,
+        "raw": "A group of people is performing a synchronized fitness routine outdoors.",
+        "raw_full": "</Response> A group of people is performing a synchronized fitness routine outdoors.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 23.0,
+        "raw": "A group of people is jogging in unison down a paved street.",
+        "raw_full": "</Response> A group of people is jogging in unison down a paved street.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 31.0,
+        "raw": "A group of people is jogging in unison down a paved street.",
+        "raw_full": "</Response> A group of people is jogging in unison down a paved street.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 49.0,
+        "raw": "A group of people is jogging in unison down a paved street.",
+        "raw_full": "</Response> A group of people is jogging in unison down a paved street.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 73.0,
+        "raw": "A group of people is jogging in unison down a paved street.",
+        "raw_full": "</Response> A group of people is jogging in unison down a paved street.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 91.0,
+        "raw": "A group of people in yellow shirts is performing a synchronized fitness routine outdoors.",
+        "raw_full": "</Response> A group of people in yellow shirts is performing a synchronized fitness routine outdoors.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 104,
+      "standby": 9,
+      "response": 9
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "snapshot_counting::4JwMlFMzh5Y::154": {
+    "id": "snapshot_counting::4JwMlFMzh5Y::154",
+    "video_id": "4JwMlFMzh5Y",
+    "task": "snapshot_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 200.64,
+    "question": "When the narrator says there is usually more than one mouse, count how many mice are on the screen.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:19",
+        "trigger_time_sec": 19,
+        "response": "Narrator mentioned multiple mice \u2014 I count 2 mice on screen.",
+        "trigger_type": "visual+speech",
+        "event_description": "Narrator says 'more than one mouse' at 00:17, 2 mice visible",
+        "count": 2
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 20.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 26.0,
+        "raw": "10",
+        "raw_full": "</Response> 10",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 10,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 32.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 49.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 61.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 74.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 129.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 135.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 149.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 162.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 168.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 175.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 197.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 160,
+      "standby": 23,
+      "response": 19
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::2_gFqUYH--0::28": {
+    "id": "cumulative_counting::2_gFqUYH--0::28",
+    "video_id": "2_gFqUYH--0",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 106.523083,
+    "question": "Count how many times Sabrina presents something to the camera by holding it up.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:27",
+        "trigger_time_sec": 27,
+        "response": "Sabrina just held up a red university t-shirt for the camera.",
+        "trigger_type": "visual",
+        "event_description": "Holds up red ISU t-shirt",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:44",
+        "trigger_time_sec": 44,
+        "response": "She's now showing her journals and a water bottle to the audience.",
+        "trigger_type": "visual",
+        "event_description": "Holds up journals and water bottle",
+        "count": 2
+      },
+      {
+        "trigger_time": "00:49",
+        "trigger_time_sec": 49,
+        "response": "There's the GoPro camera she's holding up to the lens.",
+        "trigger_type": "visual",
+        "event_description": "Holds up GoPro camera",
+        "count": 3
+      },
+      {
+        "trigger_time": "00:57",
+        "trigger_time_sec": 57,
+        "response": "She's holding up two letters from home to show everyone.",
+        "trigger_type": "visual",
+        "event_description": "Holds up letters",
+        "count": 4
+      },
+      {
+        "trigger_time": "01:05",
+        "trigger_time_sec": 65,
+        "response": "She just picked up her dog, Hazel, to show her off.",
+        "trigger_type": "visual",
+        "event_description": "Holds up dog",
+        "count": 5
+      },
+      {
+        "trigger_time": "01:24",
+        "trigger_time_sec": 84,
+        "response": "She held up her dog. ",
+        "trigger_type": "speech",
+        "event_description": "Holds up world map",
+        "count": 6
+      },
+      {
+        "trigger_time": "01:44",
+        "trigger_time_sec": 104,
+        "response": "She's holding up a large world map to close the video.",
+        "trigger_type": "visual",
+        "event_description": "",
+        "count": 7
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 22.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 37.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 43.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 49.0,
+        "raw": "7",
+        "raw_full": "</Response> 7",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 7,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 77.0,
+        "raw": "8",
+        "raw_full": "</Response> 8",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 8,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 85.0,
+        "raw": "10",
+        "raw_full": "</Response> 10",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 10,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 102.0,
+        "raw": "11",
+        "raw_full": "</Response> 11",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 11,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 83,
+      "standby": 14,
+      "response": 11
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::ZIdFAGJrlCw::216": {
+    "id": "dedup_counting::ZIdFAGJrlCw::216",
+    "video_id": "ZIdFAGJrlCw",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 296.4,
+    "question": "Count how many different locations the Porsche Cayenne Coupe is filmed in throughout the video.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:12",
+        "trigger_time_sec": 12,
+        "response": "First location \u2014 the car is shown in a dark, stylized garage studio environment.",
+        "trigger_type": "visual",
+        "event_description": "Porsche Cayenne Coupe first shown in a garage studio",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:29",
+        "trigger_time_sec": 29,
+        "response": "Second location \u2014 the vehicle is now driving along a scenic coastal road with mountains.",
+        "trigger_type": "visual",
+        "event_description": "Car first shown driving on a coastal mountain road",
+        "count": 2
+      },
+      {
+        "trigger_time": "02:42",
+        "trigger_time_sec": 162,
+        "response": "Third location \u2014 a new setting featuring the car driving across a long bridge over water.",
+        "trigger_type": "visual",
+        "event_description": "Car first shown driving across a bridge over water",
+        "count": 3
+      },
+      {
+        "trigger_time": "02:58",
+        "trigger_time_sec": 178,
+        "response": "Fourth location \u2014 the car is seen driving through an urban street lined with palm trees.",
+        "trigger_type": "visual",
+        "event_description": "Car first shown driving on an urban street with palm trees",
+        "count": 4
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 13.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 41.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 109.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 141.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 160.0,
+        "raw": "6",
+        "raw_full": "</Response> 6",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 6,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 171.0,
+        "raw": "8",
+        "raw_full": "</Response> 8",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 8,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 182.0,
+        "raw": "11",
+        "raw_full": "</Response> 11",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 11,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 266,
+      "standby": 20,
+      "response": 11
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::q__k5o5SgT8::51": {
+    "id": "realtime_state_monitor::q__k5o5SgT8::51",
+    "video_id": "q__k5o5SgT8",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 164.466667,
+    "question": "Monitor whether the person is currently inside an elevator or in the building's hallways/lobby.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:22",
+        "trigger_time_sec": 22,
+        "response": "Entered the first elevator from the hallway.",
+        "trigger_type": "visual",
+        "event_description": "hallway to elevator",
+        "state_from": "hallway or lobby",
+        "state_to": "inside elevator"
+      },
+      {
+        "trigger_time": "01:27",
+        "trigger_time_sec": 87,
+        "response": "Exited the elevator and is now in the hallway.",
+        "trigger_type": "visual",
+        "event_description": "elevator to hallway",
+        "state_from": "inside elevator",
+        "state_to": "hallway or lobby"
+      },
+      {
+        "trigger_time": "01:45",
+        "trigger_time_sec": 105,
+        "response": "Moved from the hallway into a different elevator.",
+        "trigger_type": "visual",
+        "event_description": "hallway to elevator",
+        "state_from": "hallway or lobby",
+        "state_to": "inside elevator"
+      },
+      {
+        "trigger_time": "02:34",
+        "trigger_time_sec": 154,
+        "response": "Left the elevator and entered the lobby.",
+        "trigger_type": "visual",
+        "event_description": "elevator to lobby",
+        "state_from": "inside elevator",
+        "state_to": "hallway or lobby"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 63.0,
+        "raw": "inside elevator",
+        "raw_full": "</Response> inside elevator",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "inside elevator",
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 156,
+      "standby": 8,
+      "response": 1
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "instant_event_alert::1dikAGqQ3hs::267": {
+    "id": "instant_event_alert::1dikAGqQ3hs::267",
+    "video_id": "1dikAGqQ3hs",
+    "task": "instant_event_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 186.6865,
+    "question": "Let me know when there's a helicopter around.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "02:14",
+        "trigger_time_sec": 134,
+        "response": "An NYPD helicopter is flying over the East River now.",
+        "trigger_type": "visual",
+        "event_description": "An NYPD helicopter appears in the frame and its sound becomes audible at 02:12."
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 27.0,
+        "raw": "A helicopter is visible in the sky near the bridge.",
+        "raw_full": "</Response> A helicopter is visible in the sky near the bridge.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 135.0,
+        "raw": "A helicopter is flying low over the water near a bridge.",
+        "raw_full": "</Response> A helicopter is flying low over the water near a bridge.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 156.0,
+        "raw": "A helicopter is flying low over the water near a bridge.",
+        "raw_full": "</Response> A helicopter is flying low over the water near a bridge.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 162.0,
+        "raw": "A helicopter is flying low over the water near a bridge.",
+        "raw_full": "</Response> A helicopter is flying low over the water near a bridge.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 170.0,
+        "raw": "A helicopter is flying low over the water near a bridge.",
+        "raw_full": "</Response> A helicopter is flying low over the water near a bridge.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 172,
+      "standby": 8,
+      "response": 8
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "semantic_condition_alert::GvBRNnsucao::260": {
+    "id": "semantic_condition_alert::GvBRNnsucao::260",
+    "video_id": "GvBRNnsucao",
+    "task": "semantic_condition_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 162.96,
+    "question": "Let me know whenever the woman visits a location of historical or royal significance during her tour.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "01:12",
+        "trigger_time_sec": 72,
+        "response": "The woman is visiting the Bang Pa-In Royal Palace, an official site of Thai royal history.",
+        "trigger_type": "visual",
+        "event_description": "Woman visits Bang Pa-In Royal Palace"
+      },
+      {
+        "trigger_time": "01:43",
+        "trigger_time_sec": 103,
+        "response": "She has reached the Wat Mahathat ruins, a protected historical site featuring ancient Buddhist architecture.",
+        "trigger_type": "visual",
+        "event_description": "Woman explores Wat Mahathat ruins"
+      },
+      {
+        "trigger_time": "02:06",
+        "trigger_time_sec": 126,
+        "response": "The woman is exploring the Wat Chaiwatthanaram ruins, a major historical temple complex in Ayutthaya.",
+        "trigger_type": "visual",
+        "event_description": "Woman visits Wat Chaiwatthanaram ruins"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 12.0,
+        "raw": "The woman is walking down a long, well-lit hotel corridor with decorative wall art, which is a location of",
+        "raw_full": "</Response> The woman is walking down a long, well-lit hotel corridor with decorative wall art, which is a location of",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 24.0,
+        "raw": "The woman is standing in a spacious, well-lit hotel lobby with a large, ornate chandelier, which",
+        "raw_full": "</Response> The woman is standing in a spacious, well-lit hotel lobby with a large, ornate chandelier, which",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 35.0,
+        "raw": "The woman is sitting in the back seat of a yellow and green taxi, which is a location of historical or royal",
+        "raw_full": "</Response> The woman is sitting in the back seat of a yellow and green taxi, which is a location of historical or royal",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 78.0,
+        "raw": "The woman is walking past a group of soldiers in front of a large, white, ornate building, which is",
+        "raw_full": "</Response> The woman is walking past a group of soldiers in front of a large, white, ornate building, which is",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 104.0,
+        "raw": "The woman is walking past ancient stone ruins with intricate carvings, which is a location of historical or royal significance",
+        "raw_full": "</Response> The woman is walking past ancient stone ruins with intricate carvings, which is a location of historical or royal significance",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 111.0,
+        "raw": "The woman is walking past ancient stone ruins with intricate carvings, which is a location of historical or royal significance",
+        "raw_full": "</Response> The woman is walking past ancient stone ruins with intricate carvings, which is a location of historical or royal significance",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 128.0,
+        "raw": "The woman is walking past ancient stone ruins with intricate carvings, which is a location of historical or royal significance",
+        "raw_full": "</Response> The woman is walking past ancient stone ruins with intricate carvings, which is a location of historical or royal significance",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 131,
+      "standby": 25,
+      "response": 8
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::Uu1mGBeAQPg::182": {
+    "id": "dedup_counting::Uu1mGBeAQPg::182",
+    "video_id": "Uu1mGBeAQPg",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 464.84,
+    "question": "Count how many different locations the vlogger actually visits and films at throughout this video.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:01",
+        "trigger_time_sec": 1,
+        "response": "First location \u2014 the vlogger begins the video inside a cluttered garage.",
+        "trigger_type": "visual",
+        "event_description": "Vlogger first shown inside the garage",
+        "count": 1
+      },
+      {
+        "trigger_time": "05:05",
+        "trigger_time_sec": 305,
+        "response": "Second location \u2014 he moves outside to a residential street where his car is parked.",
+        "trigger_type": "visual",
+        "event_description": "Vlogger first shown outside on the street",
+        "count": 2
+      },
+      {
+        "trigger_time": "06:18",
+        "trigger_time_sec": 378,
+        "response": "Third location \u2014 the vlogger is now shown in his bedroom during the editing process.",
+        "trigger_type": "visual",
+        "event_description": "Vlogger first shown in his bedroom",
+        "count": 3
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 303.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 309.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 315.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 324.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 379.0,
+        "raw": "6",
+        "raw_full": "</Response> 6",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 6,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 403.0,
+        "raw": "7",
+        "raw_full": "</Response> 7",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 7,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 444,
+      "standby": 15,
+      "response": 7
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::2a0O3-5Fpyw::8": {
+    "id": "realtime_state_monitor::2a0O3-5Fpyw::8",
+    "video_id": "2a0O3-5Fpyw",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 449.541667,
+    "question": "Monitor the scene's location and update me whenever the setting changes.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:08",
+        "trigger_time_sec": 8,
+        "response": "Moved from the park to a building exterior.",
+        "trigger_type": "visual",
+        "event_description": "Park to building",
+        "state_from": "park",
+        "state_to": "building exterior"
+      },
+      {
+        "trigger_time": "00:16",
+        "trigger_time_sec": 16,
+        "response": "Setting changed from the building to a wooded trail.",
+        "trigger_type": "visual+sound",
+        "event_description": "Building to trail",
+        "state_from": "building exterior",
+        "state_to": "wooded trail"
+      },
+      {
+        "trigger_time": "00:39",
+        "trigger_time_sec": 39,
+        "response": "The location is now a rocky lake shore.",
+        "trigger_type": "visual",
+        "event_description": "Trail to lake shore",
+        "state_from": "wooded trail",
+        "state_to": "rocky lake shore"
+      },
+      {
+        "trigger_time": "06:51",
+        "trigger_time_sec": 411,
+        "response": "Switched to a paved road for a demonstration.",
+        "trigger_type": "visual",
+        "event_description": "Lake shore to road",
+        "state_from": "rocky lake shore",
+        "state_to": "paved road"
+      },
+      {
+        "trigger_time": "07:02",
+        "trigger_time_sec": 422,
+        "response": "Returned to the lake shore for the conclusion.",
+        "trigger_type": "visual",
+        "event_description": "Road to lake shore",
+        "state_from": "paved road",
+        "state_to": "rocky lake shore"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 2.0,
+        "raw": "park",
+        "raw_full": "</Response> park",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "park",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 21.0,
+        "raw": "wooded trail",
+        "raw_full": "</Response> wooded trail",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "wooded trail",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 29.0,
+        "raw": "rocky lake shore",
+        "raw_full": "</Response> rocky lake shore",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "rocky lake shore",
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 437,
+      "standby": 10,
+      "response": 4
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::3rK_AhbGmHs::38": {
+    "id": "cumulative_counting::3rK_AhbGmHs::38",
+    "video_id": "3rK_AhbGmHs",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 241.532958,
+    "question": "Count how many times the refrigerator appears in the video.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:18",
+        "trigger_time_sec": 18,
+        "response": "The refrigerator appeared for the first time. ",
+        "trigger_type": "visual",
+        "event_description": "Hand points toy gun from locker",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:46",
+        "trigger_time_sec": 46,
+        "response": "The refrigerator appeared for the second time. ",
+        "trigger_type": "visual",
+        "event_description": "Matthew points toward the door",
+        "count": 2
+      },
+      {
+        "trigger_time": "01:16",
+        "trigger_time_sec": 76,
+        "response": "The refrigerator appeared for the third time. ",
+        "trigger_type": "visual",
+        "event_description": "Ryan points at the dishes",
+        "count": 3
+      },
+      {
+        "trigger_time": "02:43",
+        "trigger_time_sec": 163,
+        "response": "The refrigerator appeared for the fourth time. ",
+        "trigger_type": "visual",
+        "event_description": "Ryan points finger up",
+        "count": 4
+      },
+      {
+        "trigger_time": "03:44",
+        "trigger_time_sec": 224,
+        "response": "The refrigerator appeared for the fifth time. ",
+        "trigger_type": "visual",
+        "event_description": "Ryan points finger up again",
+        "count": 5
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 15.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 23.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 45.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 75.0,
+        "raw": "6",
+        "raw_full": "</Response> 6",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 6,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 87.0,
+        "raw": "8",
+        "raw_full": "</Response> 8",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 8,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 160.0,
+        "raw": "9",
+        "raw_full": "</Response> 9",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 9,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 166.0,
+        "raw": "11",
+        "raw_full": "</Response> 11",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 11,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 172.0,
+        "raw": "13",
+        "raw_full": "</Response> 13",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 13,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 178.0,
+        "raw": "15",
+        "raw_full": "</Response> 15",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 15,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 185.0,
+        "raw": "17",
+        "raw_full": "</Response> 17",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 17,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 196.0,
+        "raw": "19",
+        "raw_full": "</Response> 19",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 19,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 202.0,
+        "raw": "21",
+        "raw_full": "</Response> 21",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 21,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 208.0,
+        "raw": "23",
+        "raw_full": "</Response> 23",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 23,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 214.0,
+        "raw": "25",
+        "raw_full": "</Response> 25",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 25,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 220.0,
+        "raw": "27",
+        "raw_full": "</Response> 27",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 27,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 228.0,
+        "raw": "31",
+        "raw_full": "</Response> 31",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 31,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 180,
+      "standby": 31,
+      "response": 32
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "snapshot_counting::XbpxMJ_Mz8M::197": {
+    "id": "snapshot_counting::XbpxMJ_Mz8M::197",
+    "video_id": "XbpxMJ_Mz8M",
+    "task": "snapshot_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 67.233833,
+    "question": "When the woman sticks the pink Post-it note to the white surface, count the total number of notes visible on that surface.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:41",
+        "trigger_time_sec": 41,
+        "response": "Note stuck \u2014 I count 4 Post-it notes on the surface.",
+        "trigger_type": "visual",
+        "event_description": "At 00:41, Nicole finishes sticking a fourth note ('Chicken Arms') to the board, joining three others already there.",
+        "count": 4
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 42.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 49.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 57,
+      "standby": 9,
+      "response": 2
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::A2yg51yht0c::72": {
+    "id": "cumulative_counting::A2yg51yht0c::72",
+    "video_id": "A2yg51yht0c",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 183.633333,
+    "question": "Count how many times the website \u201cwww.saisamithi.com\u201d appears in the video.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:53",
+        "trigger_time_sec": 53,
+        "response": "The website appeared for the first time. ",
+        "trigger_type": "visual",
+        "event_description": "First line of the Guru shloka is recited",
+        "count": 1
+      },
+      {
+        "trigger_time": "03:03",
+        "trigger_time_sec": 183,
+        "response": "The website appeared for the second time. ",
+        "trigger_type": "visual",
+        "event_description": "Second line of the Guru shloka is recited",
+        "count": 2
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 51.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 181.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 177,
+      "standby": 4,
+      "response": 4
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::RThFUxN_PG4::157": {
+    "id": "dedup_counting::RThFUxN_PG4::157",
+    "video_id": "RThFUxN_PG4",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 163.830333,
+    "question": "Count how many different types of surfaces or objects a queen ant is shown crawling or resting on.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:17",
+        "trigger_time_sec": 17,
+        "response": "First surface \u2014 a queen ant is seen crawling on a light gray concrete walkway.",
+        "trigger_type": "visual",
+        "event_description": "Queen ant first shown on concrete",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:38",
+        "trigger_time_sec": 38,
+        "response": "Second surface \u2014 the camera cuts to a queen ant maneuvering through blades of green grass.",
+        "trigger_type": "visual",
+        "event_description": "Queen ant first shown in grass",
+        "count": 2
+      },
+      {
+        "trigger_time": "01:22",
+        "trigger_time_sec": 82,
+        "response": "Third surface \u2014 a winged queen ant is perched on a bright blue garden hose.",
+        "trigger_type": "visual",
+        "event_description": "Queen ant first shown on blue hose",
+        "count": 3
+      },
+      {
+        "trigger_time": "01:38",
+        "trigger_time_sec": 98,
+        "response": "Fourth surface \u2014 a queen ant is shown resting on the green leaves of a bush.",
+        "trigger_type": "visual",
+        "event_description": "Queen ant first shown on leaves",
+        "count": 4
+      },
+      {
+        "trigger_time": "01:52",
+        "trigger_time_sec": 112,
+        "response": "Fifth surface \u2014 a queen ant crawls along a white, painted wooden surface.",
+        "trigger_type": "visual",
+        "event_description": "Queen ant first shown on white wooden surface",
+        "count": 5
+      },
+      {
+        "trigger_time": "02:13",
+        "trigger_time_sec": 133,
+        "response": "Sixth object \u2014 a queen ant is perched on the end of a wooden chopstick.",
+        "trigger_type": "visual",
+        "event_description": "Queen ant first shown on wooden chopstick",
+        "count": 6
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 22.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 35.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 49.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 63.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 75.0,
+        "raw": "6",
+        "raw_full": "</Response> 6",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 6,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 113.0,
+        "raw": "7",
+        "raw_full": "</Response> 7",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 7,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 133.0,
+        "raw": "8",
+        "raw_full": "</Response> 8",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 8,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 138,
+      "standby": 19,
+      "response": 8
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::AD5MFhTOQp0::251": {
+    "id": "realtime_state_monitor::AD5MFhTOQp0::251",
+    "video_id": "AD5MFhTOQp0",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 85.633333,
+    "question": "Monitor the setting of the apartment tour and update me whenever it transitions between indoor and outdoor spaces.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:30",
+        "trigger_time_sec": 30,
+        "response": "Moved from the outdoor grounds into the indoor business center.",
+        "trigger_type": "visual",
+        "event_description": "Outdoor grounds to indoor business center",
+        "state_from": "outdoor",
+        "state_to": "indoor"
+      },
+      {
+        "trigger_time": "00:35",
+        "trigger_time_sec": 35,
+        "response": "Transitioned from the indoor fitness center back to the outdoor patio.",
+        "trigger_type": "visual",
+        "event_description": "Indoor fitness center to outdoor patio",
+        "state_from": "indoor",
+        "state_to": "outdoor"
+      },
+      {
+        "trigger_time": "00:49",
+        "trigger_time_sec": 49,
+        "response": "Moved from the outdoor pool gate into the indoor living room.",
+        "trigger_type": "visual",
+        "event_description": "Outdoor pool gate to indoor living room",
+        "state_from": "outdoor",
+        "state_to": "indoor"
+      },
+      {
+        "trigger_time": "00:58",
+        "trigger_time_sec": 58,
+        "response": "Transitioned from the indoor bedroom back to the outdoor building exterior.",
+        "trigger_type": "visual",
+        "event_description": "Indoor bedroom to outdoor exterior",
+        "state_from": "indoor",
+        "state_to": "outdoor"
+      },
+      {
+        "trigger_time": "01:02",
+        "trigger_time_sec": 62,
+        "response": "Moved from the outdoor exterior into the indoor dining area.",
+        "trigger_type": "visual",
+        "event_description": "Outdoor exterior to indoor dining area",
+        "state_from": "outdoor",
+        "state_to": "indoor"
+      },
+      {
+        "trigger_time": "01:12",
+        "trigger_time_sec": 72,
+        "response": "Transitioned from the indoor kitchen back to the outdoor apartment grounds.",
+        "trigger_type": "visual",
+        "event_description": "Indoor kitchen to outdoor grounds",
+        "state_from": "indoor",
+        "state_to": "outdoor"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 50.0,
+        "raw": "indoor",
+        "raw_full": "</Response> indoor",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "indoor",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 60.0,
+        "raw": "outdoor",
+        "raw_full": "</Response> outdoor",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "outdoor",
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 79,
+      "standby": 5,
+      "response": 3
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "instant_event_alert::V9Kl1FK8fUU::223": {
+    "id": "instant_event_alert::V9Kl1FK8fUU::223",
+    "video_id": "V9Kl1FK8fUU",
+    "task": "instant_event_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 182.056875,
+    "question": "Let me know when the students start applauding.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "02:16",
+        "trigger_time_sec": 136,
+        "response": "The students are applauding now.",
+        "trigger_type": "visual",
+        "event_description": "A group of students in a classroom begins to applaud at 02:16."
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 49.0,
+        "raw": "The students are applauding.",
+        "raw_full": "</Response> The students are applauding.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 181,
+      "standby": 1,
+      "response": 1
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "semantic_condition_alert::YnUdAck_oM0::261": {
+    "id": "semantic_condition_alert::YnUdAck_oM0::261",
+    "video_id": "YnUdAck_oM0",
+    "task": "semantic_condition_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 55.355355,
+    "question": "Alert me whenever the Korean text on screen uses gaming slang or hyperbolic metaphors to describe the gameplay performance or the player's skill.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:08",
+        "trigger_time_sec": 8,
+        "response": "The text uses 'crazy' (\ubbf8\ucce4\ub2e4\ub9ac) to describe the control ability, which is a common hyperbolic gaming slang.",
+        "trigger_type": "visual",
+        "event_description": "Text 'crazy' describes control ability"
+      },
+      {
+        "trigger_time": "00:20",
+        "trigger_time_sec": 20,
+        "response": "It claims the mouse is 'science' (\uacfc\ud559\uc785\ub2c8\ub2e4), a metaphorical way of saying its precision is an undeniable fact.",
+        "trigger_type": "visual",
+        "event_description": "Text 'science' describes mouse precision"
+      },
+      {
+        "trigger_time": "00:25",
+        "trigger_time_sec": 25,
+        "response": "The caption mentions 'massacring commoners' (\uc591\ubbfc\ud559\uc0b4), a slang term for dominating less skilled players.",
+        "trigger_type": "visual",
+        "event_description": "Text 'massacring commoners' describes dominating gameplay"
+      },
+      {
+        "trigger_time": "00:32",
+        "trigger_time_sec": 32,
+        "response": "The term 'honey' (\uafc0) is used to describe the ease of getting kills, which is Korean gaming slang.",
+        "trigger_type": "visual",
+        "event_description": "Text 'honey' describes easy kills"
+      },
+      {
+        "trigger_time": "00:36",
+        "trigger_time_sec": 36,
+        "response": "It describes the play as 'god-tier' (\ucc9c\uc0c1\uacc4), a common hyperbolic gaming metaphor for high-level skill.",
+        "trigger_type": "visual",
+        "event_description": "Text 'god-tier' describes high skill level"
+      },
+      {
+        "trigger_time": "00:41",
+        "trigger_time_sec": 41,
+        "response": "The efficiency is called 'bug-level' (\ubc84\uadf8\uc218\uc900), a metaphor implying the performance is so good it seems like a glitch.",
+        "trigger_type": "visual",
+        "event_description": "Text 'bug-level' describes extreme efficiency"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 5.0,
+        "raw": "The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "raw_full": "</Response> The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 12.0,
+        "raw": "The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "raw_full": "</Response> The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 18.0,
+        "raw": "The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "raw_full": "</Response> The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 25.0,
+        "raw": "The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "raw_full": "</Response> The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 32.0,
+        "raw": "The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "raw_full": "</Response> The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 38.0,
+        "raw": "The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "raw_full": "</Response> The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 46.0,
+        "raw": "The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "raw_full": "</Response> The Korean text on screen uses gaming slang to describe the gameplay performance.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 29,
+      "standby": 14,
+      "response": 13
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "snapshot_counting::HAFLLtAcRKY::153": {
+    "id": "snapshot_counting::HAFLLtAcRKY::153",
+    "video_id": "HAFLLtAcRKY",
+    "task": "snapshot_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 53.04,
+    "question": "When the video moves outside to the pool area, count the lounge chairs on the deck.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:24",
+        "trigger_time_sec": 24,
+        "response": "Pool area shown \u2014 I count 4 lounge chairs on the deck.",
+        "trigger_type": "visual",
+        "event_description": "The scene transitions to the backyard pool area at 00:22, showing 4 lounge chairs.",
+        "count": 4
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 25.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 33.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 42,
+      "standby": 6,
+      "response": 6
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::VGW4Fp3JEns::183": {
+    "id": "dedup_counting::VGW4Fp3JEns::183",
+    "video_id": "VGW4Fp3JEns",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 228.2,
+    "question": "Count how many different kitchen tools or appliances (excluding bowls) the host actively uses to prepare the cookies.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:35",
+        "trigger_time_sec": 35,
+        "response": "First tool \u2014 a purple spatula is used to scrape butter from a small bowl.",
+        "trigger_type": "visual",
+        "event_description": "Host uses a purple spatula",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:42",
+        "trigger_time_sec": 42,
+        "response": "Second tool \u2014 the host uses a wire whisk to blend the butter and sugar.",
+        "trigger_type": "visual",
+        "event_description": "Host uses a wire whisk",
+        "count": 2
+      },
+      {
+        "trigger_time": "02:02",
+        "trigger_time_sec": 122,
+        "response": "Third tool \u2014 she uses a metal spoon to mix the cinnamon and sugar coating.",
+        "trigger_type": "visual",
+        "event_description": "Host uses a metal spoon",
+        "count": 3
+      },
+      {
+        "trigger_time": "02:36",
+        "trigger_time_sec": 156,
+        "response": "Fourth tool \u2014 a baking tray is used to hold the cookie dough balls.",
+        "trigger_type": "visual",
+        "event_description": "Host uses a baking tray",
+        "count": 4
+      },
+      {
+        "trigger_time": "03:20",
+        "trigger_time_sec": 200,
+        "response": "Fifth tool \u2014 the host uses the oven to bake the prepared cookies.",
+        "trigger_type": "visual",
+        "event_description": "Host uses the oven",
+        "count": 5
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 61.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 222,
+      "standby": 6,
+      "response": 1
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::3PSDRMdp2Yc::98": {
+    "id": "realtime_state_monitor::3PSDRMdp2Yc::98",
+    "video_id": "3PSDRMdp2Yc",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 325.591933,
+    "question": "Monitor the setting of the video and let me know whenever it switches between indoors and outdoors.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:28",
+        "trigger_time_sec": 28,
+        "response": "The setting switched from outdoors to indoors.",
+        "trigger_type": "visual",
+        "event_description": "outdoors to indoors",
+        "state_from": "outdoors",
+        "state_to": "indoors"
+      },
+      {
+        "trigger_time": "01:36",
+        "trigger_time_sec": 96,
+        "response": "The scene transitioned from indoors to outdoors.",
+        "trigger_type": "visual",
+        "event_description": "indoors to outdoors",
+        "state_from": "indoors",
+        "state_to": "outdoors"
+      },
+      {
+        "trigger_time": "01:51",
+        "trigger_time_sec": 111,
+        "response": "Moved from an outdoor scene back indoors.",
+        "trigger_type": "visual",
+        "event_description": "outdoors to indoors",
+        "state_from": "outdoors",
+        "state_to": "indoors"
+      },
+      {
+        "trigger_time": "02:54",
+        "trigger_time_sec": 174,
+        "response": "Transitioned from indoors to an outdoor parking lot.",
+        "trigger_type": "visual",
+        "event_description": "indoors to outdoors",
+        "state_from": "indoors",
+        "state_to": "outdoors"
+      },
+      {
+        "trigger_time": "03:06",
+        "trigger_time_sec": 186,
+        "response": "The setting is now indoors again.",
+        "trigger_type": "visual",
+        "event_description": "outdoors to indoors",
+        "state_from": "outdoors",
+        "state_to": "indoors"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 75.0,
+        "raw": "indoors",
+        "raw_full": "</Response> indoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "indoors",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 122.0,
+        "raw": "outdoors",
+        "raw_full": "</Response> outdoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "outdoors",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 146.0,
+        "raw": "indoors",
+        "raw_full": "</Response> indoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "indoors",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 161.0,
+        "raw": "outdoors",
+        "raw_full": "</Response> outdoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "outdoors",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 170.0,
+        "raw": "indoors",
+        "raw_full": "</Response> indoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "indoors",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 176.0,
+        "raw": "outdoors",
+        "raw_full": "</Response> outdoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "outdoors",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 188.0,
+        "raw": "indoors",
+        "raw_full": "</Response> indoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "indoors",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 247.0,
+        "raw": "outdoors",
+        "raw_full": "</Response> outdoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "outdoors",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 259.0,
+        "raw": "outdoors",
+        "raw_full": "</Response> outdoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "outdoors",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 288.0,
+        "raw": "outdoors",
+        "raw_full": "</Response> outdoors",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "outdoors",
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 287,
+      "standby": 25,
+      "response": 15
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::BCKpVVtJexc::71": {
+    "id": "cumulative_counting::BCKpVVtJexc::71",
+    "video_id": "BCKpVVtJexc",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 354.466667,
+    "question": "Count how many times a fish is released back into the water.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "01:09",
+        "trigger_time_sec": 69,
+        "response": "The host just released the first bass of the day back into the lake.",
+        "trigger_type": "visual",
+        "event_description": "Host releases first bass",
+        "count": 1
+      },
+      {
+        "trigger_time": "01:32",
+        "trigger_time_sec": 92,
+        "response": "A second small bass is safely returned to the water.",
+        "trigger_type": "visual",
+        "event_description": "Host releases small bass",
+        "count": 2
+      },
+      {
+        "trigger_time": "01:47",
+        "trigger_time_sec": 107,
+        "response": "That's the third release, keeping the 'catch and release' spirit alive.",
+        "trigger_type": "visual",
+        "event_description": "Host releases another bass",
+        "count": 3
+      },
+      {
+        "trigger_time": "02:22",
+        "trigger_time_sec": 142,
+        "response": "Another small bass is released back into the calm lake.",
+        "trigger_type": "visual",
+        "event_description": "Host releases fourth bass",
+        "count": 4
+      },
+      {
+        "trigger_time": "02:32",
+        "trigger_time_sec": 152,
+        "response": "The host releases the bass he caught under the bridge.",
+        "trigger_type": "visual",
+        "event_description": "Host releases bass under bridge",
+        "count": 5
+      },
+      {
+        "trigger_time": "03:08",
+        "trigger_time_sec": 188,
+        "response": "Joe carefully lets his big catch go back into the river.",
+        "trigger_type": "visual",
+        "event_description": "Joe releases large bass",
+        "count": 6
+      },
+      {
+        "trigger_time": "04:48",
+        "trigger_time_sec": 288,
+        "response": "Carla releases her small bass into the murky water.",
+        "trigger_type": "visual",
+        "event_description": "Carla releases small bass",
+        "count": 7
+      },
+      {
+        "trigger_time": "04:53",
+        "trigger_time_sec": 293,
+        "response": "The group releases another fish into the water near the trash.",
+        "trigger_type": "visual",
+        "event_description": "Group releases fish",
+        "count": 8
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 50.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 63.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 74.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 91.0,
+        "raw": "6",
+        "raw_full": "</Response> 6",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 6,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 99.0,
+        "raw": "8",
+        "raw_full": "</Response> 8",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 8,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 107.0,
+        "raw": "10",
+        "raw_full": "</Response> 10",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 10,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 116.0,
+        "raw": "12",
+        "raw_full": "</Response> 12",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 12,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 124.0,
+        "raw": "15",
+        "raw_full": "</Response> 15",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 15,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 130.0,
+        "raw": "17",
+        "raw_full": "</Response> 17",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 17,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 138.0,
+        "raw": "20",
+        "raw_full": "</Response> 20",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 20,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 150.0,
+        "raw": "22",
+        "raw_full": "</Response> 22",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 22,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 160.0,
+        "raw": "24",
+        "raw_full": "</Response> 24",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 24,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 177.0,
+        "raw": "26",
+        "raw_full": "</Response> 26",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 26,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 186.0,
+        "raw": "28",
+        "raw_full": "</Response> 28",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 28,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 193.0,
+        "raw": "30",
+        "raw_full": "</Response> 30",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 30,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 202.0,
+        "raw": "32",
+        "raw_full": "</Response> 32",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 32,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 211.0,
+        "raw": "33",
+        "raw_full": "</Response> 33",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 33,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 217.0,
+        "raw": "35",
+        "raw_full": "</Response> 35",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 35,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 230.0,
+        "raw": "37",
+        "raw_full": "</Response> 37",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 37,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 238.0,
+        "raw": "39",
+        "raw_full": "</Response> 39",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 39,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 252.0,
+        "raw": "41",
+        "raw_full": "</Response> 41",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 41,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 260.0,
+        "raw": "42",
+        "raw_full": "</Response> 42",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 42,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 266.0,
+        "raw": "43",
+        "raw_full": "</Response> 43",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 43,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 272.0,
+        "raw": "45",
+        "raw_full": "</Response> 45",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 45,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 279.0,
+        "raw": "47",
+        "raw_full": "</Response> 47",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 47,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 285.0,
+        "raw": "49",
+        "raw_full": "</Response> 49",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 49,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 291.0,
+        "raw": "51",
+        "raw_full": "</Response> 51",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 51,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 299.0,
+        "raw": "53",
+        "raw_full": "</Response> 53",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 53,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 307.0,
+        "raw": "55",
+        "raw_full": "</Response> 55",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 55,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 314.0,
+        "raw": "57",
+        "raw_full": "</Response> 57",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 57,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 320.0,
+        "raw": "59",
+        "raw_full": "</Response> 59",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 59,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 326.0,
+        "raw": "61",
+        "raw_full": "</Response> 61",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 61,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 333.0,
+        "raw": "63",
+        "raw_full": "</Response> 63",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 63,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 339.0,
+        "raw": "65",
+        "raw_full": "</Response> 65",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 65,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 347.0,
+        "raw": "67",
+        "raw_full": "</Response> 67",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 67,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 198,
+      "standby": 89,
+      "response": 68
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::C3Wx2o4LZko::79": {
+    "id": "cumulative_counting::C3Wx2o4LZko::79",
+    "video_id": "C3Wx2o4LZko",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 57.457457,
+    "question": "Count how many legendary tribes are introduced.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:22",
+        "trigger_time_sec": 22,
+        "response": "The Spartans are the first tribe to be introduced.",
+        "trigger_type": "visual",
+        "event_description": "Introduction of the Spartan tribe",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:26",
+        "trigger_time_sec": 26,
+        "response": "That's the second tribe, the Ninjas, appearing now.",
+        "trigger_type": "visual",
+        "event_description": "Introduction of the Ninja tribe",
+        "count": 2
+      },
+      {
+        "trigger_time": "00:31",
+        "trigger_time_sec": 31,
+        "response": "The Apaches are the third tribe shown.",
+        "trigger_type": "visual",
+        "event_description": "Introduction of the Apache tribe",
+        "count": 3
+      },
+      {
+        "trigger_time": "00:36",
+        "trigger_time_sec": 36,
+        "response": "The Vikings have just been introduced as the fourth tribe.",
+        "trigger_type": "visual",
+        "event_description": "Introduction of the Viking tribe",
+        "count": 4
+      },
+      {
+        "trigger_time": "00:41",
+        "trigger_time_sec": 41,
+        "response": "And the Centurions make five tribes in total.",
+        "trigger_type": "visual",
+        "event_description": "Introduction of the Centurion tribe",
+        "count": 5
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 22.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 35.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 41.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 56.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 46,
+      "standby": 8,
+      "response": 4
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::Fr0QhESRzH0::91": {
+    "id": "dedup_counting::Fr0QhESRzH0::91",
+    "video_id": "Fr0QhESRzH0",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 173.089583,
+    "question": "Count how many different motorized vehicles, including the RC plane and full-sized cars, are shown in this video.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:01",
+        "trigger_time_sec": 1,
+        "response": "First vehicle \u2014 the cardboard RC plane is shown landing on the snow-covered road.",
+        "trigger_type": "visual",
+        "event_description": "Cardboard RC plane first appears.",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:37",
+        "trigger_time_sec": 37,
+        "response": "Second vehicle \u2014 a red car is visible driving in the distance on the snowy road.",
+        "trigger_type": "visual",
+        "event_description": "Red car first appears in the distance.",
+        "count": 2
+      },
+      {
+        "trigger_time": "00:50",
+        "trigger_time_sec": 50,
+        "response": "Third vehicle \u2014 a silver pickup truck passes by in the background behind the RC plane.",
+        "trigger_type": "visual",
+        "event_description": "Silver pickup truck first appears.",
+        "count": 3
+      },
+      {
+        "trigger_time": "01:43",
+        "trigger_time_sec": 103,
+        "response": "Fourth vehicle \u2014 a dark SUV is seen driving past in the background.",
+        "trigger_type": "visual",
+        "event_description": "Dark SUV first appears.",
+        "count": 4
+      },
+      {
+        "trigger_time": "01:45",
+        "trigger_time_sec": 105,
+        "response": "Fifth vehicle \u2014 a dark sedan passes by, moving in the opposite direction of the previous SUV.",
+        "trigger_type": "visual",
+        "event_description": "Dark sedan first appears.",
+        "count": 5
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 5.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 40.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 104.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 128.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 160,
+      "standby": 9,
+      "response": 5
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::nrb4TpkTszs::244": {
+    "id": "realtime_state_monitor::nrb4TpkTszs::244",
+    "video_id": "nrb4TpkTszs",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 486.519367,
+    "question": "Monitor the main screen content and update me whenever it switches between the host and a graphic or image.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:10",
+        "trigger_time_sec": 10,
+        "response": "The host is now on screen, replacing the intro graphic.",
+        "trigger_type": "visual",
+        "event_description": "Intro graphic to Host",
+        "state_from": "graphic",
+        "state_to": "host"
+      },
+      {
+        "trigger_time": "00:24",
+        "trigger_time_sec": 24,
+        "response": "A Star Wars Resistance graphic has replaced the host.",
+        "trigger_type": "visual",
+        "event_description": "Host to Resistance graphic",
+        "state_from": "host",
+        "state_to": "graphic"
+      },
+      {
+        "trigger_time": "00:34",
+        "trigger_time_sec": 34,
+        "response": "The host has returned to the screen, replacing the graphic.",
+        "trigger_type": "visual",
+        "event_description": "Resistance graphic to Host",
+        "state_from": "graphic",
+        "state_to": "host"
+      },
+      {
+        "trigger_time": "00:43",
+        "trigger_time_sec": 43,
+        "response": "Now showing a book cover graphic instead of the host.",
+        "trigger_type": "visual",
+        "event_description": "Host to Book cover graphic",
+        "state_from": "host",
+        "state_to": "graphic"
+      },
+      {
+        "trigger_time": "00:53",
+        "trigger_time_sec": 53,
+        "response": "The host is back on screen, replacing the book cover.",
+        "trigger_type": "visual",
+        "event_description": "Book cover graphic to Host",
+        "state_from": "graphic",
+        "state_to": "host"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 12.0,
+        "raw": "host",
+        "raw_full": "</Response> host",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "host",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 26.0,
+        "raw": "graphic",
+        "raw_full": "</Response> graphic",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "graphic",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 35.0,
+        "raw": "host",
+        "raw_full": "</Response> host",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "host",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 69.0,
+        "raw": "graphic",
+        "raw_full": "</Response> graphic",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "graphic",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 298.0,
+        "raw": "host",
+        "raw_full": "</Response> host",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "host",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 312.0,
+        "raw": "graphic",
+        "raw_full": "</Response> graphic",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "graphic",
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 472,
+      "standby": 9,
+      "response": 7
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "instant_event_alert::2llGbAybvB0::81": {
+    "id": "instant_event_alert::2llGbAybvB0::81",
+    "video_id": "2llGbAybvB0",
+    "task": "instant_event_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 144.310833,
+    "question": "Let me know when the blacksmith starts hammering on the anvil.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "01:16",
+        "trigger_time_sec": 76,
+        "response": "The blacksmith is hammering the metal now \u2014 you can hear the strikes on the anvil.",
+        "trigger_type": "visual",
+        "event_description": "The blacksmith strikes a piece of glowing orange metal with a hammer on an anvil at 01:16."
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 77.0,
+        "raw": "A blacksmith is hammering on an anvil.",
+        "raw_full": "</Response> A blacksmith is hammering on an anvil.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 143,
+      "standby": 1,
+      "response": 1
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "semantic_condition_alert::dA2PeQKIWWI::199": {
+    "id": "semantic_condition_alert::dA2PeQKIWWI::199",
+    "video_id": "dA2PeQKIWWI",
+    "task": "semantic_condition_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 137.166667,
+    "question": "Let me know whenever the video presents a call to action for viewers to engage with the channel, such as asking to subscribe.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "01:21",
+        "trigger_time_sec": 81,
+        "response": "A text overlay has appeared at the bottom of the screen asking viewers to subscribe for more videos.",
+        "trigger_type": "visual",
+        "event_description": "Text overlay appears asking viewers to subscribe"
+      },
+      {
+        "trigger_time": "02:09",
+        "trigger_time_sec": 129,
+        "response": "The video's outro features a flickering neon 'SUBSCRIBE' sign as a final call to action.",
+        "trigger_type": "visual",
+        "event_description": "Outro displays neon subscribe sign"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 83.0,
+        "raw": "A call to action for viewers to subscribe is displayed on screen.",
+        "raw_full": "</Response> A call to action for viewers to subscribe is displayed on screen.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 130.0,
+        "raw": "A neon sign with the word 'SUBSCRIBE' is displayed on a brick wall.",
+        "raw_full": "</Response> A neon sign with the word 'SUBSCRIBE' is displayed on a brick wall.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 136.0,
+        "raw": "A neon sign with the word 'SUBSCRIBE' is displayed on a brick wall.",
+        "raw_full": "</Response> A neon sign with the word 'SUBSCRIBE' is displayed on a brick wall.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 130,
+      "standby": 4,
+      "response": 4
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "snapshot_counting::KknUO0Elk0I::122": {
+    "id": "snapshot_counting::KknUO0Elk0I::122",
+    "video_id": "KknUO0Elk0I",
+    "task": "snapshot_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 212.587367,
+    "question": "When the elevator doors first  open at the start of the video, count how many people are inside.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:01",
+        "trigger_time_sec": 1,
+        "response": "The elevator doors opened \u2014 I count 2 people inside.",
+        "trigger_type": "visual",
+        "event_description": "At 00:01, the elevator doors open, revealing two men in yellow hard hats.",
+        "count": 2
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 2.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 210,
+      "standby": 2,
+      "response": 2
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::ErNL6TY1GfI::88": {
+    "id": "cumulative_counting::ErNL6TY1GfI::88",
+    "video_id": "ErNL6TY1GfI",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 153.4,
+    "question": "Count how many different solo dancers perform in the corridor during the opening montage.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:14",
+        "trigger_time_sec": 14,
+        "response": "The first dancer, wearing a black crop top, starts her solo performance.",
+        "trigger_type": "visual",
+        "event_description": "First solo dancer in black crop top",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:17",
+        "trigger_time_sec": 17,
+        "response": "A second dancer in a green t-shirt is now shown in the corridor.",
+        "trigger_type": "visual",
+        "event_description": "Second solo dancer in green t-shirt",
+        "count": 2
+      },
+      {
+        "trigger_time": "00:21",
+        "trigger_time_sec": 21,
+        "response": "The third solo dancer is wearing a white fringed t-shirt.",
+        "trigger_type": "visual",
+        "event_description": "Third solo dancer in white fringed shirt",
+        "count": 3
+      },
+      {
+        "trigger_time": "00:24",
+        "trigger_time_sec": 24,
+        "response": "Now for the fourth performer, who is wearing a yellow top.",
+        "trigger_type": "visual",
+        "event_description": "Fourth solo dancer in yellow top",
+        "count": 4
+      },
+      {
+        "trigger_time": "00:26",
+        "trigger_time_sec": 26,
+        "response": "That's the fifth dancer appearing briefly in an all-black outfit.",
+        "trigger_type": "visual",
+        "event_description": "Fifth solo dancer in black outfit",
+        "count": 5
+      },
+      {
+        "trigger_time": "00:28",
+        "trigger_time_sec": 28,
+        "response": "A sixth dancer wearing a light blue set has just started her move.",
+        "trigger_type": "visual",
+        "event_description": "Sixth solo dancer in blue set",
+        "count": 6
+      },
+      {
+        "trigger_time": "00:31",
+        "trigger_time_sec": 31,
+        "response": "The seventh and final solo dancer is a young man in a black t-shirt.",
+        "trigger_type": "visual",
+        "event_description": "Seventh solo dancer (male)",
+        "count": 7
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 12.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 19.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 26.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 139,
+      "standby": 8,
+      "response": 7
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::KvX3NE3KJ9s::124": {
+    "id": "dedup_counting::KvX3NE3KJ9s::124",
+    "video_id": "KvX3NE3KJ9s",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 266.432833,
+    "question": "Count how many different book titles by Jake Hollow are shown on screen throughout the video.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:07",
+        "trigger_time_sec": 7,
+        "response": "First book\u2014the 'Male Edition' of the persuasion guide is introduced in the opening animation.",
+        "trigger_type": "visual",
+        "event_description": "Opening animation shows the 'Male Edition' book cover",
+        "count": 1
+      },
+      {
+        "trigger_time": "04:01",
+        "trigger_time_sec": 241,
+        "response": "Second book\u2014the 'Revised Edition (Female Version)' is now shown with a distinct red cover.",
+        "trigger_type": "visual",
+        "event_description": "The 'Female Version' book cover is displayed",
+        "count": 2
+      },
+      {
+        "trigger_time": "04:16",
+        "trigger_time_sec": 256,
+        "response": "Third book\u2014a new title about loneliness and motivational speaking appears in the final graphic.",
+        "trigger_type": "visual",
+        "event_description": "A third book titled 'How to Deal with Loneliness...' is shown",
+        "count": 3
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 7.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 235.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 241.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 247.0,
+        "raw": "6",
+        "raw_full": "</Response> 6",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 6,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 257.0,
+        "raw": "7",
+        "raw_full": "</Response> 7",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 7,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 253,
+      "standby": 7,
+      "response": 7
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::WP1ZDZMhja0::18": {
+    "id": "realtime_state_monitor::WP1ZDZMhja0::18",
+    "video_id": "WP1ZDZMhja0",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 457.44,
+    "question": "Monitor the subject of the drawing and let me know whenever it changes.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "01:41",
+        "trigger_time_sec": 101,
+        "response": "The drawing changed from a kangaroo to a king.",
+        "trigger_type": "visual",
+        "event_description": "Kangaroo to King",
+        "state_from": "kangaroo",
+        "state_to": "king"
+      },
+      {
+        "trigger_time": "03:58",
+        "trigger_time_sec": 238,
+        "response": "The subject changed from a king to a kite.",
+        "trigger_type": "visual",
+        "event_description": "King to Kite",
+        "state_from": "king",
+        "state_to": "kite"
+      },
+      {
+        "trigger_time": "05:49",
+        "trigger_time_sec": 349,
+        "response": "Transitioned from a kite to drawing a koala.",
+        "trigger_type": "visual",
+        "event_description": "Kite to Koala",
+        "state_from": "kite",
+        "state_to": "koala"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 115.0,
+        "raw": "king",
+        "raw_full": "</Response> king",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "king",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 138.0,
+        "raw": "king",
+        "raw_full": "</Response> king",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "king",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 247.0,
+        "raw": "kite",
+        "raw_full": "</Response> kite",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "kite",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 260.0,
+        "raw": "kite",
+        "raw_full": "</Response> kite",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "kite",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 359.0,
+        "raw": "koala",
+        "raw_full": "</Response> koala",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "koala",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 369.0,
+        "raw": "koala",
+        "raw_full": "</Response> koala",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "koala",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 377.0,
+        "raw": "koala",
+        "raw_full": "</Response> koala",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "koala",
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 435,
+      "standby": 15,
+      "response": 8
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::3voe8kCy7Gs::45": {
+    "id": "cumulative_counting::3voe8kCy7Gs::45",
+    "video_id": "3voe8kCy7Gs",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 527.894,
+    "question": "Count how many times students are shown waving at the camera throughout the video.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:10",
+        "trigger_time_sec": 10,
+        "response": "A group of students waves enthusiastically at the camera.",
+        "trigger_type": "visual",
+        "event_description": "Group of students waving at the camera",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:33",
+        "trigger_time_sec": 33,
+        "response": "In the classroom, several boys are seen waving.",
+        "trigger_type": "visual",
+        "event_description": "Boys in a classroom waving",
+        "count": 2
+      },
+      {
+        "trigger_time": "03:35",
+        "trigger_time_sec": 215,
+        "response": "A group of students waves while sitting together outdoors.",
+        "trigger_type": "visual",
+        "event_description": "Students sitting on a bench waving",
+        "count": 3
+      },
+      {
+        "trigger_time": "07:43",
+        "trigger_time_sec": 463,
+        "response": "A photo shows a young student waving at the camera.",
+        "trigger_type": "visual",
+        "event_description": "Photo of a student waving",
+        "count": 4
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 9.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 23.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 175.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 215.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 259.0,
+        "raw": "7",
+        "raw_full": "</Response> 7",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 7,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 267.0,
+        "raw": "8",
+        "raw_full": "</Response> 8",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 8,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 286.0,
+        "raw": "10",
+        "raw_full": "</Response> 10",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 10,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 333.0,
+        "raw": "11",
+        "raw_full": "</Response> 11",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 11,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 342.0,
+        "raw": "12",
+        "raw_full": "</Response> 12",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 12,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 350.0,
+        "raw": "13",
+        "raw_full": "</Response> 13",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 13,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 371.0,
+        "raw": "14",
+        "raw_full": "</Response> 14",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 14,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 418.0,
+        "raw": "15",
+        "raw_full": "</Response> 15",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 15,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 427.0,
+        "raw": "17",
+        "raw_full": "</Response> 17",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 17,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 449.0,
+        "raw": "18",
+        "raw_full": "</Response> 18",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 18,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 458.0,
+        "raw": "19",
+        "raw_full": "</Response> 19",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 19,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 483.0,
+        "raw": "20",
+        "raw_full": "</Response> 20",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 20,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 517.0,
+        "raw": "21",
+        "raw_full": "</Response> 21",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 21,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 485,
+      "standby": 23,
+      "response": 21
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::U9ZHW6fAv04::174": {
+    "id": "dedup_counting::U9ZHW6fAv04::174",
+    "video_id": "U9ZHW6fAv04",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 197.530667,
+    "question": "Count how many different source code files are shown as the active tab in the code editor window.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:37",
+        "trigger_time_sec": 37,
+        "response": "First file \u2014 'app-events-native.ios.ts' is the active tab as the developer begins fixing imports.",
+        "trigger_type": "visual",
+        "event_description": "First source file 'app-events-native.ios.ts' becomes active in the editor",
+        "count": 1
+      },
+      {
+        "trigger_time": "01:30",
+        "trigger_time_sec": 90,
+        "response": "Second file \u2014 the developer switches the active tab to 'status-bar-utils.android.ts'.",
+        "trigger_type": "visual",
+        "event_description": "Second source file 'status-bar-utils.android.ts' becomes active",
+        "count": 2
+      },
+      {
+        "trigger_time": "01:47",
+        "trigger_time_sec": 107,
+        "response": "Third file \u2014 'status-bar-utils.ios.ts' now becomes the active tab in the editor.",
+        "trigger_type": "visual",
+        "event_description": "Third source file 'status-bar-utils.ios.ts' becomes active",
+        "count": 3
+      },
+      {
+        "trigger_time": "02:00",
+        "trigger_time_sec": 120,
+        "response": "Fourth file \u2014 'converters.ts' is opened and becomes the active tab to fix the final error.",
+        "trigger_type": "visual",
+        "event_description": "Fourth source file 'converters.ts' becomes active",
+        "count": 4
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 41.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 134.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 191,
+      "standby": 6,
+      "response": 2
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::LDGJ8ykqlWE::137": {
+    "id": "realtime_state_monitor::LDGJ8ykqlWE::137",
+    "video_id": "LDGJ8ykqlWE",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 129.6295,
+    "question": "Monitor which section of the vehicle is currently on screen and update me when it changes.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:40",
+        "trigger_time_sec": 40,
+        "response": "Switched from the car's exterior to the rear seating area.",
+        "trigger_type": "visual",
+        "event_description": "Exterior to rear seating",
+        "state_from": "car's exterior",
+        "state_to": "rear seating area"
+      },
+      {
+        "trigger_time": "00:50",
+        "trigger_time_sec": 50,
+        "response": "Moved from the rear seating to the front cabin.",
+        "trigger_type": "visual",
+        "event_description": "Rear seating to front cabin",
+        "state_from": "rear seating area",
+        "state_to": "front cabin"
+      },
+      {
+        "trigger_time": "01:06",
+        "trigger_time_sec": 66,
+        "response": "Shifted from the front cabin back to the rear seating.",
+        "trigger_type": "visual",
+        "event_description": "Front cabin to rear seating",
+        "state_from": "front cabin",
+        "state_to": "rear seating area"
+      },
+      {
+        "trigger_time": "01:14",
+        "trigger_time_sec": 74,
+        "response": "Returned to the front cabin from the rear seating.",
+        "trigger_type": "visual",
+        "event_description": "Rear seating to front cabin",
+        "state_from": "rear seating area",
+        "state_to": "front cabin"
+      },
+      {
+        "trigger_time": "02:03",
+        "trigger_time_sec": 123,
+        "response": "Transitioned from the front cabin back to the car's exterior.",
+        "trigger_type": "visual",
+        "event_description": "Front cabin to exterior",
+        "state_from": "front cabin",
+        "state_to": "car's exterior"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 45.0,
+        "raw": "rear seating area",
+        "raw_full": "</Response> rear seating area",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "rear seating area",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 55.0,
+        "raw": "front cabin",
+        "raw_full": "</Response> front cabin",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "front cabin",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 67.0,
+        "raw": "rear seating area",
+        "raw_full": "</Response> rear seating area",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "rear seating area",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 84.0,
+        "raw": "rear seating area",
+        "raw_full": "</Response> rear seating area",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "rear seating area",
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 112,
+      "standby": 14,
+      "response": 5
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "instant_event_alert::7shRl0Lxycc::26": {
+    "id": "instant_event_alert::7shRl0Lxycc::26",
+    "video_id": "7shRl0Lxycc",
+    "task": "instant_event_alert",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 100.133467,
+    "question": "Let me know if you hear a referee blow a whistle.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:51",
+        "trigger_time_sec": 51,
+        "response": "I just heard a referee's whistle blow in the football game.",
+        "trigger_type": "visual",
+        "event_description": "A referee's whistle is heard during the football game segment at 00:50."
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 47.0,
+        "raw": "A referee is blowing a whistle on the field.",
+        "raw_full": "</Response> A referee is blowing a whistle on the field.",
+        "tag_kind": "response",
+        "parsed": {
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 99,
+      "standby": 1,
+      "response": 1
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "snapshot_counting::RE8ikWl_Hp8::162": {
+    "id": "snapshot_counting::RE8ikWl_Hp8::162",
+    "video_id": "RE8ikWl_Hp8",
+    "task": "snapshot_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 240.607033,
+    "question": "When the comparison of different detergents in jars is shown, count how many jars are on the screen.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "01:50",
+        "trigger_time_sec": 110,
+        "response": "Comparison shown \u2014 I count 3 jars on the screen.",
+        "trigger_type": "visual",
+        "event_description": "A detergent comparison graphic appears at 01:50 showing three jars side-by-side.",
+        "count": 3
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 70.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 111.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 124.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 181.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 187.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 194.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 200.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 206.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 212.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 200,
+      "standby": 25,
+      "response": 17
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::1Gf2W3eYP28::19": {
+    "id": "cumulative_counting::1Gf2W3eYP28::19",
+    "video_id": "1Gf2W3eYP28",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 136.92,
+    "question": "Count how many times Avika Gor touches or adjusts her hair during the interview.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:12",
+        "trigger_time_sec": 12,
+        "response": "Avika just touched her hair for the first time while answering.",
+        "trigger_type": "visual",
+        "event_description": "First hair touch/adjustment",
+        "count": 1
+      },
+      {
+        "trigger_time": "01:23",
+        "trigger_time_sec": 83,
+        "response": "Another hair adjustment as she discusses the food on set.",
+        "trigger_type": "visual",
+        "event_description": "Second hair touch/adjustment",
+        "count": 2
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 11.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 18.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 53.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 65.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 79.0,
+        "raw": "6",
+        "raw_full": "</Response> 6",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 6,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 88.0,
+        "raw": "8",
+        "raw_full": "</Response> 8",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 8,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 113.0,
+        "raw": "9",
+        "raw_full": "</Response> 9",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 9,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 122.0,
+        "raw": "11",
+        "raw_full": "</Response> 11",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 11,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 116,
+      "standby": 11,
+      "response": 11
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::rxRJh_6agME::276": {
+    "id": "dedup_counting::rxRJh_6agME::276",
+    "video_id": "rxRJh_6agME",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 122.8,
+    "question": "Count how many different speakers give a presentation on the stage in this video.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:37",
+        "trigger_time_sec": 37,
+        "response": "The first speaker, Jan Almuni, begins his presentation on stage with a microphone.",
+        "trigger_type": "visual",
+        "event_description": "Jan Almuni starts his presentation",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:41",
+        "trigger_time_sec": 41,
+        "response": "Second speaker \u2014 \u00d3scar Guisado takes over to present a slide about mobile debt.",
+        "trigger_type": "visual",
+        "event_description": "\u00d3scar Guisado starts his presentation",
+        "count": 2
+      },
+      {
+        "trigger_time": "00:44",
+        "trigger_time_sec": 44,
+        "response": "Third speaker \u2014 Anna Gener is now presenting while seated on the stage.",
+        "trigger_type": "visual",
+        "event_description": "Anna Gener starts her presentation",
+        "count": 3
+      },
+      {
+        "trigger_time": "01:00",
+        "trigger_time_sec": 60,
+        "response": "Fourth speaker \u2014 Sonsoles Valero begins her talk, using expressive hand gestures.",
+        "trigger_type": "visual",
+        "event_description": "Sonsoles Valero starts her presentation",
+        "count": 4
+      },
+      {
+        "trigger_time": "01:08",
+        "trigger_time_sec": 68,
+        "response": "Fifth speaker \u2014 Pedro Garc\u00eda is now on stage addressing the audience.",
+        "trigger_type": "visual",
+        "event_description": "Pedro Garc\u00eda starts his presentation",
+        "count": 5
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 8.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 38.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 53.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 69.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 116,
+      "standby": 4,
+      "response": 4
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::1ZDmY-UmKfY::178": {
+    "id": "realtime_state_monitor::1ZDmY-UmKfY::178",
+    "video_id": "1ZDmY-UmKfY",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B1_visual_only",
+    "duration": 57.290567,
+    "question": "Monitor the background color and update me whenever it transitions to a different color.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:06",
+        "trigger_time_sec": 6,
+        "response": "Background changed from white to purple.",
+        "trigger_type": "visual",
+        "event_description": "white to purple",
+        "state_from": "white",
+        "state_to": "purple"
+      },
+      {
+        "trigger_time": "00:33",
+        "trigger_time_sec": 33,
+        "response": "The background switched from purple to white.",
+        "trigger_type": "visual",
+        "event_description": "purple to white",
+        "state_from": "purple",
+        "state_to": "white"
+      },
+      {
+        "trigger_time": "00:38",
+        "trigger_time_sec": 38,
+        "response": "Changed from white back to purple.",
+        "trigger_type": "visual",
+        "event_description": "white to purple",
+        "state_from": "white",
+        "state_to": "purple"
+      },
+      {
+        "trigger_time": "00:42",
+        "trigger_time_sec": 42,
+        "response": "The background is now orange, transitioning from purple.",
+        "trigger_type": "visual",
+        "event_description": "purple to orange",
+        "state_from": "purple",
+        "state_to": "orange"
+      },
+      {
+        "trigger_time": "00:47",
+        "trigger_time_sec": 47,
+        "response": "Switched from orange back to purple.",
+        "trigger_type": "visual",
+        "event_description": "orange to purple",
+        "state_from": "orange",
+        "state_to": "purple"
+      }
+    ],
+    "predictions": [],
+    "tag_counts": {
+      "silence": 37,
+      "standby": 21
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "dedup_counting::TJMrW-vgNz0::170": {
+    "id": "dedup_counting::TJMrW-vgNz0::170",
+    "video_id": "TJMrW-vgNz0",
+    "task": "dedup_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 392.066667,
+    "question": "Count how many different colored Porsche Panamera test vehicles are featured in this review.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:14",
+        "trigger_time_sec": 14,
+        "response": "First color \u2014 a white Porsche Panamera drives through city streets.",
+        "trigger_type": "visual",
+        "event_description": "White car first appearance",
+        "count": 1
+      },
+      {
+        "trigger_time": "03:43",
+        "trigger_time_sec": 223,
+        "response": "Second color \u2014 a blue variant of the Panamera is shown driving through olive groves.",
+        "trigger_type": "visual",
+        "event_description": "Blue car first appearance",
+        "count": 2
+      },
+      {
+        "trigger_time": "04:38",
+        "trigger_time_sec": 278,
+        "response": "Third color \u2014 a red Panamera is now being shown driving on a long, straight road.",
+        "trigger_type": "visual",
+        "event_description": "Red car first appearance",
+        "count": 3
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 20.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 33.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 49.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 97.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 104.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 224.0,
+        "raw": "7",
+        "raw_full": "</Response> 7",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 7,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 231.0,
+        "raw": "9",
+        "raw_full": "</Response> 9",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 9,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 239.0,
+        "raw": "11",
+        "raw_full": "</Response> 11",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 11,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 246.0,
+        "raw": "13",
+        "raw_full": "</Response> 13",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 13,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 252.0,
+        "raw": "14",
+        "raw_full": "</Response> 14",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 14,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 258.0,
+        "raw": "16",
+        "raw_full": "</Response> 16",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 16,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 278.0,
+        "raw": "17",
+        "raw_full": "</Response> 17",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 17,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 284.0,
+        "raw": "19",
+        "raw_full": "</Response> 19",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 19,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 290.0,
+        "raw": "21",
+        "raw_full": "</Response> 21",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 21,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 296.0,
+        "raw": "23",
+        "raw_full": "</Response> 23",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 23,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 302.0,
+        "raw": "25",
+        "raw_full": "</Response> 25",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 25,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 308.0,
+        "raw": "27",
+        "raw_full": "</Response> 27",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 27,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 314.0,
+        "raw": "29",
+        "raw_full": "</Response> 29",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 29,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 326,
+      "standby": 37,
+      "response": 30
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "realtime_state_monitor::pDHenIEC7pk::135": {
+    "id": "realtime_state_monitor::pDHenIEC7pk::135",
+    "video_id": "pDHenIEC7pk",
+    "task": "realtime_state_monitor",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 203.6,
+    "question": "Monitor the screen and update me whenever the content switches between live performance/event footage and static graphics or photos.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:10",
+        "trigger_time_sec": 10,
+        "response": "Switched from the event flyer to live performance footage.",
+        "trigger_type": "visual",
+        "event_description": "Static flyer to live footage",
+        "state_from": "static graphics or photos",
+        "state_to": "live performance footage"
+      },
+      {
+        "trigger_time": "00:46",
+        "trigger_time_sec": 46,
+        "response": "Changed from performance footage to static photos of guest artists.",
+        "trigger_type": "visual",
+        "event_description": "Live footage to static photos",
+        "state_from": "live performance footage",
+        "state_to": "static graphics or photos"
+      },
+      {
+        "trigger_time": "02:35",
+        "trigger_time_sec": 155,
+        "response": "Returned to live performance footage from the graphic montage.",
+        "trigger_type": "visual",
+        "event_description": "Static graphics to live footage",
+        "state_from": "static graphics or photos",
+        "state_to": "live performance footage"
+      },
+      {
+        "trigger_time": "03:20",
+        "trigger_time_sec": 200,
+        "response": "Switched from live footage back to the event flyer.",
+        "trigger_type": "visual",
+        "event_description": "Live footage to static flyer",
+        "state_from": "live performance footage",
+        "state_to": "static graphics or photos"
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 39.0,
+        "raw": "live performance footage",
+        "raw_full": "</Response> live performance footage",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "live performance footage",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 48.0,
+        "raw": "static graphics or photos",
+        "raw_full": "</Response> static graphics or photos",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "static graphics or photos",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 157.0,
+        "raw": "static graphics or photos",
+        "raw_full": "</Response> static graphics or photos",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "static graphics or photos",
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 201.0,
+        "raw": "static graphics or photos",
+        "raw_full": "</Response> static graphics or photos",
+        "tag_kind": "response",
+        "parsed": {
+          "state": "static graphics or photos",
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 191,
+      "standby": 10,
+      "response": 4
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  },
+  "cumulative_counting::14H72gjQBZY::12": {
+    "id": "cumulative_counting::14H72gjQBZY::12",
+    "video_id": "14H72gjQBZY",
+    "task": "cumulative_counting",
+    "autopsy_bucket": "B2_long_180s",
+    "duration": 256.089167,
+    "question": "Count how many times a countdown timer appears on the screen.",
+    "audio_dependency": "none",
+    "ground_truth": [
+      {
+        "trigger_time": "00:08",
+        "trigger_time_sec": 8,
+        "response": "The first countdown timer has just appeared for the first question.",
+        "trigger_type": "visual",
+        "event_description": "First countdown timer appears",
+        "count": 1
+      },
+      {
+        "trigger_time": "00:30",
+        "trigger_time_sec": 30,
+        "response": "There is the second countdown timer appearing now.",
+        "trigger_type": "visual",
+        "event_description": "Second countdown timer appears",
+        "count": 2
+      },
+      {
+        "trigger_time": "00:52",
+        "trigger_time_sec": 52,
+        "response": "A third countdown timer is now visible on the screen.",
+        "trigger_type": "visual",
+        "event_description": "Third countdown timer appears",
+        "count": 3
+      },
+      {
+        "trigger_time": "01:14",
+        "trigger_time_sec": 74,
+        "response": "The fourth countdown timer has started for the next question.",
+        "trigger_type": "visual",
+        "event_description": "Fourth countdown timer appears",
+        "count": 4
+      },
+      {
+        "trigger_time": "01:35",
+        "trigger_time_sec": 95,
+        "response": "We have reached the fifth countdown timer in this set.",
+        "trigger_type": "visual",
+        "event_description": "Fifth countdown timer appears",
+        "count": 5
+      },
+      {
+        "trigger_time": "01:58",
+        "trigger_time_sec": 118,
+        "response": "A sixth countdown timer is now ticking down.",
+        "trigger_type": "visual",
+        "event_description": "Sixth countdown timer appears",
+        "count": 6
+      },
+      {
+        "trigger_time": "02:20",
+        "trigger_time_sec": 140,
+        "response": "The seventh countdown timer just appeared on the display.",
+        "trigger_type": "visual",
+        "event_description": "Seventh countdown timer appears",
+        "count": 7
+      },
+      {
+        "trigger_time": "02:42",
+        "trigger_time_sec": 162,
+        "response": "That is the eighth countdown timer appearing for question eight.",
+        "trigger_type": "visual",
+        "event_description": "Eighth countdown timer appears",
+        "count": 8
+      },
+      {
+        "trigger_time": "03:04",
+        "trigger_time_sec": 184,
+        "response": "A ninth countdown timer has just started on the screen.",
+        "trigger_type": "visual",
+        "event_description": "Ninth countdown timer appears",
+        "count": 9
+      },
+      {
+        "trigger_time": "03:26",
+        "trigger_time_sec": 206,
+        "response": "The tenth and final countdown timer is now visible.",
+        "trigger_type": "visual",
+        "event_description": "Tenth countdown timer appears",
+        "count": 10
+      }
+    ],
+    "predictions": [
+      {
+        "t_sec": 33.0,
+        "raw": "1",
+        "raw_full": "</Response> 1",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 1,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 79.0,
+        "raw": "2",
+        "raw_full": "</Response> 2",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 2,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 120.0,
+        "raw": "3",
+        "raw_full": "</Response> 3",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 3,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 145.0,
+        "raw": "4",
+        "raw_full": "</Response> 4",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 4,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 165.0,
+        "raw": "5",
+        "raw_full": "</Response> 5",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 5,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 186.0,
+        "raw": "7",
+        "raw_full": "</Response> 7",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 7,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 208.0,
+        "raw": "9",
+        "raw_full": "</Response> 9",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 9,
+          "valid": true
+        }
+      },
+      {
+        "t_sec": 242.0,
+        "raw": "11",
+        "raw_full": "</Response> 11",
+        "tag_kind": "response",
+        "parsed": {
+          "count": 11,
+          "valid": true
+        }
+      }
+    ],
+    "tag_counts": {
+      "silence": 204,
+      "standby": 42,
+      "response": 11
+    },
+    "model": "OneStreamer-4B",
+    "eval_mode": "online",
+    "eval_config": {
+      "fps": 1.0,
+      "max_rounds": 2,
+      "phcm_max_tokens": 768,
+      "min_pixels": 3136,
+      "max_pixels": 50176
+    }
+  }
+}
