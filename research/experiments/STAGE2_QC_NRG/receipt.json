@@ -1,0 +1,56 @@
+{
+  "run_id": "psl-qc-nrg-01",
+  "zone": "us-central1-a",
+  "exit_code": 0,
+  "elapsed_seconds": 690,
+  "gpu_name": "NVIDIA L4",
+  "image": "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/omnipro-autopsy-data@sha256:28d1453e5e6562517c6b18b9f9d703f7573ee683672b19cd7ea32b38da30921c",
+  "code_gcs": "gs://predictive-state-learning-p1-artifacts/inputs/psl-omnipro/omnipro_autopsy_code_stage2_nrg_v1.tar.gz#1798108014495395",
+  "code_sha256": "b2b4d4c81f113d1cd60665938761be3ac4498d72185fdd2919dc9fe0a63b8a1d",
+  "files": {
+    "qc_nrg_bundle.tar.gz": {
+      "bytes": 95080,
+      "sha256": "117c2ce8c1132b5520b85846119ee064ffc5fd6d875030f540b4a9f7bf75438e"
+    },
+    "bootstrap.log": {
+      "bytes": 34044,
+      "sha256": "39ba4330a2de9074a24d5069d1f0dc785678cda27345e0e0f62b51ed1a4b3d4e"
+    },
+    "ckpt_qc_nrg_01.json": {
+      "bytes": 2200,
+      "sha256": "2adcc4c5f48650a3ba286f0ae4c3593e9768e2a3d267aa1bf75b2c6cd510f65f"
+    },
+    "ckpt_qc_nrg_08.json": {
+      "bytes": 47842,
+      "sha256": "46d7389e22ba0342fe18edd7e240479727531aef2301afb88affe380034f0bf7"
+    },
+    "ckpt_qc_nrg_16.json": {
+      "bytes": 113773,
+      "sha256": "e9235f528a5aaff95eb1be11a9dc5f7fdfa4f5efcc3c65c4fcdb7a70fa717624"
+    },
+    "ckpt_qc_nrg_24.json": {
+      "bytes": 152880,
+      "sha256": "b9943789f9a882c174bbc2d46af34b661e40a84ef9efe61b7b26c9585a4d6f1f"
+    },
+    "ckpt_qc_nrg_32.json": {
+      "bytes": 217369,
+      "sha256": "093c867fd1e3f65516eadc19e098449fc3c005d985ac44fba41ce8a86575033c"
+    },
+    "ckpt_qc_nrg_34.json": {
+      "bytes": 233308,
+      "sha256": "a41e209c670dab73c774d02b5472fac89c206671e203a11c4b5aa3821c680df6"
+    },
+    "qc_nrg_metrics.json": {
+      "bytes": 5815,
+      "sha256": "bb7392dcc3f311b8cb1f22a12275ffaa82b8c8967e65a85effb6638a1e3ecbb1"
+    },
+    "qc_nrg_results.json": {
+      "bytes": 233308,
+      "sha256": "a41e209c670dab73c774d02b5472fac89c206671e203a11c4b5aa3821c680df6"
+    },
+    "runtime.log": {
+      "bytes": 7842,
+      "sha256": "576e689646791e7ea340ae59b51452215d155a8bc37ffe12dabfe0c8c68a99cd"
+    }
+  }
+}
