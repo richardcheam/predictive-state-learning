@@ -46,11 +46,11 @@ Exact local `OmniPro` `metrics/online/scorer.py` scoring (`±3s` tolerance, zero
 | `B3_audio_sound` *(deaf ref)* | 14 | 38 | 184 | 12.0% | 57.9% | 19.8% | 68.2% | **13.5%** |
 
 ### By Trigger Horizon (`B1+B2` Visual Primary)
-| Horizon | GT | Time R | Time F1 | Content Acc | **Joint F1** |
-|---|---:|---:|---:|---:|---:|
-| `0–60s` | 41 | 68.3% | 32.6% | 53.6% | **17.8%** |
-| `60–180s` | 35 | 54.3% | 21.5% | 52.6% | **10.0%** |
-| **`180s+`** | **20** | **65.0%** | **22.2%** | **15.4% (2/13)** | **4.4%** |
+| Horizon | GT | `tp_time` | `tp_content` | Time R | Time F1 | Content Acc | **Joint F1** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `0–60s` | 42 | 22 | 12 | 52.4% | 32.6% | 54.5% (12/22) | **17.8%** |
+| `60–180s` | 40 | 28 | 13 | 70.0% | 21.5% | 46.4% (13/28) | **10.0%** |
+| **`180s+`** | **14** | **10** | **2** | **71.4%** | **22.2%** | **20.0% (2/10)** | **4.4%** |
 
 ### By Local Sub-Task (`B1+B2` Visual Primary) & Failure Taxonomy
 - **Task Joint F1:** `semantic_condition_alert` **44.4%**, `instant_event_alert` **22.6%**, `realtime_state_monitor` **14.8%**, `explicit_target_grounding` **6.9%**, `snapshot_counting` **6.9%**, `dedup_counting` **4.7%** (`16.7%` content acc), `cumulative_counting` **3.9%** (`13.0%` content acc; `131` emissions for `23` GT triggers).
@@ -171,13 +171,15 @@ Executed via `python3 -m omnipro_autopsy.offline_pregate` on recovered `-04` log
 |---|---|---|---|---|
 | **Raw `OneStreamer-4B`** | `67.2%` / `51.2%` / **`13.4% [7.4, 23.1]`** | `54.3%` / `31.6%` / **`7.0% [0.0, 21.3]`** | `389` / `62.5%` / `24.7%` / `45.0%` / **`11.1% (+0.0 pp)`** | `20.0%` / **`4.4%`** |
 | **`F1` (`cd=3s`)** | `67.2%` / `51.2%` / `13.9% [7.8, 23.7]` | `54.3%` / `31.6%` / `7.7% [0.0, 22.4]` | `362` / `62.5%` / `26.2%` / `45.0%` / `11.8% (+0.7 pp [+0.3, +1.1])` | `20.0%` / `5.3%` |
-| **`F1` (`cd=6s`)** *(strongest non-collapsing)* | `62.3%` / `52.6%` / **`18.4% [10.3, 30.2]`** | `54.3%` / `31.6%` / **`10.3% [0.0, 26.5]`** | `238` / `59.4%` (`-3.1 pp`) / **`34.1%`** / `45.6%` / **`15.6% (+4.4 pp [+2.4, +6.6])`** | `20.0%` / **`7.4%`** |
-| **`F1` (`cd=10s`)** | `49.2%` / `56.7%` / `19.5% [11.8, 30.1]` | `48.6%` / `35.3%` / `12.2% [0.0, 30.4]` | `176` / `49.0%` (`-13.5 pp`) / `34.6%` / `48.9%` / `16.9% (+5.8 pp [+2.5, +9.0])` | `25.0%` / `9.3%` |
-| **`F1` (`cd=15s`)** | `45.9%` / `57.1%` / `20.9% [12.8, 30.7]` | `37.1%` / `46.2%` / `14.0% [0.0, 33.3]` | `143` / `42.7%` (`-19.8 pp`) / `34.3%` / `53.7%` / `18.4% (+7.3 pp [+3.7, +11.0])` | `28.6%` / `11.4%` |
-| **`F2` (Causal Counting Monotonicity)** | `67.2%` / `51.2%` / `13.4% [7.4, 23.1]` | `54.3%` / `31.6%` / `7.0% [0.0, 21.3]` | `389` (`0` filtered) / `62.5%` / `24.7%` / `45.0%` / **`11.1% (+0.0 pp)`** | `20.0%` / `4.4%` |
+| **`F1` (`cd=6s`)** *(strongest non-collapsing)* | `62.3%` / `52.6%` / **`18.4% [10.3, 30.2]`** | `54.3%` / `31.6%` / **`10.3% [0.0, 26.5]`** | `238` / `59.4%` (`-3.1 pp`) / **`34.1%`** / `45.6%` / **`15.6% (+4.4 pp [+2.4, +6.6])`** | `20.0% (2/10)` / **`7.4%`** |
+| **`F1` (`cd=10s`)** | `49.2%` / `56.7%` / `19.5% [11.8, 30.1]` | `48.6%` / `35.3%` / `12.2% [0.0, 30.4]` | `176` / `49.0%` (`-13.5 pp`) / `34.6%` / `48.9%` / `16.9% (+5.8 pp [+2.5, +9.0])` | `25.0% (2/8)` / `9.3%` |
+| **`F1` (`cd=15s`)** | `45.9%` / `57.1%` / `20.9% [12.8, 30.7]` | `37.1%` / `46.2%` / `14.0% [0.0, 33.3]` | `143` / `42.7%` (`-19.8 pp`) / `34.3%` / `53.7%` / `18.4% (+7.3 pp [+3.7, +11.0])` | `28.6% (2/7)` / `11.4%` |
+| **`F2` (Causal Counting Monotonicity)** | `67.2%` / `51.2%` / `13.4% [7.4, 23.1]` | `54.3%` / `31.6%` / `7.0% [0.0, 21.3]` | `389` (`0` filtered) / `62.5%` / `24.7%` / `45.0%` / **`11.1% (+0.0 pp)`** | `20.0% (2/10)` / `4.4%` |
 | **`F1 + F2`** (`3s/6s/10s/15s`) | Identical to `F1` (`F2` drops `0/154` counting emits) | Identical to `F1` | Identical to `F1` (`OneStreamer-4B` already increments hallucinated counts monotonically) | Identical to `F1` |
-| **`F3` (`PHCM` Keyword-Support, All)** | `31.1%` / `36.8%` / **`6.4% [2.9, 11.9]`** | `22.9%` / `50.0%` / **`6.0% [0.0, 22.2]`** | `255` (`181/573` abstained, `73` no-PHCM-yet) / `28.1%` (`-34.4 pp`) / `15.4%` / `40.7%` / **`6.3% (-4.9 pp [-10.4, -0.6])`** | `40.0%` / `5.6%` |
-| **`F3` (`PHCM` Keyword-Support, Semantic-Only)** | `47.5%` / `34.5%` / **`7.6% [3.6, 13.7]`** | `48.6%` / `23.5%` / **`4.8% [0.0, 17.0]`** | `334` (`70/573` abstained, `38` no-PHCM-yet) / `47.9%` (`-14.6 pp`) / `21.4%` / `30.4%` / **`6.5% (-4.6 pp [-9.4, -1.3])`** | `20.0%` / `4.4%` |
+| **`F3` (`PHCM` Keyword-Support, All)** | `31.1%` / `36.8%` / **`6.4% [2.9, 11.9]`** | `22.9%` / `50.0%` / **`6.0% [0.0, 22.2]`** | `255` (`181/573` abstained, `73` no-PHCM-yet) / `28.1%` (`-34.4 pp`) / `15.4%` / `40.7%` / **`6.3% (-4.9 pp [-10.4, -0.6])`** | `40.0% (2/5)` / `5.6%` |
+| **`F3` (`PHCM` Keyword-Support, Semantic-Only)** | `47.5%` / `34.5%` / **`7.6% [3.6, 13.7]`** | `48.6%` / `23.5%` / **`4.8% [0.0, 17.0]`** | `334` (`70/573` abstained, `38` no-PHCM-yet) / `47.9%` (`-14.6 pp`) / `21.4%` / `30.4%` / **`6.5% (-4.6 pp [-9.4, -1.3])`** | `20.0% (2/10)` / `4.4%` |
+
+- **180s+ Denominator & Receipt Reconciliation:** Both `metrics.json` and `offline_pregate_metrics.json` agree identically on `B1+B2` `180s+` (`num_gt = 14`, `tp_time = 10`, `tp_content = 2`, raw `ContAcc = 2/10 = 20.0%`, `TimeR = 10/14 = 71.4%`, `JointF1 = 4.4%`; an earlier draft of Section 2 mis-transcribed `2/13 = 15.4%` / `20` GTs by conflating `B3_audio_sound` GTs — now corrected above). Crucially, **`tp_content` stays identically `2` across every filter** (`raw: 2/10 = 20.0%`, `cd=3s: 2/10 = 20.0%`, `cd=6s: 2/10 = 20.0%`, `cd=10s: 2/8 = 25.0%`, `cd=15s: 2/7 = 28.6%`, `F3_all: 2/5 = 40.0%`): the apparent `20.0% -> 28.6%` rise at `cd=15s` is **100% denominator shrinkage** from suppressing time-matched wrong-content emits (`tp_time: 10 -> 7`, collapsing `180s+` `TimeR` `71.4% -> 50.0%`), with zero new content answers recovered.
 
 - **6 Triaged Failure Traces Check:** **`0/6`** triaged failures are resolved to `TP_joint` by any filter (`F1`, `F2`, `F1+F2`, `F3`) without collapsing Time Recall:
   - `IquGEf1w-Us` (`false_alarm_burst`): `F1_cd6s..15s` reduces emits `47 -> 22/14/9`, but collapses `TimeR` `100% -> 60%/40%/20%` while `ContAcc` stays `0.0%` (`JointF1 = 0.0%`).
@@ -187,3 +189,35 @@ Executed via `python3 -m omnipro_autopsy.offline_pregate` on recovered `-04` log
 #### Stage 2 Middle-Core Pass / Kill Verdict
 - **KILL — Timing-Gate / Cooldown-Style / `PHCM`-Keyword-Abstention Middle-Core Proposals:** A trivial zero-GPU `6s` refractory cooldown (`F1_cd6s`) already captures `+9.4 pp` `Time F1` (`24.7% -> 34.1%`) and `+4.4 pp` `Joint F1` (`11.1% -> 15.6%`) on `B1+B2` (`+14.8 pp` `Time F1` at `180s+`) with only `-3.1 pp` `TimeR` cost, whereas `F2` drops `0` emits and `F3` degrades `Joint F1` by `-4.6` to `-4.9 pp`. Do **not** spend GPU compute training a learned timing/abstention gate.
 - **CONDITIONAL PASS (Unclosed Bottleneck Only) — Query-Conditioned Persistent State / Count Tracking & Memory Revision:** Even after subtracting `OneStreamer-4B + F1_cd6s`, content accuracy remains flat (`45.6%` overall `B1+B2`, `20.0%` at `180s+`, `15.4%` on counting) and `0/6` triaged failures are fixed. Any future Stage 2 middle-core proposal must (1) target **query-conditioned persistent state/count tracking and memory revision** (not trigger gating), and (2) beat **`OneStreamer-4B + F1_cd6s` (`15.6%` Joint F1, `34.1%` Time F1, `45.6%` ContAcc on `B1+B2`)** rather than raw `OneStreamer-4B` (`11.1%`).
+
+
+---
+
+## 8. Draft Stage 2 Falsification Specification (Docs Only — No Training or GPU Spend Authorized)
+
+### 8.1 Surviving Target Bottleneck (Exclusive Scope)
+Any future Stage 2 proposal on `OmniPro` must target **ONLY** the surviving unclosed bottleneck observed across Sections 2–7:
+- **Query-conditioned persistent state / count tracking and causal memory revision** — specifically addressing:
+  1. `PHCM` zero compression (`0.000 </Summary>/min`), linear token growth (`639` tokens at `300s`), timestamp wrap-around (`[6s-12s]`, `[8s-18s]`, `[30s-60s]` at `180s+`), and verbatim repetition loops;
+  2. Monotonic hallucinated count inflation (`1, 2, 3, ..., 11, ..., 47` on non-events; `15.4%` counting `ContAcc` even after `F1_cd6s`);
+  3. Read/revision failures (`66.7%` failure even when the GT keyword is present in `PHCM`).
+
+### 8.2 Explicitly FALSIFIED / CLOSED Mechanisms in PR #21 (Do Not Propose or Re-Run)
+The following mechanisms are **permanently FALSIFIED / CLOSED** for `OmniPro` proactive assistance in Draft PR #21:
+- **Unconditioned `V-JEPA 2.1` predictive surprise (`12`-layer predictor) & encoder shift** (`0.5197` / `0.5293` AUROC on `B1+B2`; `0.5100` on `OneStreamer` misses; `0.5126` GT vs false-alarm).
+- **Unconditioned `Audio-JEPA` shift** (`0.5645` on `B3_audio_sound`, CI spans `0.50` and `0.00` delta vs `aud_rms`; `B2_long_180s` `0.5762` at `n_v=10` logged as underpowered small-sample anomaly).
+- **Timing-only / refractory cooldown (`F1`)** as a learned middle-core objective (`F1_cd6s` already captures `+9.4 pp` `Time F1` and `+4.4 pp` `Joint F1` at `$0.00` with zero new parameters).
+- **Causal counting monotonicity / deduplication (`F2`)** (`0/154` counting emissions filtered; `+0.0 pp`).
+- **Instruction-conditioned `PHCM` keyword-support abstention (`F3`)** (`-4.9 pp` all / `-4.6 pp` semantic-only `Joint F1`; `-34.4 pp` / `-14.6 pp` `Time R`).
+
+### 8.3 Hard Kill Bar vs. `OneStreamer-4B + F1_cd6s` (Mandatory Baseline on `B1+B2`)
+Evaluated on the exact same frozen `B1+B2` visual slice (`n=34` videos, `96` GT triggers; `14` GT triggers at `180s+`) using `OmniPro`'s local `metrics/online/scorer.py` (`±3s`, `2,000` paired video-bootstrap replicates, zero external LLM judge):
+
+| Criterion | Mandatory Baseline (`OneStreamer-4B + F1_cd6s`) | Hard Pass Bar (All Required) |
+|---|---|---|
+| **`B1+B2` Joint F1** | **`15.6%`** (`[8.9%, 24.2%]`) | **Strictly `> 15.6%`** with 95% paired video-bootstrap `Δ Joint F1` CI strictly `> 0` |
+| **`B1+B2` `180s+` Content Accuracy** | **`20.0%` (`2/10`)** | **Strictly `> 20.0%`** achieved via **real numerator gain (`tp_content > 2`)**, NOT denominator shrinkage (`tp_time` drop) |
+| **`B1+B2` Time Recall Floor** | **`59.4%`** (`180s+`: `71.4%`, `10/14`) | **No recall collapse:** `B1+B2` `Time R >= 59.4%` (must not trade away recall to inflate precision/ContAcc) |
+| **Compute & Latency Accounting** | `0` added params, `< 0.1 ms/tick` | Must report exact **added parameter count**, **VRAM delta**, and **per-tick wall-clock latency overhead** vs. `OneStreamer-4B + F1_cd6s` |
+
+- **Hard Kill Rule:** If a candidate Stage 2 middle-core fails **any** row above (or achieves apparent `180s+` `ContAcc` gain solely by dropping `tp_time` below `10` with `tp_content <= 2`), **kill the candidate immediately** without post-hoc threshold tuning.
