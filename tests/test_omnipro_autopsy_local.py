@@ -391,3 +391,37 @@ def test_stage2_qc_fsv_ledger_parser_and_early_stop():
     bad_ev = [{"tp_time": 4, "tp_content": 3, "fp": 2, "fn": 6, "content_scored": 4, "num_gt": 10, "num_emits": 6}]
     abort, stats = check_early_stop_at_16(bad_ev, base_ev, max_recall_drop=0.10)
     assert abort is True and stats["time_recall_drop"] > 0.10
+
+
+
+def test_stage2_qc_nrg_non_retracting_ledger_and_early_stop():
+    from omnipro_autopsy.stage2_qc_nrg import (
+        apply_nrg_update,
+        check_nrg_early_stop_at_16,
+        parse_nrg_json,
+    )
+
+    state = {
+        "task_mode": "cumulative_counting",
+        "t_ext_sec": 0,
+        "current_value": 1,
+        "last_confirmed_t": 91,
+        "evidence_ledger": [{"t_ext": 91, "event": "first throw"}],
+        "held_count_log": [],
+    }
+    # False alarm: does NOT increment current_value, STILL emits (0 retractions)
+    dec_false = parse_nrg_json('{"new_event": false, "event": "grip demo"}', "cumulative_counting")
+    em_false = apply_nrg_update("cumulative_counting", 137.0, {"t_sec": 137.0, "raw": "7"}, dec_false, state)
+    assert em_false["raw"] == "1" and state["current_value"] == 1 and len(state["held_count_log"]) == 1
+
+    # True event: increments current_value cleanly
+    dec_true = parse_nrg_json('{"new_event": true, "event": "second throw"}', "cumulative_counting")
+    em_true = apply_nrg_update("cumulative_counting", 121.0, {"t_sec": 121.0, "raw": "5"}, dec_true, state)
+    assert em_true["raw"] == "2" and state["current_value"] == 2
+
+    # Early-stop at 16 fires iff delta tp_content <= 0
+    ev_cd = [{"tp_time": 10, "tp_content": 13, "fp": 5, "fn": 5, "content_scored": 10, "num_gt": 15, "num_emits": 15}]
+    ev_nrg_bad = [{"tp_time": 10, "tp_content": 13, "fp": 5, "fn": 5, "content_scored": 10, "num_gt": 15, "num_emits": 15}]
+    ev_nrg_ok = [{"tp_time": 10, "tp_content": 16, "fp": 5, "fn": 5, "content_scored": 10, "num_gt": 15, "num_emits": 15}]
+    assert check_nrg_early_stop_at_16(ev_nrg_bad, ev_cd)[0] is True
+    assert check_nrg_early_stop_at_16(ev_nrg_ok, ev_cd)[0] is False
