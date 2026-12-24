@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>ContactWorld · synchronized review</title>
+<style>
+body{background:#101b26;color:#f5f4ed;font:15px system-ui;margin:auto;max-width:1440px;padding:1em}
+header{position:sticky;top:0;background:#101b26;padding:.7em 0;z-index:1}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article{background:#1b2b3c;padding:12px;border-radius:8px}img{width:53%}canvas{width:46%}
+p{color:#b4cadb;margin:.5em 0}strong{color:#63ddc0}input{width:40%;vertical-align:middle}
+button,select{padding:7px;background:#d0ede8;border:0;border-radius:5px}
+small{font:12px monospace}h2{font-size:17px;margin:0 0 .6em}
+</style>
+<h1>ContactWorld · all twelve rollouts</h1>
+<p>Command boundaries 0–30. Boundary 0 follows settling. Each later frame shows the result of the command below it. The shaded test interval is 28–30.</p>
+<p>Front camera · cloud X/Z (metres) · right field vector norm (dark to yellow, 0 to 0.005, clipped). Field shown for audit in every arm. PC and zero receive no touch feedback.</p>
+<header><button id="play">Play</button> <input type="range" min="0" max="30" value="0" id="step">
+<b id="counter"></b> <select id="pick"><option value="0">All starts</option><option>68</option><option>118</option><option>137</option><option>7</option></select>
+<p>Gap in mm · dashed line 7.9916 · J = joint pose · I = insertion proxy · arrows step through frames</p></header>
+<main></main>
+<script>
+const data=/*ARCHIVE*/, $=s=>document.querySelector(s), slider=$('#step');
+const cards=data.map(d=>{
+ const el=document.createElement('article');
+ el.innerHTML='<h2>'+d.episode+' · '+d.name+'</h2><img><canvas width="250" height="288"></canvas><p></p><small></small>';
+ $('main').append(el);return el
+});
+let timer;
+function show(){
+ const t=+slider.value;$('#counter').textContent=t+' / 30';
+ data.forEach((d,i)=>{
+ const el=cards[i],v=d.frames[t];el.hidden=+$('#pick').value!==0&&+$('#pick').value!==d.episode;
+ if(el.hidden)return;
+ el.querySelector('img').src='data:image/png;base64,'+v.img;
+ el.querySelector('p').innerHTML=v.mm.toFixed(3)+' mm · J '+(v.joint?'✓':'–')+' · I '+(v.mm<7.9916?'✓':'–');
+ el.querySelector('small').textContent=v.cmd.length?v.cmd.map(x=>x.toFixed(3)).join(' '):'Initial observation';
+ const c=el.querySelector('canvas').getContext('2d');
+ c.fillStyle='#101b26';c.fillRect(0,0,250,288);
+ c.fillStyle='#86c8eb';v.cloud.forEach(([x,z])=>{let y=92-z*180;if(y>=0&&y<102)c.fillRect(125+(x-.5)*310,y,2,2)});
+ c.font='13px system-ui';c.fillText('X/Z · centre x = 0.5 m',6,117);
+ v.field.forEach((row,r)=>row.forEach((x,k)=>{let l=Math.min(1,x/.005);c.fillStyle='rgb('+255*l+','+(35+205*l)+',72)';c.fillRect(6+17*k,124+r*9,16,8)}));
+ const y=m=>280-m*1.14;c.fillStyle='#354758';c.fillRect(226,219,18,65);
+ c.strokeStyle='#bbb';c.setLineDash([4,3]);c.beginPath();c.moveTo(2,y(7.9916));c.lineTo(247,y(7.9916));c.stroke();
+ c.setLineDash([]);c.strokeStyle='#63ddc0';c.beginPath();d.frames.forEach((f,k)=>c.lineTo(6+8*k,y(f.mm)));c.stroke();
+ c.fillStyle='#fff';c.fillRect(3+t*8,y(v.mm)-3,6,6);
+ });
+}
+function pause(){clearInterval(timer);timer=null;$('#play').textContent='Play'}
+$('#play').onclick=()=>{if(timer)return pause();if(+slider.value===30)slider.value=0;show();$('#play').textContent='Pause';timer=setInterval(()=>{slider.value=+slider.value+1;show();if(+slider.value===30)pause()},250)};
+slider.oninput=show;$('#pick').onchange=show;
+onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();pause();slider.value=+slider.value+(e.key==='ArrowRight'?1:-1);show()}};show();
+</script>

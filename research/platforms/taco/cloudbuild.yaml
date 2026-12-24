@@ -1,0 +1,23 @@
+steps:
+- name: gcr.io/cloud-builders/docker
+  args: ['build','--platform=linux/amd64','-t','taco:private','.']
+- name: gcr.io/cloud-builders/docker
+  args: ['save','-o','/workspace/taco.tar','taco:private']
+- name: gcr.io/cloud-builders/gcloud
+  entrypoint: bash
+  args:
+  - -euc
+  - |
+    curl -fsSL --retry 3 https://github.com/google/go-containerregistry/releases/download/v0.22.1/go-containerregistry_Linux_x86_64.tar.gz -o /tmp/crane.tgz
+    echo '0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0  /tmp/crane.tgz' | sha256sum -c -
+    tar xzf /tmp/crane.tgz -C /tmp crane
+    gcloud auth print-access-token | /tmp/crane auth login -u oauth2accesstoken --password-stdin us-central1-docker.pkg.dev
+    digest=$$(/tmp/crane digest --tarball /workspace/taco.tar)
+    [[ "$$digest" =~ ^sha256:[0-9a-f]{64}$$ ]]
+    /tmp/crane push /workspace/taco.tar "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/taco@$$digest"
+options:
+  logging: CLOUD_LOGGING_ONLY
+  diskSizeGb: 200
+timeout: 3000s
+serviceAccount: projects/predictive-state-learning/serviceAccounts/psl-build@predictive-state-learning.iam.gserviceaccount.com
+tags: ['taco01']

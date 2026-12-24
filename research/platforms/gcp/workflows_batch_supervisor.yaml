@@ -1,0 +1,249 @@
+# Bounded Cloud Batch supervisor for least-privilege psl-workflows identity.
+# - Enforces fail-closed workload policy checks (maxRetryCount == 0, taskCount == 1,
+#   private networking, psl-worker SA, allowed machine types/templates, bounded
+#   queue/wall-clock deadlines, and 64-hex config_sha256 label-pair match) prior to submit.
+# - Submits deterministically by job_id via non-blocking http.post and reconciles
+#   409 ALREADY_EXISTS via jobs.get ONLY when existing job labels psl-config-sha256-0 + psl-config-sha256-1 matches config_sha256.
+# - Enforces separate queue deadline (max_queue_seconds) and total wait deadline (max_wait_seconds).
+# - Initiates cancellation via authenticated http.post (:cancel) and polls with an
+#   initial teardown_reserve_seconds (default 240 s, NOT a guaranteed provider bound;
+#   measured ~165.4 s on CPU probe 1216b), reporting teardown_confirmed explicitly.
+# - Optionally performs a read-only GCS receipt metadata check (googleapis.storage.v1.objects.get)
+#   permitted only for runs/*/receipt.json on psl-workflows.
+
+main:
+  params: [args]
+  steps:
+    - init:
+        assign:
+          - project: ${args.project}
+          - location: ${args.location}
+          - job_id: ${args.job_id}
+          - job_body: ${args.job_body}
+          - config_sha256: ${default(map.get(args, "config_sha256"), "")}
+          - max_queue_seconds: ${default(map.get(args, "max_queue_seconds"), 300)}
+          - max_wait_seconds: ${default(map.get(args, "max_wait_seconds"), 900)}
+          - teardown_reserve_seconds: ${default(map.get(args, "teardown_reserve_seconds"), 240)}
+          - poll_interval_seconds: ${default(map.get(args, "poll_interval_seconds"), 15)}
+          - receipt_bucket: ${default(map.get(args, "receipt_bucket"), "")}
+          - receipt_object: ${default(map.get(args, "receipt_object"), "")}
+          - delete_on_terminal: ${default(map.get(args, "delete_on_terminal"), true)}
+          - empty_map: {}
+          - task_group: ${job_body.taskGroups[0]}
+          - task_spec: ${task_group.taskSpec}
+          - alloc: ${job_body.allocationPolicy}
+          - job_labels: ${default(map.get(job_body, "labels"), empty_map)}
+          - job_instance: ${alloc.instances[0]}
+          - job_nic: ${alloc.network.networkInterfaces[0]}
+          - job_sa: ${default(map.get(default(map.get(alloc, "serviceAccount"), empty_map), "email"), "")}
+          - job_name: ${"projects/" + project + "/locations/" + location + "/jobs/" + job_id}
+          - parent: ${"projects/" + project + "/locations/" + location}
+          - start_time: ${sys.now()}
+          - queue_deadline: ${start_time + max_queue_seconds}
+          - deadline: ${start_time + max_wait_seconds}
+          - reconciled_duplicate: false
+          - cancelled_by_deadline: false
+          - cancel_reason: ""
+          - teardown_confirmed: false
+          - delete_warning: ""
+          - receipt_meta: null
+
+    - validate_workload_policy:
+        switch:
+          - condition: ${len(config_sha256) != 64 or not text.match_regex(config_sha256, "^[a-f0-9]{64}$") or (default(map.get(job_labels, "psl-config-sha256-0"), "") + default(map.get(job_labels, "psl-config-sha256-1"), "")) != config_sha256}
+            raise: "Refusing Batch job without matching 64-hex config_sha256"
+          - condition: ${default(map.get(task_spec, "maxRetryCount"), -1) != 0}
+            raise: "Refusing Batch job with non-zero maxRetryCount"
+          - condition: ${default(map.get(task_group, "taskCount"), 0) != 1 or default(map.get(task_group, "parallelism"), 1) != 1}
+            raise: "Refusing Batch job with unsupported taskCount or parallelism"
+          - condition: ${max_queue_seconds <= 0 or max_queue_seconds > 600 or max_wait_seconds <= 0 or max_wait_seconds > 1500}
+            raise: "Refusing Batch job with out-of-budget deadline"
+          - condition: ${default(map.get(job_nic, "noExternalIpAddress"), false) != true}
+            raise: "Refusing Batch job without noExternalIpAddress"
+          - condition: ${job_sa != "psl-worker@predictive-state-learning.iam.gserviceaccount.com"}
+            raise: "Refusing Batch job with unauthorized worker service account"
+          - condition: ${not ("policy" in job_instance or "instanceTemplate" in job_instance)}
+            raise: "Refusing Batch job without policy or instanceTemplate"
+          - condition: ${"policy" in job_instance and not (default(map.get(job_instance.policy, "machineType"), "") in ["e2-standard-2", "g4-standard-48"])}
+            raise: "Refusing Batch job with unauthorized machineType"
+          - condition: ${"instanceTemplate" in job_instance and not text.match_regex(job_instance.instanceTemplate, "^projects/predictive-state-learning/global/instanceTemplates/psl-tmpl-[a-z0-9-]+$")}
+            raise: "Refusing Batch job with unauthorized instanceTemplate"
+
+    - submit_job:
+        try:
+          steps:
+            - create_batch_job:
+                call: http.post
+                args:
+                  url: ${"https://batch.googleapis.com/v1/" + parent + "/jobs"}
+                  query:
+                    jobId: ${job_id}
+                  auth:
+                    type: OAuth2
+                  body: ${job_body}
+                result: created_job
+                next: poll_status
+        except:
+          as: e
+          steps:
+            - check_already_exists:
+                switch:
+                  - condition: ${e.code == 409}
+                    next: verify_duplicate_config
+                next: raise_submit_error
+            - raise_submit_error:
+                raise: ${e}
+
+    - verify_duplicate_config:
+        call: googleapis.batch.v1.projects.locations.jobs.get
+        args:
+          name: ${job_name}
+        result: job_state
+
+    - assert_duplicate_config_match:
+        switch:
+          - condition: ${(default(map.get(default(map.get(job_state, "labels"), empty_map), "psl-config-sha256-0"), "") + default(map.get(default(map.get(job_state, "labels"), empty_map), "psl-config-sha256-1"), "")) != config_sha256}
+            raise: "Refusing duplicate job_id with mismatched config_sha256"
+        next: mark_reconciled_duplicate
+
+    - mark_reconciled_duplicate:
+        assign:
+          - reconciled_duplicate: true
+        next: check_terminal_or_deadline
+
+    - poll_status:
+        call: googleapis.batch.v1.projects.locations.jobs.get
+        args:
+          name: ${job_name}
+        result: job_state
+
+    - check_terminal_or_deadline:
+        switch:
+          - condition: ${job_state.status.state in ["SUCCEEDED", "FAILED", "CANCELLED", "DELETION_IN_PROGRESS"]}
+            next: record_terminal_state
+          - condition: ${job_state.status.state in ["QUEUED", "SCHEDULED"] and sys.now() >= queue_deadline}
+            next: set_queue_deadline_reason
+          - condition: ${sys.now() >= deadline}
+            next: set_exec_deadline_reason
+        next: sleep_before_poll
+
+    - sleep_before_poll:
+        call: sys.sleep
+        args:
+          seconds: ${poll_interval_seconds}
+        next: poll_status
+
+    - set_queue_deadline_reason:
+        assign:
+          - cancel_reason: "queue_deadline_exceeded"
+        next: cancel_on_deadline
+
+    - set_exec_deadline_reason:
+        assign:
+          - cancel_reason: "execution_deadline_exceeded"
+        next: cancel_on_deadline
+
+    - cancel_on_deadline:
+        assign:
+          - cancelled_by_deadline: true
+          - cancel_deadline: ${sys.now() + teardown_reserve_seconds}
+        next: invoke_cancel
+
+    - invoke_cancel:
+        try:
+          steps:
+            - cancel_batch_job:
+                call: http.post
+                args:
+                  url: ${"https://batch.googleapis.com/v1/" + job_name + ":cancel"}
+                  auth:
+                    type: OAuth2
+                  body: {}
+        except:
+          as: cancel_err
+          steps:
+            - ignore_already_terminal_cancel:
+                next: poll_cancel_terminal
+
+    - poll_cancel_terminal:
+        call: googleapis.batch.v1.projects.locations.jobs.get
+        args:
+          name: ${job_name}
+        result: job_state
+
+    - check_cancel_terminal:
+        switch:
+          - condition: ${job_state.status.state in ["SUCCEEDED", "FAILED", "CANCELLED", "DELETION_IN_PROGRESS"]}
+            next: record_terminal_state
+          - condition: ${sys.now() >= cancel_deadline}
+            next: record_terminal_state
+        next: sleep_cancel_poll
+
+    - sleep_cancel_poll:
+        call: sys.sleep
+        args:
+          seconds: ${poll_interval_seconds}
+        next: poll_cancel_terminal
+
+    - record_terminal_state:
+        assign:
+          - teardown_confirmed: ${job_state.status.state in ["SUCCEEDED", "FAILED", "CANCELLED"]}
+        next: maybe_check_receipt
+
+    - maybe_check_receipt:
+        switch:
+          - condition: ${receipt_bucket != "" and receipt_object != ""}
+            next: get_receipt_metadata
+        next: maybe_delete_job_record
+
+    - get_receipt_metadata:
+        try:
+          steps:
+            - fetch_receipt_object:
+                call: googleapis.storage.v1.objects.get
+                args:
+                  bucket: ${receipt_bucket}
+                  object: ${text.url_encode(receipt_object)}
+                result: receipt_meta
+        except:
+          as: receipt_err
+          steps:
+            - record_receipt_missing:
+                assign:
+                  - receipt_meta:
+                      error: ${receipt_err.message}
+
+    - maybe_delete_job_record:
+        switch:
+          - condition: ${delete_on_terminal and teardown_confirmed}
+            next: delete_job_record
+        next: finish
+
+    - delete_job_record:
+        try:
+          steps:
+            - delete_batch_job:
+                call: googleapis.batch.v1.projects.locations.jobs.delete
+                args:
+                  name: ${job_name}
+        except:
+          as: delete_err
+          steps:
+            - record_delete_error:
+                assign:
+                  - delete_warning: ${delete_err.message}
+
+    - finish:
+        return:
+          job_id: ${job_id}
+          job_uid: ${default(map.get(job_state, "uid"), "")}
+          config_sha256: ${config_sha256}
+          reconciled_duplicate: ${reconciled_duplicate}
+          final_state: ${job_state.status.state}
+          cancelled_by_deadline: ${cancelled_by_deadline}
+          cancel_reason: ${cancel_reason}
+          teardown_confirmed: ${teardown_confirmed}
+          delete_warning: ${delete_warning}
+          receipt_metadata: ${receipt_meta}
+          status_events: ${default(map.get(job_state.status, "statusEvents"), [])}
+          takeover_note: "verify VM/disk inventory and independent SHA-256 receipt recovery outside workflow"

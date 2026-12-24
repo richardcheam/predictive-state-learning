@@ -1,0 +1,26 @@
+# Optional client config. Use an independently scoped read-only OAuth identity.
+# Leave disabled until the integration and tool inventory are approved.
+[mcp_servers.gcp_compute]
+enabled = false
+url = "https://compute.googleapis.com/mcp"
+bearer_token_env_var = "PSL_GCP_MCP_BEARER"
+
+[mcp_servers.gcp_quotas]
+enabled = false
+url = "https://cloudquotas.googleapis.com/mcp"
+bearer_token_env_var = "PSL_GCP_MCP_BEARER"
+
+[mcp_servers.gcp_logging]
+enabled = false
+url = "https://logging.googleapis.com/mcp"
+bearer_token_env_var = "PSL_GCP_MCP_BEARER"
+
+[mcp_servers.gcp_monitoring]
+enabled = false
+url = "https://monitoring.googleapis.com/mcp"
+bearer_token_env_var = "PSL_GCP_MCP_BEARER"
+
+[mcp_servers.gcp_storage]
+enabled = false
+url = "https://storage.googleapis.com/mcp"
+bearer_token_env_var = "PSL_GCP_MCP_BEARER"

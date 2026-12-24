@@ -956,3 +956,308 @@ Richard accepted #16 at `1178ed24d533f75fd4d92fdb2c9ffa03b896a706` and #17 at `b
 ### 2026-12-14 — Codex · Route B final qualification submitted
 
 Following independent review of `e7bd75eaf318c4a196fc5475ec94703b642edf9c`, Richard requested the [bounded design qualification](assessments/route_b_qualification.md). Recommend stopping before construction. A late glide tolerates the nominal uncertainty in a sufficient release state, gain can be inferred during approach, and the proposed throughput margin lacks an external operational mandate. No measured equivalence, negative experimental result or owner closure is implied. Pair-only changes lack a later revisit in the eight-order design. The CPU contingency remains unauthorized. Route C is independent, P2-A closed and P3 unselected. [Merge sequence](HANDOFF.md#merge-sequence) documents #16 before #17, each needing explicit approval. No execution or expenditure.
+
+### 2026-12-14 — Codex · Route B disposition and separate system-first readiness review
+
+Richard confirmed the independently accepted `08d5e06c578098cc8d3bb1e7954d89a7eff9467a` disposition. Route B stops analytically before construction. The protocol is archived unexecuted, with no experimental rejection of persistent predictive knowledge or selective revision. Route C has not started. Richard authorized only a separate [ContactWorld system assessment](assessments/contactworld_system.md). Candidate-conditioned forecasts and six-axis peg control are supported by static inspection. Code permission, the specific simulator grant and compatibility remain unresolved. The US$6 gross proposal is not an allowance. No execution, acquisition of large artifacts, cloud spend, training, outreach or P3 selection. Reviewed #16 and #17 remain untouched and unmerged.
+
+## 2026-12-14 · ContactWorld independent review and compatibility preparation
+
+Richard accepted the conditional platform after ChatGPT review of `ad0327ebe6d312a1390f515fa872dee1c7aaea45`. Codex recorded agreement and [technical gates](assessments/contactworld_execution.md). Prioritize private research use, defer redistribution. Different TacSL identifiers, missing comprehensive software grant, peg gravity settings and demonstration-conditioned planning limit readiness and claims. Prefer one standard L4 driver path subject to hardware Vulkan and GPU PhysX evidence. Dependency pins are candidates. No installation or memory measurements. Preserve 12 rollouts and US$6 gross proposal, no spending or execution authority. Drafts #16 → #17 → #18 require separate approvals. Route B remains an analytical no-go and P3 unselected.
+
+## 2026-12-14 · ContactWorld conditional execution authorization and acquisition stop
+
+Richard approved `f9303e0f05dacd446956ee25059f67dd520c37e6`. Codex stopped at the [private-use and provenance gate](assessments/contactworld_execution.md) after direct metadata checks. Neither the trusted special-build digest nor the required private-use evidence was available. No outreach, jobs, acquisition or costs. Entire US$6 gross allowance and sole allocation request unused. No change to scientific scope or merge authority.
+
+## 2026-12-14 · Acquisition amendment following 487a942
+
+Richard authorized direct installer acquisition and local hashing without prior maintainer clearance. Codex acquired the [TacSL package](assessments/contactworld_execution.md) privately and identified an explicit NVIDIA agreement requirement. Independent artifact preparation continues. No change to deployment limits.
+
+## 2026-12-14 · Local ContactWorld input and checkpoint validation
+
+Codex continued from be25b8b under Richard’s acquisition amendment. [Private preparation](assessments/contactworld_execution.md) recovered source and dataset integrity failures, verified all HF hashes, froze the four episode pairs and passed strict CPU loading for both models. Target installation remains untested. Explicit bundled NVIDIA restriction pending owner decision. No GPU or cloud spend, all 12 rollouts unattempted.
+
+## 2026-12-14 · Preview 4 comparison following a198b5c
+
+Richard requested compatibility inspection. Codex [compared both private archives](assessments/contactworld_execution.md). Matching license notices and version labels coexist with different native bindings and GPU physics libraries. Stock lacks required SDF and compliant contact interfaces. No substitution, execution, expenditure or change to the protocol. Custom license coverage remains unresolved.
+
+## 2026-12-14 · ContactWorld private execution released after d974abd
+
+Richard accepted the evaluation agreement and explicitly authorized TacSL evaluation despite unresolved exact distribution coverage. Codex prepared the [single private build](assessments/contactworld_execution.md) and verified the Python interpreter and system package availability. No change to science or US$6 gross ceiling.
+
+## 2026-12-14 · Single build submission following d81ace3
+
+Codex submitted [cwpeg01](platforms/contactworld/README.md) using the existing Iowa build identity and generation-pinned source. One build consumed. No GPU request.
+
+## 2026-12-15 · Build disposition after da87533
+
+Codex archived the [Cloud Build failure and local GCC correction](platforms/contactworld/README.md). No automatic resubmission. Verified cleanup, reserve US$0.07 gross including soft retention. The L4 request is unused. All 12 cases unattempted. No scientific inference.
+
+## 2026-12-15 · Bounded build recovery after 0bf0995
+
+Richard approved submission two and, only following a locally validated correction to an observed CPU build failure, at most one more. All builds ≤30 minutes. Reserve US$0.07 already consumed. Even allowing $0.30 gross each for two builds plus the original $4.76 planning total, $5.43 stays within $6. GPU allocation remains single-use. Codex started repackaging the unchanged inputs with explicit GCC selection.
+
+## 2026-12-15 · Local evidence preparation during build 2
+
+Codex verified the data stream and exported the two exact sets of model tensors to numeric arrays. Synthetic capture and launch validation passed. No scientific outcomes. See [local checks](platforms/contactworld/README.md). Build 2 passed wheel compilation, offline test pending.
+
+## 2026-12-15 · Last authorized build following 8d97c25
+
+Codex reproduced the second build's restricted archive read failure, tested the targeted ownership correction including nested archive extraction and confirmed sufficient gross budget. Submitted [build three](platforms/contactworld/README.md). No further submission allowed. One GPU request unused.
+
+### 2026-12-15 · Deployment operator · f273af0
+
+Final permitted CPU submission passed the offline checks and published the digest in the [runtime record](platforms/contactworld/README.md). Proceed to the single authorized private GCE request with the existing gates. GPU compatibility remains unmeasured.
+
+### 2026-12-15 · Deployment operator · c0db663
+
+Iowa us-central1-a rejected the sole ContactWorld request for capacity before allocation. [Final operation and cleanup](platforms/contactworld/README.md). No GPU or disk remains. Preserve all twelve as unattempted. Request limit exhausted despite no GPU use. Hold for explicit capacity-only recovery decision. No change to science or US$6 cumulative ceiling.
+
+### 2026-12-15 · Deployment operator · 31986e1
+
+Richard superseded the ContactWorld request-count limit with sequential capacity-only recovery under unchanged one-session, security, retention, protocol and $6 cumulative boundaries. General policy recorded in AGENTS and GCP workflow. No rebuild or scientific retry.
+
+### 2026-12-15 · Deployment operator · 0d5c556
+
+**LIVE ContactWorld** PR #18. Single session consumed, no retry. psl-cw-peg-01 in us-east1-d with psl-cw-us-east1 subnet. DELETE 10:58:23 UTC. LaCie runs/cw-peg-01/private/execution/recovery/us-east1-d. Verify logs, independently restore preflight before release by 09:29:23 UTC. Recover all outputs and verify VM, disk and subnet cleanup. $6 cumulative, $0.51 previously reserved. No merge or training.
+
+### 2026-12-15 · Deployment operator · 2a8bd91
+
+Preserved failed driver utility lookup and applied the read-only mount correction on the same VM. Original timing gates remain in force. See runtime receipts.
+
+### 2026-12-15 · Deployment operator · dbc54fe
+
+EGL ICD passed. Recovered Python 3.8 capture failure before first planner call. Preserve remaining preflight allowance and all 12 scientific cases. See runtime receipts.
+
+### 2026-12-15 · Deployment operator · 0428a8d
+
+Independent preflight recovery passed, readback including four videos, changing tactile fields, costs and command selection. Released once at 09:15 UTC. Verification and cleanup pending.
+
+### 2026-12-15 · Deployment operator · 1d5589b
+
+[Deployment completed](platforms/contactworld/deployment.md). All twelve completed, no behavioural retries. Two multimodal, one points-only and zero drift controls met both outcomes at step 30. Preserve intermittent insertion results and unmatched noise. No modality attribution. One allocation removed, resource inventories clear, private evidence verified. Await independent review.
+
+### 2026-12-15 · Research operator review · 8ffff0e
+
+Accept the independent correction. The frozen last-three-boundary demonstration failed. Retain engineering completion and two final multimodal hits. Offline S2 only, no execution or selection. Archive reverified before cloud cleanup.
+
+### 2026-12-15 · Research operator · 891be09
+
+[Offline S2](platforms/contactworld/s2.md) finished from reverified private archive. Reconstructed all virtual keypoints, preserved the missed 28th boundary and compared selected forecasts with persistence. No ranking or modality attribution. Gallery, figures and data private. No intervention or additional rollout. Confirmed no live transient GCS copies or compute. Exact image cleanup blocked by shared tag immutability. No security change. Billing unavailable, retain estimates and [cleanup exception](platforms/contactworld/deployment.md).
+
+### 2026-12-15 · Research operator review · 5d1a44c77c9232127448b3fe95733f2291e4b0c4
+
+Richard accepted S2 and prioritized predictive decision value. [Q1](platforms/contactworld/qualification.md) proposes matched sequence scoring with duplicate prefix replay and conventional feedback as a separate sufficiency test. The original gate failed. Corrected world-Z terminology without changing values. No established literature gap, intervention or execution approval. [Scoped registry procedure](platforms/contactworld/registry_cleanup.md) remains pending explicit permission. No security change or transfer.
+
+### 2026-12-15 · Research operator review · 009b2c25b5f00477f050e35b7da7f735fead6d76
+
+Accepted independent review of Q1 as bounded platform qualification. [Revised protocol](platforms/contactworld/qualification.md) adds only the reached-observation score to separate rollout discrepancies from limitations remaining after bypassing prediction. Keep prospective selectors blind to outcomes, all original gates, resource ceilings and S2 failure. No universal negative inference. [Dated evidence](platforms/contactworld/qualification_sources.md#15-december--pre-decision-update) and permanent proactive evidence duty recorded. No simulator work, software execution of the protocol, spend, registry change, P3 selection or merge authorized.
+
+### 2026-12-15 · Q1 · Research operator
+
+Richard approved 99f7811912e956fb9acd33ef7055ccbedcb834d8. [Execution record](platforms/contactworld/q1_execution.md) covers local validation and recovery. Preserve exact replay as a stop gate and $2.25 incremental cap. No registry exception.
+
+### 2026-12-15 · Q1 · Research operator · 926ac6a
+
+Staged 926ac6a. Serial capacity search in progress. Inspect private/q1/search.log, operations and psl-cw-peg-q1-01 before resuming. Never launch twice. Independent recovery required before release. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · 926ac6a
+
+Sole L4 allocated in us-east4-c. No retry. Monitor psl-cw-peg-q1-01, release only after exact independent a/aa recovery before 11:19 UTC. DELETE 11:42 UTC. Verify cleanup. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · 926ac6a
+
+Q1 inconclusive. 926ac6a stopped at boundary zero on inactive controller gains. All 16 endpoints unmeasured. One allocation exhausted, cleanup verified, estimated $0.39 gross. Local correction tested only. Return to Richard for review. No retry authorized. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · b483970
+
+Richard approved b483970 and one replacement allocation. Private q1r2, ID psl-cw-peg-q1-02. Local regression passed. Check operations before resuming. No second replacement. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · b483970
+
+Replacement allocated us-central1-c at 11:52:50 UTC. No retry. Monitor psl-cw-peg-q1-02 in private/q1r2. Verify a and aa before release by 12:13:39 UTC, DELETE 12:36:39 UTC. Preserve permanent Iowa subnet. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · b483970
+
+Replacement A/AA and B/BB exact recovery passed, release consumed. Monitor C, D, guard, final in private/q1r2. No further launch. DELETE 12:36:39 UTC. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · b483970
+
+Completed [Q1 results](platforms/contactworld/q1_result.md) on 2381a13. Exact replay passed, 0/24 consequential pairs, headroom 0.01284. Stop for insufficient headroom. Cleanup verified, $0.87 cumulative estimate. No execution remaining. Await independent review. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Q1 · Research operator · cfe0d03
+
+Richard accepted cfe0d03. Q1 closed negative for insufficient headroom. No Q2, repeat or change of menu or thresholds. Preserve ContactWorld. Focused direction assessment only. [Evidence](platforms/contactworld/q1_execution.md).
+
+### 2026-12-15 · Research collaborator · post-Q1 direction assessment
+
+Following acceptance of cfe0d03ff994b0602f30a1db7404b3b87ff31c66 and closure 3e4962a, [ranked problems](assessments/post_q1_direction.md) against [refreshed components](component_registry.md#post-q1--15-december-2026). AP-SysID exposes a translation/yaw trade-off. C3+ demonstrates successive pose goals with shared physics assumptions. AnyGoal measures shorter pose attainment than the full collector, and explicit context with tactile feedback already resolves some handling cases. Recommend hidden-load placement as a scientific priority for owner consideration only. No demonstrated need for a new representation. No new direction selected or execution authorized.
+
+### 2026-12-15 · Research collaborator · one AnyGoal proposal
+
+Richard accepted the scientific priority at 8dde5dd3a30cf5be59fc4b341e07b4b30fe7db0c. [Source audit and proposal](assessments/anygoal_experience.md) distinguish goal shifts from reuse under unknown dynamics. The CoG setting supports a constrained effective-response question. Stock observations, resets and data alone cannot demonstrate retained experience. Six additional references and a related hidden-physics PushT comparison strengthen the conventional and short-history objections. Recommend only a conditional utility study for review. No execution or P3 authorization. Preserve all prior closures.
+
+### 2026-12-15 · Research collaborator · reduced development proposal
+
+Richard accepted the question at db10fb4dfdec1e6db29fd9a83bcbb018f58c41b0. [Development only](assessments/anygoal_development_scope.md) defers the 540-job panel. Known-sign opportunity and rapid fresh identification take precedence over a retention claim. Both collector policies read true CoG, so reuse only isolated geometry. No scientific activity authorized. Added [four comparators](component_registry.md#experience-across-jobs--15-december-2026) and clarified autonomous capacity recovery with a reproducible attempt record for future authorized workloads. No change to scientific, security or financial permissions.
+
+### 2026-12-15 · Research operator · development freeze
+
+Richard approved 4c15eca. Range extraction complete, fixtures passed. Freeze the six development pairs and four conditions before outcomes. Run once within 60 jobs, 3000 physical commands, two local days and zero spend. No training or evaluation split access.
+
+### 2026-12-15 · Research operator · AnyGoal development complete
+
+After approval of 4c15eca, executed frozen 2b01671 once. [Report and offline audit](experiments/anygoal_dev/README.md). All 60 jobs complete, 1,214 commands, $0. Known failed both utility contrasts. First-contact sustained identification 4/12 failed the rapid veto. Close the simplified hypothesis on utility grounds. Preserve large opposing effects and wrong confidence. No general rejection of experience reuse. No held-out execution or learned follow-up.
+
+### 2026-12-15 · Research operator · accepted AnyGoal close-out and contact handling
+
+Independent review accepted 91f7c33d35b6a93d721f6e9b5eb94e971e5c6cf9. Richard closed the simplified hypothesis on utility grounds, with pair 5 preserved, rapid veto unmet and known-controller limitations explicit. Seal 24 evaluation pairs. No optimization, added parameters or repeats. [Focused assessment](assessments/contact_handling.md) recommends Taco conditionally for system reuse. Separate measured handling, placement and actual damage from scientific claims. No architecture decision, execution, acquisition, expenditure or merge.
+
+### 2026-12-15 · Research operator · conditional Taco deployment proposal
+
+Richard accepted the foundation at 0bf8ad4155b512c87d7e2020792dbfcd3447c848. [Protocol](platforms/taco/deployment.md) uses native simulator resets without demonstration trajectories, original calibration, one firm and one gentle request. Proposed $6 including recovery and tax, pending approval. Dual L4 quota, private asset terms and live compatibility unresolved. Four direct competitors added. No generic novelty, deployment, P3 or merge. Preserve all closed findings.
+
+### 2026-12-15 · Research operator · Taco preparation and permission hold
+
+Richard approved 3aaf9e3c2a17f81035ab73281b5db4fac15940a5 including compatible hardware alternatives. [Local preparation](platforms/taco/preparation.md) verified the one-GPU quota, identified a single full G4 Spot route and preserved the private metadata and seven local checks. Await separate Isaac Sim terms acceptance. No allocation, execution or paid submission. Both rollouts remain unattempted. Retain all original limits.
+
+### 2026-12-15 · Research operator · Taco resumption
+
+Richard accepted NVIDIA terms for this private use and approved ad44fc7. Preserve $6 cumulative, 90 billed minutes, one G4 session and 600 commands. Acquisition started and CPU packaging prepared. Neither case attempted.
+
+### 2026-12-15 · Research operator · Private runtime staging
+
+From 9395530, started CPU build 870fa4bf-ed43-42b3-8a16-3ca67915ed01. Preserve partial downloads, switch to sequential verified packing after LaCie contention. Ten local tests passed including mock recovery gates. No VM request or command. Charge build time even if unsuccessful.
+
+### 2026-12-16 · Research operator · Taco packaging recovery
+
+After fc010e9, corrected Kit acceptance on observed import failure. Rejected archive due to independent SHA mismatch. See preparation for both builds and replacement transfer. No allocation.
+
+### 2026-12-16 · Research operator · Policy import
+
+From 50f17e9, private input stream verified. Build two passed simulator imports and failed on pytest. Include pinned upstream dev group. Check build three before proceeding. No VM.
+
+### 2026-12-16 · Research operator · G4 live
+
+From 408df45. Third build passed, private G4 lifecycle verified. Single session consumed. Recover and delete.
+
+### 2026-12-16 · Research operator · Taco stopped
+
+After ed7facc, checker failed despite process success and operator interruption prevented independent release. No policy execution. Provider preemption after 83 minutes. Verified recovery and cleanup. See [terminal report](platforms/taco/preparation.md). Allocation exhausted.
+
+### 2026-12-16 · Research operator · Taco replacement preparation
+
+From 37848fb, enforce checker verdict, add zero-command checkpoint and sensor qualification and detached operator supervision. Eighteen tests passed locally. No new spend or allocation.
+
+### 2026-12-16 · Research operator · Replacement authorized
+
+From 0dc177a, restored exact input, corrected policy log path and submitted one identical source rebuild. Detached authentication passed. No GPU request.
+
+### 2026-12-16 · Research operator · Replacement allocation
+
+From 02a9523, rebuild and admission passed. One G4 in Iowa b after capacity rejection in c. Detached supervision active. Provider DELETE 12:31:22 UTC.
+
+### 2026-12-16 · Research operator · Replacement stopped
+
+After 5036909, compatibility and checkpoint array restore passed. Policy initialization failed on read-only cache. No release or rollout. Operator deleted promptly. Both allocations consumed. Verified archive and cleanup. Local writable copy correction tested without GPU.
+
+### 2026-12-16 · Research operator · Budgeted Taco engineering campaign
+
+From b13d331, owner authorized sequential engineering recovery and €25 gross from credits. Verified account link and restorable input. Credit coverage unresolved at SKU level. Cache validation passed 19 local tests. Updated portable workflow and active-retention rules. No new cloud spend.
+
+### 2026-12-16 · Research operator · Funded Taco campaign started
+
+From ec0e532, Richard clarified gross authorization independent of credits. Verified restored inputs and staged mounted cache correction. One rebuild and detached admission pending. No duplicate execution.
+
+### 2026-12-16 · Research operator · Funded rebuild timeout
+
+After 5ba4d92, build passed construction and timed out publishing digest. No image and no GPU. Preserved verified inputs and build evidence. One-build instruction consumed. Advise targeted larger CPU worker and deadline if separately authorized.
+
+### 2026-12-16 · Research operator · Execution modes
+
+After 2b640cf, continue Taco on existing stack with the previously scoped publication recovery. Separate development from frozen execution. Batch first candidate, Workflows after parity, SkyPilot comparator. No migration or IAM change.
+
+### 2026-12-16 · Research operator · Funded Taco live
+
+After 3d643e8, sequential capacity retries led to one private G4 in Iowa b. Verified provider DELETE at 15:21:26 UTC. Existing detached operator owns release and teardown. No additional services enabled.
+
+### 2026-12-16 · Research operator · Policy startup recovery
+
+Attempt 03 verified checkpoint and normalization loading, then failed hostname resolution. No scientific commands. Recovered and verified cleanup. Attempt 04 uses localhost under the existing network-isolated container. Retain the successful build.
+
+### 2026-12-16 · Research operator · Taco demonstration passed
+
+After 0f438f4, attempt 04 passed independent live preflight and both native tasks succeeded. Verified 285 commands and final placement streaks. Recovered both videos and force traces, removed compute and retained reusable artifacts through 30 December. Preserve all failed engineering evidence. No rerun or scientific intervention.
+
+### 2026-12-16 · Research operator · Model-independent handoff
+
+From 8e74ab4, verified clean synchronized PR #18 and stacked #17/#16, no live VM, and exact TaCo artifacts and video hashes. Consolidated active records and preserved prior authorization history. ContactWorld shared immutability exception remains pending by 18 December 06:00 UTC. TaCo retention ends 30 December 11:51 UTC at latest. No cloud mutation, new science or merge.
+
+### 2026-12-16 · Research operator · GCP workflow checkpoint
+
+From 65faf7b, added development host plans, immutable artifact resolution, synthetic private Batch job and disabled MCP examples. Four local tests and Batch v1 schema validation passed. Live TaCo digest and input generation verified without download. No live infrastructure mutation. OS Login remains blocked for the consumer account. See quick start for minimal qualification authorization.
+
+### 2026-12-16 · Research operator · Batch qualification blocked at IAM
+
+From 6b7cc51, enabled the authorized Batch API. Verified private subnet, worker identity and bounded budget. Worker lacks Batch Agent Reporter. No job, fixture upload, VM or disk. Prepared native cancellation fixture and exact minimum grant request. No IAM mutation or G4 qualification.
+
+### 2026-12-16 · MLOps-01 · Batch CPU qualification recovered and closed
+
+Recovered Codex's `SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt` fix from `452800f`, extended regression coverage to both fixture variants, and reconciled all three CPU attempts from Cloud Audit/Agent/Task logs, Compute Engine operations and GCS objects: `psl-batch-probe-1216a` (failed exit 1 on `CERTIFICATE_VERIFY_FAILED` before TLS fix), `psl-batch-probe-1216c` (succeeded; exact-generation `result.json` and `receipt.json` independently verified and SHA-256 recomputed), and `psl-batch-probe-1216b` (active-task `started.json` uploaded ~41 s before `CANCELLATION_IN_PROGRESS`; job `CANCELLED` in ~287 s admission-to-terminal, ~165 s cancellation-to-terminal). Confirmed `roles/batch.agentReporter` on `psl-worker` and `roles/batch.serviceAgent` on the Google-managed Batch service agent. Exported `1216b` job/task status outside git, deleted `1216b`, and verified empty Batch, VM, disk, MIG, template and pending operation inventories (339 B of synthetic GCS objects remain pending cleanup approval). Estimated cumulative gross cost ~US$0.012–US$0.015 (<US$0.020) against the US$0.10 cap; billed cost unverified. Stopped at CPU closeout; no G4, Workflows, IAM or scientific execution.
+
+### 2026-12-16 · Research archival policy · Google Drive primary long-term archive
+
+Updated archival policy to designate Google Drive (Google AI Pro, 5 TB Google One) as the primary long-term research archive in [archival policy](platforms/gcp/ARCHIVAL_POLICY.md), replacing LaCie as the mandatory destination while retaining GCS for active workload inputs/outputs/recovery and Artifact Registry for reusable runnable images. Evaluated Google Drive for desktop (installed locally, linked to another account; lacks native SHA-256 checks and uses bidirectional sync/internal File Provider cache), `rclone` (not installed; recommended for resumable Drive API v3 uploads, server-side SHA-256 verification, `--immutable` one-way copy and `drive.file` least-privilege scope with a dedicated operator OAuth Desktop client ID), and custom Drive API v3 scripts (fallback only). Observed local archive footprint ~45.3 GB on LaCie plus 1.2 GB in `~/oc01_stage1_artifacts` (~46.5 GB total, <1% of 5 TB and within the 750 GB/24 h Drive upload limit; US$0.00 GCP egress when uploaded from local/LaCie). Personal Drive credentials stay strictly off experiment workers and Git; existing LaCie archives stay untouched until migration and independent restore verification complete. No bulk migration, API activation, tool install, paid transfer or source deletion authorized.
+
+### 2026-12-16 · MLOps-01 cleanup & Drive archival prerequisites
+
+With owner authorization, deleted all five synthetic Batch CPU probe objects (339 B total) by exact `--if-generation-match` from `gs://predictive-state-learning-p1-artifacts/` after local archival and SHA-256 verification, and confirmed live `inputs/psl-batch-probe-*` and `runs/psl-batch-probe-*` listings are empty. Installed `rclone v1.76.1` locally via Homebrew and enabled `drive.googleapis.com` in `predictive-state-learning` (`operations/acat.p2-978415941548-91a73b1c-679e-4de1-bf45-652ee9667838`). Stopped before Console OAuth Desktop client creation, `rclone` configuration, bulk migration or source deletion.
+
+### 2026-12-16 · Reusable GCP workflow tooling & live read-only readiness
+
+Added reusable, zero-mutation GCP workflow modules under `research/platforms/gcp/`: `archive.py` (Drive manifest freeze, one-way `--immutable --checksum` upload/verify and restore SHA-256 check), `ledger.py` (append-only JSONL attempt ledger with credential/token rejection), `plan.py template` (native GCE instance template command renderer), `batch_g4.py` (render-only non-stepping G4 Batch preflight spec), `workflows_batch_supervisor.yaml` (draft/un-deployed Cloud Workflows supervisor reserving 240 s Batch teardown), and `check_readiness.py` (read-only GCP + Drive readiness inspector). Live `check_readiness.py --strict` passed (`0` active instances/disks/MIGs/templates/Batch jobs/pending ops, `privateIpGoogleAccess=True`, `psl-worker` enabled, expected APIs active, held `workflows`/`developerknowledge` APIs disabled, live TaCo artifact valid, `psl-gdrive:` isolated to `predictive-state-learning`). Focused GCP/SmolWAM regression tests passed (19 passed, 8 subtests). No GPU allocation, live Batch submission or Workflows deployment.
+
+### 2026-12-16 · MLOps consolidation (Work Packages B–F & archival review reconciliation)
+
+Reconciled all five points of the PR #18 archival policy review (`PRR_kwDOWNTcZc8AAAABfEDp4w`) in `ARCHIVAL_POLICY.md` and `archive.py`: added `--drive-skip-gdocs`, explicit `rclone checksum sha256`, and `rclone lsjson -R --hash --hash-type sha256` Drive file-ID/duplicate/missing-hash inventory auditing; passed live synthetic interruption, `--immutable` collision, SHA-256 audit, and restore qualification (`_qual_interrupt`, 3 files, purged cleanly); and passed explicit `checksum` + `audit` on all four local Drive bundles (173 files). Extended `batch_g4.py` (`taco-g4` and `smolwam-l4`), added `plan.py cost`, updated `workflows_batch_supervisor.yaml` (`max_queue_seconds`, optional GCS receipt metadata check), re-verified OS Login profile read-only (`104500187873672029196`, zero POSIX accounts/SSH keys), and consolidated `BATCH_GPU_QUALIFICATION.md`, `WORKFLOWS_QUALIFICATION.md`, and `QUICKSTART.md`. Focused regression tests passed (20 passed, 8 subtests). LaCie → Google Drive upload (`task-349`) remains running; zero GPU allocation, live Batch submission, Workflows deployment or source deletion.
+
+### 2026-12-16 · Google Drive research archive migration verified and closed
+
+Completed `psl-gdrive:predictive-state-learning/` archival across LaCie (`13,108` files, `45,665,610,854` B), local bundles/evidence (`173` files, `1,319,982,247` B), and frozen manifests/Drive inventories (`21` files, `8,141,985` B): **13,302 files / 46,993,735,086 B (43.766 GiB)** total, `49.364 GiB` used of `5 TiB` (`4.952 TiB` free), **US$0.00 GCP egress**. Explicit `rclone checksum sha256` and `archive.py audit` passed with `0` differences, `0` missing/extra paths, `0` duplicate Drive IDs, and `verified_sha256: true` across every bundle. Independent `archive.py restore-check` matched exact SHA-256 on all 5 authoritative files (`taco-vitasoy-01` firm video `defcd0c6...`, gentle video `bd852e89...`, `force-and-motion.png` `98766f9d...`, MLOps-01 `1216c-result.json` `5bc7497c...`, and OC01 `examples_Aonly_s0.npz` `d168c1ac...`). All LaCie, local, GCS and Artifact Registry sources remain untouched; LaCie is safe to eject.
+
+### 2026-12-17 · Final infrastructure qualification: review fixes, live Workflows deployment & gated G4 hold
+
+Applied independent review fixes across `research/platforms/gcp/`: pinned exact `bundle04.tar.gz#1797429822679277` (17,512 B, SHA-256 `1afc45eb...`) in `artifacts.json`/`plan.py`; rewrote `batch_g4.py` (`taco-g4`) as a 3-runnable COS pipeline matching `worker.py`/`guest.sh` (staging + SHA-256 verification of `bundle04` and `inputs.tar`, isolated `--runtime=nvidia --network=none` `/code/guest.sh preflight`, and `alwaysRun` `preflight.tar.gz` + `receipt.json` upload); fixed `workflows_batch_supervisor.yaml` `switch` syntax, `try.steps` nesting, `maxRetryCount` fail-closed check, `delete_warning` reporting, `delete_on_terminal` guard, and replaced missing `googleapis.batch.v1.projects.locations.jobs.cancel` connector method with authenticated `http.post` `:cancel` (`OAuth2`). Activated authorized `workflows.googleapis.com` (`operations/acat.p2-978415941548-378dab50-f569-47dd-a2af-cecdf3b49c64`), deployed temporary `psl-batch-supervisor-qual` (`us-central1`, revision `000001-b97`, `psl-worker`), verified live fail-closed `maxRetryCount` rejection (`19ed8c18-...`) and live `403 PERMISSION_DENIED` IAM boundary on `batch.jobs.create` (`397c6c02-...`, `0` Batch jobs created), deleted the temporary workflow (`operation-1797466214368-662c937340515-b232b753-ea58d088`), and confirmed `check_readiness.py --strict` passed (`0` active instances, disks, MIGs, templates, Batch jobs, pending ops, and Workflows). Preserved the US$2.00 authorization ceiling unspent (`$0.00` spent): because live Workflows → Batch supervision is blocked by missing Workflow SA IAM (no IAM grants authorized), held `taco-g4` Batch preflight cleanly behind the supervision gate without bypass.
+
+### 2026-12-17 · Final IAM resolution, Cloud Workflows live qualification & G4 stockout closeout
+
+Created key-free `psl-workflows@predictive-state-learning.iam.gserviceaccount.com` (`117363543473169092582`) with project `roles/batch.jobsEditor` and `roles/logging.logWriter`, `psl-worker`-only `roles/iam.serviceAccountUser`, and conditional `runs/*/receipt.json` `roles/storage.objectViewer` (`IAM.md`, before/after policies archived under `/tmp/psl-iam-evidence/`). Hardened `workflows_batch_supervisor.yaml` with `validate_workload_policy` guards, `psl-config-sha256-{0,1}` 32+32 hex config-hash verification across `409` duplicates (respecting GCP's 63-char label value limit), non-blocking `http.post` job submission (bypassing `batch.v1.jobs.create` connector blocking), `text.url_encode(receipt_object)` for GCS metadata reads, and `teardown_confirmed`; updated `batch_g4.py` for native `batch-cos` GPU execution (`installGpuDrivers: true`, tarball unlinking, `900 s` default). Live `psl-batch-supervisor-qual` (`000005-e62`) passed all supervision tests: policy rejections (`77ca4767-...`, `36ab62da-...`), async disconnect recovery + independent SHA-256 verify (`wfok01` / `1087649d-...`, `5bc7497c...`), duplicate mismatch fail-closed (`b86aa9f3-...`), duplicate match (`e7bf63c3-...`), negative `403` `result.json` conditional-IAM boundary (`0f753b56-...`), supervisor-interruption operator takeover (`wfcancel01` / `5c3ba5e2-...`, `128.20 s` Batch teardown), and non-blocking `execution_deadline_exceeded` (`wfcancel02` / `5e394546-...`, `166.20 s` teardown). Following Workflows pass, submitted one bounded `taco-g4` preflight (`psl-batch-g4-qual-01`, `5bbd6abc-...`), which hit `ZONE_RESOURCE_POOL_EXHAUSTED` (`g4-standard-48` Spot stockout in `us-central1-{b,c,f}`) and auto-cancelled cleanly at `300 s` `queue_deadline_exceeded` (`37.27 s` queue teardown, `runDuration: 0s`, `$0.00` GPU/VM spend). Stopped GPU attempts cleanly per policy, deleted `psl-batch-supervisor-qual` and probe Batch/GCS objects, verified `check_readiness.py --strict` empty inventory, archived all qualification evidence (`41` files, `172,985` B) to Google Drive with checksum/audit/restore-check, and recorded retention-extension recommendations for ContactWorld (18 Dec) and TaCo (30 Dec).
+
+### 2026-12-17 · Infrastructure freeze and research transition
+
+Closed the dedicated MLOps development phase with zero additional cloud workloads, rebuilds, transfers or IAM changes. Preserved all qualified infrastructure (`psl-workflows` IAM, private VPC/subnet, Artifact Registry images, staged GCS inputs, and verified Google Drive / LaCie archives), explicitly classified Batch G4 runtime compatibility as unverified due to capacity stockout (`ZONE_RESOURCE_POOL_EXHAUSTED`) rather than software failure (no standalone repeat), preserved headless Compute Engine (`cos-125-19216-903-17`) as the qualified GPU fallback, deferred interactive OS Login and further infrastructure integrations, and kept ContactWorld/TaCo retention extensions pending explicit owner approval. Recorded standing execution rule for future scientific assignments: perform required non-stepping qualification immediately before authorized GPU execution, reuse existing pinned artifacts, and autonomously resolve routine capacity and engineering issues within the approved budget. Prepared stacked draft PRs #16, #17 and #18 for independent review without merging.
+
+
+### 2026-12-24 · Clean-Room Streaming Proactive Autopsy (OmniPro + OneStreamer-4B + V-JEPA 2.1 + Audio-JEPA)
+
+Executed the owner-authorized Option A clean-room autopsy (`research/omnipro-streaming-autopsy`, base `c5303a668ebfaef40fc0a40a4a125d265c48c50a`, zero new method/loss/training, zero external LLM judge) across 48 stratified OmniPro videos (`24` `B1_visual_only`, `10` `B2_long_180s`, `14` `B3_audio_sound`; `134` GT triggers; `65/65` videos for `PHCM` telemetry) and Option 1 Microscope top-up (`psl-omnipro-autopsy-07` + `-08`, strictly `us-central1-a` `SPOT g2-standard-4`, `$0.00` egress, `0.472 GPU-h` / `$0.4703` computed gross within `<= 0.50 GPU-h` / `<= $0.80` cap; cumulative Stage 1 `2.96 GPU-h` / `$2.9027` computed gross). Verified `OneStreamer-4B` (`PHCM`) scores `11.1%` Joint F1 on visual `B1+B2` (`4.4%` at `180s+`), with `84.6%` false-alarm emissions, `0.000 </Summary>/min`, and `66.7%` failure even when the GT keyword appeared in `PHCM`. Verified a clear null/negative result for unconditioned causal `V-JEPA 2.1` predictive surprise (`0.5197` AUROC on `B1+B2`; `0.5100 [0.4401, 0.5762]` on `OneStreamer-4B` misses; `0.5126` GT vs false-alarm) and near-chance/modest `Audio-JEPA` shift (`0.5645` on `B3_audio_sound`, CI spans `0`; `0.5762` on `B2_long_180s`). Exported `report.md`, `metrics.json`, `failure_cases_20.{md,json}`, 3 plots, and exact GCS `#<generation>` SHA-256 receipts (`gcs_artifacts.json`); verified `0` active GCE instances/disks and only `psl-p1-iowa` in `psl-p1-vpc`. Closed cleanly; no further training or spend authorized.
+
+
+### 2026-12-24 · Offline Falsification Pre-Gate, Denominator Audit & Draft Stage 2 Kill Bar (PR #21, $0.00 Spend)
+
+Executed the zero-GPU offline post-processing pre-gate (`omnipro_autopsy/offline_pregate.py`, 2,000 video-bootstrap replicates) on recovered `-04` logs (`onestreamer_results.json#1797648143149084`, `phcm_traces.json#1797648145299113`): `F1_cd6s` lifts `B1+B2` from `11.1% -> 15.6%` Joint F1 (`34.1%` Time F1, `45.6%` ContAcc, `59.4%` Time R, `Δ = +4.4 pp [+2.4, +6.6]`), `F2` monotonicity drops `0/154` counting emits (identical to raw/F1 because `OneStreamer-4B` already increments hallucinated counts monotonically), and `F3` `PHCM`-keyword abstention degrades Joint F1 (`-4.9 pp` all / `-4.6 pp` semantic-only). Reconciled `180s+` `B1+B2` denominator (`num_gt = 14`, `tp_time = 10`, `tp_content = 2`, raw & `F1_cd6s` `ContAcc = 2/10 = 20.0%`; `cd=15s` `2/7 = 28.6%` is pure denominator shrinkage with `tp_content` unchanged at `2`). Marked unconditioned JEPA surprise/shift, `F1`, `F2`, and `F3` as FALSIFIED/CLOSED in Draft PR #21, and locked the docs-only Stage 2 Hard Kill Bar: any future Stage 2 proposal must target ONLY query-conditioned persistent state/count tracking & memory revision, beat `OneStreamer-4B + F1_cd6s` (`Joint F1 > 15.6%` and `180s+` `ContAcc > 20.0%` via `tp_content > 2`) without dropping `Time R < 59.4%`, and report exact parameter/latency overhead vs. `F1_cd6s`. Zero GPU launches, `$0.00` spend; no Stage 2 training authorized.
+
+
+### 2026-12-24 · Stage 2 `QC-FSV` Kill-Test (`psl-qc-fsv-01`) & Zero-GPU Accounting Closeout (Draft PR #22)
+
+Executed the owner-approved bounded Stage 2 `QC-FSV` kill-test (`psl-qc-fsv-01`, strictly `us-central1-a` `SPOT g2-standard-4`, `$0.00` egress, `602s = 0.167 GPU-h <= 0.50 GPU-h`, `$0.1784` computed gross `<= $0.80` cap, `0` added params, `0` training, `8.40 GB` peak VRAM, `874.0 ms` mean latency/candidate, `100.0%` valid JSON parse rate). Explicitly **`KILLED`** without post-hoc tuning after tripping the locked `16/34`-video early-stop guard (`EARLY_STOP_TIME_R_COLLAPSE`: `Time R` dropped `-15.6 pp`, `60.0% -> 44.4%`, failing the `Time R >= 59.4%` floor before reaching `B2_long_180s`). Zero-GPU accounting on `qc_fsv_results.json` decomposed the `116` `F1_cd6s` candidates: `57/64` (`89.1%`) retractions removed false alarms vs. `7/64` true-GT hits (`6/7` already wrong-content under `F1_cd6s`, `1/7` `TP_joint`), while kept-candidate frame-time re-grounding/ledger updates produced `+6` real `wrong -> right` fixes vs. `-3` regressions (`tp_content 13 -> 15` overall; counting `2 -> 6` with `0` regressions; `Joint F1 16.2% -> 30.9%`, counting `6.1% -> 37.5%`). Verified `0` leaked GCP compute resources (`psl-qc-fsv-01` deleted; `0` instances, `0` disks, `0` Batch jobs, ONLY `psl-p1-iowa`), `20/20` local tests passing, TaCo (`30 Dec`) and ContactWorld (`1 Jan 2027`) untouched, and edge/sim-to-real + bio-JEPA parked outside PR #22. Recommended merging Draft PR #22 as a closed negative/`KILL` record before any future Stage 2 proposal.
+
+
+### 2026-12-24 · Stage 2 `QC-NRG` Non-Retracting Re-Grounding Kill-Test (`psl-qc-nrg-01`, Draft PR #24)
+
+Merged PR #23 at exact approved head `2c85353dc3a856cc7582c6b7265689d01f9e25bb` (`db7e5bda03368bbbac1d67436419599caabca879`) and executed the owner-approved `QC-NRG` non-retracting frame-time re-grounding + external-timestamp ledger check (`psl-qc-nrg-01`, strictly `us-central1-a` `SPOT g2-standard-4`, `$0.00` egress, `690s = 0.192 GPU-h <= 0.35 GPU-h`, `$0.1946` computed gross `<= $0.50` cap, `0` added params, `0` training, `0` retractions, `8.40 GB` peak VRAM, `773.8 ms` mean latency across `192` VLM calls). Passed `16`-video early-stop (`18` vs `13` `tp_content`), completed all `34/34` `B1+B2` videos (`238` candidates), preserved `Δ Time R == 0.0 pp` (`57/96 = 59.4%`), doubled `180s+` `tp_content` (`2/10 -> 4/10`, `40.0%`; `Joint F1 7.4% -> 14.8%`), and lifted `B1+B2` `Joint F1` `15.6% -> 20.4%` (`+4.8 pp`, `tp_content 26 -> 34`; counting `6.1% -> 15.2%`), **strictly `KILLED`** without post-hoc tuning because 95% paired video-bootstrap `Δ Joint F1` CI `[-0.63 pp, +11.11 pp]` crossed `0` by `0.63 pp`. Verified `0` leaked GCP compute resources (`psl-qc-nrg-01` deleted; `0` instances, `0` disks, `0` Batch jobs, ONLY `psl-p1-iowa`), `21/21` local tests passing, and TaCo (`30 Dec`) / ContactWorld (`1 Jan 2027`) untouched.
+
+
+### 2026-12-24 · Zero-GPU Parse/Fallback Audit & Draft PR #24 Closeout Readiness ($0.00 Spend)
+
+Audited `qc_nrg_results.json` locally (`$0.00` spend): `24/192` (`12.5%`) VLM calls missed strict JSON (`23/49` `explicit_target_grounding` prose responses parsed via region regex, `1/21` `dedup_counting`, `0/68` `cumulative_counting`, `0/29` `snapshot_counting`, `0/25` `realtime_state_monitor`). Overall `B1+B2` `wrong -> right` fixes were `11` (`10` strict JSON, `1` fallback) vs. `3` regressions; `7/7` (`100%`) counting fixes came from strict JSON (`0` fallback); `180s+` fixes (`2 -> 4`, `0` regressions) were `1` strict JSON (`x08xZ_FT_mI::229` `20 -> 2`) + `1` prose-fallback (`PnU1PlgQaUY::75` `bottom-left -> center`). Kept `QC-NRG` explicitly `KILLED` (no post-hoc tuning); Draft PR #24 is verified clean (`21/21` tests, `0` leaked GCP compute, TaCo `30 Dec` & ContactWorld `1 Jan 2027` untouched, edge/sim-to-real + bio-JEPA parked outside) and ready for exact-head merge as a closed `KILL` record.
