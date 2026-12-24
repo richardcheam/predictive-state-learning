@@ -1,4 +1,13 @@
-# Next action · 17 December 2026
+# Next action · 24 December 2026
+
+**OmniPro Streaming Proactive Autopsy complete (Draft PR on `research/omnipro-streaming-autopsy`).**
+Zero active cloud compute (`0` instances, `0` disks, ONLY `psl-p1-iowa` in `psl-p1-vpc`).
+Full evidence in [OMNIPRO_AUTOPSY report](experiments/OMNIPRO_AUTOPSY/report.md) and
+[GCS receipts](experiments/OMNIPRO_AUTOPSY/gcs_artifacts.json):
+- `OneStreamer-4B` (`PHCM`) achieves `11.1%` Joint F1 on visual `B1+B2` (`4.4%` at `180s+`) with `84.6%` false-alarm emissions, `0.000 </Summary>/min`, and `66.7%` failure even when the GT keyword is present in `PHCM`.
+- **Null/Negative Microscope Result:** Unconditioned causal `V-JEPA 2.1` predictive surprise (`12`-layer predictor) is near chance for OmniPro proactive trigger localization (`0.5197` AUROC on `B1+B2`, `0.5100` on `OneStreamer` misses, `0.5126` GT vs false-alarm). Frozen `Audio-JEPA` shift reaches `0.5645` on `B3_audio_sound` (`Δ vs aud_rms` CI spans `0`) and `0.5762` on `B2_long_180s`.
+- Option 1 Microscope top-up (`-07` + `-08`, strictly `us-central1-a`, `$0.00` egress): `0.472 GPU-h` / `$0.4703` computed gross (within `<= 0.50 GPU-h` / `<= $0.80` cap). Cumulative Stage 1: `2.96 GPU-h` / `$2.9027` computed gross.
+- **No new training, method, or cloud spend is authorized.** Await explicit owner direction.
 
 **Infrastructure freeze · research transition.** The dedicated MLOps
 development phase is **closed**; the next substantive assignment comes from the
@@ -42,18 +51,14 @@ compute cleanup verified. Use the [result](platforms/taco/result.md) and
 
 ## Time-sensitive decisions
 
-1. **18 December 06:00 UTC · ContactWorld registry.** Live tagged digest remains
-   in the shared immutable repository. **Recommendation:** approve a bounded
-   14-day retention extension (to **1 January 2027 06:00 UTC**, ~US$0.44 gross at
-   existing $0.95/mo upper estimate) rather than rushing an `immutableTags`
-   toggle window before P3 selection concludes. Preserve `smolwam` and `taco`.
+1. **1 January 2027 06:00 UTC · ContactWorld registry** (owner-approved 14-day extension recorded 18 Dec). Live tagged digest remains in the shared immutable repository. Preserve `smolwam` and `taco`.
 2. **30 December 11:51 UTC · TaCo retention.** **Recommendation:** extend
    retention of pinned `taco@sha256:34cc70...`, `inputs.tar#1797421845041317`,
    and `bundle04.tar.gz#1797429822679277` through active P3 prototyping (review
    again 28 December) so GCE/Batch GPU work avoids rebuild/restage cost. Keep
    Google Drive (`lacie/runs/taco-vitasoy-01/`) and untouched LaCie intact.
-3. Review draft PR #18 and reconcile the [stack](HANDOFF.md#merge-sequence)
-   only after separate exact-head approvals. #16 and #17 remain draft.
+3. **7 January 2027 00:00 UTC · OmniPro autopsy AR images.** Pinned `omnipro-autopsy` and `omnipro-autopsy-data` images in `us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/` (~26 GiB) — schedule cleanup after Draft PR review. Note: local `rclone` OAuth token for `psl-gdrive:` expired (`invalid_grant`) and needs local operator refresh before next Drive upload.
+4. Review draft PR #18, PR #19 (`NIG-CWM`, closed), PR #20 (`AP-WM`, closed), and the `OmniPro` autopsy Draft PR independently; never merge without explicit exact-head approval. #16 and #17 remain draft.
 
 ## Next research decision
 

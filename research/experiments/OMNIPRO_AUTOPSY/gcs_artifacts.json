@@ -1,0 +1,124 @@
+{
+  "experiment": "OMNIPRO_AUTOPSY",
+  "branch": "research/omnipro-streaming-autopsy",
+  "base_commit": "c5303a668ebfaef40fc0a40a4a125d265c48c50a",
+  "pinned_upstream_revisions": {
+    "omnipro_code": {
+      "repo": "https://github.com/RuixiangZhao/OmniPro",
+      "commit": "7c72e8117f180bf9a22320c1dc2c005bbe4c4a0f",
+      "license": "MIT"
+    },
+    "omnipro_data": {
+      "repo": "https://huggingface.co/datasets/RuixiangZhao/OmniPro",
+      "revision": "d88234c368d02ef8ceeefd840dca33116b9da7a8",
+      "license": "CC-BY-NC-4.0 (owner-approved internal research autopsy only; zero redistribution)"
+    },
+    "onestreamer_code": {
+      "repo": "https://github.com/MCG-NJU/OneStreamer",
+      "commit": "9e31b7229999af7c053e8b5c7171203c7421ee6e",
+      "license": "Apache-2.0"
+    },
+    "onestreamer_weights": {
+      "repo": "https://huggingface.co/MCG-NJU/OneStreamer-4B",
+      "revision": "f52a6d017e37d16bd446302069e71114c5be70dc",
+      "license": "Apache-2.0"
+    },
+    "vjepa2_code": {
+      "repo": "https://github.com/facebookresearch/vjepa2",
+      "commit": "204698b45b3712590f06245fbfba32d3be539812",
+      "license": "MIT"
+    },
+    "vjepa2_weights": {
+      "url": "https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitl_dist_vitG_384.pt",
+      "bytes": 5151198524,
+      "sha256": "7ea9b7cb4a75d10644a8a8d42cff9e177b10dca8f02173f0eaf2b0bed82838c6",
+      "license": "MIT"
+    },
+    "audio_jepa_code": {
+      "repo": "https://github.com/LudovicTuncay/Audio-JEPA",
+      "commit": "ddd97ee9b88c00572f59bf2a00eb42120e6a4dea",
+      "license": "MIT"
+    },
+    "audio_jepa_weights": {
+      "repo": "https://huggingface.co/ltuncay/Audio-JEPA",
+      "revision": "c65d33bfdef48ccfada785493f3cc0db7409c06f",
+      "file": "JEPA.ckpt",
+      "sha256": "1e8550656a874592ba127bfc8b5c7098b184a479d67ae453d2baaac73c85d9ec",
+      "license": "MIT"
+    }
+  },
+  "artifact_registry_images": {
+    "base_runtime": "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/omnipro-autopsy@sha256:d4a0a3af9eea352435cd3a1ad08bb9de052c684846891d88824306ed71747d24",
+    "staged_data_weights": "us-central1-docker.pkg.dev/predictive-state-learning/psl-smolwam/omnipro-autopsy-data@sha256:28d1453e5e6562517c6b18b9f9d703f7573ee683672b19cd7ea32b38da30921c",
+    "retention_expiry_utc": "2027-01-07T00:00:00Z"
+  },
+  "gcs_authoritative_artifacts": {
+    "run_04_phcm_traces": {
+      "uri": "gs://predictive-state-learning-p1-artifacts/runs/psl-omnipro-autopsy-04/phcm_traces.json#1797648145299113",
+      "bytes": 316139,
+      "run_id": "psl-omnipro-autopsy-04"
+    },
+    "run_04_onestreamer_results": {
+      "uri": "gs://predictive-state-learning-p1-artifacts/runs/psl-omnipro-autopsy-04/onestreamer_results.json#1797648143149084",
+      "bytes": 224035,
+      "run_id": "psl-omnipro-autopsy-04"
+    },
+    "run_04_slice_manifest": {
+      "uri": "gs://predictive-state-learning-p1-artifacts/runs/psl-omnipro-autopsy-04/slice_manifest.json#1797648140836734",
+      "bytes": 112283,
+      "run_id": "psl-omnipro-autopsy-04"
+    },
+    "run_04_inputs_manifest": {
+      "uri": "gs://predictive-state-learning-p1-artifacts/runs/psl-omnipro-autopsy-04/inputs_manifest.json#1797648141696044",
+      "bytes": 2479,
+      "run_id": "psl-omnipro-autopsy-04"
+    },
+    "run_04_receipt": {
+      "uri": "gs://predictive-state-learning-p1-artifacts/runs/psl-omnipro-autopsy-04/receipt.json#1797648139650642",
+      "bytes": 1831,
+      "run_id": "psl-omnipro-autopsy-04"
+    },
+    "run_07_ckpt_audio_48": {
+      "uri": "gs://predictive-state-learning-p1-artifacts/runs/psl-omnipro-autopsy-07/ckpt_audio_48.npz#1798071967057860",
+      "bytes": 186958,
+      "sha256": "8ed5916d262345197c139caa55f04744e7e2878819749c3f4905a1a15c4efc8c",
+      "run_id": "psl-omnipro-autopsy-07"
+    },
+    "run_07_receipt": {
+      "uri": "gs://predictive-state-learning-p1-artifacts/runs/psl-omnipro-autopsy-07/receipt.json#1798071971581965",
+      "bytes": 1661,
+      "run_id": "psl-omnipro-autopsy-07"
+    },
+    "run_08_ckpt_microscope_32": {
+      "uri": "gs://predictive-state-learning-p1-artifacts/runs/psl-omnipro-autopsy-08/ckpt_microscope_32.npz#1798073325113928",
+      "bytes": 210943,
+      "sha256": "001e93084d93d81fd260c95aa6ed3c537a35614965a92eedd98ddcd4b691a025",
+      "run_id": "psl-omnipro-autopsy-08"
+    }
+  },
+  "compute_accounting": {
+    "option_1_microscope_topup": {
+      "runs": ["psl-omnipro-autopsy-07", "psl-omnipro-autopsy-08"],
+      "zone": "us-central1-a (SPOT g2-standard-4, zero cross-region egress)",
+      "elapsed_minutes": 28.3,
+      "gpu_hours": 0.472,
+      "authorized_cap_gpu_hours": 0.50,
+      "gross_list_rate_usd_computed": 0.4703,
+      "authorized_cap_usd": 0.80,
+      "cost_label": "computed (plan.py cost smolwam-l4 29, 1.35x overhead, zero credits; actual SPOT rate lower)"
+    },
+    "cumulative_stage1_total": {
+      "runs": ["psl-omnipro-autopsy-01..06 (asia-east1-b)", "psl-omnipro-autopsy-07..08 (us-central1-a)"],
+      "elapsed_minutes": 177.7,
+      "gpu_hours": 2.96,
+      "gross_list_rate_usd_computed": 2.9027,
+      "cost_label": "computed (plan.py cost smolwam-l4 179, 1.35x overhead, zero credits; excludes 1x ~26 GiB cross-region AR pull in -01)"
+    },
+    "zero_leak_verification": {
+      "active_instances": 0,
+      "active_disks": 0,
+      "psl_p1_vpc_subnets": ["psl-p1-iowa (us-central1)"],
+      "check_readiness_note": "GCP compute/subnet inventory clean; local rclone psl-gdrive OAuth token expired (invalid_grant) and requires local operator refresh."
+    }
+  }
+}

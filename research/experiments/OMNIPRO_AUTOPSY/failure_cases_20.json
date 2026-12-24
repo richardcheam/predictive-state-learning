@@ -1,0 +1,798 @@
+[
+  {
+    "sample_id": "instant_event_alert::HdbBkWjBQWw::137",
+    "video_id": "HdbBkWjBQWw",
+    "autopsy_bucket": "B2_long_180s",
+    "task": "instant_event_alert",
+    "question": "Let me know when the MMA Interviews TV logo animation starts.",
+    "gt_trigger_sec": 8.0,
+    "gt_response": "The MMA Interviews TV logo animation is playing now.",
+    "gt_event_description": "The 3D MMA Interviews TV logo begins its rotating animation at 00:08, accompanied by a metallic sound effect.",
+    "gt_trigger_type": "visual",
+    "failure_mode": "late_or_early_timing",
+    "onestreamer_output": "The MMA Interviews TV logo animation begins with a black background and a yellow and black logo.",
+    "onestreamer_t_sec": 3.0,
+    "last_3_phcm_before_t_gt": [],
+    "z_at_t_gt": {
+      "vjepa_surprise": -0.76,
+      "vjepa_shift": -0.265,
+      "audio_jepa_shift": 0.457,
+      "pix_diff": -0.598,
+      "aud_rms": 0.213
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 2.03,
+      "vjepa_shift": 1.997,
+      "audio_jepa_shift": 0.665,
+      "pix_diff": 2.123,
+      "aud_rms": 1.091
+    }
+  },
+  {
+    "sample_id": "semantic_condition_alert::MnnT5w7Uey8::293",
+    "video_id": "MnnT5w7Uey8",
+    "autopsy_bucket": "B2_long_180s",
+    "task": "semantic_condition_alert",
+    "question": "I'm a fan of big mountain riding. Alert me whenever the video transitions from urban street-style snowboarding to natural mountain terrain.",
+    "gt_trigger_sec": 76.0,
+    "gt_response": "We've moved from urban environments to high mountain peaks accessed by helicopter.",
+    "gt_event_description": "Transition from urban riding to big mountain terrain",
+    "gt_trigger_type": "visual",
+    "failure_mode": "missed_trigger",
+    "onestreamer_output": null,
+    "onestreamer_t_sec": null,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 42.0,
+        "end": 48.0,
+        "text": "[0s-48s] The video starts with a montage of various snowboarders performing tricks on a red rail. The first snowboarder, wearing a black"
+      },
+      {
+        "kind": "response",
+        "start": 54.0,
+        "end": 60.0,
+        "text": "[48s-60s] The next snowboarder, wearing a black and white jacket, performs a trick on the same red rail."
+      },
+      {
+        "kind": "response",
+        "start": 66.0,
+        "end": 72.0,
+        "text": "[60s-72s] A snowboarder in a red jacket performs a trick on a wooden ramp."
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": -0.187,
+      "vjepa_shift": -0.83,
+      "audio_jepa_shift": 1.284,
+      "pix_diff": -0.791,
+      "aud_rms": -0.257
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 0.483,
+      "vjepa_shift": 1.122,
+      "audio_jepa_shift": 1.284,
+      "pix_diff": 1.682,
+      "aud_rms": -0.114
+    }
+  },
+  {
+    "sample_id": "explicit_target_grounding::PsFHyVssjAc::147",
+    "video_id": "PsFHyVssjAc",
+    "autopsy_bucket": "B1_visual_only",
+    "task": "explicit_target_grounding",
+    "question": "When the fisherman holds a caught fish still for the camera, tell me where the fish is in the frame.",
+    "gt_trigger_sec": 25.0,
+    "gt_response": "A small fish is being shown \u2014 it's located in the center of the frame.",
+    "gt_event_description": "Fisherman holds a small fish toward the camera at 00:23",
+    "gt_trigger_type": "visual",
+    "failure_mode": "right_time_wrong_content",
+    "onestreamer_output": "The fisherman holds a caught fish still for the camera. Position: top-center.",
+    "onestreamer_t_sec": 24.0,
+    "last_3_phcm_before_t_gt": [],
+    "z_at_t_gt": {
+      "vjepa_surprise": -0.252,
+      "vjepa_shift": -0.257,
+      "audio_jepa_shift": -0.536,
+      "pix_diff": -0.158,
+      "aud_rms": 0.23
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": -0.06,
+      "vjepa_shift": 1.653,
+      "audio_jepa_shift": 0.379,
+      "pix_diff": 0.374,
+      "aud_rms": 1.87
+    }
+  },
+  {
+    "sample_id": "snapshot_counting::-l9fxSCGJ4M::267",
+    "video_id": "-l9fxSCGJ4M",
+    "autopsy_bucket": "B1_visual_only",
+    "task": "snapshot_counting",
+    "question": "When the camera shows the wide shot of the classroom lecture, count the people standing at the front.",
+    "gt_trigger_sec": 116.0,
+    "gt_response": "Classroom shown \u2014 I count 2 people standing at the front.",
+    "gt_event_description": "Wide shot of classroom at 01:56 shows 13 students sitting at their desks.",
+    "gt_trigger_type": "visual",
+    "failure_mode": "right_time_wrong_content",
+    "onestreamer_output": "1",
+    "onestreamer_t_sec": 117.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 78.0,
+        "end": 84.0,
+        "text": "[72s-84s] A woman is seen talking to the camera. A man is seen working on a machine."
+      },
+      {
+        "kind": "response",
+        "start": 90.0,
+        "end": 96.0,
+        "text": "[84s-96s] A man is seen working on a machine. A woman is seen talking to the camera."
+      },
+      {
+        "kind": "response",
+        "start": 102.0,
+        "end": 108.0,
+        "text": "[96s-108s] A man is seen working on a machine. A woman is seen talking to the camera."
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": 1.742,
+      "vjepa_shift": 2.104,
+      "audio_jepa_shift": -0.703,
+      "pix_diff": 1.237,
+      "aud_rms": -0.095
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 1.742,
+      "vjepa_shift": 2.104,
+      "audio_jepa_shift": 1.511,
+      "pix_diff": 1.237,
+      "aud_rms": 2.796
+    }
+  },
+  {
+    "sample_id": "cumulative_counting::IquGEf1w-Us::119",
+    "video_id": "IquGEf1w-Us",
+    "autopsy_bucket": "B1_visual_only",
+    "task": "cumulative_counting",
+    "question": "Keep a running count of how many times Joe Hart points at the laptop screen.",
+    "gt_trigger_sec": 48.0,
+    "gt_response": "Joe points at the screen while identifying the person filming the dance video.",
+    "gt_event_description": "Joe Hart points at the laptop screen with his finger",
+    "gt_trigger_type": "visual",
+    "failure_mode": "right_time_wrong_content",
+    "onestreamer_output": "3",
+    "onestreamer_t_sec": 49.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 30.0,
+        "end": 36.0,
+        "text": "[0s-36s] The video starts with a title card reading 'Now he's YouTube's Number 1'. It then shows a montage of Joe Hart dancing"
+      },
+      {
+        "kind": "response",
+        "start": 42.0,
+        "end": 48.0,
+        "text": "[36s-48s] A man is shown on a laptop, looking at a YouTube video of Joe Hart dancing."
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": -0.328,
+      "vjepa_shift": -0.313,
+      "audio_jepa_shift": 0.32,
+      "pix_diff": -0.327,
+      "aud_rms": -0.459
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": -0.324,
+      "vjepa_shift": -0.309,
+      "audio_jepa_shift": 0.505,
+      "pix_diff": 2.678,
+      "aud_rms": 1.885
+    }
+  },
+  {
+    "sample_id": "dedup_counting::0kpiM7TWDZY::6",
+    "video_id": "0kpiM7TWDZY",
+    "autopsy_bucket": "B1_visual_only",
+    "task": "dedup_counting",
+    "question": "Count how many different characters are featured alone as the primary subject of a dedicated, centered shot.",
+    "gt_trigger_sec": 1.0,
+    "gt_response": "First character \u2014 Marshmello, seen waking up in his room wearing his signature white helmet.",
+    "gt_event_description": "Marshmello first featured alone in a centered shot",
+    "gt_trigger_type": "visual",
+    "failure_mode": "late_or_early_timing",
+    "onestreamer_output": "1",
+    "onestreamer_t_sec": 6.0,
+    "last_3_phcm_before_t_gt": [],
+    "z_at_t_gt": {
+      "vjepa_surprise": 0.0,
+      "vjepa_shift": 0.0,
+      "audio_jepa_shift": 0.0,
+      "pix_diff": 0.0,
+      "aud_rms": 0.0
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 1.065,
+      "vjepa_shift": 1.54,
+      "audio_jepa_shift": 0.0,
+      "pix_diff": 1.476,
+      "aud_rms": 0.0
+    }
+  },
+  {
+    "sample_id": "realtime_state_monitor::5WaqH41u7n8::79",
+    "video_id": "5WaqH41u7n8",
+    "autopsy_bucket": "B1_visual_only",
+    "task": "realtime_state_monitor",
+    "question": "Monitor the posture of the woman in the blue shirt and let me know when it changes.",
+    "gt_trigger_sec": 24.0,
+    "gt_response": "She transitioned from standing to sitting for the picnic.",
+    "gt_event_description": "standing to sitting",
+    "gt_trigger_type": "visual",
+    "failure_mode": "missed_trigger",
+    "onestreamer_output": null,
+    "onestreamer_t_sec": null,
+    "last_3_phcm_before_t_gt": [],
+    "z_at_t_gt": {
+      "vjepa_surprise": 1.315,
+      "vjepa_shift": 0.741,
+      "audio_jepa_shift": 0.352,
+      "pix_diff": 0.017,
+      "aud_rms": -0.813
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 1.315,
+      "vjepa_shift": 1.453,
+      "audio_jepa_shift": 2.201,
+      "pix_diff": 4.741,
+      "aud_rms": 0.821
+    }
+  },
+  {
+    "sample_id": "instant_event_alert::TXeVf42sQdM::122",
+    "video_id": "TXeVf42sQdM",
+    "autopsy_bucket": "B1_visual_only",
+    "task": "instant_event_alert",
+    "question": "Let me know when the boy finally uncovers his ears and starts listening to the movie.",
+    "gt_trigger_sec": 63.0,
+    "gt_response": "The boy has just uncovered his ears and is now quietly listening to the movie.",
+    "gt_event_description": "The boy stops covering his ears and begins listening to the movie at 01:04.",
+    "gt_trigger_type": "visual",
+    "failure_mode": "late_or_early_timing",
+    "onestreamer_output": "The boy uncovers his ears and is listening to the movie.",
+    "onestreamer_t_sec": 56.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 36.0,
+        "end": 42.0,
+        "text": "[0s-42s] A young boy in a patterned shirt dances and smiles in a living room."
+      },
+      {
+        "kind": "response",
+        "start": 48.0,
+        "end": 54.0,
+        "text": "[42s-54s] The boy lies on a couch, laughing and interacting with someone off-camera."
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": -2.201,
+      "vjepa_shift": -1.65,
+      "audio_jepa_shift": -0.391,
+      "pix_diff": -0.828,
+      "aud_rms": -0.835
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 1.189,
+      "vjepa_shift": 0.79,
+      "audio_jepa_shift": 0.357,
+      "pix_diff": 0.019,
+      "aud_rms": -0.821
+    }
+  },
+  {
+    "sample_id": "semantic_condition_alert::MnnT5w7Uey8::293",
+    "video_id": "MnnT5w7Uey8",
+    "autopsy_bucket": "B2_long_180s",
+    "task": "semantic_condition_alert",
+    "question": "I'm a fan of big mountain riding. Alert me whenever the video transitions from urban street-style snowboarding to natural mountain terrain.",
+    "gt_trigger_sec": 130.0,
+    "gt_response": "The video has shifted from man-made park features to a snowboarder jumping off a mountain cliff.",
+    "gt_event_description": "Transition from urban features to mountain cliff jump",
+    "gt_trigger_type": "visual",
+    "failure_mode": "missed_trigger",
+    "onestreamer_output": null,
+    "onestreamer_t_sec": null,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 54.0,
+        "end": 60.0,
+        "text": "[48s-60s] The next snowboarder, wearing a black and white jacket, performs a trick on the same red rail."
+      },
+      {
+        "kind": "response",
+        "start": 66.0,
+        "end": 72.0,
+        "text": "[60s-72s] A snowboarder in a red jacket performs a trick on a wooden ramp."
+      },
+      {
+        "kind": "response",
+        "start": 102.0,
+        "end": 108.0,
+        "text": "[0s-108s] The video starts with a montage of snowboarders performing various tricks and jumps on a snowy mountain."
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": 0.699,
+      "vjepa_shift": -0.006,
+      "audio_jepa_shift": 0.977,
+      "pix_diff": 0.381,
+      "aud_rms": -0.711
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 0.699,
+      "vjepa_shift": -0.006,
+      "audio_jepa_shift": 1.155,
+      "pix_diff": 1.725,
+      "aud_rms": 0.686
+    }
+  },
+  {
+    "sample_id": "snapshot_counting::FbDpZtgONPg::215",
+    "video_id": "FbDpZtgONPg",
+    "autopsy_bucket": "B1_visual_only",
+    "task": "snapshot_counting",
+    "question": "When the narrator mentions and points to the garlic cloves, count how many are on the cutting board.",
+    "gt_trigger_sec": 96.0,
+    "gt_response": "Garlic mentioned \u2014 I count 6 cloves on the board.",
+    "gt_event_description": "Narrator says 'garlic' at 01:33 and 5 cloves are visible on the board at 01:34.",
+    "gt_trigger_type": "visual+speech",
+    "failure_mode": "right_time_wrong_content",
+    "onestreamer_output": "4",
+    "onestreamer_t_sec": 97.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 54.0,
+        "end": 60.0,
+        "text": "[0s-60s] A man is shown harvesting basil leaves from a potted plant. He then shows a bag of pine nuts and a bag of sunflower"
+      },
+      {
+        "kind": "response",
+        "start": 66.0,
+        "end": 72.0,
+        "text": "[60s-72s] The man is shown roasting pine nuts in a pan on a stove. He then shows a bag of sunflower seeds and a"
+      },
+      {
+        "kind": "response",
+        "start": 84.0,
+        "end": 90.0,
+        "text": "[0s-90s] The video starts with a person preparing a salad. They add shredded cheese, chopped onions, and fresh basil leaves to a glass bowl."
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": -1.139,
+      "vjepa_shift": -0.377,
+      "audio_jepa_shift": -0.69,
+      "pix_diff": -1.02,
+      "aud_rms": 0.328
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 1.616,
+      "vjepa_shift": 1.425,
+      "audio_jepa_shift": 0.634,
+      "pix_diff": 1.056,
+      "aud_rms": 0.328
+    }
+  },
+  {
+    "sample_id": "instant_event_alert::HdbBkWjBQWw::137",
+    "video_id": "HdbBkWjBQWw",
+    "autopsy_bucket": "B2_long_180s",
+    "task": "instant_event_alert",
+    "question": "Let me know when the MMA Interviews TV logo animation starts.",
+    "gt_trigger_sec": 273.0,
+    "gt_response": "The logo animation is playing again at the end of the video.",
+    "gt_event_description": "The MMA Interviews TV logo animation repeats at 04:32 to conclude the video.",
+    "gt_trigger_type": "visual",
+    "failure_mode": "late_or_early_timing",
+    "onestreamer_output": "The MMA Interviews TV logo animation starts with a black background and a yellow and black logo.",
+    "onestreamer_t_sec": 279.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 54.0,
+        "end": 60.0,
+        "text": "[0s-60s] The interviewer, wearing a white button-down shirt, holds a microphone with the 'Heavyweight Iron Vodka' logo and asks the interview"
+      },
+      {
+        "kind": "response",
+        "start": 114.0,
+        "end": 120.0,
+        "text": "[0s-20s] The interviewer, wearing a white short-sleeve button-up shirt and light gray pants, holds a microphone with the 'THE HEART"
+      },
+      {
+        "kind": "response",
+        "start": 258.0,
+        "end": 264.0,
+        "text": "[0s-2s] The interviewer, wearing a white button-down shirt, holds a microphone with the MMA Fighting logo toward the interviewee, who wears a black tank"
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": -0.432,
+      "vjepa_shift": -0.012,
+      "audio_jepa_shift": 2.474,
+      "pix_diff": 6.537,
+      "aud_rms": 1.151
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 7.406,
+      "vjepa_shift": 4.117,
+      "audio_jepa_shift": 2.474,
+      "pix_diff": 6.537,
+      "aud_rms": 1.151
+    }
+  },
+  {
+    "sample_id": "semantic_condition_alert::MnnT5w7Uey8::293",
+    "video_id": "MnnT5w7Uey8",
+    "autopsy_bucket": "B2_long_180s",
+    "task": "semantic_condition_alert",
+    "question": "I'm a fan of big mountain riding. Alert me whenever the video transitions from urban street-style snowboarding to natural mountain terrain.",
+    "gt_trigger_sec": 192.0,
+    "gt_response": "The final segment has begun, moving from urban tricks to high-speed riding on steep mountain slopes.",
+    "gt_event_description": "Final transition from urban to mountain riding",
+    "gt_trigger_type": "visual",
+    "failure_mode": "late_or_early_timing",
+    "onestreamer_output": "The video has shifted from an urban street-style snowboarding scene to a natural mountain terrain.",
+    "onestreamer_t_sec": 179.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 156.0,
+        "end": 162.0,
+        "text": "[146s-156s] A skier in a red jacket performs a trick on a rail."
+      },
+      {
+        "kind": "response",
+        "start": 168.0,
+        "end": 174.0,
+        "text": "[156s-160s] A skier in a red jacket performs a trick on a rail."
+      },
+      {
+        "kind": "response",
+        "start": 180.0,
+        "end": 186.0,
+        "text": "[160s-166s] A skier in a black jacket performs a trick on a rail."
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": 1.686,
+      "vjepa_shift": 2.119,
+      "audio_jepa_shift": -1.201,
+      "pix_diff": 1.271,
+      "aud_rms": -0.48
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 1.686,
+      "vjepa_shift": 2.119,
+      "audio_jepa_shift": -0.109,
+      "pix_diff": 1.271,
+      "aud_rms": 0.716
+    }
+  },
+  {
+    "sample_id": "explicit_target_grounding::PnU1PlgQaUY::75",
+    "video_id": "PnU1PlgQaUY",
+    "autopsy_bucket": "B2_long_180s",
+    "task": "explicit_target_grounding",
+    "question": "When the watch number in the bottom-left corner changes to '01', tell me where the Cobra logo on the seconds hand is in the frame.",
+    "gt_trigger_sec": 180.0,
+    "gt_response": "The number just changed to 01\u2014the Cobra logo on the seconds hand is at the center of the frame.",
+    "gt_event_description": "Watch number in bottom-left corner changes to 01",
+    "gt_trigger_type": "visual",
+    "failure_mode": "right_time_wrong_content",
+    "onestreamer_output": "The Cobra logo on the seconds hand is in the bottom-left corner. Position: bottom-left",
+    "onestreamer_t_sec": 181.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 126.0,
+        "end": 132.0,
+        "text": "[114s-128s] The video shows a close-up of a watch face with the hands and the movement. The text \"Cool Tech\" is"
+      },
+      {
+        "kind": "response",
+        "start": 162.0,
+        "end": 168.0,
+        "text": "[0s-8s] The video opens with a close-up of a watch face, showing the brand name 'BAUME & MERCIER' and the text '"
+      },
+      {
+        "kind": "response",
+        "start": 174.0,
+        "end": 180.0,
+        "text": "[8s-18s] The scene transitions to a close-up of a watch dial, highlighting the intricate details and the brand name 'BAUME & MERCIER"
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": 1.816,
+      "vjepa_shift": 0.927,
+      "audio_jepa_shift": 1.14,
+      "pix_diff": 0.309,
+      "aud_rms": -0.801
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 1.816,
+      "vjepa_shift": 0.927,
+      "audio_jepa_shift": 2.471,
+      "pix_diff": 0.495,
+      "aud_rms": 1.929
+    }
+  },
+  {
+    "sample_id": "cumulative_counting::mKuvkN87Whk::187",
+    "video_id": "mKuvkN87Whk",
+    "autopsy_bucket": "B2_long_180s",
+    "task": "cumulative_counting",
+    "question": "Count how many judo throws land on the red crash mat.",
+    "gt_trigger_sec": 188.0,
+    "gt_response": "That's the third throw shown landing on the red crash mat.",
+    "gt_event_description": "Third throw lands on the red crash mat",
+    "gt_trigger_type": "visual",
+    "failure_mode": "right_time_wrong_content",
+    "onestreamer_output": "11",
+    "onestreamer_t_sec": 188.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 144.0,
+        "end": 150.0,
+        "text": "[0s-30s] A man in a white gi with a black belt demonstrates a technique on a woman in a white gi with a red belt. He holds"
+      },
+      {
+        "kind": "response",
+        "start": 162.0,
+        "end": 168.0,
+        "text": "[0s-6s] The instructor, wearing a white gi with a black belt, stands facing the student, who wears a white gi with a black belt and a"
+      },
+      {
+        "kind": "response",
+        "start": 174.0,
+        "end": 180.0,
+        "text": "[6s-12s] The instructor demonstrates a grip on the student's arm, showing how to position the hand and fingers."
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": 0.51,
+      "vjepa_shift": 0.112,
+      "audio_jepa_shift": 0.94,
+      "pix_diff": -0.085,
+      "aud_rms": -0.179
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 0.51,
+      "vjepa_shift": 0.112,
+      "audio_jepa_shift": 1.29,
+      "pix_diff": 2.04,
+      "aud_rms": -0.077
+    }
+  },
+  {
+    "sample_id": "dedup_counting::40by4TniPds::37",
+    "video_id": "40by4TniPds",
+    "autopsy_bucket": "B2_long_180s",
+    "task": "dedup_counting",
+    "question": "Count how many different indoor locations or settings in the house are used for filming in this video.",
+    "gt_trigger_sec": 198.0,
+    "gt_response": "Fourth location \u2014 they are now sitting at a table in a cozy living room area.",
+    "gt_event_description": "Living room area first shown",
+    "gt_trigger_type": "visual",
+    "failure_mode": "right_time_wrong_content",
+    "onestreamer_output": "2",
+    "onestreamer_t_sec": 200.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 156.0,
+        "end": 162.0,
+        "text": "[30s-60s] The girl is now in a different kitchen, wearing a pink shirt and a red bow in her hair. She is mixing ingredients in"
+      },
+      {
+        "kind": "response",
+        "start": 174.0,
+        "end": 180.0,
+        "text": "[0s-30s] A boy and a girl are in a kitchen. The boy is holding a glass bowl with a yellow mixture. The girl is holding a"
+      },
+      {
+        "kind": "response",
+        "start": 186.0,
+        "end": 192.0,
+        "text": "[30s-60s] The boy and girl are in the kitchen. The boy is holding a glass bowl with a yellow mixture. The girl is holding a"
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": 2.755,
+      "vjepa_shift": 2.329,
+      "audio_jepa_shift": 0.122,
+      "pix_diff": 2.068,
+      "aud_rms": -0.582
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": 2.755,
+      "vjepa_shift": 2.329,
+      "audio_jepa_shift": 1.076,
+      "pix_diff": 2.068,
+      "aud_rms": 1.226
+    }
+  },
+  {
+    "sample_id": "instant_event_alert::EUXY75I2qr0::86",
+    "video_id": "EUXY75I2qr0",
+    "autopsy_bucket": "B3_audio_sound",
+    "task": "instant_event_alert",
+    "question": "Let me know whenever the woman claps her hands.",
+    "gt_trigger_sec": 33.0,
+    "gt_response": "She just clapped her hands while talking about the giveaway.",
+    "gt_event_description": "The woman claps her hands once at 00:32",
+    "gt_trigger_type": "visual+sound",
+    "failure_mode": "missed_trigger",
+    "onestreamer_output": null,
+    "onestreamer_t_sec": null,
+    "last_3_phcm_before_t_gt": [],
+    "z_at_t_gt": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": 0.475,
+      "pix_diff": null,
+      "aud_rms": -0.33
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": 0.475,
+      "pix_diff": null,
+      "aud_rms": 0.203
+    }
+  },
+  {
+    "sample_id": "semantic_condition_alert::IigutYLNdfU::283",
+    "video_id": "IigutYLNdfU",
+    "autopsy_bucket": "B3_audio_sound",
+    "task": "semantic_condition_alert",
+    "question": "Let me know if anyone offers to sacrifice their soul, or threatens or attempts to take someone else's soul.",
+    "gt_trigger_sec": 47.0,
+    "gt_response": "Sam just offered his soul to power the spell, acknowledging the fatal risks involved.",
+    "gt_event_description": "Sam offers his soul to Castiel for the spell",
+    "gt_trigger_type": "speech",
+    "failure_mode": "missed_trigger",
+    "onestreamer_output": null,
+    "onestreamer_t_sec": null,
+    "last_3_phcm_before_t_gt": [],
+    "z_at_t_gt": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": 0.022,
+      "pix_diff": null,
+      "aud_rms": 0.905
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": 2.524,
+      "pix_diff": null,
+      "aud_rms": 2.443
+    }
+  },
+  {
+    "sample_id": "explicit_target_grounding::Dd13d5FL220::51",
+    "video_id": "Dd13d5FL220",
+    "autopsy_bucket": "B3_audio_sound",
+    "task": "explicit_target_grounding",
+    "question": "Locate the double arrow '>>' symbol in the frame the first two times it appears with a camera shutter sound.",
+    "gt_trigger_sec": 28.0,
+    "gt_response": "First shutter sound with the symbol\u2014it's located at the bottorm-center of the frame.",
+    "gt_event_description": "First double arrow symbol with shutter sound at 00:28",
+    "gt_trigger_type": "visual+sound",
+    "failure_mode": "missed_trigger",
+    "onestreamer_output": null,
+    "onestreamer_t_sec": null,
+    "last_3_phcm_before_t_gt": [],
+    "z_at_t_gt": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": -0.917,
+      "pix_diff": null,
+      "aud_rms": -1.139
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": 1.891,
+      "pix_diff": null,
+      "aud_rms": 0.429
+    }
+  },
+  {
+    "sample_id": "cumulative_counting::Ws4T24vp6rI::279",
+    "video_id": "Ws4T24vp6rI",
+    "autopsy_bucket": "B3_audio_sound",
+    "task": "cumulative_counting",
+    "question": "Count how many separate welding demonstrations are performed in the video.",
+    "gt_trigger_sec": 26.0,
+    "gt_response": "Starting the second demonstration, which features an ascending vertical weld.",
+    "gt_event_description": "Second welding demonstration (vertical weld) begins",
+    "gt_trigger_type": "visual+sound",
+    "failure_mode": "right_time_wrong_content",
+    "onestreamer_output": "3",
+    "onestreamer_t_sec": 26.0,
+    "last_3_phcm_before_t_gt": [],
+    "z_at_t_gt": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": -0.423,
+      "pix_diff": null,
+      "aud_rms": 1.898
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": 1.326,
+      "pix_diff": null,
+      "aud_rms": 1.898
+    }
+  },
+  {
+    "sample_id": "dedup_counting::koEB4XPd9IM::244",
+    "video_id": "koEB4XPd9IM",
+    "autopsy_bucket": "B3_audio_sound",
+    "task": "dedup_counting",
+    "question": "Count how many different sports are featured in the highlights and coverage throughout this video.",
+    "gt_trigger_sec": 167.0,
+    "gt_response": "Second sport \u2014 swimming begins with a starter pistol shot and people diving into a pool.",
+    "gt_event_description": "Swimming segment begins at the pool",
+    "gt_trigger_type": "visual+sound",
+    "failure_mode": "right_time_wrong_content",
+    "onestreamer_output": "5",
+    "onestreamer_t_sec": 166.0,
+    "last_3_phcm_before_t_gt": [
+      {
+        "kind": "response",
+        "start": 138.0,
+        "end": 144.0,
+        "text": "[128s-144s] The man in the red jacket is standing on a football field, holding a football."
+      },
+      {
+        "kind": "response",
+        "start": 150.0,
+        "end": 156.0,
+        "text": "[144s-156s] The man in the red jacket is standing on a football field, holding a football."
+      },
+      {
+        "kind": "response",
+        "start": 162.0,
+        "end": 168.0,
+        "text": "[156s-168s] The man in the red jacket is standing on a football field, holding a football."
+      }
+    ],
+    "z_at_t_gt": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": 1.083,
+      "pix_diff": null,
+      "aud_rms": 2.528
+    },
+    "z_peak_win3s": {
+      "vjepa_surprise": null,
+      "vjepa_shift": null,
+      "audio_jepa_shift": 2.277,
+      "pix_diff": null,
+      "aud_rms": 4.37
+    }
+  }
+]
